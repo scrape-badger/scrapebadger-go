@@ -36,7 +36,8 @@ AccountGetAccountInfo Get account info
 
 Get account details for the authenticated API key.
 
-Returns credit balances, tier, rate limit, and subscription details.
+Returns credit balances, max concurrency, requests in flight, and
+subscription details.
 No credits are deducted for this call.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().

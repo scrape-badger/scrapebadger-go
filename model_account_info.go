@@ -19,13 +19,13 @@ import (
 // checks if the AccountInfo type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &AccountInfo{}
 
-// AccountInfo Account information response.
+// AccountInfo Account information response: credit balances and max concurrency.
 type AccountInfo struct {
 	CreditsBalance int32 `json:"credits_balance"`
 	SubscriptionCreditsBalance int32 `json:"subscription_credits_balance"`
 	TotalCreditsBalance int32 `json:"total_credits_balance"`
-	Tier NullableString `json:"tier"`
-	RateLimitPerMinute NullableInt32 `json:"rate_limit_per_minute"`
+	MaxConcurrency int32 `json:"max_concurrency"`
+	ConcurrentRequests int32 `json:"concurrent_requests"`
 	Subscription NullableSubscriptionInfo `json:"subscription,omitempty"`
 	AgentTrial NullableAgentTrialInfo `json:"agent_trial,omitempty"`
 }
@@ -36,13 +36,13 @@ type _AccountInfo AccountInfo
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAccountInfo(creditsBalance int32, subscriptionCreditsBalance int32, totalCreditsBalance int32, tier NullableString, rateLimitPerMinute NullableInt32) *AccountInfo {
+func NewAccountInfo(creditsBalance int32, subscriptionCreditsBalance int32, totalCreditsBalance int32, maxConcurrency int32, concurrentRequests int32) *AccountInfo {
 	this := AccountInfo{}
 	this.CreditsBalance = creditsBalance
 	this.SubscriptionCreditsBalance = subscriptionCreditsBalance
 	this.TotalCreditsBalance = totalCreditsBalance
-	this.Tier = tier
-	this.RateLimitPerMinute = rateLimitPerMinute
+	this.MaxConcurrency = maxConcurrency
+	this.ConcurrentRequests = concurrentRequests
 	return &this
 }
 
@@ -126,56 +126,52 @@ func (o *AccountInfo) SetTotalCreditsBalance(v int32) {
 	o.TotalCreditsBalance = v
 }
 
-// GetTier returns the Tier field value
-// If the value is explicit nil, the zero value for string will be returned
-func (o *AccountInfo) GetTier() string {
-	if o == nil || o.Tier.Get() == nil {
-		var ret string
-		return ret
-	}
-
-	return *o.Tier.Get()
-}
-
-// GetTierOk returns a tuple with the Tier field value
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AccountInfo) GetTierOk() (*string, bool) {
+// GetMaxConcurrency returns the MaxConcurrency field value
+func (o *AccountInfo) GetMaxConcurrency() int32 {
 	if o == nil {
-		return nil, false
-	}
-	return o.Tier.Get(), o.Tier.IsSet()
-}
-
-// SetTier sets field value
-func (o *AccountInfo) SetTier(v string) {
-	o.Tier.Set(&v)
-}
-
-// GetRateLimitPerMinute returns the RateLimitPerMinute field value
-// If the value is explicit nil, the zero value for int32 will be returned
-func (o *AccountInfo) GetRateLimitPerMinute() int32 {
-	if o == nil || o.RateLimitPerMinute.Get() == nil {
 		var ret int32
 		return ret
 	}
 
-	return *o.RateLimitPerMinute.Get()
+	return o.MaxConcurrency
 }
 
-// GetRateLimitPerMinuteOk returns a tuple with the RateLimitPerMinute field value
+// GetMaxConcurrencyOk returns a tuple with the MaxConcurrency field value
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AccountInfo) GetRateLimitPerMinuteOk() (*int32, bool) {
+func (o *AccountInfo) GetMaxConcurrencyOk() (*int32, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.RateLimitPerMinute.Get(), o.RateLimitPerMinute.IsSet()
+	return &o.MaxConcurrency, true
 }
 
-// SetRateLimitPerMinute sets field value
-func (o *AccountInfo) SetRateLimitPerMinute(v int32) {
-	o.RateLimitPerMinute.Set(&v)
+// SetMaxConcurrency sets field value
+func (o *AccountInfo) SetMaxConcurrency(v int32) {
+	o.MaxConcurrency = v
+}
+
+// GetConcurrentRequests returns the ConcurrentRequests field value
+func (o *AccountInfo) GetConcurrentRequests() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.ConcurrentRequests
+}
+
+// GetConcurrentRequestsOk returns a tuple with the ConcurrentRequests field value
+// and a boolean to check if the value has been set.
+func (o *AccountInfo) GetConcurrentRequestsOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.ConcurrentRequests, true
+}
+
+// SetConcurrentRequests sets field value
+func (o *AccountInfo) SetConcurrentRequests(v int32) {
+	o.ConcurrentRequests = v
 }
 
 // GetSubscription returns the Subscription field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -275,8 +271,8 @@ func (o AccountInfo) ToMap() (map[string]interface{}, error) {
 	toSerialize["credits_balance"] = o.CreditsBalance
 	toSerialize["subscription_credits_balance"] = o.SubscriptionCreditsBalance
 	toSerialize["total_credits_balance"] = o.TotalCreditsBalance
-	toSerialize["tier"] = o.Tier.Get()
-	toSerialize["rate_limit_per_minute"] = o.RateLimitPerMinute.Get()
+	toSerialize["max_concurrency"] = o.MaxConcurrency
+	toSerialize["concurrent_requests"] = o.ConcurrentRequests
 	if o.Subscription.IsSet() {
 		toSerialize["subscription"] = o.Subscription.Get()
 	}
@@ -294,8 +290,8 @@ func (o *AccountInfo) UnmarshalJSON(data []byte) (err error) {
 		"credits_balance",
 		"subscription_credits_balance",
 		"total_credits_balance",
-		"tier",
-		"rate_limit_per_minute",
+		"max_concurrency",
+		"concurrent_requests",
 	}
 
 	allProperties := make(map[string]interface{})

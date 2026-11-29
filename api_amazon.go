@@ -1330,7 +1330,7 @@ woot.com's anonymous reviews endpoint is fanned out as a bonus and merged
 in, deduped by review id. The same filter / sort / pagination contract
 applies to the collected set. When no source produced rows the answer is
 503 (``pool_exhausted``, or ``reviews_unavailable`` when both paths ran)
-— never an empty 200 that reads as "no reviews". Auth, rate limits,
+— never an empty 200 that reads as "no reviews". Auth, max concurrency,
 credits and usage logging are the gateway's, exactly as for every other
 mode of this endpoint.
 

@@ -26,7 +26,7 @@ type WebhookEvent struct {
 	BatchId NullableString `json:"batch_id"`
 	// The call's own HTTP status.
 	Status int32 `json:"status"`
-	// The call's kept response headers, lower-case (content-type, x-credits-used, x-request-duration-ms, x-api-tier).
+	// The call's kept response headers, lower-case (content-type, x-credits-used, x-request-duration-ms).
 	Headers map[string]string `json:"headers"`
 	ResultUrl NullableString `json:"result_url"`
 	// Unix time.

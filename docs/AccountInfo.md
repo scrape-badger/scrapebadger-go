@@ -7,8 +7,8 @@ Name | Type | Description | Notes
 **CreditsBalance** | **int32** |  | 
 **SubscriptionCreditsBalance** | **int32** |  | 
 **TotalCreditsBalance** | **int32** |  | 
-**Tier** | **NullableString** |  | 
-**RateLimitPerMinute** | **NullableInt32** |  | 
+**MaxConcurrency** | **int32** |  | 
+**ConcurrentRequests** | **int32** |  | 
 **Subscription** | Pointer to [**NullableSubscriptionInfo**](SubscriptionInfo.md) |  | [optional] 
 **AgentTrial** | Pointer to [**NullableAgentTrialInfo**](AgentTrialInfo.md) |  | [optional] 
 
@@ -16,7 +16,7 @@ Name | Type | Description | Notes
 
 ### NewAccountInfo
 
-`func NewAccountInfo(creditsBalance int32, subscriptionCreditsBalance int32, totalCreditsBalance int32, tier NullableString, rateLimitPerMinute NullableInt32, ) *AccountInfo`
+`func NewAccountInfo(creditsBalance int32, subscriptionCreditsBalance int32, totalCreditsBalance int32, maxConcurrency int32, concurrentRequests int32, ) *AccountInfo`
 
 NewAccountInfo instantiates a new AccountInfo object
 This constructor will assign default values to properties that have it defined,
@@ -91,66 +91,46 @@ and a boolean to check if the value has been set.
 SetTotalCreditsBalance sets TotalCreditsBalance field to given value.
 
 
-### GetTier
+### GetMaxConcurrency
 
-`func (o *AccountInfo) GetTier() string`
+`func (o *AccountInfo) GetMaxConcurrency() int32`
 
-GetTier returns the Tier field if non-nil, zero value otherwise.
+GetMaxConcurrency returns the MaxConcurrency field if non-nil, zero value otherwise.
 
-### GetTierOk
+### GetMaxConcurrencyOk
 
-`func (o *AccountInfo) GetTierOk() (*string, bool)`
+`func (o *AccountInfo) GetMaxConcurrencyOk() (*int32, bool)`
 
-GetTierOk returns a tuple with the Tier field if it's non-nil, zero value otherwise
+GetMaxConcurrencyOk returns a tuple with the MaxConcurrency field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetTier
+### SetMaxConcurrency
 
-`func (o *AccountInfo) SetTier(v string)`
+`func (o *AccountInfo) SetMaxConcurrency(v int32)`
 
-SetTier sets Tier field to given value.
+SetMaxConcurrency sets MaxConcurrency field to given value.
 
 
-### SetTierNil
+### GetConcurrentRequests
 
-`func (o *AccountInfo) SetTierNil(b bool)`
+`func (o *AccountInfo) GetConcurrentRequests() int32`
 
- SetTierNil sets the value for Tier to be an explicit nil
+GetConcurrentRequests returns the ConcurrentRequests field if non-nil, zero value otherwise.
 
-### UnsetTier
-`func (o *AccountInfo) UnsetTier()`
+### GetConcurrentRequestsOk
 
-UnsetTier ensures that no value is present for Tier, not even an explicit nil
-### GetRateLimitPerMinute
+`func (o *AccountInfo) GetConcurrentRequestsOk() (*int32, bool)`
 
-`func (o *AccountInfo) GetRateLimitPerMinute() int32`
-
-GetRateLimitPerMinute returns the RateLimitPerMinute field if non-nil, zero value otherwise.
-
-### GetRateLimitPerMinuteOk
-
-`func (o *AccountInfo) GetRateLimitPerMinuteOk() (*int32, bool)`
-
-GetRateLimitPerMinuteOk returns a tuple with the RateLimitPerMinute field if it's non-nil, zero value otherwise
+GetConcurrentRequestsOk returns a tuple with the ConcurrentRequests field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetRateLimitPerMinute
+### SetConcurrentRequests
 
-`func (o *AccountInfo) SetRateLimitPerMinute(v int32)`
+`func (o *AccountInfo) SetConcurrentRequests(v int32)`
 
-SetRateLimitPerMinute sets RateLimitPerMinute field to given value.
+SetConcurrentRequests sets ConcurrentRequests field to given value.
 
 
-### SetRateLimitPerMinuteNil
-
-`func (o *AccountInfo) SetRateLimitPerMinuteNil(b bool)`
-
- SetRateLimitPerMinuteNil sets the value for RateLimitPerMinute to be an explicit nil
-
-### UnsetRateLimitPerMinute
-`func (o *AccountInfo) UnsetRateLimitPerMinute()`
-
-UnsetRateLimitPerMinute ensures that no value is present for RateLimitPerMinute, not even an explicit nil
 ### GetSubscription
 
 `func (o *AccountInfo) GetSubscription() SubscriptionInfo`
