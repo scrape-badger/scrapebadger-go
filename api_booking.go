@@ -1368,7 +1368,7 @@ func (r ApiBookingSearchPropertiesRequest) Rooms(rooms int32) ApiBookingSearchPr
 	return r
 }
 
-// Result offset for pagination
+// Result offset for pagination, 0 to 1000. Booking serves a search&#39;s first 1,000 results plus one page; a larger offset is a 400
 func (r ApiBookingSearchPropertiesRequest) Offset(offset int32) ApiBookingSearchPropertiesRequest {
 	r.offset = &offset
 	return r
@@ -1385,7 +1385,7 @@ func (r ApiBookingSearchPropertiesRequest) Sort(sort string) ApiBookingSearchPro
 	return r
 }
 
-// Semicolon-separated Booking filter ids, e.g. &#39;class&#x3D;4&#39;
+// Semicolon-separated Booking filter ids, e.g. &#39;class&#x3D;4;mealplan&#x3D;1&#39;. A filter Booking does not apply is a 400, never an unfiltered result. class takes 1 to 5: Booking has no unrated filter (unrated properties have a null star_rating)
 func (r ApiBookingSearchPropertiesRequest) Filters(filters string) ApiBookingSearchPropertiesRequest {
 	r.filters = &filters
 	return r
@@ -1454,7 +1454,9 @@ BookingSearchProperties Search properties
 
 Search Booking.com properties by destination, with dates, occupancy,
 sorting and filters. Returns prices, review scores, coordinates, room
-configuration and photos. Paginate with `offset`.
+configuration and photos. Paginate with `offset`, up to 1000: split a search
+with more results into narrower ones (property type, star class, a smaller
+destination) and merge on `property_id`.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiBookingSearchPropertiesRequest

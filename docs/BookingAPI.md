@@ -542,10 +542,10 @@ func main() {
 	adults := int32(56) // int32 |  (optional) (default to 2)
 	children := "children_example" // string | Comma-separated children ages, e.g. '4,9' (optional)
 	rooms := int32(56) // int32 |  (optional) (default to 1)
-	offset := int32(56) // int32 | Result offset for pagination (optional) (default to 0)
+	offset := int32(56) // int32 | Result offset for pagination, 0 to 1000. Booking serves a search's first 1,000 results plus one page; a larger offset is a 400 (optional) (default to 0)
 	limit := int32(56) // int32 |  (optional) (default to 25)
 	sort := "sort_example" // string | popularity | price | class_descending | class_ascending | distance_from_search | bayesian_review_score | review_score_and_price | upsort_bh (optional)
-	filters := "filters_example" // string | Semicolon-separated Booking filter ids, e.g. 'class=4' (optional)
+	filters := "filters_example" // string | Semicolon-separated Booking filter ids, e.g. 'class=4;mealplan=1'. A filter Booking does not apply is a 400, never an unfiltered result. class takes 1 to 5: Booking has no unrated filter (unrated properties have a null star_rating) (optional)
 	currency := "currency_example" // string | ISO currency, e.g. EUR, USD, GBP (optional)
 	language := "language_example" // string | Locale, e.g. en-us, fr, de, es (optional)
 	prefer := "respond-async, wait=25" // string | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. (optional)
@@ -587,10 +587,10 @@ Name | Type | Description  | Notes
  **adults** | **int32** |  | [default to 2]
  **children** | **string** | Comma-separated children ages, e.g. &#39;4,9&#39; | 
  **rooms** | **int32** |  | [default to 1]
- **offset** | **int32** | Result offset for pagination | [default to 0]
+ **offset** | **int32** | Result offset for pagination, 0 to 1000. Booking serves a search&#39;s first 1,000 results plus one page; a larger offset is a 400 | [default to 0]
  **limit** | **int32** |  | [default to 25]
  **sort** | **string** | popularity | price | class_descending | class_ascending | distance_from_search | bayesian_review_score | review_score_and_price | upsort_bh | 
- **filters** | **string** | Semicolon-separated Booking filter ids, e.g. &#39;class&#x3D;4&#39; | 
+ **filters** | **string** | Semicolon-separated Booking filter ids, e.g. &#39;class&#x3D;4;mealplan&#x3D;1&#39;. A filter Booking does not apply is a 400, never an unfiltered result. class takes 1 to 5: Booking has no unrated filter (unrated properties have a null star_rating) | 
  **currency** | **string** | ISO currency, e.g. EUR, USD, GBP | 
  **language** | **string** | Locale, e.g. en-us, fr, de, es | 
  **prefer** | **string** | &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. | 
