@@ -765,7 +765,8 @@ func (r ApiBaiduBaiduWebSearchRequest) Execute() (interface{}, *http.Response, e
 /*
 BaiduBaiduWebSearch Baidu web search
 
-Baidu web SERP — organic results with real target URLs, related searches, total count.
+Baidu web SERP — organic results with real target URLs, Baidu's own cards (Baike, its AI
+answer, images, goods ...) in `cards`, related searches, total count.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiBaiduBaiduWebSearchRequest
