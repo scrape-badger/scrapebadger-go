@@ -640,6 +640,7 @@ Class | Method | HTTP request | Description
 *TwitterAPI* | [**TwitterSearchCommunities**](docs/TwitterAPI.md#twittersearchcommunities) | **Get** /v1/twitter/communities/search | Search communities
 *TwitterAPI* | [**TwitterSearchListTweets**](docs/TwitterAPI.md#twittersearchlisttweets) | **Get** /v1/twitter/lists/{list_id}/search_tweets | Search list tweets
 *TwitterAPI* | [**TwitterSearchPlaces**](docs/TwitterAPI.md#twittersearchplaces) | **Get** /v1/twitter/geo/search | Search places
+*TwitterAPI* | [**TwitterSearchTweetsAcrossCommunities**](docs/TwitterAPI.md#twittersearchtweetsacrosscommunities) | **Get** /v1/twitter/communities/search_tweets | Search tweets across communities
 *TwitterAPI* | [**TwitterSearchUsers**](docs/TwitterAPI.md#twittersearchusers) | **Get** /v1/twitter/users/search_users | Search users
 *TwitterAPI* | [**TwitterTestWebhookDelivery**](docs/TwitterAPI.md#twittertestwebhookdelivery) | **Post** /v1/twitter/stream/webhooks/test | Test webhook delivery
 *TwitterAPI* | [**TwitterTwitterScraperHealthCheck**](docs/TwitterAPI.md#twittertwitterscraperhealthcheck) | **Get** /v1/twitter/health | Twitter scraper health check
