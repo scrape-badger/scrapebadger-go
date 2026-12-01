@@ -22,6 +22,402 @@ func Test_scrapebadger_NaverAPIService(t *testing.T) {
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
+	t.Run("Test NaverAPIService NaverCafeSearch", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.NaverAPI.NaverCafeSearch(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test NaverAPIService NaverClipSearch", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.NaverAPI.NaverClipSearch(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test NaverAPIService NaverGetGroupReviewSummary", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var groupProductNo string
+
+		resp, httpRes, err := apiClient.NaverAPI.NaverGetGroupReviewSummary(context.Background(), groupProductNo).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test NaverAPIService NaverGetLiveBroadcast", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var broadcastId string
+
+		resp, httpRes, err := apiClient.NaverAPI.NaverGetLiveBroadcast(context.Background(), broadcastId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test NaverAPIService NaverGetLiveBroadcastCounts", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var broadcastId string
+
+		resp, httpRes, err := apiClient.NaverAPI.NaverGetLiveBroadcastCounts(context.Background(), broadcastId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test NaverAPIService NaverGetLiveChannel", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var channelId string
+
+		resp, httpRes, err := apiClient.NaverAPI.NaverGetLiveChannel(context.Background(), channelId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test NaverAPIService NaverGetLiveShortclip", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var shortclipId string
+
+		resp, httpRes, err := apiClient.NaverAPI.NaverGetLiveShortclip(context.Background(), shortclipId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test NaverAPIService NaverGetPlacePhotos", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var placeId string
+
+		resp, httpRes, err := apiClient.NaverAPI.NaverGetPlacePhotos(context.Background(), placeId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test NaverAPIService NaverGetProductDetail", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var productNo string
+
+		resp, httpRes, err := apiClient.NaverAPI.NaverGetProductDetail(context.Background(), productNo).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test NaverAPIService NaverGetProductGroup", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var originProductNo string
+
+		resp, httpRes, err := apiClient.NaverAPI.NaverGetProductGroup(context.Background(), originProductNo).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test NaverAPIService NaverGetProductReviewSummary", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var originProductNo string
+
+		resp, httpRes, err := apiClient.NaverAPI.NaverGetProductReviewSummary(context.Background(), originProductNo).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test NaverAPIService NaverGetReviewDetail", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var reviewId string
+
+		resp, httpRes, err := apiClient.NaverAPI.NaverGetReviewDetail(context.Background(), reviewId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test NaverAPIService NaverGetReviewPageData", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var reviewId string
+
+		resp, httpRes, err := apiClient.NaverAPI.NaverGetReviewPageData(context.Background(), reviewId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test NaverAPIService NaverGetReviewVideoKey", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.NaverAPI.NaverGetReviewVideoKey(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test NaverAPIService NaverGetStoreBestsellers", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var storeUrl string
+
+		resp, httpRes, err := apiClient.NaverAPI.NaverGetStoreBestsellers(context.Background(), storeUrl).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test NaverAPIService NaverGetStoreCategories", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var storeUrl string
+
+		resp, httpRes, err := apiClient.NaverAPI.NaverGetStoreCategories(context.Background(), storeUrl).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test NaverAPIService NaverGetStoreProducts", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var storeUrl string
+
+		resp, httpRes, err := apiClient.NaverAPI.NaverGetStoreProducts(context.Background(), storeUrl).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test NaverAPIService NaverGetStoreProfile", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var storeUrl string
+
+		resp, httpRes, err := apiClient.NaverAPI.NaverGetStoreProfile(context.Background(), storeUrl).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test NaverAPIService NaverImageSearch", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.NaverAPI.NaverImageSearch(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test NaverAPIService NaverKnowledgeInSearch", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.NaverAPI.NaverKnowledgeInSearch(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test NaverAPIService NaverListLiveBroadcastProductCategories", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var broadcastId string
+
+		resp, httpRes, err := apiClient.NaverAPI.NaverListLiveBroadcastProductCategories(context.Background(), broadcastId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test NaverAPIService NaverListLiveBroadcastProducts", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var broadcastId string
+
+		resp, httpRes, err := apiClient.NaverAPI.NaverListLiveBroadcastProducts(context.Background(), broadcastId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test NaverAPIService NaverListLiveChannelBroadcasts", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var channelId string
+
+		resp, httpRes, err := apiClient.NaverAPI.NaverListLiveChannelBroadcasts(context.Background(), channelId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test NaverAPIService NaverListLiveChannelProducts", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var channelId string
+
+		resp, httpRes, err := apiClient.NaverAPI.NaverListLiveChannelProducts(context.Background(), channelId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test NaverAPIService NaverListLiveChannelShortclips", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var channelId string
+
+		resp, httpRes, err := apiClient.NaverAPI.NaverListLiveChannelShortclips(context.Background(), channelId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test NaverAPIService NaverListLiveReplayProducts", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var broadcastId string
+
+		resp, httpRes, err := apiClient.NaverAPI.NaverListLiveReplayProducts(context.Background(), broadcastId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test NaverAPIService NaverListLiveShortclipProducts", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var shortclipId string
+
+		resp, httpRes, err := apiClient.NaverAPI.NaverListLiveShortclipProducts(context.Background(), shortclipId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test NaverAPIService NaverListProductQA", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var originProductNo string
+
+		resp, httpRes, err := apiClient.NaverAPI.NaverListProductQA(context.Background(), originProductNo).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test NaverAPIService NaverListProductReviews", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var originProductNo string
+
+		resp, httpRes, err := apiClient.NaverAPI.NaverListProductReviews(context.Background(), originProductNo).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test NaverAPIService NaverNaverBlogSearch", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -175,6 +571,188 @@ func Test_scrapebadger_NaverAPIService(t *testing.T) {
 		t.Skip("skip test")  // remove to run test
 
 		resp, httpRes, err := apiClient.NaverAPI.NaverSearchSuggestions(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test NaverAPIService NaverShoppingBrandCategories", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.NaverAPI.NaverShoppingBrandCategories(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test NaverAPIService NaverShoppingBrandRankings", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.NaverAPI.NaverShoppingBrandRankings(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test NaverAPIService NaverShoppingCatalogSearch", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.NaverAPI.NaverShoppingCatalogSearch(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test NaverAPIService NaverShoppingCategoryTree", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.NaverAPI.NaverShoppingCategoryTree(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test NaverAPIService NaverShoppingDeals", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.NaverAPI.NaverShoppingDeals(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test NaverAPIService NaverShoppingFilteredSearch", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.NaverAPI.NaverShoppingFilteredSearch(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test NaverAPIService NaverShoppingItItems", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.NaverAPI.NaverShoppingItItems(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test NaverAPIService NaverShoppingKeywordPeriods", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.NaverAPI.NaverShoppingKeywordPeriods(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test NaverAPIService NaverShoppingLiveKeywordRankings", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.NaverAPI.NaverShoppingLiveKeywordRankings(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test NaverAPIService NaverShoppingPriceCompare", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.NaverAPI.NaverShoppingPriceCompare(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test NaverAPIService NaverShoppingProductSearch", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.NaverAPI.NaverShoppingProductSearch(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test NaverAPIService NaverShoppingSearchFilters", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.NaverAPI.NaverShoppingSearchFilters(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test NaverAPIService NaverShoppingVertical", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var vertical string
+
+		resp, httpRes, err := apiClient.NaverAPI.NaverShoppingVertical(context.Background(), vertical).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test NaverAPIService NaverVideoSearch", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.NaverAPI.NaverVideoSearch(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test NaverAPIService NaverWebVerticalSearch", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.NaverAPI.NaverWebVerticalSearch(context.Background()).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
