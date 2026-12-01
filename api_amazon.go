@@ -1233,7 +1233,7 @@ func (r ApiAmazonGetProductReviewsRequest) MediaOnly(mediaOnly bool) ApiAmazonGe
 	return r
 }
 
-// public (anonymous featured block) | full (authenticated account pool)
+// public: the reviews shown on the product page (fast; a subset) | full: the deeper review history, collected across Amazon&#39;s review pages (slower)
 func (r ApiAmazonGetProductReviewsRequest) Mode(mode string) ApiAmazonGetProductReviewsRequest {
 	r.mode = &mode
 	return r
@@ -1257,7 +1257,7 @@ func (r ApiAmazonGetProductReviewsRequest) Limit(limit int32) ApiAmazonGetProduc
 	return r
 }
 
-// full mode + .com: URL (or slug) of a CURRENT woot.com offer page carrying the ASIN — unlocks the anonymous woot reviews endpoint as a bonus transport after the account pool
+// full mode, amazon.com only: URL (or slug) of a current woot.com offer page for the same product. Its reviews are merged in, deduplicated by review id.
 func (r ApiAmazonGetProductReviewsRequest) WootOffer(wootOffer string) ApiAmazonGetProductReviewsRequest {
 	r.wootOffer = &wootOffer
 	return r
@@ -1314,25 +1314,23 @@ AmazonGetProductReviews Get product reviews
 
 Customer reviews for an ASIN, filtered, sorted and paginated.
 
-Reviews come from the product page's public featured block, which is the
-only review surface Amazon serves anonymously — a subset of the full
-history (``ratings_total`` reports the true total). ``pagination`` gives
-the filtered count and the last page, so paging past it returns an empty
-list. An unrecognised ``star`` or ``sort_by`` is rejected with 422 rather
-than silently answered with unfiltered reviews.
+``mode=public`` (the default) returns the reviews shown on the product page:
+a subset of the full history (``ratings_total`` reports the true total).
+``pagination`` gives the filtered count and the last page, so paging past it
+returns an empty list. When Amazon hides a product's reviews from visitors the
+answer is an unbilled 422 ``blocking_page_detected``, never an empty 200; on
+amazon.com Amazon currently hides them for most products. An unrecognised
+``star`` or ``sort_by`` is rejected with 422 rather than silently answered
+with unfiltered reviews.
 
-``mode=full`` serves the rest, pool first and woot second: one pool
-account is leased and the authenticated review pages are walked until
-Amazon stops returning new rows (a gate, the review-limit banner or an
-expired session rotates the lease), then — when ``woot_offer`` names a
-current woot.com offer page carrying the ASIN (.com only) — Amazon-owned
-woot.com's anonymous reviews endpoint is fanned out as a bonus and merged
-in, deduped by review id. The same filter / sort / pagination contract
-applies to the collected set. When no source produced rows the answer is
-503 (``pool_exhausted``, or ``reviews_unavailable`` when both paths ran)
-— never an empty 200 that reads as "no reviews". Auth, max concurrency,
-credits and usage logging are the gateway's, exactly as for every other
-mode of this endpoint.
+``mode=full`` collects the deeper review history across Amazon's review
+pages until Amazon shows no new reviews; ``max_pages``, ``per_star`` and
+``limit`` bound it. It is not available on every marketplace (an unsupported
+one answers 503). With ``woot_offer`` (amazon.com only) the reviews on that
+woot.com offer page are merged in, deduplicated by review id. The same
+filter, sort and pagination contract applies to the collected set. When no
+reviews could be read the answer is a 503 (not billed; retry later), never
+an empty 200 that reads as "no reviews".
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param asin

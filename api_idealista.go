@@ -635,6 +635,9 @@ IdealistaGetListingEngagementStats Get listing engagement stats
 
 Engagement counters for a listing: views, email contacts, sent-to-friend, favourites.
 
+Idealista shows these counters only to the listing's own advertiser; for any other
+listing the answer is an unbilled 404.
+
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param propertyCode
  @return ApiIdealistaGetListingEngagementStatsRequest

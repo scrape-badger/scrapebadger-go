@@ -1457,6 +1457,9 @@ BingWebSearch Web search
 
 Bing web SERP — organic results, ads, related searches and total count.
 
+Each ad carries its `block` on the page (top, middle, bottom or right). `total_results`
+is null when Bing shows no result count.
+
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiBingWebSearchRequest
 */

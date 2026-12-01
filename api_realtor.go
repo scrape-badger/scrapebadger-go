@@ -958,7 +958,7 @@ func (r ApiRealtorSearchPropertyListingsRequest) PropertyType(propertyType strin
 	return r
 }
 
-// relevant | newest | price_low | price_high | photo_count
+// relevant | newest | price_low | price_high | photo_count | open_house. US sold searches default to (and &#x60;newest&#x60; means) most recently sold first.
 func (r ApiRealtorSearchPropertyListingsRequest) Sort(sort string) ApiRealtorSearchPropertyListingsRequest {
 	r.sort = &sort
 	return r

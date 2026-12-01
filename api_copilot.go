@@ -56,7 +56,7 @@ func (r ApiCopilotAskCopilotAQuestionRequest) Market(market string) ApiCopilotAs
 	return r
 }
 
-// Answer only from an exit in &#x60;country&#x60;, never another one; 503 &#x60;country_unavailable&#x60; (not billed) when none answers. Requires &#x60;country&#x60;.
+// Answer only from &#x60;country&#x60;, never from another country; 503 &#x60;country_unavailable&#x60; (not billed) when that country is unavailable right now. Requires &#x60;country&#x60;.
 func (r ApiCopilotAskCopilotAQuestionRequest) StrictCountry(strictCountry bool) ApiCopilotAskCopilotAQuestionRequest {
 	r.strictCountry = &strictCountry
 	return r
@@ -914,7 +914,7 @@ func (r ApiCopilotMeasureABrandSVisibilityInACopilotAnswerRequest) Market(market
 	return r
 }
 
-// Answer only from an exit in &#x60;country&#x60;, never another one; 503 &#x60;country_unavailable&#x60; (not billed) when none answers. Requires &#x60;country&#x60;.
+// Answer only from &#x60;country&#x60;, never from another country; 503 &#x60;country_unavailable&#x60; (not billed) when that country is unavailable right now. Requires &#x60;country&#x60;.
 func (r ApiCopilotMeasureABrandSVisibilityInACopilotAnswerRequest) StrictCountry(strictCountry bool) ApiCopilotMeasureABrandSVisibilityInACopilotAnswerRequest {
 	r.strictCountry = &strictCountry
 	return r

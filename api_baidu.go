@@ -97,7 +97,8 @@ func (r ApiBaiduBaiduImageSearchRequest) Execute() (interface{}, *http.Response,
 /*
 BaiduBaiduImageSearch Baidu image search
 
-Baidu image search via the acjson JSON API.
+Baidu image search: title, full-size and thumbnail URLs, size and the source page of
+each image.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiBaiduBaiduImageSearchRequest
@@ -245,6 +246,7 @@ type ApiBaiduBaiduNewsSearchRequest struct {
 	ApiService *BaiduAPIService
 	query *string
 	page *int32
+	sort *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -262,6 +264,12 @@ func (r ApiBaiduBaiduNewsSearchRequest) Query(query string) ApiBaiduBaiduNewsSea
 
 func (r ApiBaiduBaiduNewsSearchRequest) Page(page int32) ApiBaiduBaiduNewsSearchRequest {
 	r.page = &page
+	return r
+}
+
+// relevance (Baidu&#39;s order) | time (newest first)
+func (r ApiBaiduBaiduNewsSearchRequest) Sort(sort string) ApiBaiduBaiduNewsSearchRequest {
+	r.sort = &sort
 	return r
 }
 
@@ -356,6 +364,12 @@ func (a *BaiduAPIService) BaiduBaiduNewsSearchExecute(r ApiBaiduBaiduNewsSearchR
 	} else {
 		var defaultValue int32 = 1
 		r.page = &defaultValue
+	}
+	if r.sort != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "sort", r.sort, "form", "")
+	} else {
+		var defaultValue string = "relevance"
+		r.sort = &defaultValue
 	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
@@ -689,6 +703,9 @@ type ApiBaiduBaiduWebSearchRequest struct {
 	query *string
 	page *int32
 	num *int32
+	language *string
+	timeFrom *int32
+	timeTo *int32
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -713,6 +730,24 @@ func (r ApiBaiduBaiduWebSearchRequest) Page(page int32) ApiBaiduBaiduWebSearchRe
 // Results per page (rn)
 func (r ApiBaiduBaiduWebSearchRequest) Num(num int32) ApiBaiduBaiduWebSearchRequest {
 	r.num = &num
+	return r
+}
+
+// Baidu&#39;s language filter: all, zh-cn (Simplified Chinese) or zh-tw (Traditional Chinese). Baidu treats it as a preference: results in the other script still appear.
+func (r ApiBaiduBaiduWebSearchRequest) Language(language string) ApiBaiduBaiduWebSearchRequest {
+	r.language = &language
+	return r
+}
+
+// Only pages Baidu dates at or after this Unix time (seconds).
+func (r ApiBaiduBaiduWebSearchRequest) TimeFrom(timeFrom int32) ApiBaiduBaiduWebSearchRequest {
+	r.timeFrom = &timeFrom
+	return r
+}
+
+// Only pages Baidu dates at or before this Unix time (seconds). Default: now.
+func (r ApiBaiduBaiduWebSearchRequest) TimeTo(timeTo int32) ApiBaiduBaiduWebSearchRequest {
+	r.timeTo = &timeTo
 	return r
 }
 
@@ -814,6 +849,18 @@ func (a *BaiduAPIService) BaiduBaiduWebSearchExecute(r ApiBaiduBaiduWebSearchReq
 	} else {
 		var defaultValue int32 = 10
 		r.num = &defaultValue
+	}
+	if r.language != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "language", r.language, "form", "")
+	} else {
+		var defaultValue string = "all"
+		r.language = &defaultValue
+	}
+	if r.timeFrom != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "time_from", r.timeFrom, "form", "")
+	}
+	if r.timeTo != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "time_to", r.timeTo, "form", "")
 	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")

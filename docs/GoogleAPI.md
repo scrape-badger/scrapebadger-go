@@ -231,7 +231,7 @@ import (
 )
 
 func main() {
-	q := "q_example" // string | Cluster ID from a search result
+	q := "q_example" // string | The `id` of a `/scholar/search` result, e.g. 'QEhbjTxy5DIJ' (not `inline_links.versions.cluster_id`)
 	hl := "hl_example" // string | Language code (optional) (default to "en")
 	prefer := "respond-async, wait=25" // string | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. (optional)
 	xCallbackURL := "xCallbackURL_example" // string | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. (optional)
@@ -264,7 +264,7 @@ Other parameters are passed through a pointer to a apiGoogleGetCitationFormatsFo
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **q** | **string** | Cluster ID from a search result | 
+ **q** | **string** | The &#x60;id&#x60; of a &#x60;/scholar/search&#x60; result, e.g. &#39;QEhbjTxy5DIJ&#39; (not &#x60;inline_links.versions.cluster_id&#x60;) | 
  **hl** | **string** | Language code | [default to &quot;en&quot;]
  **prefer** | **string** | &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. | 
  **xCallbackURL** | **string** | An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. | 
@@ -734,9 +734,9 @@ import (
 
 func main() {
 	q := "q_example" // string | Search query for AI-generated response
-	gl := "gl_example" // string | Google country (market) code. It shapes the answer; it does not pick the exit IP's country. Defaults to the `location`'s country when `location` is set. (optional) (default to "us")
+	gl := "gl_example" // string | Google country (market) code. It shapes the answer. Defaults to the `location`'s country when `location` is set. (optional) (default to "us")
 	hl := "hl_example" // string | Language code (optional) (default to "en")
-	includeHtml := true // bool | Include the raw `answer_html` (full answer body HTML) in the response for maximum parity. It can be 100s of KB — set false when you only need the structured `text_blocks` + `markdown`. (optional) (default to true)
+	includeHtml := true // bool | Include the raw `answer_html` (full answer body HTML) in the response. It can be 100s of KB — set false when you only need the structured `text_blocks` + `markdown`. (optional) (default to true)
 	location := "location_example" // string | Answer as if the user were here: a Google canonical location name (e.g. `Wonju-si,Gangwon-do,South Korea`), a Google criteria ID, or an unambiguous short name within `gl`. Use only one of location, uule, or lat/lon. (optional)
 	uule := "uule_example" // string | A Google UULE value in its `w+` (canonical name) or `j+` (coordinates) form. (optional)
 	lat := float32(8.14) // float32 | Latitude of the user's location (with lon). (optional)
@@ -773,9 +773,9 @@ Other parameters are passed through a pointer to a apiGoogleGoogleAiModeSearchRe
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **q** | **string** | Search query for AI-generated response | 
- **gl** | **string** | Google country (market) code. It shapes the answer; it does not pick the exit IP&#39;s country. Defaults to the &#x60;location&#x60;&#39;s country when &#x60;location&#x60; is set. | [default to &quot;us&quot;]
+ **gl** | **string** | Google country (market) code. It shapes the answer. Defaults to the &#x60;location&#x60;&#39;s country when &#x60;location&#x60; is set. | [default to &quot;us&quot;]
  **hl** | **string** | Language code | [default to &quot;en&quot;]
- **includeHtml** | **bool** | Include the raw &#x60;answer_html&#x60; (full answer body HTML) in the response for maximum parity. It can be 100s of KB — set false when you only need the structured &#x60;text_blocks&#x60; + &#x60;markdown&#x60;. | [default to true]
+ **includeHtml** | **bool** | Include the raw &#x60;answer_html&#x60; (full answer body HTML) in the response. It can be 100s of KB — set false when you only need the structured &#x60;text_blocks&#x60; + &#x60;markdown&#x60;. | [default to true]
  **location** | **string** | Answer as if the user were here: a Google canonical location name (e.g. &#x60;Wonju-si,Gangwon-do,South Korea&#x60;), a Google criteria ID, or an unambiguous short name within &#x60;gl&#x60;. Use only one of location, uule, or lat/lon. | 
  **uule** | **string** | A Google UULE value in its &#x60;w+&#x60; (canonical name) or &#x60;j+&#x60; (coordinates) form. | 
  **lat** | **float32** | Latitude of the user&#39;s location (with lon). | 
@@ -1002,7 +1002,7 @@ Name | Type | Description  | Notes
 
 ## GoogleGoogleFlightsSearch
 
-> interface{} GoogleGoogleFlightsSearch(ctx).DepartureId(departureId).ArrivalId(arrivalId).OutboundDate(outboundDate).ReturnDate(returnDate).TripType(tripType).Adults(adults).Children(children).InfantsInSeat(infantsInSeat).InfantsOnLap(infantsOnLap).TravelClass(travelClass).Currency(currency).Gl(gl).Hl(hl).Stops(stops).MaxPrice(maxPrice).DepartureToken(departureToken).Prefer(prefer).XCallbackURL(xCallbackURL).IdempotencyKey(idempotencyKey).Async(async).AsyncWait(asyncWait).CallbackUrl(callbackUrl).IdempotencyKey2(idempotencyKey2).Execute()
+> interface{} GoogleGoogleFlightsSearch(ctx).DepartureId(departureId).ArrivalId(arrivalId).OutboundDate(outboundDate).ReturnDate(returnDate).TripType(tripType).Adults(adults).Children(children).InfantsInSeat(infantsInSeat).InfantsOnLap(infantsOnLap).TravelClass(travelClass).Currency(currency).Gl(gl).Hl(hl).Stops(stops).MaxPrice(maxPrice).SortBy(sortBy).DepartureToken(departureToken).Prefer(prefer).XCallbackURL(xCallbackURL).IdempotencyKey(idempotencyKey).Async(async).AsyncWait(asyncWait).CallbackUrl(callbackUrl).IdempotencyKey2(idempotencyKey2).Execute()
 
 Google Flights search
 
@@ -1036,6 +1036,7 @@ func main() {
 	hl := "hl_example" // string |  (optional) (default to "en")
 	stops := "stops_example" // string |  (optional) (default to "any")
 	maxPrice := int32(56) // int32 |  (optional)
+	sortBy := "sortBy_example" // string | top (Google's order) | price (cheapest first) (optional) (default to "top")
 	departureToken := "departureToken_example" // string | A round-trip offer's departure_token; returns the return-leg flights for that selected outbound (round-trip only). (optional)
 	prefer := "respond-async, wait=25" // string | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. (optional)
 	xCallbackURL := "xCallbackURL_example" // string | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. (optional)
@@ -1047,7 +1048,7 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.GoogleAPI.GoogleGoogleFlightsSearch(context.Background()).DepartureId(departureId).ArrivalId(arrivalId).OutboundDate(outboundDate).ReturnDate(returnDate).TripType(tripType).Adults(adults).Children(children).InfantsInSeat(infantsInSeat).InfantsOnLap(infantsOnLap).TravelClass(travelClass).Currency(currency).Gl(gl).Hl(hl).Stops(stops).MaxPrice(maxPrice).DepartureToken(departureToken).Prefer(prefer).XCallbackURL(xCallbackURL).IdempotencyKey(idempotencyKey).Async(async).AsyncWait(asyncWait).CallbackUrl(callbackUrl).IdempotencyKey2(idempotencyKey2).Execute()
+	resp, r, err := apiClient.GoogleAPI.GoogleGoogleFlightsSearch(context.Background()).DepartureId(departureId).ArrivalId(arrivalId).OutboundDate(outboundDate).ReturnDate(returnDate).TripType(tripType).Adults(adults).Children(children).InfantsInSeat(infantsInSeat).InfantsOnLap(infantsOnLap).TravelClass(travelClass).Currency(currency).Gl(gl).Hl(hl).Stops(stops).MaxPrice(maxPrice).SortBy(sortBy).DepartureToken(departureToken).Prefer(prefer).XCallbackURL(xCallbackURL).IdempotencyKey(idempotencyKey).Async(async).AsyncWait(asyncWait).CallbackUrl(callbackUrl).IdempotencyKey2(idempotencyKey2).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `GoogleAPI.GoogleGoogleFlightsSearch``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1083,6 +1084,7 @@ Name | Type | Description  | Notes
  **hl** | **string** |  | [default to &quot;en&quot;]
  **stops** | **string** |  | [default to &quot;any&quot;]
  **maxPrice** | **int32** |  | 
+ **sortBy** | **string** | top (Google&#39;s order) | price (cheapest first) | [default to &quot;top&quot;]
  **departureToken** | **string** | A round-trip offer&#39;s departure_token; returns the return-leg flights for that selected outbound (round-trip only). | 
  **prefer** | **string** | &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. | 
  **xCallbackURL** | **string** | An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. | 
@@ -1240,7 +1242,7 @@ func main() {
 	safe := "safe_example" // string | Safe search: off or active (optional) (default to "off")
 	filter := int32(56) // int32 |  (optional)
 	nfpr := int32(56) // int32 | Disable auto-correction (optional) (default to 0)
-	requireResolvedLinks := true // bool | Require direct organic result URLs and resolve Google redirects in returned result links. JSON only. The handler returns HTTP 503 on a budget miss (2 s fast, 2.5 s full). (optional) (default to false)
+	requireResolvedLinks := true // bool | Require direct organic result URLs: Google redirect links are resolved before the response is sent. JSON only. Returns HTTP 503 (not billed) when the links cannot all be resolved in time; retry, or leave it off and resolve them later with `POST /v1/google/resolve`. (optional) (default to false)
 	output := "output_example" // string |  (optional) (default to "json")
 	oq := "oq_example" // string | Original query sent to Google. Defaults to q; an empty string omits it. (optional)
 	sourceid := "sourceid_example" // string | Google source identifier. Defaults to chrome; an empty string omits it. (optional)
@@ -1317,7 +1319,7 @@ Name | Type | Description  | Notes
  **safe** | **string** | Safe search: off or active | [default to &quot;off&quot;]
  **filter** | **int32** |  | 
  **nfpr** | **int32** | Disable auto-correction | [default to 0]
- **requireResolvedLinks** | **bool** | Require direct organic result URLs and resolve Google redirects in returned result links. JSON only. The handler returns HTTP 503 on a budget miss (2 s fast, 2.5 s full). | [default to false]
+ **requireResolvedLinks** | **bool** | Require direct organic result URLs: Google redirect links are resolved before the response is sent. JSON only. Returns HTTP 503 (not billed) when the links cannot all be resolved in time; retry, or leave it off and resolve them later with &#x60;POST /v1/google/resolve&#x60;. | [default to false]
  **output** | **string** |  | [default to &quot;json&quot;]
  **oq** | **string** | Original query sent to Google. Defaults to q; an empty string omits it. | 
  **sourceid** | **string** | Google source identifier. Defaults to chrome; an empty string omits it. | 
@@ -1701,7 +1703,7 @@ func main() {
 	domain := "domain_example" // string | Google domain (optional) (default to "google.com")
 	device := "device_example" // string | Device target: desktop, mobile, iphone, android, tablet (optional) (default to "desktop")
 	userAgent := "userAgent_example" // string | Custom User-Agent (overrides device) (optional)
-	requireResolvedLinks := true // bool | Require direct organic result URLs and resolve Google redirects in returned result links. JSON only. The handler returns HTTP 503 on a budget miss (2 s fast, 2.5 s full). (optional) (default to false)
+	requireResolvedLinks := true // bool | Require direct organic result URLs: Google redirect links are resolved before the response is sent. JSON only. Returns HTTP 503 (not billed) when the links cannot all be resolved in time; retry, or leave it off and resolve them later with `POST /v1/google/resolve`. (optional) (default to false)
 	output := "output_example" // string | Response format: json (parsed) or html (raw SERP) (optional) (default to "json")
 	location := "location_example" // string | City-level geo-targeting (optional)
 	lr := "lr_example" // string | Language restrict (e.g. lang_en) (optional)
@@ -1781,7 +1783,7 @@ Name | Type | Description  | Notes
  **domain** | **string** | Google domain | [default to &quot;google.com&quot;]
  **device** | **string** | Device target: desktop, mobile, iphone, android, tablet | [default to &quot;desktop&quot;]
  **userAgent** | **string** | Custom User-Agent (overrides device) | 
- **requireResolvedLinks** | **bool** | Require direct organic result URLs and resolve Google redirects in returned result links. JSON only. The handler returns HTTP 503 on a budget miss (2 s fast, 2.5 s full). | [default to false]
+ **requireResolvedLinks** | **bool** | Require direct organic result URLs: Google redirect links are resolved before the response is sent. JSON only. Returns HTTP 503 (not billed) when the links cannot all be resolved in time; retry, or leave it off and resolve them later with &#x60;POST /v1/google/resolve&#x60;. | [default to false]
  **output** | **string** | Response format: json (parsed) or html (raw SERP) | [default to &quot;json&quot;]
  **location** | **string** | City-level geo-targeting | 
  **lr** | **string** | Language restrict (e.g. lang_en) | 
@@ -1850,7 +1852,7 @@ Name | Type | Description  | Notes
 
 ## GoogleHotelDetails
 
-> interface{} GoogleHotelDetails(ctx).PropertyToken(propertyToken).CheckIn(checkIn).CheckOut(checkOut).Prefer(prefer).XCallbackURL(xCallbackURL).IdempotencyKey(idempotencyKey).Async(async).AsyncWait(asyncWait).CallbackUrl(callbackUrl).IdempotencyKey2(idempotencyKey2).Execute()
+> interface{} GoogleHotelDetails(ctx).PropertyToken(propertyToken).CheckIn(checkIn).CheckOut(checkOut).Adults(adults).Currency(currency).Gl(gl).Hl(hl).Prefer(prefer).XCallbackURL(xCallbackURL).IdempotencyKey(idempotencyKey).Async(async).AsyncWait(asyncWait).CallbackUrl(callbackUrl).IdempotencyKey2(idempotencyKey2).Execute()
 
 Hotel details
 
@@ -1870,6 +1872,10 @@ func main() {
 	propertyToken := "propertyToken_example" // string | Property token
 	checkIn := "checkIn_example" // string | YYYY-MM-DD
 	checkOut := "checkOut_example" // string | YYYY-MM-DD
+	adults := int32(56) // int32 |  (optional) (default to 2)
+	currency := "currency_example" // string | Accepted; rates are returned as Google shows them (no conversion) (optional) (default to "USD")
+	gl := "gl_example" // string |  (optional) (default to "us")
+	hl := "hl_example" // string | Language code (optional) (default to "en")
 	prefer := "respond-async, wait=25" // string | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. (optional)
 	xCallbackURL := "xCallbackURL_example" // string | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. (optional)
 	idempotencyKey := "idempotencyKey_example" // string | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. (optional)
@@ -1880,7 +1886,7 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.GoogleAPI.GoogleHotelDetails(context.Background()).PropertyToken(propertyToken).CheckIn(checkIn).CheckOut(checkOut).Prefer(prefer).XCallbackURL(xCallbackURL).IdempotencyKey(idempotencyKey).Async(async).AsyncWait(asyncWait).CallbackUrl(callbackUrl).IdempotencyKey2(idempotencyKey2).Execute()
+	resp, r, err := apiClient.GoogleAPI.GoogleHotelDetails(context.Background()).PropertyToken(propertyToken).CheckIn(checkIn).CheckOut(checkOut).Adults(adults).Currency(currency).Gl(gl).Hl(hl).Prefer(prefer).XCallbackURL(xCallbackURL).IdempotencyKey(idempotencyKey).Async(async).AsyncWait(asyncWait).CallbackUrl(callbackUrl).IdempotencyKey2(idempotencyKey2).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `GoogleAPI.GoogleHotelDetails``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1904,6 +1910,10 @@ Name | Type | Description  | Notes
  **propertyToken** | **string** | Property token | 
  **checkIn** | **string** | YYYY-MM-DD | 
  **checkOut** | **string** | YYYY-MM-DD | 
+ **adults** | **int32** |  | [default to 2]
+ **currency** | **string** | Accepted; rates are returned as Google shows them (no conversion) | [default to &quot;USD&quot;]
+ **gl** | **string** |  | [default to &quot;us&quot;]
+ **hl** | **string** | Language code | [default to &quot;en&quot;]
  **prefer** | **string** | &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. | 
  **xCallbackURL** | **string** | An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. | 
  **idempotencyKey** | **string** | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. | 
@@ -1932,7 +1942,7 @@ Name | Type | Description  | Notes
 
 ## GoogleImmersiveProductDetail
 
-> interface{} GoogleImmersiveProductDetail(ctx).ProductId(productId).Q(q).Gl(gl).Hl(hl).CatalogId(catalogId).ImageDocid(imageDocid).HeadlineOfferDocid(headlineOfferDocid).Mid(mid).IncludeOffers(includeOffers).IncludeVariants(includeVariants).Prefer(prefer).XCallbackURL(xCallbackURL).IdempotencyKey(idempotencyKey).Async(async).AsyncWait(asyncWait).CallbackUrl(callbackUrl).IdempotencyKey2(idempotencyKey2).Execute()
+> interface{} GoogleImmersiveProductDetail(ctx).PageToken(pageToken).ProductId(productId).Q(q).Gl(gl).Hl(hl).CatalogId(catalogId).ImageDocid(imageDocid).HeadlineOfferDocid(headlineOfferDocid).Mid(mid).IncludeOffers(includeOffers).IncludeVariants(includeVariants).Prefer(prefer).XCallbackURL(xCallbackURL).IdempotencyKey(idempotencyKey).Async(async).AsyncWait(asyncWait).CallbackUrl(callbackUrl).IdempotencyKey2(idempotencyKey2).Execute()
 
 Immersive product detail
 
@@ -1951,16 +1961,17 @@ import (
 )
 
 func main() {
-	productId := "productId_example" // string | Google Shopping ``gpcid`` — the product_id returned on ``/shopping/search`` tiles. Scrapingdog-compatible.
-	q := "q_example" // string | Original search query that surfaced the product. Required by Google's ``/async/oapv`` RPC.
+	pageToken := "pageToken_example" // string | The ``page_token`` of a ``/shopping/search`` result (also in its ``scrapebadger_product_detail_link``). Carries the product, query and market, so ``product_id`` and ``q`` are not needed with it. (optional)
+	productId := "productId_example" // string | Google Shopping ``gpcid`` — the product_id returned on ``/shopping/search`` tiles. Required unless ``page_token`` is given. (optional)
+	q := "q_example" // string | Original search query that surfaced the product. Required with ``product_id``. (optional)
 	gl := "gl_example" // string | Country code (ISO 3166 alpha-2) (optional) (default to "us")
 	hl := "hl_example" // string | Language code (optional) (default to "en")
-	catalogId := "catalogId_example" // string | Optional ``catalogid`` from the Shopping tile (improves parity). (optional)
+	catalogId := "catalogId_example" // string | Optional ``catalogid`` from the Shopping tile (more complete results). (optional)
 	imageDocid := "imageDocid_example" // string | Optional ``imageDocid`` for higher-fidelity images. (optional)
 	headlineOfferDocid := "headlineOfferDocid_example" // string | Optional ``headlineOfferDocid`` to pin the featured seller. (optional)
 	mid := "mid_example" // string | Optional Google Knowledge-Graph ``mid``. (optional)
-	includeOffers := true // bool | When true, fetch the full merchant-offer list via a secondary RPC (``/async/piu_ps``). Adds ~1 s. (optional) (default to false)
-	includeVariants := true // bool | When true, fetch size/colour variants via a secondary RPC (``/async/toy_v``). Adds ~1 s. (optional) (default to false)
+	includeOffers := true // bool | When true, also return the full merchant-offer list. Adds ~1 s. (optional) (default to false)
+	includeVariants := true // bool | When true, also return size/colour variants. Adds ~1 s. (optional) (default to false)
 	prefer := "respond-async, wait=25" // string | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. (optional)
 	xCallbackURL := "xCallbackURL_example" // string | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. (optional)
 	idempotencyKey := "idempotencyKey_example" // string | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. (optional)
@@ -1971,7 +1982,7 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.GoogleAPI.GoogleImmersiveProductDetail(context.Background()).ProductId(productId).Q(q).Gl(gl).Hl(hl).CatalogId(catalogId).ImageDocid(imageDocid).HeadlineOfferDocid(headlineOfferDocid).Mid(mid).IncludeOffers(includeOffers).IncludeVariants(includeVariants).Prefer(prefer).XCallbackURL(xCallbackURL).IdempotencyKey(idempotencyKey).Async(async).AsyncWait(asyncWait).CallbackUrl(callbackUrl).IdempotencyKey2(idempotencyKey2).Execute()
+	resp, r, err := apiClient.GoogleAPI.GoogleImmersiveProductDetail(context.Background()).PageToken(pageToken).ProductId(productId).Q(q).Gl(gl).Hl(hl).CatalogId(catalogId).ImageDocid(imageDocid).HeadlineOfferDocid(headlineOfferDocid).Mid(mid).IncludeOffers(includeOffers).IncludeVariants(includeVariants).Prefer(prefer).XCallbackURL(xCallbackURL).IdempotencyKey(idempotencyKey).Async(async).AsyncWait(asyncWait).CallbackUrl(callbackUrl).IdempotencyKey2(idempotencyKey2).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `GoogleAPI.GoogleImmersiveProductDetail``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1992,16 +2003,17 @@ Other parameters are passed through a pointer to a apiGoogleImmersiveProductDeta
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **productId** | **string** | Google Shopping &#x60;&#x60;gpcid&#x60;&#x60; — the product_id returned on &#x60;&#x60;/shopping/search&#x60;&#x60; tiles. Scrapingdog-compatible. | 
- **q** | **string** | Original search query that surfaced the product. Required by Google&#39;s &#x60;&#x60;/async/oapv&#x60;&#x60; RPC. | 
+ **pageToken** | **string** | The &#x60;&#x60;page_token&#x60;&#x60; of a &#x60;&#x60;/shopping/search&#x60;&#x60; result (also in its &#x60;&#x60;scrapebadger_product_detail_link&#x60;&#x60;). Carries the product, query and market, so &#x60;&#x60;product_id&#x60;&#x60; and &#x60;&#x60;q&#x60;&#x60; are not needed with it. | 
+ **productId** | **string** | Google Shopping &#x60;&#x60;gpcid&#x60;&#x60; — the product_id returned on &#x60;&#x60;/shopping/search&#x60;&#x60; tiles. Required unless &#x60;&#x60;page_token&#x60;&#x60; is given. | 
+ **q** | **string** | Original search query that surfaced the product. Required with &#x60;&#x60;product_id&#x60;&#x60;. | 
  **gl** | **string** | Country code (ISO 3166 alpha-2) | [default to &quot;us&quot;]
  **hl** | **string** | Language code | [default to &quot;en&quot;]
- **catalogId** | **string** | Optional &#x60;&#x60;catalogid&#x60;&#x60; from the Shopping tile (improves parity). | 
+ **catalogId** | **string** | Optional &#x60;&#x60;catalogid&#x60;&#x60; from the Shopping tile (more complete results). | 
  **imageDocid** | **string** | Optional &#x60;&#x60;imageDocid&#x60;&#x60; for higher-fidelity images. | 
  **headlineOfferDocid** | **string** | Optional &#x60;&#x60;headlineOfferDocid&#x60;&#x60; to pin the featured seller. | 
  **mid** | **string** | Optional Google Knowledge-Graph &#x60;&#x60;mid&#x60;&#x60;. | 
- **includeOffers** | **bool** | When true, fetch the full merchant-offer list via a secondary RPC (&#x60;&#x60;/async/piu_ps&#x60;&#x60;). Adds ~1 s. | [default to false]
- **includeVariants** | **bool** | When true, fetch size/colour variants via a secondary RPC (&#x60;&#x60;/async/toy_v&#x60;&#x60;). Adds ~1 s. | [default to false]
+ **includeOffers** | **bool** | When true, also return the full merchant-offer list. Adds ~1 s. | [default to false]
+ **includeVariants** | **bool** | When true, also return size/colour variants. Adds ~1 s. | [default to false]
  **prefer** | **string** | &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. | 
  **xCallbackURL** | **string** | An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. | 
  **idempotencyKey** | **string** | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. | 
@@ -2446,6 +2458,8 @@ Name | Type | Description  | Notes
 
 Related topics & queries
 
+
+
 ### Example
 
 ```go
@@ -2684,9 +2698,11 @@ Name | Type | Description  | Notes
 
 ## GoogleSearchGoogleJobs
 
-> interface{} GoogleSearchGoogleJobs(ctx).Q(q).Location(location).Gl(gl).JobType(jobType).DatePosted(datePosted).Prefer(prefer).XCallbackURL(xCallbackURL).IdempotencyKey(idempotencyKey).Async(async).AsyncWait(asyncWait).CallbackUrl(callbackUrl).IdempotencyKey2(idempotencyKey2).Execute()
+> interface{} GoogleSearchGoogleJobs(ctx).Q(q).Location(location).Gl(gl).Hl(hl).Language(language).Country(country).Domain(domain).JobType(jobType).DatePosted(datePosted).Ltype(ltype).Chips(chips).Uds(uds).Uule(uule).Lrad(lrad).Mode(mode).NextPageToken(nextPageToken).Prefer(prefer).XCallbackURL(xCallbackURL).IdempotencyKey(idempotencyKey).Async(async).AsyncWait(asyncWait).CallbackUrl(callbackUrl).IdempotencyKey2(idempotencyKey2).Execute()
 
 Search Google Jobs
+
+
 
 ### Example
 
@@ -2704,8 +2720,19 @@ func main() {
 	q := "q_example" // string | Job title, keywords
 	location := "location_example" // string |  (optional)
 	gl := "gl_example" // string |  (optional) (default to "us")
-	jobType := "jobType_example" // string |  (optional)
-	datePosted := "datePosted_example" // string |  (optional)
+	hl := "hl_example" // string | Language code, e.g. 'de' (optional) (default to "en")
+	language := "language_example" // string | Result language; overrides `hl` (optional)
+	country := "country_example" // string | Country code; overrides `gl` (optional)
+	domain := "domain_example" // string | Google domain, e.g. google.de (optional) (default to "google.com")
+	jobType := "jobType_example" // string | FULLTIME | PARTTIME | CONTRACTOR | INTERN (optional)
+	datePosted := "datePosted_example" // string | today | 3days | week | month (optional)
+	ltype := "ltype_example" // string | Work location: remote | work_from_home | hybrid | onsite (optional)
+	chips := "chips_example" // string | Google Jobs filter chips, comma-separated (optional)
+	uds := "uds_example" // string | A filter's `uds` token from the `filters` of a previous response (optional)
+	uule := "uule_example" // string | Google UULE location (optional)
+	lrad := "lrad_example" // string | Search radius around the location (optional)
+	mode := "mode_example" // string | serp (default): Google Jobs, the listings from across the web that Google Search shows for the query and location. rpc: only job openings at Google itself (Google Careers). (optional) (default to "serp")
+	nextPageToken := "nextPageToken_example" // string | `pagination.next` from the previous page (optional)
 	prefer := "respond-async, wait=25" // string | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. (optional)
 	xCallbackURL := "xCallbackURL_example" // string | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. (optional)
 	idempotencyKey := "idempotencyKey_example" // string | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. (optional)
@@ -2716,7 +2743,7 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.GoogleAPI.GoogleSearchGoogleJobs(context.Background()).Q(q).Location(location).Gl(gl).JobType(jobType).DatePosted(datePosted).Prefer(prefer).XCallbackURL(xCallbackURL).IdempotencyKey(idempotencyKey).Async(async).AsyncWait(asyncWait).CallbackUrl(callbackUrl).IdempotencyKey2(idempotencyKey2).Execute()
+	resp, r, err := apiClient.GoogleAPI.GoogleSearchGoogleJobs(context.Background()).Q(q).Location(location).Gl(gl).Hl(hl).Language(language).Country(country).Domain(domain).JobType(jobType).DatePosted(datePosted).Ltype(ltype).Chips(chips).Uds(uds).Uule(uule).Lrad(lrad).Mode(mode).NextPageToken(nextPageToken).Prefer(prefer).XCallbackURL(xCallbackURL).IdempotencyKey(idempotencyKey).Async(async).AsyncWait(asyncWait).CallbackUrl(callbackUrl).IdempotencyKey2(idempotencyKey2).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `GoogleAPI.GoogleSearchGoogleJobs``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2740,8 +2767,19 @@ Name | Type | Description  | Notes
  **q** | **string** | Job title, keywords | 
  **location** | **string** |  | 
  **gl** | **string** |  | [default to &quot;us&quot;]
- **jobType** | **string** |  | 
- **datePosted** | **string** |  | 
+ **hl** | **string** | Language code, e.g. &#39;de&#39; | [default to &quot;en&quot;]
+ **language** | **string** | Result language; overrides &#x60;hl&#x60; | 
+ **country** | **string** | Country code; overrides &#x60;gl&#x60; | 
+ **domain** | **string** | Google domain, e.g. google.de | [default to &quot;google.com&quot;]
+ **jobType** | **string** | FULLTIME | PARTTIME | CONTRACTOR | INTERN | 
+ **datePosted** | **string** | today | 3days | week | month | 
+ **ltype** | **string** | Work location: remote | work_from_home | hybrid | onsite | 
+ **chips** | **string** | Google Jobs filter chips, comma-separated | 
+ **uds** | **string** | A filter&#39;s &#x60;uds&#x60; token from the &#x60;filters&#x60; of a previous response | 
+ **uule** | **string** | Google UULE location | 
+ **lrad** | **string** | Search radius around the location | 
+ **mode** | **string** | serp (default): Google Jobs, the listings from across the web that Google Search shows for the query and location. rpc: only job openings at Google itself (Google Careers). | [default to &quot;serp&quot;]
+ **nextPageToken** | **string** | &#x60;pagination.next&#x60; from the previous page | 
  **prefer** | **string** | &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. | 
  **xCallbackURL** | **string** | An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. | 
  **idempotencyKey** | **string** | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. | 
@@ -3122,9 +3160,11 @@ Name | Type | Description  | Notes
 
 ## GoogleSearchHotels
 
-> interface{} GoogleSearchHotels(ctx).Q(q).CheckIn(checkIn).CheckOut(checkOut).Adults(adults).Currency(currency).Gl(gl).Prefer(prefer).XCallbackURL(xCallbackURL).IdempotencyKey(idempotencyKey).Async(async).AsyncWait(asyncWait).CallbackUrl(callbackUrl).IdempotencyKey2(idempotencyKey2).Execute()
+> interface{} GoogleSearchHotels(ctx).Q(q).CheckIn(checkIn).CheckOut(checkOut).Adults(adults).Children(children).Currency(currency).Gl(gl).Hl(hl).Prefer(prefer).XCallbackURL(xCallbackURL).IdempotencyKey(idempotencyKey).Async(async).AsyncWait(asyncWait).CallbackUrl(callbackUrl).IdempotencyKey2(idempotencyKey2).Execute()
 
 Search hotels
+
+
 
 ### Example
 
@@ -3143,8 +3183,10 @@ func main() {
 	checkIn := "checkIn_example" // string | YYYY-MM-DD
 	checkOut := "checkOut_example" // string | YYYY-MM-DD
 	adults := int32(56) // int32 |  (optional) (default to 2)
+	children := int32(56) // int32 |  (optional) (default to 0)
 	currency := "currency_example" // string |  (optional) (default to "USD")
 	gl := "gl_example" // string |  (optional) (default to "us")
+	hl := "hl_example" // string | Language code (optional) (default to "en")
 	prefer := "respond-async, wait=25" // string | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. (optional)
 	xCallbackURL := "xCallbackURL_example" // string | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. (optional)
 	idempotencyKey := "idempotencyKey_example" // string | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. (optional)
@@ -3155,7 +3197,7 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.GoogleAPI.GoogleSearchHotels(context.Background()).Q(q).CheckIn(checkIn).CheckOut(checkOut).Adults(adults).Currency(currency).Gl(gl).Prefer(prefer).XCallbackURL(xCallbackURL).IdempotencyKey(idempotencyKey).Async(async).AsyncWait(asyncWait).CallbackUrl(callbackUrl).IdempotencyKey2(idempotencyKey2).Execute()
+	resp, r, err := apiClient.GoogleAPI.GoogleSearchHotels(context.Background()).Q(q).CheckIn(checkIn).CheckOut(checkOut).Adults(adults).Children(children).Currency(currency).Gl(gl).Hl(hl).Prefer(prefer).XCallbackURL(xCallbackURL).IdempotencyKey(idempotencyKey).Async(async).AsyncWait(asyncWait).CallbackUrl(callbackUrl).IdempotencyKey2(idempotencyKey2).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `GoogleAPI.GoogleSearchHotels``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -3180,8 +3222,10 @@ Name | Type | Description  | Notes
  **checkIn** | **string** | YYYY-MM-DD | 
  **checkOut** | **string** | YYYY-MM-DD | 
  **adults** | **int32** |  | [default to 2]
+ **children** | **int32** |  | [default to 0]
  **currency** | **string** |  | [default to &quot;USD&quot;]
  **gl** | **string** |  | [default to &quot;us&quot;]
+ **hl** | **string** | Language code | [default to &quot;en&quot;]
  **prefer** | **string** | &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. | 
  **xCallbackURL** | **string** | An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. | 
  **idempotencyKey** | **string** | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. | 
@@ -3214,6 +3258,8 @@ Name | Type | Description  | Notes
 
 Search patents
 
+
+
 ### Example
 
 ```go
@@ -3231,14 +3277,14 @@ func main() {
 	page := int32(56) // int32 |  (optional) (default to 0)
 	num := int32(56) // int32 |  (optional) (default to 10)
 	sort := "sort_example" // string | 'new' or 'old' (optional)
-	inventor := "inventor_example" // string | Inventor name(s) (optional)
-	assignee := "assignee_example" // string | Assignee / company name(s) (optional)
-	country := "country_example" // string | Country code (US, EP, WO, …) (optional)
+	inventor := "inventor_example" // string | Inventor name(s), comma-separated (optional)
+	assignee := "assignee_example" // string | Assignee / company name(s), comma-separated (optional)
+	country := "country_example" // string | Country code(s), comma-separated (US, EP, WO, …) (optional)
 	language := "language_example" // string | Patent language: ENGLISH, GERMAN, CHINESE, FRENCH, JAPANESE, KOREAN, SPANISH (optional)
 	status := "status_example" // string | GRANT or APPLICATION (optional)
 	patentType := "patentType_example" // string | PATENT or DESIGN (optional)
-	before := "before_example" // string | Before date YYYYMMDD (optional)
-	after := "after_example" // string | After date YYYYMMDD (optional)
+	before := "before_example" // string | Before date: YYYYMMDD (the priority date), or prefixed with priority:, filing: or publication:, e.g. publication:20200101 (optional)
+	after := "after_example" // string | After date: YYYYMMDD (the priority date), or prefixed with priority:, filing: or publication:, e.g. publication:20200101 (optional)
 	prefer := "respond-async, wait=25" // string | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. (optional)
 	xCallbackURL := "xCallbackURL_example" // string | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. (optional)
 	idempotencyKey := "idempotencyKey_example" // string | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. (optional)
@@ -3274,14 +3320,14 @@ Name | Type | Description  | Notes
  **page** | **int32** |  | [default to 0]
  **num** | **int32** |  | [default to 10]
  **sort** | **string** | &#39;new&#39; or &#39;old&#39; | 
- **inventor** | **string** | Inventor name(s) | 
- **assignee** | **string** | Assignee / company name(s) | 
- **country** | **string** | Country code (US, EP, WO, …) | 
+ **inventor** | **string** | Inventor name(s), comma-separated | 
+ **assignee** | **string** | Assignee / company name(s), comma-separated | 
+ **country** | **string** | Country code(s), comma-separated (US, EP, WO, …) | 
  **language** | **string** | Patent language: ENGLISH, GERMAN, CHINESE, FRENCH, JAPANESE, KOREAN, SPANISH | 
  **status** | **string** | GRANT or APPLICATION | 
  **patentType** | **string** | PATENT or DESIGN | 
- **before** | **string** | Before date YYYYMMDD | 
- **after** | **string** | After date YYYYMMDD | 
+ **before** | **string** | Before date: YYYYMMDD (the priority date), or prefixed with priority:, filing: or publication:, e.g. publication:20200101 | 
+ **after** | **string** | After date: YYYYMMDD (the priority date), or prefixed with priority:, filing: or publication:, e.g. publication:20200101 | 
  **prefer** | **string** | &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. | 
  **xCallbackURL** | **string** | An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. | 
  **idempotencyKey** | **string** | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. | 
@@ -3329,9 +3375,9 @@ import (
 func main() {
 	q := "q_example" // string | Product search query
 	gl := "gl_example" // string |  (optional) (default to "us")
-	minPrice := int32(56) // int32 |  (optional)
-	maxPrice := int32(56) // int32 |  (optional)
-	sortBy := "sortBy_example" // string |  (optional)
+	minPrice := int32(56) // int32 | Minimum price (optional)
+	maxPrice := int32(56) // int32 | Maximum price; below `min_price` is a 422 (optional)
+	sortBy := "sortBy_example" // string | price_low | price_high | rating (optional)
 	prefer := "respond-async, wait=25" // string | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. (optional)
 	xCallbackURL := "xCallbackURL_example" // string | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. (optional)
 	idempotencyKey := "idempotencyKey_example" // string | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. (optional)
@@ -3365,9 +3411,9 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **q** | **string** | Product search query | 
  **gl** | **string** |  | [default to &quot;us&quot;]
- **minPrice** | **int32** |  | 
- **maxPrice** | **int32** |  | 
- **sortBy** | **string** |  | 
+ **minPrice** | **int32** | Minimum price | 
+ **maxPrice** | **int32** | Maximum price; below &#x60;min_price&#x60; is a 422 | 
+ **sortBy** | **string** | price_low | price_high | rating | 
  **prefer** | **string** | &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. | 
  **xCallbackURL** | **string** | An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. | 
  **idempotencyKey** | **string** | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. | 
@@ -3417,8 +3463,8 @@ import (
 func main() {
 	mauthors := "mauthors_example" // string | Author name query (e.g. 'Geoffrey Hinton')
 	hl := "hl_example" // string | Language code (optional) (default to "en")
-	afterAuthor := "afterAuthor_example" // string | Pagination token (next page) (optional)
-	beforeAuthor := "beforeAuthor_example" // string | Pagination token (previous page) (optional)
+	afterAuthor := "afterAuthor_example" // string | Next-page token from a previous response (optional)
+	beforeAuthor := "beforeAuthor_example" // string | Previous-page token from a previous response (optional)
 	prefer := "respond-async, wait=25" // string | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. (optional)
 	xCallbackURL := "xCallbackURL_example" // string | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. (optional)
 	idempotencyKey := "idempotencyKey_example" // string | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. (optional)
@@ -3452,8 +3498,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **mauthors** | **string** | Author name query (e.g. &#39;Geoffrey Hinton&#39;) | 
  **hl** | **string** | Language code | [default to &quot;en&quot;]
- **afterAuthor** | **string** | Pagination token (next page) | 
- **beforeAuthor** | **string** | Pagination token (previous page) | 
+ **afterAuthor** | **string** | Next-page token from a previous response | 
+ **beforeAuthor** | **string** | Previous-page token from a previous response | 
  **prefer** | **string** | &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. | 
  **xCallbackURL** | **string** | An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. | 
  **idempotencyKey** | **string** | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. | 

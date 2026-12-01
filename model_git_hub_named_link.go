@@ -22,6 +22,7 @@ var _ MappedNullable = &GitHubNamedLink{}
 type GitHubNamedLink struct {
 	Name string `json:"name"`
 	Link string `json:"link"`
+	RepositoryCount NullableInt32 `json:"repository_count,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -94,6 +95,48 @@ func (o *GitHubNamedLink) SetLink(v string) {
 	o.Link = v
 }
 
+// GetRepositoryCount returns the RepositoryCount field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GitHubNamedLink) GetRepositoryCount() int32 {
+	if o == nil || IsNil(o.RepositoryCount.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.RepositoryCount.Get()
+}
+
+// GetRepositoryCountOk returns a tuple with the RepositoryCount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GitHubNamedLink) GetRepositoryCountOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.RepositoryCount.Get(), o.RepositoryCount.IsSet()
+}
+
+// HasRepositoryCount returns a boolean if a field has been set.
+func (o *GitHubNamedLink) HasRepositoryCount() bool {
+	if o != nil && o.RepositoryCount.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRepositoryCount gets a reference to the given NullableInt32 and assigns it to the RepositoryCount field.
+func (o *GitHubNamedLink) SetRepositoryCount(v int32) {
+	o.RepositoryCount.Set(&v)
+}
+// SetRepositoryCountNil sets the value for RepositoryCount to be an explicit nil
+func (o *GitHubNamedLink) SetRepositoryCountNil() {
+	o.RepositoryCount.Set(nil)
+}
+
+// UnsetRepositoryCount ensures that no value is present for RepositoryCount, not even an explicit nil
+func (o *GitHubNamedLink) UnsetRepositoryCount() {
+	o.RepositoryCount.Unset()
+}
+
 func (o GitHubNamedLink) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -106,6 +149,9 @@ func (o GitHubNamedLink) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["name"] = o.Name
 	toSerialize["link"] = o.Link
+	if o.RepositoryCount.IsSet() {
+		toSerialize["repository_count"] = o.RepositoryCount.Get()
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -152,6 +198,7 @@ func (o *GitHubNamedLink) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "link")
+		delete(additionalProperties, "repository_count")
 		o.AdditionalProperties = additionalProperties
 	}
 

@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Name** | **string** |  | 
 **Link** | **string** |  | 
+**RepositoryCount** | Pointer to **NullableInt32** |  | [optional] 
 
 ## Methods
 
@@ -66,6 +67,41 @@ and a boolean to check if the value has been set.
 SetLink sets Link field to given value.
 
 
+### GetRepositoryCount
+
+`func (o *GitHubNamedLink) GetRepositoryCount() int32`
+
+GetRepositoryCount returns the RepositoryCount field if non-nil, zero value otherwise.
+
+### GetRepositoryCountOk
+
+`func (o *GitHubNamedLink) GetRepositoryCountOk() (*int32, bool)`
+
+GetRepositoryCountOk returns a tuple with the RepositoryCount field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRepositoryCount
+
+`func (o *GitHubNamedLink) SetRepositoryCount(v int32)`
+
+SetRepositoryCount sets RepositoryCount field to given value.
+
+### HasRepositoryCount
+
+`func (o *GitHubNamedLink) HasRepositoryCount() bool`
+
+HasRepositoryCount returns a boolean if a field has been set.
+
+### SetRepositoryCountNil
+
+`func (o *GitHubNamedLink) SetRepositoryCountNil(b bool)`
+
+ SetRepositoryCountNil sets the value for RepositoryCount to be an explicit nil
+
+### UnsetRepositoryCount
+`func (o *GitHubNamedLink) UnsetRepositoryCount()`
+
+UnsetRepositoryCount ensures that no value is present for RepositoryCount, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

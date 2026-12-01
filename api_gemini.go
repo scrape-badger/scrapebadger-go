@@ -44,7 +44,7 @@ func (r ApiGeminiAskGeminiAQuestionRequest) Prompt(prompt string) ApiGeminiAskGe
 	return r
 }
 
-// ISO-3166 alpha-2 egress country, e.g. &#39;US&#39;, &#39;GB&#39;, &#39;DE&#39;.
+// ISO-3166 alpha-2 country to ask from, e.g. &#39;US&#39;, &#39;GB&#39;, &#39;DE&#39;.
 func (r ApiGeminiAskGeminiAQuestionRequest) Country(country string) ApiGeminiAskGeminiAQuestionRequest {
 	r.country = &country
 	return r
@@ -56,7 +56,7 @@ func (r ApiGeminiAskGeminiAQuestionRequest) WebSearch(webSearch string) ApiGemin
 	return r
 }
 
-// UNAVAILABLE. Signed-out Gemini refuses image questions — it accepts the upload and then answers PERMISSION_DENIED to its own generate RPC, so this returns 422 immediately rather than charging for a render that cannot succeed. Use /v1/chatgpt/ask for image input.
+// UNAVAILABLE: Gemini does not answer image questions through this API, so this returns 422 immediately (not billed). Use /v1/chatgpt/ask for image input.
 func (r ApiGeminiAskGeminiAQuestionRequest) ImageUrl(imageUrl string) ApiGeminiAskGeminiAQuestionRequest {
 	r.imageUrl = &imageUrl
 	return r
@@ -718,7 +718,7 @@ func (r ApiGeminiMeasureABrandSVisibilityInAGeminiAnswerRequest) Competitors(com
 	return r
 }
 
-// ISO-3166 alpha-2 egress country.
+// ISO-3166 alpha-2 country to ask from.
 func (r ApiGeminiMeasureABrandSVisibilityInAGeminiAnswerRequest) Country(country string) ApiGeminiMeasureABrandSVisibilityInAGeminiAnswerRequest {
 	r.country = &country
 	return r

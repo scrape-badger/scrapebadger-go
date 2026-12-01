@@ -148,7 +148,7 @@ type ApiAutoscout24GetListingRequest struct {
 	idempotencyKey2 *string
 }
 
-// Full HTTPS listing URL from search results. Supply url or listing_id, not both.
+// Full HTTPS listing URL from search results, including online-purchase &#x60;/smyle/details/&lt;uuid&gt;/&#x60; URLs. Supply url or listing_id, not both.
 func (r ApiAutoscout24GetListingRequest) Url(url string) ApiAutoscout24GetListingRequest {
 	r.url = &url
 	return r
@@ -218,8 +218,9 @@ Autoscout24GetListing Get listing
 Full public vehicle specifications, equipment, photos, price and seller data.
 
 Exactly one of url or listing_id is required. Supported markets match
-/markets. Successful detail costs 10 credits; removed or missing listings
-return an unbilled 404. Invalid inputs return 422 and source failures 503.
+/markets. Successful detail costs 10 credits; removed, sold or missing
+listings return an unbilled 404. Invalid inputs return 422 and source
+failures 503.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiAutoscout24GetListingRequest

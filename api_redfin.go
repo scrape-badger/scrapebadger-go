@@ -1433,7 +1433,9 @@ func (r ApiRedfinSearchPropertiesRequest) Execute() (interface{}, *http.Response
 /*
 RedfinSearchProperties Search properties
 
-Search Redfin for for-sale / for-rent / recently-sold properties.
+Search Redfin homes for sale: active and coming-soon listings.
+
+There is no status filter: rentals and sold homes are not returned.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiRedfinSearchPropertiesRequest

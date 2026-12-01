@@ -414,7 +414,7 @@ func main() {
 	sqftMin := int32(56) // int32 | US only (optional)
 	sqftMax := int32(56) // int32 | US only (optional)
 	propertyType := "propertyType_example" // string | US only, CSV of property types (optional)
-	sort := "sort_example" // string | relevant | newest | price_low | price_high | photo_count (optional) (default to "relevant")
+	sort := "sort_example" // string | relevant | newest | price_low | price_high | photo_count | open_house. US sold searches default to (and `newest` means) most recently sold first. (optional) (default to "relevant")
 	page := int32(56) // int32 |  (optional) (default to 1)
 	limit := int32(56) // int32 |  (optional)
 	latMin := float32(8.14) // float32 | CA bbox south (optional)
@@ -462,7 +462,7 @@ Name | Type | Description  | Notes
  **sqftMin** | **int32** | US only | 
  **sqftMax** | **int32** | US only | 
  **propertyType** | **string** | US only, CSV of property types | 
- **sort** | **string** | relevant | newest | price_low | price_high | photo_count | [default to &quot;relevant&quot;]
+ **sort** | **string** | relevant | newest | price_low | price_high | photo_count | open_house. US sold searches default to (and &#x60;newest&#x60; means) most recently sold first. | [default to &quot;relevant&quot;]
  **page** | **int32** |  | [default to 1]
  **limit** | **int32** |  | 
  **latMin** | **float32** | CA bbox south | 

@@ -523,11 +523,11 @@ func main() {
 	star := "star_example" // string | 1-5 | one_star..five_star | positive | critical | all_stars (optional)
 	verifiedOnly := true // bool |  (optional) (default to false)
 	mediaOnly := true // bool |  (optional) (default to false)
-	mode := "mode_example" // string | public (anonymous featured block) | full (authenticated account pool) (optional) (default to "public")
+	mode := "mode_example" // string | public: the reviews shown on the product page (fast; a subset) | full: the deeper review history, collected across Amazon's review pages (slower) (optional) (default to "public")
 	maxPages := int32(56) // int32 | full mode: pages to walk per star sweep (optional) (default to 10)
 	perStar := true // bool | full mode: sweep each star filter and merge + dedupe (optional) (default to false)
 	limit := int32(56) // int32 | full mode: stop at this many distinct reviews (optional)
-	wootOffer := "wootOffer_example" // string | full mode + .com: URL (or slug) of a CURRENT woot.com offer page carrying the ASIN — unlocks the anonymous woot reviews endpoint as a bonus transport after the account pool (optional)
+	wootOffer := "wootOffer_example" // string | full mode, amazon.com only: URL (or slug) of a current woot.com offer page for the same product. Its reviews are merged in, deduplicated by review id. (optional)
 	prefer := "respond-async, wait=25" // string | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. (optional)
 	xCallbackURL := "xCallbackURL_example" // string | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. (optional)
 	idempotencyKey := "idempotencyKey_example" // string | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. (optional)
@@ -570,11 +570,11 @@ Name | Type | Description  | Notes
  **star** | **string** | 1-5 | one_star..five_star | positive | critical | all_stars | 
  **verifiedOnly** | **bool** |  | [default to false]
  **mediaOnly** | **bool** |  | [default to false]
- **mode** | **string** | public (anonymous featured block) | full (authenticated account pool) | [default to &quot;public&quot;]
+ **mode** | **string** | public: the reviews shown on the product page (fast; a subset) | full: the deeper review history, collected across Amazon&#39;s review pages (slower) | [default to &quot;public&quot;]
  **maxPages** | **int32** | full mode: pages to walk per star sweep | [default to 10]
  **perStar** | **bool** | full mode: sweep each star filter and merge + dedupe | [default to false]
  **limit** | **int32** | full mode: stop at this many distinct reviews | 
- **wootOffer** | **string** | full mode + .com: URL (or slug) of a CURRENT woot.com offer page carrying the ASIN — unlocks the anonymous woot reviews endpoint as a bonus transport after the account pool | 
+ **wootOffer** | **string** | full mode, amazon.com only: URL (or slug) of a current woot.com offer page for the same product. Its reviews are merged in, deduplicated by review id. | 
  **prefer** | **string** | &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. | 
  **xCallbackURL** | **string** | An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. | 
  **idempotencyKey** | **string** | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. | 

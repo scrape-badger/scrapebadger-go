@@ -5787,7 +5787,8 @@ func (r ApiYoutubeStreamFormatsRequest) Execute() (interface{}, *http.Response, 
 /*
 YoutubeStreamFormats Stream formats
 
-Stream/format metadata (best-effort; media URLs may be PO-token gated).
+Stream/format metadata (best-effort; YouTube may refuse direct downloads of some media
+URLs).
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param videoId

@@ -46,19 +46,19 @@ func (r ApiPerplexityAskPerplexityAQuestionRequest) Prompt(prompt string) ApiPer
 	return r
 }
 
-// ISO-3166 alpha-2 egress country, e.g. &#39;US&#39;, &#39;GB&#39;, &#39;DE&#39;.
+// ISO-3166 alpha-2 country to ask from, e.g. &#39;US&#39;, &#39;GB&#39;, &#39;DE&#39;.
 func (r ApiPerplexityAskPerplexityAQuestionRequest) Country(country string) ApiPerplexityAskPerplexityAQuestionRequest {
 	r.country = &country
 	return r
 }
 
-// Answer only from an exit in &#x60;country&#x60;, never another one; 503 &#x60;country_unavailable&#x60; (not billed) when none answers. Requires &#x60;country&#x60;.
+// Answer only from &#x60;country&#x60;, never from another country; 503 &#x60;country_unavailable&#x60; (not billed) when that country is unavailable right now. Requires &#x60;country&#x60;.
 func (r ApiPerplexityAskPerplexityAQuestionRequest) StrictCountry(strictCountry bool) ApiPerplexityAskPerplexityAQuestionRequest {
 	r.strictCountry = &strictCountry
 	return r
 }
 
-// Where the asker is: a city (tokyo, osaka, seoul, new-york, london, ...) or &#39;lat,lng&#39; in decimal degrees. Perplexity answers a local-sounding question for it instead of the exit IP&#39;s city. It does not pick the egress: &#x60;country&#x60; does.
+// Where the asker is: a city (tokyo, osaka, seoul, new-york, london, ...) or &#39;lat,lng&#39; in decimal degrees. Perplexity answers a local-sounding question for that place. It does not change the country the question is asked from: &#x60;country&#x60; does.
 func (r ApiPerplexityAskPerplexityAQuestionRequest) Location(location string) ApiPerplexityAskPerplexityAQuestionRequest {
 	r.location = &location
 	return r
@@ -520,19 +520,19 @@ func (r ApiPerplexityMeasureABrandSVisibilityInAPerplexityAnswerRequest) Competi
 	return r
 }
 
-// ISO-3166 alpha-2 egress country.
+// ISO-3166 alpha-2 country to ask from.
 func (r ApiPerplexityMeasureABrandSVisibilityInAPerplexityAnswerRequest) Country(country string) ApiPerplexityMeasureABrandSVisibilityInAPerplexityAnswerRequest {
 	r.country = &country
 	return r
 }
 
-// Answer only from an exit in &#x60;country&#x60;, never another one; 503 &#x60;country_unavailable&#x60; (not billed) when none answers. Requires &#x60;country&#x60;.
+// Answer only from &#x60;country&#x60;, never from another country; 503 &#x60;country_unavailable&#x60; (not billed) when that country is unavailable right now. Requires &#x60;country&#x60;.
 func (r ApiPerplexityMeasureABrandSVisibilityInAPerplexityAnswerRequest) StrictCountry(strictCountry bool) ApiPerplexityMeasureABrandSVisibilityInAPerplexityAnswerRequest {
 	r.strictCountry = &strictCountry
 	return r
 }
 
-// Where the asker is: a city (tokyo, osaka, seoul, new-york, london, ...) or &#39;lat,lng&#39; in decimal degrees. Perplexity answers a local-sounding question for it instead of the exit IP&#39;s city. It does not pick the egress: &#x60;country&#x60; does.
+// Where the asker is: a city (tokyo, osaka, seoul, new-york, london, ...) or &#39;lat,lng&#39; in decimal degrees. Perplexity answers a local-sounding question for that place. It does not change the country the question is asked from: &#x60;country&#x60; does.
 func (r ApiPerplexityMeasureABrandSVisibilityInAPerplexityAnswerRequest) Location(location string) ApiPerplexityMeasureABrandSVisibilityInAPerplexityAnswerRequest {
 	r.location = &location
 	return r

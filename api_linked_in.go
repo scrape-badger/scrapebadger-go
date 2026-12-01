@@ -38,13 +38,13 @@ type ApiLinkedinGetACompanySJobPostingsRequest struct {
 	idempotencyKey2 *string
 }
 
-// Pagination offset (0, 25, 50, ...)
+// Result offset: LinkedIn returns pages of 10; the next page is &#x60;start&#x60; + &#x60;result_count&#x60; while &#x60;has_more&#x60; is true
 func (r ApiLinkedinGetACompanySJobPostingsRequest) Start(start int32) ApiLinkedinGetACompanySJobPostingsRequest {
 	r.start = &start
 	return r
 }
 
-// Residential proxy country
+// Country to view LinkedIn from (ISO alpha-2), e.g. &#39;us&#39;, &#39;gb&#39;
 func (r ApiLinkedinGetACompanySJobPostingsRequest) Country(country string) ApiLinkedinGetACompanySJobPostingsRequest {
 	r.country = &country
 	return r
@@ -261,7 +261,7 @@ type ApiLinkedinGetACourseRequest struct {
 	idempotencyKey2 *string
 }
 
-// Residential proxy country
+// Country to view LinkedIn from (ISO alpha-2), e.g. &#39;us&#39;, &#39;gb&#39;
 func (r ApiLinkedinGetACourseRequest) Country(country string) ApiLinkedinGetACourseRequest {
 	r.country = &country
 	return r
@@ -472,7 +472,7 @@ type ApiLinkedinGetAPublicArticleRequest struct {
 	idempotencyKey2 *string
 }
 
-// Residential proxy country
+// Country to view LinkedIn from (ISO alpha-2), e.g. &#39;us&#39;, &#39;gb&#39;
 func (r ApiLinkedinGetAPublicArticleRequest) Country(country string) ApiLinkedinGetAPublicArticleRequest {
 	r.country = &country
 	return r
@@ -527,7 +527,8 @@ func (r ApiLinkedinGetAPublicArticleRequest) Execute() (interface{}, *http.Respo
 /*
 LinkedinGetAPublicArticle Get a public article
 
-A public Pulse article — title, body, author, reactions (JSON-LD).
+A public Pulse article — title, body, author, reactions. `comments` holds the
+comments shown publicly, not all `comment_count` of them.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param articleSlug
@@ -683,7 +684,7 @@ type ApiLinkedinGetAPublicPostRequest struct {
 	idempotencyKey2 *string
 }
 
-// Residential proxy country
+// Country to view LinkedIn from (ISO alpha-2), e.g. &#39;us&#39;, &#39;gb&#39;
 func (r ApiLinkedinGetAPublicPostRequest) Country(country string) ApiLinkedinGetAPublicPostRequest {
 	r.country = &country
 	return r
@@ -738,7 +739,7 @@ func (r ApiLinkedinGetAPublicPostRequest) Execute() (interface{}, *http.Response
 /*
 LinkedinGetAPublicPost Get a public post
 
-A public activity share — text, author, reactions, comments (JSON-LD).
+A public activity share — text, author, reactions, comments.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param postSlug
@@ -894,7 +895,7 @@ type ApiLinkedinGetCompanyRequest struct {
 	idempotencyKey2 *string
 }
 
-// Residential proxy country
+// Country to view LinkedIn from (ISO alpha-2), e.g. &#39;us&#39;, &#39;gb&#39;
 func (r ApiLinkedinGetCompanyRequest) Country(country string) ApiLinkedinGetCompanyRequest {
 	r.country = &country
 	return r
@@ -949,7 +950,7 @@ func (r ApiLinkedinGetCompanyRequest) Execute() (interface{}, *http.Response, er
 /*
 LinkedinGetCompany Get company
 
-Public company page — industry, size, HQ, followers, specialties (JSON-LD + SSR).
+Public company page — industry, size, HQ, followers, specialties.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param universalName
@@ -1105,7 +1106,7 @@ type ApiLinkedinGetFullProfileThroughTheAuthenticatedProjectionRequest struct {
 	idempotencyKey2 *string
 }
 
-// Residential proxy country
+// Country to view LinkedIn from (ISO alpha-2), e.g. &#39;us&#39;, &#39;gb&#39;
 func (r ApiLinkedinGetFullProfileThroughTheAuthenticatedProjectionRequest) Country(country string) ApiLinkedinGetFullProfileThroughTheAuthenticatedProjectionRequest {
 	r.country = &country
 	return r
@@ -1158,9 +1159,10 @@ func (r ApiLinkedinGetFullProfileThroughTheAuthenticatedProjectionRequest) Execu
 }
 
 /*
-LinkedinGetFullProfileThroughTheAuthenticatedProjection Get full profile through the authenticated projection
+LinkedinGetFullProfileThroughTheAuthenticatedProjection Get full profile
 
-Full profile using the server-owned authenticated LinkedIn session.
+Full member profile: paginated positions and the richer sections a public profile
+does not show. A separate, higher tier than the public profile, never a fallback for it.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param publicId
@@ -1316,7 +1318,7 @@ type ApiLinkedinGetJobDetailRequest struct {
 	idempotencyKey2 *string
 }
 
-// Residential proxy country
+// Country to view LinkedIn from (ISO alpha-2), e.g. &#39;us&#39;, &#39;gb&#39;
 func (r ApiLinkedinGetJobDetailRequest) Country(country string) ApiLinkedinGetJobDetailRequest {
 	r.country = &country
 	return r
@@ -1371,7 +1373,8 @@ func (r ApiLinkedinGetJobDetailRequest) Execute() (interface{}, *http.Response, 
 /*
 LinkedinGetJobDetail Get job detail
 
-Full detail for one job posting (guest API, no login).
+Full detail for one public job posting. `apply_url` is null when the posting's
+external apply link is not public.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param jobId
@@ -1527,7 +1530,7 @@ type ApiLinkedinGetPublicProfileRequest struct {
 	idempotencyKey2 *string
 }
 
-// Residential proxy country
+// Country to view LinkedIn from (ISO alpha-2), e.g. &#39;us&#39;, &#39;gb&#39;
 func (r ApiLinkedinGetPublicProfileRequest) Country(country string) ApiLinkedinGetPublicProfileRequest {
 	r.country = &country
 	return r
@@ -1583,7 +1586,7 @@ func (r ApiLinkedinGetPublicProfileRequest) Execute() (interface{}, *http.Respon
 LinkedinGetPublicProfile Get public profile
 
 Public profile by vanity id (the ``/in/{public_id}`` slug) — name, headline,
-location, about, experience, education (public JSON-LD + SSR subset).
+location, about, experience, education (what the public profile shows).
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param publicId
@@ -1739,7 +1742,7 @@ type ApiLinkedinGetSchoolRequest struct {
 	idempotencyKey2 *string
 }
 
-// Residential proxy country
+// Country to view LinkedIn from (ISO alpha-2), e.g. &#39;us&#39;, &#39;gb&#39;
 func (r ApiLinkedinGetSchoolRequest) Country(country string) ApiLinkedinGetSchoolRequest {
 	r.country = &country
 	return r
@@ -2239,13 +2242,13 @@ func (r ApiLinkedinSearchLinkedinJobsRequest) Sort(sort string) ApiLinkedinSearc
 	return r
 }
 
-// Pagination offset (0, 25, 50, ...)
+// Result offset: LinkedIn returns pages of 10; the next page is &#x60;start&#x60; + &#x60;result_count&#x60; while &#x60;has_more&#x60; is true
 func (r ApiLinkedinSearchLinkedinJobsRequest) Start(start int32) ApiLinkedinSearchLinkedinJobsRequest {
 	r.start = &start
 	return r
 }
 
-// Residential proxy country
+// Country to view LinkedIn from (ISO alpha-2), e.g. &#39;us&#39;, &#39;gb&#39;
 func (r ApiLinkedinSearchLinkedinJobsRequest) Country(country string) ApiLinkedinSearchLinkedinJobsRequest {
 	r.country = &country
 	return r
@@ -2300,7 +2303,7 @@ func (r ApiLinkedinSearchLinkedinJobsRequest) Execute() (interface{}, *http.Resp
 /*
 LinkedinSearchLinkedinJobs Search LinkedIn jobs
 
-Search public LinkedIn job postings (guest API, no login).
+Search public LinkedIn job postings.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiLinkedinSearchLinkedinJobsRequest

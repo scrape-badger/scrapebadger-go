@@ -44,7 +44,7 @@ func (r ApiChatgptAskChatgptAQuestionRequest) Prompt(prompt string) ApiChatgptAs
 	return r
 }
 
-// ISO-3166 alpha-2 egress country, e.g. &#39;US&#39;, &#39;GB&#39;, &#39;DE&#39;.
+// ISO-3166 alpha-2 country to ask from, e.g. &#39;US&#39;, &#39;GB&#39;, &#39;DE&#39;.
 func (r ApiChatgptAskChatgptAQuestionRequest) Country(country string) ApiChatgptAskChatgptAQuestionRequest {
 	r.country = &country
 	return r
@@ -682,7 +682,7 @@ type ApiChatgptListChatgptModelsRequest struct {
 	idempotencyKey2 *string
 }
 
-// ISO-3166 alpha-2 egress country.
+// ISO-3166 alpha-2 country to ask from.
 func (r ApiChatgptListChatgptModelsRequest) Country(country string) ApiChatgptListChatgptModelsRequest {
 	r.country = &country
 	return r
@@ -922,7 +922,7 @@ func (r ApiChatgptMeasureABrandSVisibilityInAChatgptAnswerRequest) Competitors(c
 	return r
 }
 
-// ISO-3166 alpha-2 egress country.
+// ISO-3166 alpha-2 country to ask from.
 func (r ApiChatgptMeasureABrandSVisibilityInAChatgptAnswerRequest) Country(country string) ApiChatgptMeasureABrandSVisibilityInAChatgptAnswerRequest {
 	r.country = &country
 	return r

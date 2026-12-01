@@ -458,7 +458,7 @@ Class | Method | HTTP request | Description
 *LinkedInAPI* | [**LinkedinGetAPublicArticle**](docs/LinkedInAPI.md#linkedingetapublicarticle) | **Get** /v1/linkedin/articles/{article_slug} | Get a public article
 *LinkedInAPI* | [**LinkedinGetAPublicPost**](docs/LinkedInAPI.md#linkedingetapublicpost) | **Get** /v1/linkedin/posts/{post_slug} | Get a public post
 *LinkedInAPI* | [**LinkedinGetCompany**](docs/LinkedInAPI.md#linkedingetcompany) | **Get** /v1/linkedin/companies/{universal_name} | Get company
-*LinkedInAPI* | [**LinkedinGetFullProfileThroughTheAuthenticatedProjection**](docs/LinkedInAPI.md#linkedingetfullprofilethroughtheauthenticatedprojection) | **Get** /v1/linkedin/profiles/{public_id}/full | Get full profile through the authenticated projection
+*LinkedInAPI* | [**LinkedinGetFullProfileThroughTheAuthenticatedProjection**](docs/LinkedInAPI.md#linkedingetfullprofilethroughtheauthenticatedprojection) | **Get** /v1/linkedin/profiles/{public_id}/full | Get full profile
 *LinkedInAPI* | [**LinkedinGetJobDetail**](docs/LinkedInAPI.md#linkedingetjobdetail) | **Get** /v1/linkedin/jobs/{job_id} | Get job detail
 *LinkedInAPI* | [**LinkedinGetPublicProfile**](docs/LinkedInAPI.md#linkedingetpublicprofile) | **Get** /v1/linkedin/profiles/{public_id} | Get public profile
 *LinkedInAPI* | [**LinkedinGetSchool**](docs/LinkedInAPI.md#linkedingetschool) | **Get** /v1/linkedin/schools/{universal_name} | Get school

@@ -339,6 +339,11 @@ GooglePlayGetAppDetail Get app detail
 Full app detail: ratings histogram, installs, pricing, IAP, developer,
 screenshots, version metadata and what's-new.
 
+`developer.developer_id` is the id from the app's developer link: numeric where Play has
+a custom developer page, otherwise the developer name (e.g. "Spotify AB"). Pass it as-is
+to `/developers/{developer}`. `version` and `android_version_text` can be "Varies with
+device"; `android_version` is then null.
+
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param appId Android package id, e.g. 'com.whatsapp'.
  @return ApiGooglePlayGetAppDetailRequest
@@ -792,7 +797,7 @@ func (r ApiGooglePlayGetAppReviewsRequest) Execute() (interface{}, *http.Respons
 /*
 GooglePlayGetAppReviews Get app reviews
 
-Paginated app reviews via the Play batchexecute RPC.
+Paginated app reviews: send `next_page_token` back as `page_token` for the next page.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param appId Android package id, e.g. 'com.whatsapp'.
@@ -1041,7 +1046,7 @@ GooglePlayGetDeveloperApps Get developer apps
 A developer's published apps.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param developer Developer name or numeric id
+ @param developer Developer name or numeric id: `developer.developer_id` from app detail
  @return ApiGooglePlayGetDeveloperAppsRequest
 */
 func (a *GooglePlayAPIService) GooglePlayGetDeveloperApps(ctx context.Context, developer string) ApiGooglePlayGetDeveloperAppsRequest {
@@ -1871,8 +1876,8 @@ func (r ApiGooglePlaySearchAppsRequest) Execute() (interface{}, *http.Response, 
 /*
 GooglePlaySearchApps Search apps
 
-Search Google Play for apps and games (the ~30 server-rendered results;
-Play exposes no page parameter).
+Search Google Play for apps and games (Play's first ~30 results; Play has no
+further pages).
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiGooglePlaySearchAppsRequest

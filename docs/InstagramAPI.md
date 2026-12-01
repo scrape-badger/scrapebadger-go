@@ -1500,6 +1500,8 @@ Other parameters are passed through a pointer to a apiInstagramHealthHeadRequest
 
 Recent hashtag posts
 
+
+
 ### Example
 
 ```go
@@ -1823,6 +1825,8 @@ Name | Type | Description  | Notes
 > interface{} InstagramTopHashtagPosts(ctx, tag).Amount(amount).Cursor(cursor).Prefer(prefer).XCallbackURL(xCallbackURL).IdempotencyKey(idempotencyKey).Async(async).AsyncWait(asyncWait).CallbackUrl(callbackUrl).IdempotencyKey2(idempotencyKey2).Execute()
 
 Top hashtag posts
+
+
 
 ### Example
 

@@ -1823,7 +1823,7 @@ func (r ApiGumtreeSearchListingsRequest) Location(location string) ApiGumtreeSea
 	return r
 }
 
-// Radius around &#x60;location&#x60;: miles (uk) or km (au). Not offered by za.
+// Radius around &#x60;location&#x60;. uk: miles from the location&#39;s centre; listings farther away are left out, and &#x60;total_results&#x60; is null unless &#x60;location&#x60; is a full postcode (which gives a true radius). au: km. Not offered by za.
 func (r ApiGumtreeSearchListingsRequest) Distance(distance float32) ApiGumtreeSearchListingsRequest {
 	r.distance = &distance
 	return r

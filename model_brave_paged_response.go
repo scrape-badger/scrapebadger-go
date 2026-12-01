@@ -26,7 +26,9 @@ type BravePagedResponse struct {
 	SafeSearch string `json:"safe_search"`
 	ResultCount int32 `json:"result_count"`
 	Results []BraveResult `json:"results"`
+	// How Brave read the query (original and altered query, spellcheck, related queries, operators, safesearch) and the `applied_preferences`.
 	QueryInfo map[string]interface{} `json:"query_info"`
+	// The Brave Search results page for the same request.
 	SourceUrl string `json:"source_url"`
 	FetchedAt string `json:"fetched_at"`
 	FetchedUtc float32 `json:"fetched_utc"`

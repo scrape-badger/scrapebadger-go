@@ -396,7 +396,7 @@ import (
 )
 
 func main() {
-	developer := "developer_example" // string | Developer name or numeric id
+	developer := "developer_example" // string | Developer name or numeric id: `developer.developer_id` from app detail
 	country := "country_example" // string | Play storefront country (gl), ISO 3166-1 alpha-2, e.g. 'US' (optional) (default to "US")
 	lang := "lang_example" // string | Play content language (hl), e.g. 'en' or 'pt-BR' (optional) (default to "en")
 	num := int32(56) // int32 | Max apps; follows rail continuations above the page's directly-rendered slice (optional) (default to 100)
@@ -426,7 +426,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**developer** | **string** | Developer name or numeric id | 
+**developer** | **string** | Developer name or numeric id: &#x60;developer.developer_id&#x60; from app detail | 
 
 ### Other Parameters
 

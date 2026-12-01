@@ -42,7 +42,7 @@ func (r ApiMetaAiAskMetaAiAQuestionRequest) Prompt(prompt string) ApiMetaAiAskMe
 	return r
 }
 
-// ISO-3166 alpha-2 egress country, e.g. &#39;US&#39;, &#39;GB&#39;, &#39;DE&#39;.
+// ISO-3166 alpha-2 country to ask from, e.g. &#39;US&#39;, &#39;GB&#39;, &#39;DE&#39;.
 func (r ApiMetaAiAskMetaAiAQuestionRequest) Country(country string) ApiMetaAiAskMetaAiAQuestionRequest {
 	r.country = &country
 	return r
@@ -433,7 +433,7 @@ type ApiMetaAiListMetaAiAssistantModesRequest struct {
 	idempotencyKey2 *string
 }
 
-// ISO-3166 alpha-2 egress country.
+// ISO-3166 alpha-2 country to ask from.
 func (r ApiMetaAiListMetaAiAssistantModesRequest) Country(country string) ApiMetaAiListMetaAiAssistantModesRequest {
 	r.country = &country
 	return r

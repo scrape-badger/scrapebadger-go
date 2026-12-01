@@ -46,13 +46,13 @@ func (r ApiGrokAskGrokAQuestionRequest) Prompt(prompt string) ApiGrokAskGrokAQue
 	return r
 }
 
-// Existing Grok conversation to continue.
+// The &#x60;conversation_id&#x60; of an earlier answer, to continue that conversation.
 func (r ApiGrokAskGrokAQuestionRequest) ConversationId(conversationId string) ApiGrokAskGrokAQuestionRequest {
 	r.conversationId = &conversationId
 	return r
 }
 
-// Assistant mode: auto, fast, or expert.
+// Assistant mode: auto (answers in fast mode), fast, or expert. expert can answer 503 (not billed) asking you to retry with mode&#x3D;fast.
 func (r ApiGrokAskGrokAQuestionRequest) Mode(mode string) ApiGrokAskGrokAQuestionRequest {
 	r.mode = &mode
 	return r
@@ -1087,7 +1087,7 @@ func (r ApiGrokMeasureBrandVisibilityInGrokRequest) BrandDomain(brandDomain stri
 	return r
 }
 
-// Assistant mode: auto, fast, or expert.
+// Assistant mode: auto (answers in fast mode), fast, or expert. expert can answer 503 (not billed) asking you to retry with mode&#x3D;fast.
 func (r ApiGrokMeasureBrandVisibilityInGrokRequest) Mode(mode string) ApiGrokMeasureBrandVisibilityInGrokRequest {
 	r.mode = &mode
 	return r

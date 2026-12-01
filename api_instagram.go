@@ -488,7 +488,7 @@ func (r ApiInstagramGetActiveStoriesRequest) Execute() (interface{}, *http.Respo
 /*
 InstagramGetActiveStories Get active stories
 
-Active stories (account pool only).
+Active stories.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param username
@@ -1118,7 +1118,7 @@ func (r ApiInstagramGetFollowersRequest) Execute() (interface{}, *http.Response,
 /*
 InstagramGetFollowers Get followers
 
-Followers list, paginated (account pool).
+Followers list, paginated.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param username
@@ -3612,6 +3612,9 @@ func (r ApiInstagramRecentHashtagPostsRequest) Execute() (interface{}, *http.Res
 /*
 InstagramRecentHashtagPosts Recent hashtag posts
 
+Recent posts for a hashtag. An unbilled 503 means they can't be read right now;
+retry later.
+
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param tag
  @return ApiInstagramRecentHashtagPostsRequest
@@ -4434,6 +4437,9 @@ func (r ApiInstagramTopHashtagPostsRequest) Execute() (interface{}, *http.Respon
 
 /*
 InstagramTopHashtagPosts Top hashtag posts
+
+Top posts for a hashtag. An unbilled 503 means they can't be read right now;
+retry later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param tag

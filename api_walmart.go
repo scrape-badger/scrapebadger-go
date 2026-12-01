@@ -1205,8 +1205,8 @@ WalmartGetSellerProfile Get seller profile
 
 Marketplace seller profile — contact details, address, rating, policies.
 
-No `page`: adding one makes Walmart's own SSR throw. Use
-`/sellers/{id}/products` for the catalogue.
+Takes no `page` parameter: use `/sellers/{id}/products` for the
+catalogue.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param sellerId Numeric catalog seller id, e.g. '101040442' — the `catalog_seller_id` on a product, NOT the 32-char hex `seller_id` (which 404s).

@@ -466,7 +466,7 @@ type ApiGoogleGetCitationFormatsForAScholarPaperRequest struct {
 	idempotencyKey2 *string
 }
 
-// Cluster ID from a search result
+// The &#x60;id&#x60; of a &#x60;/scholar/search&#x60; result, e.g. &#39;QEhbjTxy5DIJ&#39; (not &#x60;inline_links.versions.cluster_id&#x60;)
 func (r ApiGoogleGetCitationFormatsForAScholarPaperRequest) Q(q string) ApiGoogleGetCitationFormatsForAScholarPaperRequest {
 	r.q = &q
 	return r
@@ -1866,7 +1866,7 @@ func (r ApiGoogleGoogleAiModeSearchRequest) Q(q string) ApiGoogleGoogleAiModeSea
 	return r
 }
 
-// Google country (market) code. It shapes the answer; it does not pick the exit IP&#39;s country. Defaults to the &#x60;location&#x60;&#39;s country when &#x60;location&#x60; is set.
+// Google country (market) code. It shapes the answer. Defaults to the &#x60;location&#x60;&#39;s country when &#x60;location&#x60; is set.
 func (r ApiGoogleGoogleAiModeSearchRequest) Gl(gl string) ApiGoogleGoogleAiModeSearchRequest {
 	r.gl = &gl
 	return r
@@ -1878,7 +1878,7 @@ func (r ApiGoogleGoogleAiModeSearchRequest) Hl(hl string) ApiGoogleGoogleAiModeS
 	return r
 }
 
-// Include the raw &#x60;answer_html&#x60; (full answer body HTML) in the response for maximum parity. It can be 100s of KB — set false when you only need the structured &#x60;text_blocks&#x60; + &#x60;markdown&#x60;.
+// Include the raw &#x60;answer_html&#x60; (full answer body HTML) in the response. It can be 100s of KB — set false when you only need the structured &#x60;text_blocks&#x60; + &#x60;markdown&#x60;.
 func (r ApiGoogleGoogleAiModeSearchRequest) IncludeHtml(includeHtml bool) ApiGoogleGoogleAiModeSearchRequest {
 	r.includeHtml = &includeHtml
 	return r
@@ -1965,8 +1965,8 @@ Returns the structured `text_blocks` (paragraphs, headings, comparison
 is false — the raw `answer_html` body.
 
 `location`, `uule` or `lat`/`lon` localise the answer ("near me", local
-results) to that place, down to the city or district, wherever the
-request exits from. Located answers echo a `location` object.
+results) to that place, down to the city or district. Located answers
+echo a `location` object.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiGoogleGoogleAiModeSearchRequest
@@ -2766,6 +2766,7 @@ type ApiGoogleGoogleFlightsSearchRequest struct {
 	hl *string
 	stops *string
 	maxPrice *int32
+	sortBy *string
 	departureToken *string
 	prefer *string
 	xCallbackURL *string
@@ -2854,6 +2855,12 @@ func (r ApiGoogleGoogleFlightsSearchRequest) Stops(stops string) ApiGoogleGoogle
 
 func (r ApiGoogleGoogleFlightsSearchRequest) MaxPrice(maxPrice int32) ApiGoogleGoogleFlightsSearchRequest {
 	r.maxPrice = &maxPrice
+	return r
+}
+
+// top (Google&#39;s order) | price (cheapest first)
+func (r ApiGoogleGoogleFlightsSearchRequest) SortBy(sortBy string) ApiGoogleGoogleFlightsSearchRequest {
+	r.sortBy = &sortBy
 	return r
 }
 
@@ -3022,6 +3029,12 @@ func (a *GoogleAPIService) GoogleGoogleFlightsSearchExecute(r ApiGoogleGoogleFli
 	}
 	if r.maxPrice != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "max_price", r.maxPrice, "form", "")
+	}
+	if r.sortBy != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "sort_by", r.sortBy, "form", "")
+	} else {
+		var defaultValue string = "top"
+		r.sortBy = &defaultValue
 	}
 	if r.departureToken != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "departure_token", r.departureToken, "form", "")
@@ -3252,7 +3265,7 @@ GoogleGoogleLensVisualSearch Google Lens visual search
 
 Google Lens visual search.
 
-Response carries ``lens_results`` (Scrapingdog parity alias) with
+Response carries ``lens_results`` with
 ``title`` / ``source`` / ``source_favicon`` / ``thumbnail`` /
 ``original_thumbnail`` / ``rating`` / ``reviews`` / ``in_stock``, plus
 ``price`` (``{value, currency, extracted}``) and the raw ``tag`` chip it
@@ -3266,13 +3279,12 @@ falling back to the grid otherwise. ``product=true`` narrows the grid to
 the tiles Google marked buyable. ``visual_matches=false`` cannot be
 honoured: visual matches are the only grid served. Anything that could not
 be applied — including an exact-match lookup that came back empty — is
-named in the ``warnings`` array rather than silently dropped (SCR-177,
-SCR-180).
+named in the ``warnings`` array rather than silently dropped.
 
 When Google has no matches for an image — it filters explicit images and
 matches removed under DMCA — the response is ``404`` with
 ``error: lens_no_visual_matches``. That is Google's final answer for the
-image: it is not charged, and retrying will not change it (SCR-325).
+image: it is not charged, and retrying will not change it.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiGoogleGoogleLensVisualSearchRequest
@@ -3582,7 +3594,7 @@ func (r ApiGoogleGoogleLightWebSearchRequest) Nfpr(nfpr int32) ApiGoogleGoogleLi
 	return r
 }
 
-// Require direct organic result URLs and resolve Google redirects in returned result links. JSON only. The handler returns HTTP 503 on a budget miss (2 s fast, 2.5 s full).
+// Require direct organic result URLs: Google redirect links are resolved before the response is sent. JSON only. Returns HTTP 503 (not billed) when the links cannot all be resolved in time; retry, or leave it off and resolve them later with &#x60;POST /v1/google/resolve&#x60;.
 func (r ApiGoogleGoogleLightWebSearchRequest) RequireResolvedLinks(requireResolvedLinks bool) ApiGoogleGoogleLightWebSearchRequest {
 	r.requireResolvedLinks = &requireResolvedLinks
 	return r
@@ -4973,7 +4985,7 @@ func (r ApiGoogleGoogleWebSearchRequest) UserAgent(userAgent string) ApiGoogleGo
 	return r
 }
 
-// Require direct organic result URLs and resolve Google redirects in returned result links. JSON only. The handler returns HTTP 503 on a budget miss (2 s fast, 2.5 s full).
+// Require direct organic result URLs: Google redirect links are resolved before the response is sent. JSON only. Returns HTTP 503 (not billed) when the links cannot all be resolved in time; retry, or leave it off and resolve them later with &#x60;POST /v1/google/resolve&#x60;.
 func (r ApiGoogleGoogleWebSearchRequest) RequireResolvedLinks(requireResolvedLinks bool) ApiGoogleGoogleWebSearchRequest {
 	r.requireResolvedLinks = &requireResolvedLinks
 	return r
@@ -5592,6 +5604,10 @@ type ApiGoogleHotelDetailsRequest struct {
 	propertyToken *string
 	checkIn *string
 	checkOut *string
+	adults *int32
+	currency *string
+	gl *string
+	hl *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -5616,6 +5632,28 @@ func (r ApiGoogleHotelDetailsRequest) CheckIn(checkIn string) ApiGoogleHotelDeta
 // YYYY-MM-DD
 func (r ApiGoogleHotelDetailsRequest) CheckOut(checkOut string) ApiGoogleHotelDetailsRequest {
 	r.checkOut = &checkOut
+	return r
+}
+
+func (r ApiGoogleHotelDetailsRequest) Adults(adults int32) ApiGoogleHotelDetailsRequest {
+	r.adults = &adults
+	return r
+}
+
+// Accepted; rates are returned as Google shows them (no conversion)
+func (r ApiGoogleHotelDetailsRequest) Currency(currency string) ApiGoogleHotelDetailsRequest {
+	r.currency = &currency
+	return r
+}
+
+func (r ApiGoogleHotelDetailsRequest) Gl(gl string) ApiGoogleHotelDetailsRequest {
+	r.gl = &gl
+	return r
+}
+
+// Language code
+func (r ApiGoogleHotelDetailsRequest) Hl(hl string) ApiGoogleHotelDetailsRequest {
+	r.hl = &hl
 	return r
 }
 
@@ -5711,6 +5749,30 @@ func (a *GoogleAPIService) GoogleHotelDetailsExecute(r ApiGoogleHotelDetailsRequ
 	parameterAddToHeaderOrQuery(localVarQueryParams, "property_token", r.propertyToken, "form", "")
 	parameterAddToHeaderOrQuery(localVarQueryParams, "check_in", r.checkIn, "form", "")
 	parameterAddToHeaderOrQuery(localVarQueryParams, "check_out", r.checkOut, "form", "")
+	if r.adults != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "adults", r.adults, "form", "")
+	} else {
+		var defaultValue int32 = 2
+		r.adults = &defaultValue
+	}
+	if r.currency != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "currency", r.currency, "form", "")
+	} else {
+		var defaultValue string = "USD"
+		r.currency = &defaultValue
+	}
+	if r.gl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "gl", r.gl, "form", "")
+	} else {
+		var defaultValue string = "us"
+		r.gl = &defaultValue
+	}
+	if r.hl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "hl", r.hl, "form", "")
+	} else {
+		var defaultValue string = "en"
+		r.hl = &defaultValue
+	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
 	}
@@ -5814,6 +5876,7 @@ func (a *GoogleAPIService) GoogleHotelDetailsExecute(r ApiGoogleHotelDetailsRequ
 type ApiGoogleImmersiveProductDetailRequest struct {
 	ctx context.Context
 	ApiService *GoogleAPIService
+	pageToken *string
 	productId *string
 	q *string
 	gl *string
@@ -5833,13 +5896,19 @@ type ApiGoogleImmersiveProductDetailRequest struct {
 	idempotencyKey2 *string
 }
 
-// Google Shopping &#x60;&#x60;gpcid&#x60;&#x60; — the product_id returned on &#x60;&#x60;/shopping/search&#x60;&#x60; tiles. Scrapingdog-compatible.
+// The &#x60;&#x60;page_token&#x60;&#x60; of a &#x60;&#x60;/shopping/search&#x60;&#x60; result (also in its &#x60;&#x60;scrapebadger_product_detail_link&#x60;&#x60;). Carries the product, query and market, so &#x60;&#x60;product_id&#x60;&#x60; and &#x60;&#x60;q&#x60;&#x60; are not needed with it.
+func (r ApiGoogleImmersiveProductDetailRequest) PageToken(pageToken string) ApiGoogleImmersiveProductDetailRequest {
+	r.pageToken = &pageToken
+	return r
+}
+
+// Google Shopping &#x60;&#x60;gpcid&#x60;&#x60; — the product_id returned on &#x60;&#x60;/shopping/search&#x60;&#x60; tiles. Required unless &#x60;&#x60;page_token&#x60;&#x60; is given.
 func (r ApiGoogleImmersiveProductDetailRequest) ProductId(productId string) ApiGoogleImmersiveProductDetailRequest {
 	r.productId = &productId
 	return r
 }
 
-// Original search query that surfaced the product. Required by Google&#39;s &#x60;&#x60;/async/oapv&#x60;&#x60; RPC.
+// Original search query that surfaced the product. Required with &#x60;&#x60;product_id&#x60;&#x60;.
 func (r ApiGoogleImmersiveProductDetailRequest) Q(q string) ApiGoogleImmersiveProductDetailRequest {
 	r.q = &q
 	return r
@@ -5857,7 +5926,7 @@ func (r ApiGoogleImmersiveProductDetailRequest) Hl(hl string) ApiGoogleImmersive
 	return r
 }
 
-// Optional &#x60;&#x60;catalogid&#x60;&#x60; from the Shopping tile (improves parity).
+// Optional &#x60;&#x60;catalogid&#x60;&#x60; from the Shopping tile (more complete results).
 func (r ApiGoogleImmersiveProductDetailRequest) CatalogId(catalogId string) ApiGoogleImmersiveProductDetailRequest {
 	r.catalogId = &catalogId
 	return r
@@ -5881,13 +5950,13 @@ func (r ApiGoogleImmersiveProductDetailRequest) Mid(mid string) ApiGoogleImmersi
 	return r
 }
 
-// When true, fetch the full merchant-offer list via a secondary RPC (&#x60;&#x60;/async/piu_ps&#x60;&#x60;). Adds ~1 s.
+// When true, also return the full merchant-offer list. Adds ~1 s.
 func (r ApiGoogleImmersiveProductDetailRequest) IncludeOffers(includeOffers bool) ApiGoogleImmersiveProductDetailRequest {
 	r.includeOffers = &includeOffers
 	return r
 }
 
-// When true, fetch size/colour variants via a secondary RPC (&#x60;&#x60;/async/toy_v&#x60;&#x60;). Adds ~1 s.
+// When true, also return size/colour variants. Adds ~1 s.
 func (r ApiGoogleImmersiveProductDetailRequest) IncludeVariants(includeVariants bool) ApiGoogleImmersiveProductDetailRequest {
 	r.includeVariants = &includeVariants
 	return r
@@ -5974,15 +6043,16 @@ func (a *GoogleAPIService) GoogleImmersiveProductDetailExecute(r ApiGoogleImmers
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.productId == nil {
-		return localVarReturnValue, nil, reportError("productId is required and must be specified")
-	}
-	if r.q == nil {
-		return localVarReturnValue, nil, reportError("q is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "product_id", r.productId, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "q", r.q, "form", "")
+	if r.pageToken != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page_token", r.pageToken, "form", "")
+	}
+	if r.productId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "product_id", r.productId, "form", "")
+	}
+	if r.q != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "q", r.q, "form", "")
+	}
 	if r.gl != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "gl", r.gl, "form", "")
 	} else {
@@ -6658,9 +6728,8 @@ func (r ApiGoogleMultiSellerOffersByBarcodeRequest) Execute() (interface{}, *htt
 GoogleMultiSellerOffersByBarcode Multi-seller offers by barcode
 
 Google Shopping seller offers (source + price + link per merchant) for a
-product identified either by ``barcode`` (resolved via Google web search) or
-by its Google Shopping ``catalog_id`` (read straight off Google's product
-page, all seller pages fetched in parallel).
+product identified either by ``barcode`` or by its Google Shopping ``catalog_id``.
+A ``barcode`` that matches no product is a 404.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiGoogleMultiSellerOffersByBarcodeRequest
@@ -7330,6 +7399,8 @@ func (r ApiGoogleRelatedTopicsQueriesRequest) Execute() (interface{}, *http.Resp
 /*
 GoogleRelatedTopicsQueries Related topics & queries
 
+Related queries for a search term. Related topics are not available.
+
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiGoogleRelatedTopicsQueriesRequest
 */
@@ -7932,8 +8003,19 @@ type ApiGoogleSearchGoogleJobsRequest struct {
 	q *string
 	location *string
 	gl *string
+	hl *string
+	language *string
+	country *string
+	domain *string
 	jobType *string
 	datePosted *string
+	ltype *string
+	chips *string
+	uds *string
+	uule *string
+	lrad *string
+	mode *string
+	nextPageToken *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -7959,13 +8041,81 @@ func (r ApiGoogleSearchGoogleJobsRequest) Gl(gl string) ApiGoogleSearchGoogleJob
 	return r
 }
 
+// Language code, e.g. &#39;de&#39;
+func (r ApiGoogleSearchGoogleJobsRequest) Hl(hl string) ApiGoogleSearchGoogleJobsRequest {
+	r.hl = &hl
+	return r
+}
+
+// Result language; overrides &#x60;hl&#x60;
+func (r ApiGoogleSearchGoogleJobsRequest) Language(language string) ApiGoogleSearchGoogleJobsRequest {
+	r.language = &language
+	return r
+}
+
+// Country code; overrides &#x60;gl&#x60;
+func (r ApiGoogleSearchGoogleJobsRequest) Country(country string) ApiGoogleSearchGoogleJobsRequest {
+	r.country = &country
+	return r
+}
+
+// Google domain, e.g. google.de
+func (r ApiGoogleSearchGoogleJobsRequest) Domain(domain string) ApiGoogleSearchGoogleJobsRequest {
+	r.domain = &domain
+	return r
+}
+
+// FULLTIME | PARTTIME | CONTRACTOR | INTERN
 func (r ApiGoogleSearchGoogleJobsRequest) JobType(jobType string) ApiGoogleSearchGoogleJobsRequest {
 	r.jobType = &jobType
 	return r
 }
 
+// today | 3days | week | month
 func (r ApiGoogleSearchGoogleJobsRequest) DatePosted(datePosted string) ApiGoogleSearchGoogleJobsRequest {
 	r.datePosted = &datePosted
+	return r
+}
+
+// Work location: remote | work_from_home | hybrid | onsite
+func (r ApiGoogleSearchGoogleJobsRequest) Ltype(ltype string) ApiGoogleSearchGoogleJobsRequest {
+	r.ltype = &ltype
+	return r
+}
+
+// Google Jobs filter chips, comma-separated
+func (r ApiGoogleSearchGoogleJobsRequest) Chips(chips string) ApiGoogleSearchGoogleJobsRequest {
+	r.chips = &chips
+	return r
+}
+
+// A filter&#39;s &#x60;uds&#x60; token from the &#x60;filters&#x60; of a previous response
+func (r ApiGoogleSearchGoogleJobsRequest) Uds(uds string) ApiGoogleSearchGoogleJobsRequest {
+	r.uds = &uds
+	return r
+}
+
+// Google UULE location
+func (r ApiGoogleSearchGoogleJobsRequest) Uule(uule string) ApiGoogleSearchGoogleJobsRequest {
+	r.uule = &uule
+	return r
+}
+
+// Search radius around the location
+func (r ApiGoogleSearchGoogleJobsRequest) Lrad(lrad string) ApiGoogleSearchGoogleJobsRequest {
+	r.lrad = &lrad
+	return r
+}
+
+// serp (default): Google Jobs, the listings from across the web that Google Search shows for the query and location. rpc: only job openings at Google itself (Google Careers).
+func (r ApiGoogleSearchGoogleJobsRequest) Mode(mode string) ApiGoogleSearchGoogleJobsRequest {
+	r.mode = &mode
+	return r
+}
+
+// &#x60;pagination.next&#x60; from the previous page
+func (r ApiGoogleSearchGoogleJobsRequest) NextPageToken(nextPageToken string) ApiGoogleSearchGoogleJobsRequest {
+	r.nextPageToken = &nextPageToken
 	return r
 }
 
@@ -8018,6 +8168,8 @@ func (r ApiGoogleSearchGoogleJobsRequest) Execute() (interface{}, *http.Response
 /*
 GoogleSearchGoogleJobs Search Google Jobs
 
+Search Google Jobs. Page with `next_page_token` until `pagination.next` is null.
+
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiGoogleSearchGoogleJobsRequest
 */
@@ -8062,11 +8214,53 @@ func (a *GoogleAPIService) GoogleSearchGoogleJobsExecute(r ApiGoogleSearchGoogle
 		var defaultValue string = "us"
 		r.gl = &defaultValue
 	}
+	if r.hl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "hl", r.hl, "form", "")
+	} else {
+		var defaultValue string = "en"
+		r.hl = &defaultValue
+	}
+	if r.language != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "language", r.language, "form", "")
+	}
+	if r.country != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "country", r.country, "form", "")
+	}
+	if r.domain != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "domain", r.domain, "form", "")
+	} else {
+		var defaultValue string = "google.com"
+		r.domain = &defaultValue
+	}
 	if r.jobType != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "job_type", r.jobType, "form", "")
 	}
 	if r.datePosted != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "date_posted", r.datePosted, "form", "")
+	}
+	if r.ltype != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "ltype", r.ltype, "form", "")
+	}
+	if r.chips != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "chips", r.chips, "form", "")
+	}
+	if r.uds != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "uds", r.uds, "form", "")
+	}
+	if r.uule != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "uule", r.uule, "form", "")
+	}
+	if r.lrad != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "lrad", r.lrad, "form", "")
+	}
+	if r.mode != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "mode", r.mode, "form", "")
+	} else {
+		var defaultValue string = "serp"
+		r.mode = &defaultValue
+	}
+	if r.nextPageToken != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "next_page_token", r.nextPageToken, "form", "")
 	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
@@ -8771,9 +8965,9 @@ Each result ships with its doc ``id``, ``type`` badge
 ([BOOK]/[PDF]/...), wrapped ``inline_links`` (versions + cited_by +
 related), PDF ``resources`` list, and structured ``authors`` (with
 ``author_id`` for profiled authors — pipe straight into
-``/scholar/author``). Envelope carries ``scholar_results`` alias
-(Scrapingdog parity), ``related_searches``, and matched
-``profiles`` cards.
+``/scholar/author``). The envelope also carries the same list as
+``scholar_results``, plus ``related_searches`` and matched ``profiles``
+cards.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiGoogleSearchGoogleScholarRequest
@@ -9214,8 +9408,10 @@ type ApiGoogleSearchHotelsRequest struct {
 	checkIn *string
 	checkOut *string
 	adults *int32
+	children *int32
 	currency *string
 	gl *string
+	hl *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -9248,6 +9444,11 @@ func (r ApiGoogleSearchHotelsRequest) Adults(adults int32) ApiGoogleSearchHotels
 	return r
 }
 
+func (r ApiGoogleSearchHotelsRequest) Children(children int32) ApiGoogleSearchHotelsRequest {
+	r.children = &children
+	return r
+}
+
 func (r ApiGoogleSearchHotelsRequest) Currency(currency string) ApiGoogleSearchHotelsRequest {
 	r.currency = &currency
 	return r
@@ -9255,6 +9456,12 @@ func (r ApiGoogleSearchHotelsRequest) Currency(currency string) ApiGoogleSearchH
 
 func (r ApiGoogleSearchHotelsRequest) Gl(gl string) ApiGoogleSearchHotelsRequest {
 	r.gl = &gl
+	return r
+}
+
+// Language code
+func (r ApiGoogleSearchHotelsRequest) Hl(hl string) ApiGoogleSearchHotelsRequest {
+	r.hl = &hl
 	return r
 }
 
@@ -9307,6 +9514,9 @@ func (r ApiGoogleSearchHotelsRequest) Execute() (interface{}, *http.Response, er
 /*
 GoogleSearchHotels Search hotels
 
+Hotels for a place or hotel name and dates, with `suggested_stay` when Google suggests
+other dates. Price and star-class filters are not applied.
+
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiGoogleSearchHotelsRequest
 */
@@ -9356,6 +9566,12 @@ func (a *GoogleAPIService) GoogleSearchHotelsExecute(r ApiGoogleSearchHotelsRequ
 		var defaultValue int32 = 2
 		r.adults = &defaultValue
 	}
+	if r.children != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "children", r.children, "form", "")
+	} else {
+		var defaultValue int32 = 0
+		r.children = &defaultValue
+	}
 	if r.currency != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "currency", r.currency, "form", "")
 	} else {
@@ -9367,6 +9583,12 @@ func (a *GoogleAPIService) GoogleSearchHotelsExecute(r ApiGoogleSearchHotelsRequ
 	} else {
 		var defaultValue string = "us"
 		r.gl = &defaultValue
+	}
+	if r.hl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "hl", r.hl, "form", "")
+	} else {
+		var defaultValue string = "en"
+		r.hl = &defaultValue
 	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
@@ -9514,19 +9736,19 @@ func (r ApiGoogleSearchPatentsRequest) Sort(sort string) ApiGoogleSearchPatentsR
 	return r
 }
 
-// Inventor name(s)
+// Inventor name(s), comma-separated
 func (r ApiGoogleSearchPatentsRequest) Inventor(inventor string) ApiGoogleSearchPatentsRequest {
 	r.inventor = &inventor
 	return r
 }
 
-// Assignee / company name(s)
+// Assignee / company name(s), comma-separated
 func (r ApiGoogleSearchPatentsRequest) Assignee(assignee string) ApiGoogleSearchPatentsRequest {
 	r.assignee = &assignee
 	return r
 }
 
-// Country code (US, EP, WO, …)
+// Country code(s), comma-separated (US, EP, WO, …)
 func (r ApiGoogleSearchPatentsRequest) Country(country string) ApiGoogleSearchPatentsRequest {
 	r.country = &country
 	return r
@@ -9550,13 +9772,13 @@ func (r ApiGoogleSearchPatentsRequest) PatentType(patentType string) ApiGoogleSe
 	return r
 }
 
-// Before date YYYYMMDD
+// Before date: YYYYMMDD (the priority date), or prefixed with priority:, filing: or publication:, e.g. publication:20200101
 func (r ApiGoogleSearchPatentsRequest) Before(before string) ApiGoogleSearchPatentsRequest {
 	r.before = &before
 	return r
 }
 
-// After date YYYYMMDD
+// After date: YYYYMMDD (the priority date), or prefixed with priority:, filing: or publication:, e.g. publication:20200101
 func (r ApiGoogleSearchPatentsRequest) After(after string) ApiGoogleSearchPatentsRequest {
 	r.after = &after
 	return r
@@ -9610,6 +9832,8 @@ func (r ApiGoogleSearchPatentsRequest) Execute() (interface{}, *http.Response, e
 
 /*
 GoogleSearchPatents Search patents
+
+Search Google Patents. A malformed `before`/`after` date is a 422.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiGoogleSearchPatentsRequest
@@ -9813,16 +10037,19 @@ func (r ApiGoogleSearchProductsRequest) Gl(gl string) ApiGoogleSearchProductsReq
 	return r
 }
 
+// Minimum price
 func (r ApiGoogleSearchProductsRequest) MinPrice(minPrice int32) ApiGoogleSearchProductsRequest {
 	r.minPrice = &minPrice
 	return r
 }
 
+// Maximum price; below &#x60;min_price&#x60; is a 422
 func (r ApiGoogleSearchProductsRequest) MaxPrice(maxPrice int32) ApiGoogleSearchProductsRequest {
 	r.maxPrice = &maxPrice
 	return r
 }
 
+// price_low | price_high | rating
 func (r ApiGoogleSearchProductsRequest) SortBy(sortBy string) ApiGoogleSearchProductsRequest {
 	r.sortBy = &sortBy
 	return r
@@ -10055,13 +10282,13 @@ func (r ApiGoogleSearchScholarAuthorProfilesRequest) Hl(hl string) ApiGoogleSear
 	return r
 }
 
-// Pagination token (next page)
+// Next-page token from a previous response
 func (r ApiGoogleSearchScholarAuthorProfilesRequest) AfterAuthor(afterAuthor string) ApiGoogleSearchScholarAuthorProfilesRequest {
 	r.afterAuthor = &afterAuthor
 	return r
 }
 
-// Pagination token (previous page)
+// Previous-page token from a previous response
 func (r ApiGoogleSearchScholarAuthorProfilesRequest) BeforeAuthor(beforeAuthor string) ApiGoogleSearchScholarAuthorProfilesRequest {
 	r.beforeAuthor = &beforeAuthor
 	return r
@@ -10116,7 +10343,7 @@ func (r ApiGoogleSearchScholarAuthorProfilesRequest) Execute() (interface{}, *ht
 /*
 GoogleSearchScholarAuthorProfiles Search Scholar author profiles
 
-Search Google Scholar for author profiles by name.
+Search Google Scholar for author profiles by name. No matching profile is a 404.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiGoogleSearchScholarAuthorProfilesRequest

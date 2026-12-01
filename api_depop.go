@@ -255,6 +255,7 @@ type ApiDepopGetAUserSProductsRequest struct {
 	username string
 	market *string
 	perPage *int32
+	page *int32
 	cursor *string
 	prefer *string
 	xCallbackURL *string
@@ -271,12 +272,19 @@ func (r ApiDepopGetAUserSProductsRequest) Market(market string) ApiDepopGetAUser
 	return r
 }
 
+// Results per page (at most 24)
 func (r ApiDepopGetAUserSProductsRequest) PerPage(perPage int32) ApiDepopGetAUserSProductsRequest {
 	r.perPage = &perPage
 	return r
 }
 
-// Pagination cursor
+// Page number; or page with &#x60;cursor&#x60;
+func (r ApiDepopGetAUserSProductsRequest) Page(page int32) ApiDepopGetAUserSProductsRequest {
+	r.page = &page
+	return r
+}
+
+// &#x60;meta.next_cursor&#x60; of the previous page, to get the next one
 func (r ApiDepopGetAUserSProductsRequest) Cursor(cursor string) ApiDepopGetAUserSProductsRequest {
 	r.cursor = &cursor
 	return r
@@ -331,7 +339,7 @@ func (r ApiDepopGetAUserSProductsRequest) Execute() (interface{}, *http.Response
 /*
 DepopGetAUserSProducts Get a user's products
 
-A user's active listings (cursor-paginated).
+A user's active listings. Page with `cursor` (the previous page's `meta.next_cursor`).
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param username
@@ -378,6 +386,12 @@ func (a *DepopAPIService) DepopGetAUserSProductsExecute(r ApiDepopGetAUserSProdu
 	} else {
 		var defaultValue int32 = 24
 		r.perPage = &defaultValue
+	}
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		r.page = &defaultValue
 	}
 	if r.cursor != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "cursor", r.cursor, "form", "")
@@ -1093,11 +1107,12 @@ type ApiDepopSearchDepopProductsRequest struct {
 	query *string
 	market *string
 	perPage *int32
+	page *int32
 	cursor *string
 	priceMin *float32
 	priceMax *float32
 	brands *string
-	categories *string
+	colours *string
 	sizes *string
 	conditions *string
 	gender *string
@@ -1123,13 +1138,19 @@ func (r ApiDepopSearchDepopProductsRequest) Market(market string) ApiDepopSearch
 	return r
 }
 
-// Results per page
+// Results per page (at most 24)
 func (r ApiDepopSearchDepopProductsRequest) PerPage(perPage int32) ApiDepopSearchDepopProductsRequest {
 	r.perPage = &perPage
 	return r
 }
 
-// Pagination cursor (from previous page)
+// Page number; or page with &#x60;cursor&#x60;
+func (r ApiDepopSearchDepopProductsRequest) Page(page int32) ApiDepopSearchDepopProductsRequest {
+	r.page = &page
+	return r
+}
+
+// &#x60;meta.next_cursor&#x60; of the previous page, to get the next one
 func (r ApiDepopSearchDepopProductsRequest) Cursor(cursor string) ApiDepopSearchDepopProductsRequest {
 	r.cursor = &cursor
 	return r
@@ -1153,9 +1174,9 @@ func (r ApiDepopSearchDepopProductsRequest) Brands(brands string) ApiDepopSearch
 	return r
 }
 
-// Comma-separated category IDs
-func (r ApiDepopSearchDepopProductsRequest) Categories(categories string) ApiDepopSearchDepopProductsRequest {
-	r.categories = &categories
+// Comma-separated colour slugs, e.g. &#39;black,red&#39;
+func (r ApiDepopSearchDepopProductsRequest) Colours(colours string) ApiDepopSearchDepopProductsRequest {
+	r.colours = &colours
 	return r
 }
 
@@ -1232,7 +1253,11 @@ func (r ApiDepopSearchDepopProductsRequest) Execute() (interface{}, *http.Respon
 /*
 DepopSearchDepopProducts Search Depop products
 
-Search the Depop catalog with filters (cursor-paginated).
+Search the Depop catalog with filters.
+
+Page with `cursor` (the previous page's `meta.next_cursor`) while `meta.has_more` is true.
+Search results carry no seller: `seller_username` is null; get the seller from product
+detail.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiDepopSearchDepopProductsRequest
@@ -1281,6 +1306,12 @@ func (a *DepopAPIService) DepopSearchDepopProductsExecute(r ApiDepopSearchDepopP
 		var defaultValue int32 = 24
 		r.perPage = &defaultValue
 	}
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		r.page = &defaultValue
+	}
 	if r.cursor != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "cursor", r.cursor, "form", "")
 	}
@@ -1293,8 +1324,8 @@ func (a *DepopAPIService) DepopSearchDepopProductsExecute(r ApiDepopSearchDepopP
 	if r.brands != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "brands", r.brands, "form", "")
 	}
-	if r.categories != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "categories", r.categories, "form", "")
+	if r.colours != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "colours", r.colours, "form", "")
 	}
 	if r.sizes != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sizes", r.sizes, "form", "")

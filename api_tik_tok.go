@@ -7935,8 +7935,8 @@ TiktokTiktokShopThemeRanking TikTok Shop theme ranking
 
 Native category/theme ranking. ID, PH, TH and VN are locally verified.
 
-Types: 1 high seller, 2 trending, 3 ratings. Coverage depends on the configured
-guest profile; a category recommendation feed is not used as a substitute.
+Types: 1 high seller, 2 trending, 3 ratings. Coverage varies by region and
+category; a category recommendation feed is not used as a substitute.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param rankId

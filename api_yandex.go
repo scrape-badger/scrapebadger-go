@@ -43,7 +43,7 @@ func (r ApiYandexImageSearchRequest) Query(query string) ApiYandexImageSearchReq
 	return r
 }
 
-// Yandex market: &#39;tr&#39; (yandex.com.tr, DEFAULT — the domain that reliably clears anti-bot), &#39;com&#39;, &#39;ru&#39;, &#39;by&#39;, &#39;kz&#39;, &#39;uz&#39;. &#39;com&#39;/&#39;ru&#39; have a lower success rate.
+// Yandex market: &#39;tr&#39; (yandex.com.tr, the default and the most reliable), &#39;com&#39;, &#39;ru&#39;, &#39;by&#39;, &#39;kz&#39;, &#39;uz&#39;. &#39;com&#39;/&#39;ru&#39; have a lower success rate.
 func (r ApiYandexImageSearchRequest) Domain(domain string) ApiYandexImageSearchRequest {
 	r.domain = &domain
 	return r
@@ -455,7 +455,7 @@ func (r ApiYandexReverseImageSearchRequest) ImageUrl(imageUrl string) ApiYandexR
 	return r
 }
 
-// Yandex market: &#39;tr&#39; (yandex.com.tr, DEFAULT — the domain that reliably clears anti-bot), &#39;com&#39;, &#39;ru&#39;, &#39;by&#39;, &#39;kz&#39;, &#39;uz&#39;. &#39;com&#39;/&#39;ru&#39; have a lower success rate.
+// Yandex market: &#39;tr&#39; (yandex.com.tr, the default and the most reliable), &#39;com&#39;, &#39;ru&#39;, &#39;by&#39;, &#39;kz&#39;, &#39;uz&#39;. &#39;com&#39;/&#39;ru&#39; have a lower success rate.
 func (r ApiYandexReverseImageSearchRequest) Domain(domain string) ApiYandexReverseImageSearchRequest {
 	r.domain = &domain
 	return r
@@ -511,6 +511,9 @@ func (r ApiYandexReverseImageSearchRequest) Execute() (interface{}, *http.Respon
 YandexReverseImageSearch Reverse image search
 
 Reverse image search by URL — hosting pages, similar images, tags, other sizes.
+
+An image Yandex cannot download answers an unbilled 422; check that the URL is public
+and points at an image.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiYandexReverseImageSearchRequest
@@ -676,7 +679,7 @@ func (r ApiYandexWebSearchRequest) Query(query string) ApiYandexWebSearchRequest
 	return r
 }
 
-// Yandex market: &#39;tr&#39; (yandex.com.tr, DEFAULT — the domain that reliably clears anti-bot), &#39;com&#39;, &#39;ru&#39;, &#39;by&#39;, &#39;kz&#39;, &#39;uz&#39;. &#39;com&#39;/&#39;ru&#39; have a lower success rate.
+// Yandex market: &#39;tr&#39; (yandex.com.tr, the default), &#39;com&#39;, &#39;ru&#39;, &#39;by&#39;, &#39;kz&#39;, &#39;uz&#39;. com, ru, by, kz and uz return that market&#39;s results from yandex.com.tr: the response &#x60;domain&#x60; says yandex.com.tr.
 func (r ApiYandexWebSearchRequest) Domain(domain string) ApiYandexWebSearchRequest {
 	r.domain = &domain
 	return r
@@ -693,7 +696,7 @@ func (r ApiYandexWebSearchRequest) Lr(lr int32) ApiYandexWebSearchRequest {
 	return r
 }
 
-// UI language: ru, en, tr, be, kk, uk
+// Only results in this language: ru, en, tr, be, kk, uk. Not a UI language; omit it (the default) for results in any language.
 func (r ApiYandexWebSearchRequest) Lang(lang string) ApiYandexWebSearchRequest {
 	r.lang = &lang
 	return r
@@ -748,7 +751,8 @@ func (r ApiYandexWebSearchRequest) Execute() (interface{}, *http.Response, error
 /*
 YandexWebSearch Web search
 
-Search Yandex web results — organic results, ads, displayed URLs, snippets.
+Search Yandex web results — organic results with title, site name, displayed URL,
+snippet and favicon, plus ads.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiYandexWebSearchRequest
