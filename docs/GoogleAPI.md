@@ -1242,7 +1242,7 @@ func main() {
 	safe := "safe_example" // string | Safe search: off or active (optional) (default to "off")
 	filter := int32(56) // int32 |  (optional)
 	nfpr := int32(56) // int32 | Disable auto-correction (optional) (default to 0)
-	requireResolvedLinks := true // bool | Require direct organic result URLs: Google redirect links are resolved before the response is sent. JSON only. Returns HTTP 503 (not billed) when the links cannot all be resolved in time; retry, or leave it off and resolve them later with `POST /v1/google/resolve`. (optional) (default to false)
+	requireResolvedLinks := true // bool | Accepted for compatibility with `GET /v1/google/search`. It changes nothing here: Light links are always the result's own URL. (optional) (default to false)
 	output := "output_example" // string |  (optional) (default to "json")
 	oq := "oq_example" // string | Original query sent to Google. Defaults to q; an empty string omits it. (optional)
 	sourceid := "sourceid_example" // string | Google source identifier. Defaults to chrome; an empty string omits it. (optional)
@@ -1252,8 +1252,8 @@ func main() {
 	lon := float32(8.14) // float32 | Longitude; supply together with lat. (optional)
 	radius := float32(8.14) // float32 | Location accuracy in meters; requires lat/lon or a named city with a known center. (optional)
 	colorScheme := "colorScheme_example" // string | Google color scheme. (optional)
-	tbm := "tbm_example" // string | Google search type. Use output=html for verticals; dedicated APIs provide parsed vertical results. (optional)
-	udm := "udm_example" // string | Google result filter: web or 14 for web, 18 for forums. Other verticals require output=html. (optional)
+	tbm := "tbm_example" // string | Not supported on Light: any value answers 422. Light returns web results only; use `GET /v1/google/search` or a dedicated API for other search types. (optional)
+	udm := "udm_example" // string | Only 14 or web (web results) is accepted; any other value answers 422. (optional)
 	noCache := true // bool | Ignored: responses are never cached. (optional) (default to false)
 	asDt := "asDt_example" // string | Site restriction mode: i includes, e excludes as_sitesearch. (optional)
 	asEpq := "asEpq_example" // string | Exact phrase. (optional)
@@ -1266,15 +1266,15 @@ func main() {
 	asQdr := "asQdr_example" // string | Time range, such as d, w, m or y1. (optional)
 	asRq := "asRq_example" // string | Related URL; availability depends on Google. (optional)
 	asSitesearch := "asSitesearch_example" // string | Restrict results to a site. (optional)
-	device := "device_example" // string | Device target. (optional)
-	userAgent := "userAgent_example" // string | Custom User-Agent. (optional)
+	device := "device_example" // string | Accepted and echoed in `search_metadata.requested_device`. Does not change Light results. (optional)
+	userAgent := "userAgent_example" // string | Accepted; `search_metadata.custom_user_agent` says whether it was sent. Does not change Light results. (optional)
 	cr := "cr_example" // string | Country restrict. (optional)
-	ludocid := "ludocid_example" // string | Place CID. (optional)
-	lsig := "lsig_example" // string | Map view ID. (optional)
-	kgmid := "kgmid_example" // string | Knowledge Graph entity ID. (optional)
+	ludocid := "ludocid_example" // string | Place CID. Not supported on Light: answers 422. (optional)
+	lsig := "lsig_example" // string | Map view ID. Not supported on Light: answers 422. (optional)
+	kgmid := "kgmid_example" // string | Knowledge Graph entity ID. Not supported on Light: answers 422. (optional)
 	si := "si_example" // string | Cached Google parameters. (optional)
-	ibp := "ibp_example" // string | Layout control. (optional)
-	uds := "uds_example" // string | Google filter string. (optional)
+	ibp := "ibp_example" // string | Layout control. Not supported on Light: answers 422. (optional)
+	uds := "uds_example" // string | Google filter string. Not supported on Light: answers 422. (optional)
 	prefer := "respond-async, wait=25" // string | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. (optional)
 	xCallbackURL := "xCallbackURL_example" // string | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. (optional)
 	idempotencyKey := "idempotencyKey_example" // string | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. (optional)
@@ -1319,7 +1319,7 @@ Name | Type | Description  | Notes
  **safe** | **string** | Safe search: off or active | [default to &quot;off&quot;]
  **filter** | **int32** |  | 
  **nfpr** | **int32** | Disable auto-correction | [default to 0]
- **requireResolvedLinks** | **bool** | Require direct organic result URLs: Google redirect links are resolved before the response is sent. JSON only. Returns HTTP 503 (not billed) when the links cannot all be resolved in time; retry, or leave it off and resolve them later with &#x60;POST /v1/google/resolve&#x60;. | [default to false]
+ **requireResolvedLinks** | **bool** | Accepted for compatibility with &#x60;GET /v1/google/search&#x60;. It changes nothing here: Light links are always the result&#39;s own URL. | [default to false]
  **output** | **string** |  | [default to &quot;json&quot;]
  **oq** | **string** | Original query sent to Google. Defaults to q; an empty string omits it. | 
  **sourceid** | **string** | Google source identifier. Defaults to chrome; an empty string omits it. | 
@@ -1329,8 +1329,8 @@ Name | Type | Description  | Notes
  **lon** | **float32** | Longitude; supply together with lat. | 
  **radius** | **float32** | Location accuracy in meters; requires lat/lon or a named city with a known center. | 
  **colorScheme** | **string** | Google color scheme. | 
- **tbm** | **string** | Google search type. Use output&#x3D;html for verticals; dedicated APIs provide parsed vertical results. | 
- **udm** | **string** | Google result filter: web or 14 for web, 18 for forums. Other verticals require output&#x3D;html. | 
+ **tbm** | **string** | Not supported on Light: any value answers 422. Light returns web results only; use &#x60;GET /v1/google/search&#x60; or a dedicated API for other search types. | 
+ **udm** | **string** | Only 14 or web (web results) is accepted; any other value answers 422. | 
  **noCache** | **bool** | Ignored: responses are never cached. | [default to false]
  **asDt** | **string** | Site restriction mode: i includes, e excludes as_sitesearch. | 
  **asEpq** | **string** | Exact phrase. | 
@@ -1343,15 +1343,15 @@ Name | Type | Description  | Notes
  **asQdr** | **string** | Time range, such as d, w, m or y1. | 
  **asRq** | **string** | Related URL; availability depends on Google. | 
  **asSitesearch** | **string** | Restrict results to a site. | 
- **device** | **string** | Device target. | 
- **userAgent** | **string** | Custom User-Agent. | 
+ **device** | **string** | Accepted and echoed in &#x60;search_metadata.requested_device&#x60;. Does not change Light results. | 
+ **userAgent** | **string** | Accepted; &#x60;search_metadata.custom_user_agent&#x60; says whether it was sent. Does not change Light results. | 
  **cr** | **string** | Country restrict. | 
- **ludocid** | **string** | Place CID. | 
- **lsig** | **string** | Map view ID. | 
- **kgmid** | **string** | Knowledge Graph entity ID. | 
+ **ludocid** | **string** | Place CID. Not supported on Light: answers 422. | 
+ **lsig** | **string** | Map view ID. Not supported on Light: answers 422. | 
+ **kgmid** | **string** | Knowledge Graph entity ID. Not supported on Light: answers 422. | 
  **si** | **string** | Cached Google parameters. | 
- **ibp** | **string** | Layout control. | 
- **uds** | **string** | Google filter string. | 
+ **ibp** | **string** | Layout control. Not supported on Light: answers 422. | 
+ **uds** | **string** | Google filter string. Not supported on Light: answers 422. | 
  **prefer** | **string** | &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. | 
  **xCallbackURL** | **string** | An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. | 
  **idempotencyKey** | **string** | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. | 
@@ -1873,7 +1873,7 @@ func main() {
 	checkIn := "checkIn_example" // string | YYYY-MM-DD
 	checkOut := "checkOut_example" // string | YYYY-MM-DD
 	adults := int32(56) // int32 |  (optional) (default to 2)
-	currency := "currency_example" // string | Accepted; rates are returned as Google shows them (no conversion) (optional) (default to "USD")
+	currency := "currency_example" // string | ISO 4217 code the rates are given in, any currency Google Hotels offers (USD, EUR, GBP, JPY, ...); another code is a 422 (optional) (default to "USD")
 	gl := "gl_example" // string |  (optional) (default to "us")
 	hl := "hl_example" // string | Language code (optional) (default to "en")
 	prefer := "respond-async, wait=25" // string | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. (optional)
@@ -1911,7 +1911,7 @@ Name | Type | Description  | Notes
  **checkIn** | **string** | YYYY-MM-DD | 
  **checkOut** | **string** | YYYY-MM-DD | 
  **adults** | **int32** |  | [default to 2]
- **currency** | **string** | Accepted; rates are returned as Google shows them (no conversion) | [default to &quot;USD&quot;]
+ **currency** | **string** | ISO 4217 code the rates are given in, any currency Google Hotels offers (USD, EUR, GBP, JPY, ...); another code is a 422 | [default to &quot;USD&quot;]
  **gl** | **string** |  | [default to &quot;us&quot;]
  **hl** | **string** | Language code | [default to &quot;en&quot;]
  **prefer** | **string** | &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. | 
@@ -2808,7 +2808,7 @@ Name | Type | Description  | Notes
 
 ## GoogleSearchGoogleMapsPlaces
 
-> interface{} GoogleSearchGoogleMapsPlaces(ctx).Q(q).Ll(ll).Gl(gl).Hl(hl).Start(start).Prefer(prefer).XCallbackURL(xCallbackURL).IdempotencyKey(idempotencyKey).Async(async).AsyncWait(asyncWait).CallbackUrl(callbackUrl).IdempotencyKey2(idempotencyKey2).Execute()
+> interface{} GoogleSearchGoogleMapsPlaces(ctx).Q(q).Ll(ll).Gl(gl).Hl(hl).Start(start).Page(page).Prefer(prefer).XCallbackURL(xCallbackURL).IdempotencyKey(idempotencyKey).Async(async).AsyncWait(asyncWait).CallbackUrl(callbackUrl).IdempotencyKey2(idempotencyKey2).Execute()
 
 Search Google Maps places
 
@@ -2830,6 +2830,7 @@ func main() {
 	gl := "gl_example" // string |  (optional) (default to "us")
 	hl := "hl_example" // string |  (optional) (default to "en")
 	start := int32(56) // int32 |  (optional) (default to 0)
+	page := int32(56) // int32 | 1-based page of 20 places (page 2 is start=20); wins over start. pagination.next is the next page's number, null on the last page. (optional)
 	prefer := "respond-async, wait=25" // string | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. (optional)
 	xCallbackURL := "xCallbackURL_example" // string | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. (optional)
 	idempotencyKey := "idempotencyKey_example" // string | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. (optional)
@@ -2840,7 +2841,7 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.GoogleAPI.GoogleSearchGoogleMapsPlaces(context.Background()).Q(q).Ll(ll).Gl(gl).Hl(hl).Start(start).Prefer(prefer).XCallbackURL(xCallbackURL).IdempotencyKey(idempotencyKey).Async(async).AsyncWait(asyncWait).CallbackUrl(callbackUrl).IdempotencyKey2(idempotencyKey2).Execute()
+	resp, r, err := apiClient.GoogleAPI.GoogleSearchGoogleMapsPlaces(context.Background()).Q(q).Ll(ll).Gl(gl).Hl(hl).Start(start).Page(page).Prefer(prefer).XCallbackURL(xCallbackURL).IdempotencyKey(idempotencyKey).Async(async).AsyncWait(asyncWait).CallbackUrl(callbackUrl).IdempotencyKey2(idempotencyKey2).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `GoogleAPI.GoogleSearchGoogleMapsPlaces``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2866,6 +2867,7 @@ Name | Type | Description  | Notes
  **gl** | **string** |  | [default to &quot;us&quot;]
  **hl** | **string** |  | [default to &quot;en&quot;]
  **start** | **int32** |  | [default to 0]
+ **page** | **int32** | 1-based page of 20 places (page 2 is start&#x3D;20); wins over start. pagination.next is the next page&#39;s number, null on the last page. | 
  **prefer** | **string** | &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. | 
  **xCallbackURL** | **string** | An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. | 
  **idempotencyKey** | **string** | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. | 
@@ -3160,7 +3162,7 @@ Name | Type | Description  | Notes
 
 ## GoogleSearchHotels
 
-> interface{} GoogleSearchHotels(ctx).Q(q).CheckIn(checkIn).CheckOut(checkOut).Adults(adults).Children(children).Currency(currency).Gl(gl).Hl(hl).Prefer(prefer).XCallbackURL(xCallbackURL).IdempotencyKey(idempotencyKey).Async(async).AsyncWait(asyncWait).CallbackUrl(callbackUrl).IdempotencyKey2(idempotencyKey2).Execute()
+> interface{} GoogleSearchHotels(ctx).Q(q).CheckIn(checkIn).CheckOut(checkOut).Adults(adults).Children(children).Currency(currency).Gl(gl).Hl(hl).SortBy(sortBy).MinPrice(minPrice).MaxPrice(maxPrice).HotelClass(hotelClass).Prefer(prefer).XCallbackURL(xCallbackURL).IdempotencyKey(idempotencyKey).Async(async).AsyncWait(asyncWait).CallbackUrl(callbackUrl).IdempotencyKey2(idempotencyKey2).Execute()
 
 Search hotels
 
@@ -3184,9 +3186,13 @@ func main() {
 	checkOut := "checkOut_example" // string | YYYY-MM-DD
 	adults := int32(56) // int32 |  (optional) (default to 2)
 	children := int32(56) // int32 |  (optional) (default to 0)
-	currency := "currency_example" // string |  (optional) (default to "USD")
+	currency := "currency_example" // string | ISO 4217 code the rates are given in, any currency Google Hotels offers (USD, EUR, GBP, JPY, ...); another code is a 422 (optional) (default to "USD")
 	gl := "gl_example" // string |  (optional) (default to "us")
 	hl := "hl_example" // string | Language code (optional) (default to "en")
+	sortBy := "sortBy_example" // string | Order of the results, as Google Hotels' Sort by menu: relevance (default), lowest price, highest rating, most reviewed (optional)
+	minPrice := int32(56) // int32 | Lowest nightly rate to keep, in whole units of `currency` (optional)
+	maxPrice := int32(56) // int32 | Highest nightly rate to keep, in whole units of `currency`; not below min_price (optional)
+	hotelClass := "hotelClass_example" // string | Star classes to keep, 2 to 5: one (`4`) or a comma-separated list (`4,5`) (optional)
 	prefer := "respond-async, wait=25" // string | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. (optional)
 	xCallbackURL := "xCallbackURL_example" // string | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. (optional)
 	idempotencyKey := "idempotencyKey_example" // string | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. (optional)
@@ -3197,7 +3203,7 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.GoogleAPI.GoogleSearchHotels(context.Background()).Q(q).CheckIn(checkIn).CheckOut(checkOut).Adults(adults).Children(children).Currency(currency).Gl(gl).Hl(hl).Prefer(prefer).XCallbackURL(xCallbackURL).IdempotencyKey(idempotencyKey).Async(async).AsyncWait(asyncWait).CallbackUrl(callbackUrl).IdempotencyKey2(idempotencyKey2).Execute()
+	resp, r, err := apiClient.GoogleAPI.GoogleSearchHotels(context.Background()).Q(q).CheckIn(checkIn).CheckOut(checkOut).Adults(adults).Children(children).Currency(currency).Gl(gl).Hl(hl).SortBy(sortBy).MinPrice(minPrice).MaxPrice(maxPrice).HotelClass(hotelClass).Prefer(prefer).XCallbackURL(xCallbackURL).IdempotencyKey(idempotencyKey).Async(async).AsyncWait(asyncWait).CallbackUrl(callbackUrl).IdempotencyKey2(idempotencyKey2).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `GoogleAPI.GoogleSearchHotels``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -3223,9 +3229,13 @@ Name | Type | Description  | Notes
  **checkOut** | **string** | YYYY-MM-DD | 
  **adults** | **int32** |  | [default to 2]
  **children** | **int32** |  | [default to 0]
- **currency** | **string** |  | [default to &quot;USD&quot;]
+ **currency** | **string** | ISO 4217 code the rates are given in, any currency Google Hotels offers (USD, EUR, GBP, JPY, ...); another code is a 422 | [default to &quot;USD&quot;]
  **gl** | **string** |  | [default to &quot;us&quot;]
  **hl** | **string** | Language code | [default to &quot;en&quot;]
+ **sortBy** | **string** | Order of the results, as Google Hotels&#39; Sort by menu: relevance (default), lowest price, highest rating, most reviewed | 
+ **minPrice** | **int32** | Lowest nightly rate to keep, in whole units of &#x60;currency&#x60; | 
+ **maxPrice** | **int32** | Highest nightly rate to keep, in whole units of &#x60;currency&#x60;; not below min_price | 
+ **hotelClass** | **string** | Star classes to keep, 2 to 5: one (&#x60;4&#x60;) or a comma-separated list (&#x60;4,5&#x60;) | 
  **prefer** | **string** | &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. | 
  **xCallbackURL** | **string** | An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. | 
  **idempotencyKey** | **string** | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. | 

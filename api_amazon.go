@@ -1317,9 +1317,10 @@ Customer reviews for an ASIN, filtered, sorted and paginated.
 ``mode=public`` (the default) returns the reviews shown on the product page:
 a subset of the full history (``ratings_total`` reports the true total).
 ``pagination`` gives the filtered count and the last page, so paging past it
-returns an empty list. When Amazon hides a product's reviews from visitors the
-answer is an unbilled 422 ``blocking_page_detected``, never an empty 200; on
-amazon.com Amazon currently hides them for most products. An unrecognised
+returns an empty list. When Amazon shows a product's reviews only to signed-in
+visitors the answer is an unbilled 422 ``reviews_require_sign_in`` (not a
+temporary block: retrying will not help), never an empty 200; on amazon.com
+Amazon currently does this for most products. An unrecognised
 ``star`` or ``sort_by`` is rejected with 422 rather than silently answered
 with unfiltered reviews.
 

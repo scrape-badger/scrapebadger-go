@@ -20,7 +20,7 @@ var _ MappedNullable = &GoogleResolveItem{}
 
 // GoogleResolveItem One result to resolve: its `link_token`, plus any fields to get back with it.
 type GoogleResolveItem struct {
-	// The `link_token` of an organic result, from a Google Search or Light Search response or from an earlier resolve response.
+	// The `link_token` of an organic result, from a Google Search response or from an earlier resolve response.
 	LinkToken string `json:"link_token"`
 	AdditionalProperties map[string]interface{}
 }

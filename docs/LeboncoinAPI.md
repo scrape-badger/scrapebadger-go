@@ -889,9 +889,9 @@ import (
 
 func main() {
 	text := "text_example" // string | Free-text query (optional)
-	category := "category_example" // string | Category id (see /categories) (optional)
-	regionId := "regionId_example" // string | Region id (see /regions) (optional)
-	departmentId := "departmentId_example" // string | Department id, e.g. 75 (optional)
+	category := "category_example" // string | Category id, key or label from /categories, e.g. 2 or voitures (cars). A value Leboncoin cannot filter by is a 422. (optional)
+	regionId := "regionId_example" // string | Region id, key or name from /regions, e.g. 12 or Ile-de-France (optional)
+	departmentId := "departmentId_example" // string | Department id or name from /departments, e.g. 75 or Paris. An overseas department searches its region; Leboncoin has no departments in Corsica (use region_id=9). (optional)
 	city := "city_example" // string |  (optional)
 	zipcode := "zipcode_example" // string |  (optional)
 	priceMin := int32(56) // int32 |  (optional)
@@ -933,9 +933,9 @@ Other parameters are passed through a pointer to a apiLeboncoinSearchLeboncoinAd
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **text** | **string** | Free-text query | 
- **category** | **string** | Category id (see /categories) | 
- **regionId** | **string** | Region id (see /regions) | 
- **departmentId** | **string** | Department id, e.g. 75 | 
+ **category** | **string** | Category id, key or label from /categories, e.g. 2 or voitures (cars). A value Leboncoin cannot filter by is a 422. | 
+ **regionId** | **string** | Region id, key or name from /regions, e.g. 12 or Ile-de-France | 
+ **departmentId** | **string** | Department id or name from /departments, e.g. 75 or Paris. An overseas department searches its region; Leboncoin has no departments in Corsica (use region_id&#x3D;9). | 
  **city** | **string** |  | 
  **zipcode** | **string** |  | 
  **priceMin** | **int32** |  | 

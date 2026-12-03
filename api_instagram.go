@@ -225,6 +225,7 @@ type ApiInstagramBlendedTopSearchRequest struct {
 	ctx context.Context
 	ApiService *InstagramAPIService
 	query *string
+	cursor *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -236,6 +237,11 @@ type ApiInstagramBlendedTopSearchRequest struct {
 
 func (r ApiInstagramBlendedTopSearchRequest) Query(query string) ApiInstagramBlendedTopSearchRequest {
 	r.query = &query
+	return r
+}
+
+func (r ApiInstagramBlendedTopSearchRequest) Cursor(cursor string) ApiInstagramBlendedTopSearchRequest {
+	r.cursor = &cursor
 	return r
 }
 
@@ -288,6 +294,11 @@ func (r ApiInstagramBlendedTopSearchRequest) Execute() (interface{}, *http.Respo
 /*
 InstagramBlendedTopSearch Blended top search
 
+Top results for a keyword: the posts Instagram's search shows for it, under
+`media_grid.sections[].layout_content.fill_items[].media`. Pass `next_cursor`
+back as `cursor` for the next page. An unbilled 503 means no results could be
+read right now; retry later.
+
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiInstagramBlendedTopSearchRequest
 */
@@ -326,6 +337,9 @@ func (a *InstagramAPIService) InstagramBlendedTopSearchExecute(r ApiInstagramBle
 	}
 
 	parameterAddToHeaderOrQuery(localVarQueryParams, "query", r.query, "form", "")
+	if r.cursor != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "cursor", r.cursor, "form", "")
+	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
 	}
@@ -3612,8 +3626,10 @@ func (r ApiInstagramRecentHashtagPostsRequest) Execute() (interface{}, *http.Res
 /*
 InstagramRecentHashtagPosts Recent hashtag posts
 
-Recent posts for a hashtag. An unbilled 503 means they can't be read right now;
-retry later.
+Posts for a hashtag, newest first. Instagram no longer lists a hashtag's posts
+by date: this returns the posts Instagram shows for `#tag` (as `top` does), each
+page ordered by `taken_at`, newest first. An unbilled 503 means they can't be
+read right now; retry later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param tag
@@ -4438,8 +4454,8 @@ func (r ApiInstagramTopHashtagPostsRequest) Execute() (interface{}, *http.Respon
 /*
 InstagramTopHashtagPosts Top hashtag posts
 
-Top posts for a hashtag. An unbilled 503 means they can't be read right now;
-retry later.
+Top posts for a hashtag: the posts Instagram shows for `#tag`, in its order.
+An unbilled 503 means they can't be read right now; retry later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param tag

@@ -2055,19 +2055,19 @@ func (r ApiLeboncoinSearchLeboncoinAdsRequest) Text(text string) ApiLeboncoinSea
 	return r
 }
 
-// Category id (see /categories)
+// Category id, key or label from /categories, e.g. 2 or voitures (cars). A value Leboncoin cannot filter by is a 422.
 func (r ApiLeboncoinSearchLeboncoinAdsRequest) Category(category string) ApiLeboncoinSearchLeboncoinAdsRequest {
 	r.category = &category
 	return r
 }
 
-// Region id (see /regions)
+// Region id, key or name from /regions, e.g. 12 or Ile-de-France
 func (r ApiLeboncoinSearchLeboncoinAdsRequest) RegionId(regionId string) ApiLeboncoinSearchLeboncoinAdsRequest {
 	r.regionId = &regionId
 	return r
 }
 
-// Department id, e.g. 75
+// Department id or name from /departments, e.g. 75 or Paris. An overseas department searches its region; Leboncoin has no departments in Corsica (use region_id&#x3D;9).
 func (r ApiLeboncoinSearchLeboncoinAdsRequest) DepartmentId(departmentId string) ApiLeboncoinSearchLeboncoinAdsRequest {
 	r.departmentId = &departmentId
 	return r

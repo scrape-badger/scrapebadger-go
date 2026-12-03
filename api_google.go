@@ -3594,7 +3594,7 @@ func (r ApiGoogleGoogleLightWebSearchRequest) Nfpr(nfpr int32) ApiGoogleGoogleLi
 	return r
 }
 
-// Require direct organic result URLs: Google redirect links are resolved before the response is sent. JSON only. Returns HTTP 503 (not billed) when the links cannot all be resolved in time; retry, or leave it off and resolve them later with &#x60;POST /v1/google/resolve&#x60;.
+// Accepted for compatibility with &#x60;GET /v1/google/search&#x60;. It changes nothing here: Light links are always the result&#39;s own URL.
 func (r ApiGoogleGoogleLightWebSearchRequest) RequireResolvedLinks(requireResolvedLinks bool) ApiGoogleGoogleLightWebSearchRequest {
 	r.requireResolvedLinks = &requireResolvedLinks
 	return r
@@ -3653,13 +3653,13 @@ func (r ApiGoogleGoogleLightWebSearchRequest) ColorScheme(colorScheme string) Ap
 	return r
 }
 
-// Google search type. Use output&#x3D;html for verticals; dedicated APIs provide parsed vertical results.
+// Not supported on Light: any value answers 422. Light returns web results only; use &#x60;GET /v1/google/search&#x60; or a dedicated API for other search types.
 func (r ApiGoogleGoogleLightWebSearchRequest) Tbm(tbm string) ApiGoogleGoogleLightWebSearchRequest {
 	r.tbm = &tbm
 	return r
 }
 
-// Google result filter: web or 14 for web, 18 for forums. Other verticals require output&#x3D;html.
+// Only 14 or web (web results) is accepted; any other value answers 422.
 func (r ApiGoogleGoogleLightWebSearchRequest) Udm(udm string) ApiGoogleGoogleLightWebSearchRequest {
 	r.udm = &udm
 	return r
@@ -3737,13 +3737,13 @@ func (r ApiGoogleGoogleLightWebSearchRequest) AsSitesearch(asSitesearch string) 
 	return r
 }
 
-// Device target.
+// Accepted and echoed in &#x60;search_metadata.requested_device&#x60;. Does not change Light results.
 func (r ApiGoogleGoogleLightWebSearchRequest) Device(device string) ApiGoogleGoogleLightWebSearchRequest {
 	r.device = &device
 	return r
 }
 
-// Custom User-Agent.
+// Accepted; &#x60;search_metadata.custom_user_agent&#x60; says whether it was sent. Does not change Light results.
 func (r ApiGoogleGoogleLightWebSearchRequest) UserAgent(userAgent string) ApiGoogleGoogleLightWebSearchRequest {
 	r.userAgent = &userAgent
 	return r
@@ -3755,19 +3755,19 @@ func (r ApiGoogleGoogleLightWebSearchRequest) Cr(cr string) ApiGoogleGoogleLight
 	return r
 }
 
-// Place CID.
+// Place CID. Not supported on Light: answers 422.
 func (r ApiGoogleGoogleLightWebSearchRequest) Ludocid(ludocid string) ApiGoogleGoogleLightWebSearchRequest {
 	r.ludocid = &ludocid
 	return r
 }
 
-// Map view ID.
+// Map view ID. Not supported on Light: answers 422.
 func (r ApiGoogleGoogleLightWebSearchRequest) Lsig(lsig string) ApiGoogleGoogleLightWebSearchRequest {
 	r.lsig = &lsig
 	return r
 }
 
-// Knowledge Graph entity ID.
+// Knowledge Graph entity ID. Not supported on Light: answers 422.
 func (r ApiGoogleGoogleLightWebSearchRequest) Kgmid(kgmid string) ApiGoogleGoogleLightWebSearchRequest {
 	r.kgmid = &kgmid
 	return r
@@ -3779,13 +3779,13 @@ func (r ApiGoogleGoogleLightWebSearchRequest) Si(si string) ApiGoogleGoogleLight
 	return r
 }
 
-// Layout control.
+// Layout control. Not supported on Light: answers 422.
 func (r ApiGoogleGoogleLightWebSearchRequest) Ibp(ibp string) ApiGoogleGoogleLightWebSearchRequest {
 	r.ibp = &ibp
 	return r
 }
 
-// Google filter string.
+// Google filter string. Not supported on Light: answers 422.
 func (r ApiGoogleGoogleLightWebSearchRequest) Uds(uds string) ApiGoogleGoogleLightWebSearchRequest {
 	r.uds = &uds
 	return r
@@ -3840,9 +3840,32 @@ func (r ApiGoogleGoogleLightWebSearchRequest) Execute() (interface{}, *http.Resp
 /*
 GoogleGoogleLightWebSearch Google Light web search
 
-Organic results and related searches only. Costs 10 credits per successful
-uncached request, compared with 20 credits for regular Google Search.
-Light always skips rich SERP blocks; mode and ai_overview cannot enable them.
+Google web results only: organic results, each with the result's own URL.
+
+Costs 10 credits per successful request, compared with 20 credits for Google
+Search. Failed requests are not billed. A typical response takes about 1 second.
+
+The JSON has `search_parameters`, `search_metadata`, `search_information`
+(`query_displayed`, `url`), `organic_results` and `pagination` (`current`). Each
+organic result has `position`, `title`, `link`, `displayed_link`, `snippet`, `rank`
+and `page_rank`. Fields without a value are left out, never null, so a result can
+lack `displayed_link` or `snippet`. `organic_results` is `[]` when Google has no
+results for the query.
+
+`link` is always the result's own URL. Light results have no `link_token`, so they
+never need `POST /v1/google/resolve`.
+
+`num` (1-100), `start`, `site:` and `inurl:`, location (`location`, `uule`, or
+`lat`/`lon`/`radius`), `gl`, `hl`, `safe`, `tbs`, `lr`, `cr`, `nfpr`, `filter` and
+the `as_*` parameters all apply. `device` and `user_agent` are echoed in
+`search_metadata` but do not change the results. `output=html` returns Google's
+results page HTML instead of JSON.
+
+Light has no ads, Knowledge Graph, AI Overview, People Also Ask, local results,
+news, videos or related searches: use `GET /v1/google/search` for those. `tbm`,
+`udm` other than `14` or `web`, `ludocid`, `lsig`, `kgmid`, `ibp` and `uds` answer
+422. A 503 with `Retry-After: 1` means the results could not be fetched this time.
+It is not billed, so retry.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiGoogleGoogleLightWebSearchRequest
@@ -5640,7 +5663,7 @@ func (r ApiGoogleHotelDetailsRequest) Adults(adults int32) ApiGoogleHotelDetails
 	return r
 }
 
-// Accepted; rates are returned as Google shows them (no conversion)
+// ISO 4217 code the rates are given in, any currency Google Hotels offers (USD, EUR, GBP, JPY, ...); another code is a 422
 func (r ApiGoogleHotelDetailsRequest) Currency(currency string) ApiGoogleHotelDetailsRequest {
 	r.currency = &currency
 	return r
@@ -7563,11 +7586,12 @@ GoogleResolve Resolve
 Get the URLs of search results whose `link` is still a Google redirect. Costs 0 credits.
 
 Google hides a result's URL behind a redirect (`https://www.google.com/goto?url=...`)
-and paces how fast a result page's links can be followed. `GET /v1/google/search` and
-`GET /v1/google/light/search` give every organic result whose `link` is still such a
-redirect a `link_token` and `retry_after_seconds` (0 means it can be resolved right
-away). Both are null on a result whose `link` is already the real URL. Send the
-results that have a `link_token` here, 1 to 25 per call.
+and paces how fast a result page's links can be followed. `GET /v1/google/search`
+gives every organic result whose `link` is still such a redirect a `link_token` and
+`retry_after_seconds` (0 means it can be resolved right away). Both are null on a
+result whose `link` is already the real URL. Send the results that have a
+`link_token` here, 1 to 25 per call. `GET /v1/google/light/search` results always
+carry their own URL and never need this endpoint.
 
 Each row comes back in the order sent, in one of three states:
 
@@ -8370,6 +8394,7 @@ type ApiGoogleSearchGoogleMapsPlacesRequest struct {
 	gl *string
 	hl *string
 	start *int32
+	page *int32
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -8402,6 +8427,12 @@ func (r ApiGoogleSearchGoogleMapsPlacesRequest) Hl(hl string) ApiGoogleSearchGoo
 
 func (r ApiGoogleSearchGoogleMapsPlacesRequest) Start(start int32) ApiGoogleSearchGoogleMapsPlacesRequest {
 	r.start = &start
+	return r
+}
+
+// 1-based page of 20 places (page 2 is start&#x3D;20); wins over start. pagination.next is the next page&#39;s number, null on the last page.
+func (r ApiGoogleSearchGoogleMapsPlacesRequest) Page(page int32) ApiGoogleSearchGoogleMapsPlacesRequest {
+	r.page = &page
 	return r
 }
 
@@ -8509,6 +8540,9 @@ func (a *GoogleAPIService) GoogleSearchGoogleMapsPlacesExecute(r ApiGoogleSearch
 	} else {
 		var defaultValue int32 = 0
 		r.start = &defaultValue
+	}
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
@@ -9412,6 +9446,10 @@ type ApiGoogleSearchHotelsRequest struct {
 	currency *string
 	gl *string
 	hl *string
+	sortBy *string
+	minPrice *int32
+	maxPrice *int32
+	hotelClass *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -9449,6 +9487,7 @@ func (r ApiGoogleSearchHotelsRequest) Children(children int32) ApiGoogleSearchHo
 	return r
 }
 
+// ISO 4217 code the rates are given in, any currency Google Hotels offers (USD, EUR, GBP, JPY, ...); another code is a 422
 func (r ApiGoogleSearchHotelsRequest) Currency(currency string) ApiGoogleSearchHotelsRequest {
 	r.currency = &currency
 	return r
@@ -9462,6 +9501,30 @@ func (r ApiGoogleSearchHotelsRequest) Gl(gl string) ApiGoogleSearchHotelsRequest
 // Language code
 func (r ApiGoogleSearchHotelsRequest) Hl(hl string) ApiGoogleSearchHotelsRequest {
 	r.hl = &hl
+	return r
+}
+
+// Order of the results, as Google Hotels&#39; Sort by menu: relevance (default), lowest price, highest rating, most reviewed
+func (r ApiGoogleSearchHotelsRequest) SortBy(sortBy string) ApiGoogleSearchHotelsRequest {
+	r.sortBy = &sortBy
+	return r
+}
+
+// Lowest nightly rate to keep, in whole units of &#x60;currency&#x60;
+func (r ApiGoogleSearchHotelsRequest) MinPrice(minPrice int32) ApiGoogleSearchHotelsRequest {
+	r.minPrice = &minPrice
+	return r
+}
+
+// Highest nightly rate to keep, in whole units of &#x60;currency&#x60;; not below min_price
+func (r ApiGoogleSearchHotelsRequest) MaxPrice(maxPrice int32) ApiGoogleSearchHotelsRequest {
+	r.maxPrice = &maxPrice
+	return r
+}
+
+// Star classes to keep, 2 to 5: one (&#x60;4&#x60;) or a comma-separated list (&#x60;4,5&#x60;)
+func (r ApiGoogleSearchHotelsRequest) HotelClass(hotelClass string) ApiGoogleSearchHotelsRequest {
+	r.hotelClass = &hotelClass
 	return r
 }
 
@@ -9515,7 +9578,9 @@ func (r ApiGoogleSearchHotelsRequest) Execute() (interface{}, *http.Response, er
 GoogleSearchHotels Search hotels
 
 Hotels for a place or hotel name and dates, with `suggested_stay` when Google suggests
-other dates. Price and star-class filters are not applied.
+other dates. `sort_by`, `min_price`/`max_price` and `hotel_class` filter and order the list
+the way Google Hotels' own filters do; rates come in `currency`. A value Google cannot
+apply is a 422.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiGoogleSearchHotelsRequest
@@ -9589,6 +9654,18 @@ func (a *GoogleAPIService) GoogleSearchHotelsExecute(r ApiGoogleSearchHotelsRequ
 	} else {
 		var defaultValue string = "en"
 		r.hl = &defaultValue
+	}
+	if r.sortBy != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "sort_by", r.sortBy, "form", "")
+	}
+	if r.minPrice != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "min_price", r.minPrice, "form", "")
+	}
+	if r.maxPrice != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "max_price", r.maxPrice, "form", "")
+	}
+	if r.hotelClass != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "hotel_class", r.hotelClass, "form", "")
 	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")

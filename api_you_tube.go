@@ -5068,7 +5068,7 @@ func (r ApiYoutubeSearchYoutubeRequest) Type_(type_ string) ApiYoutubeSearchYout
 	return r
 }
 
-// relevance|date|views|rating
+// relevance|views (YouTube&#39;s Popularity order). YouTube no longer sorts search by upload date or rating: date and rating return the relevance order; use upload_date for recent uploads
 func (r ApiYoutubeSearchYoutubeRequest) SortBy(sortBy string) ApiYoutubeSearchYoutubeRequest {
 	r.sortBy = &sortBy
 	return r

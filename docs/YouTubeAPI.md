@@ -2123,7 +2123,7 @@ import (
 func main() {
 	query := "query_example" // string | Search keywords
 	type_ := "type__example" // string | video|channel|playlist|movie|all (optional)
-	sortBy := "sortBy_example" // string | relevance|date|views|rating (optional)
+	sortBy := "sortBy_example" // string | relevance|views (YouTube's Popularity order). YouTube no longer sorts search by upload date or rating: date and rating return the relevance order; use upload_date for recent uploads (optional)
 	uploadDate := "uploadDate_example" // string | hour|today|week|month|year (optional)
 	duration := "duration_example" // string | short|medium|long (optional)
 	features := "features_example" // string | hd,4k,360,vr180,3d,hdr,cc,subtitles,live (optional)
@@ -2163,7 +2163,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **query** | **string** | Search keywords | 
  **type_** | **string** | video|channel|playlist|movie|all | 
- **sortBy** | **string** | relevance|date|views|rating | 
+ **sortBy** | **string** | relevance|views (YouTube&#39;s Popularity order). YouTube no longer sorts search by upload date or rating: date and rating return the relevance order; use upload_date for recent uploads | 
  **uploadDate** | **string** | hour|today|week|month|year | 
  **duration** | **string** | short|medium|long | 
  **features** | **string** | hd,4k,360,vr180,3d,hdr,cc,subtitles,live | 
