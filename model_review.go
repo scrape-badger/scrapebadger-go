@@ -15,58 +15,716 @@ import (
 	"fmt"
 )
 
+// checks if the Review type satisfies the MappedNullable interface at compile time
+var _ MappedNullable = &Review{}
 
 // Review struct for Review
 type Review struct {
-	Any *interface{}
-	MapmapOfStringAny *map[string]interface{}
+	Id string `json:"id"`
+	Url string `json:"url"`
+	Title NullableString `json:"title,omitempty"`
+	Text string `json:"text"`
+	Rating int32 `json:"rating"`
+	Language NullableString `json:"language,omitempty"`
+	PublishedAt NullableString `json:"published_at,omitempty"`
+	ExperiencedAt NullableString `json:"experienced_at,omitempty"`
+	UpdatedAt NullableString `json:"updated_at,omitempty"`
+	Likes int32 `json:"likes"`
+	Source NullableString `json:"source,omitempty"`
+	IsVerified bool `json:"is_verified"`
+	VerificationLevel NullableString `json:"verification_level,omitempty"`
+	VerificationSource NullableString `json:"verification_source,omitempty"`
+	Consumer Consumer `json:"consumer"`
+	Reply NullableReply `json:"reply,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
-// Unmarshal JSON data into any of the pointers in the struct
-func (dst *Review) UnmarshalJSON(data []byte) error {
-	var err error
-	// try to unmarshal JSON data into Any
-	err = json.Unmarshal(data, &dst.Any);
-	if err == nil {
-		jsonAny, _ := json.Marshal(dst.Any)
-		if string(jsonAny) == "{}" { // empty struct
-			dst.Any = nil
-		} else {
-			return nil // data stored in dst.Any, return on the first match
+type _Review Review
+
+// NewReview instantiates a new Review object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewReview(id string, url string, text string, rating int32, likes int32, isVerified bool, consumer Consumer) *Review {
+	this := Review{}
+	this.Id = id
+	this.Url = url
+	this.Text = text
+	this.Rating = rating
+	this.Likes = likes
+	this.IsVerified = isVerified
+	this.Consumer = consumer
+	return &this
+}
+
+// NewReviewWithDefaults instantiates a new Review object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewReviewWithDefaults() *Review {
+	this := Review{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *Review) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *Review) GetIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *Review) SetId(v string) {
+	o.Id = v
+}
+
+// GetUrl returns the Url field value
+func (o *Review) GetUrl() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Url
+}
+
+// GetUrlOk returns a tuple with the Url field value
+// and a boolean to check if the value has been set.
+func (o *Review) GetUrlOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Url, true
+}
+
+// SetUrl sets field value
+func (o *Review) SetUrl(v string) {
+	o.Url = v
+}
+
+// GetTitle returns the Title field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Review) GetTitle() string {
+	if o == nil || IsNil(o.Title.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Title.Get()
+}
+
+// GetTitleOk returns a tuple with the Title field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Review) GetTitleOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Title.Get(), o.Title.IsSet()
+}
+
+// HasTitle returns a boolean if a field has been set.
+func (o *Review) HasTitle() bool {
+	if o != nil && o.Title.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTitle gets a reference to the given NullableString and assigns it to the Title field.
+func (o *Review) SetTitle(v string) {
+	o.Title.Set(&v)
+}
+// SetTitleNil sets the value for Title to be an explicit nil
+func (o *Review) SetTitleNil() {
+	o.Title.Set(nil)
+}
+
+// UnsetTitle ensures that no value is present for Title, not even an explicit nil
+func (o *Review) UnsetTitle() {
+	o.Title.Unset()
+}
+
+// GetText returns the Text field value
+func (o *Review) GetText() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Text
+}
+
+// GetTextOk returns a tuple with the Text field value
+// and a boolean to check if the value has been set.
+func (o *Review) GetTextOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Text, true
+}
+
+// SetText sets field value
+func (o *Review) SetText(v string) {
+	o.Text = v
+}
+
+// GetRating returns the Rating field value
+func (o *Review) GetRating() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.Rating
+}
+
+// GetRatingOk returns a tuple with the Rating field value
+// and a boolean to check if the value has been set.
+func (o *Review) GetRatingOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Rating, true
+}
+
+// SetRating sets field value
+func (o *Review) SetRating(v int32) {
+	o.Rating = v
+}
+
+// GetLanguage returns the Language field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Review) GetLanguage() string {
+	if o == nil || IsNil(o.Language.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Language.Get()
+}
+
+// GetLanguageOk returns a tuple with the Language field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Review) GetLanguageOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Language.Get(), o.Language.IsSet()
+}
+
+// HasLanguage returns a boolean if a field has been set.
+func (o *Review) HasLanguage() bool {
+	if o != nil && o.Language.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLanguage gets a reference to the given NullableString and assigns it to the Language field.
+func (o *Review) SetLanguage(v string) {
+	o.Language.Set(&v)
+}
+// SetLanguageNil sets the value for Language to be an explicit nil
+func (o *Review) SetLanguageNil() {
+	o.Language.Set(nil)
+}
+
+// UnsetLanguage ensures that no value is present for Language, not even an explicit nil
+func (o *Review) UnsetLanguage() {
+	o.Language.Unset()
+}
+
+// GetPublishedAt returns the PublishedAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Review) GetPublishedAt() string {
+	if o == nil || IsNil(o.PublishedAt.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.PublishedAt.Get()
+}
+
+// GetPublishedAtOk returns a tuple with the PublishedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Review) GetPublishedAtOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.PublishedAt.Get(), o.PublishedAt.IsSet()
+}
+
+// HasPublishedAt returns a boolean if a field has been set.
+func (o *Review) HasPublishedAt() bool {
+	if o != nil && o.PublishedAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPublishedAt gets a reference to the given NullableString and assigns it to the PublishedAt field.
+func (o *Review) SetPublishedAt(v string) {
+	o.PublishedAt.Set(&v)
+}
+// SetPublishedAtNil sets the value for PublishedAt to be an explicit nil
+func (o *Review) SetPublishedAtNil() {
+	o.PublishedAt.Set(nil)
+}
+
+// UnsetPublishedAt ensures that no value is present for PublishedAt, not even an explicit nil
+func (o *Review) UnsetPublishedAt() {
+	o.PublishedAt.Unset()
+}
+
+// GetExperiencedAt returns the ExperiencedAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Review) GetExperiencedAt() string {
+	if o == nil || IsNil(o.ExperiencedAt.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.ExperiencedAt.Get()
+}
+
+// GetExperiencedAtOk returns a tuple with the ExperiencedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Review) GetExperiencedAtOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ExperiencedAt.Get(), o.ExperiencedAt.IsSet()
+}
+
+// HasExperiencedAt returns a boolean if a field has been set.
+func (o *Review) HasExperiencedAt() bool {
+	if o != nil && o.ExperiencedAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetExperiencedAt gets a reference to the given NullableString and assigns it to the ExperiencedAt field.
+func (o *Review) SetExperiencedAt(v string) {
+	o.ExperiencedAt.Set(&v)
+}
+// SetExperiencedAtNil sets the value for ExperiencedAt to be an explicit nil
+func (o *Review) SetExperiencedAtNil() {
+	o.ExperiencedAt.Set(nil)
+}
+
+// UnsetExperiencedAt ensures that no value is present for ExperiencedAt, not even an explicit nil
+func (o *Review) UnsetExperiencedAt() {
+	o.ExperiencedAt.Unset()
+}
+
+// GetUpdatedAt returns the UpdatedAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Review) GetUpdatedAt() string {
+	if o == nil || IsNil(o.UpdatedAt.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.UpdatedAt.Get()
+}
+
+// GetUpdatedAtOk returns a tuple with the UpdatedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Review) GetUpdatedAtOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.UpdatedAt.Get(), o.UpdatedAt.IsSet()
+}
+
+// HasUpdatedAt returns a boolean if a field has been set.
+func (o *Review) HasUpdatedAt() bool {
+	if o != nil && o.UpdatedAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetUpdatedAt gets a reference to the given NullableString and assigns it to the UpdatedAt field.
+func (o *Review) SetUpdatedAt(v string) {
+	o.UpdatedAt.Set(&v)
+}
+// SetUpdatedAtNil sets the value for UpdatedAt to be an explicit nil
+func (o *Review) SetUpdatedAtNil() {
+	o.UpdatedAt.Set(nil)
+}
+
+// UnsetUpdatedAt ensures that no value is present for UpdatedAt, not even an explicit nil
+func (o *Review) UnsetUpdatedAt() {
+	o.UpdatedAt.Unset()
+}
+
+// GetLikes returns the Likes field value
+func (o *Review) GetLikes() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.Likes
+}
+
+// GetLikesOk returns a tuple with the Likes field value
+// and a boolean to check if the value has been set.
+func (o *Review) GetLikesOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Likes, true
+}
+
+// SetLikes sets field value
+func (o *Review) SetLikes(v int32) {
+	o.Likes = v
+}
+
+// GetSource returns the Source field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Review) GetSource() string {
+	if o == nil || IsNil(o.Source.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Source.Get()
+}
+
+// GetSourceOk returns a tuple with the Source field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Review) GetSourceOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Source.Get(), o.Source.IsSet()
+}
+
+// HasSource returns a boolean if a field has been set.
+func (o *Review) HasSource() bool {
+	if o != nil && o.Source.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSource gets a reference to the given NullableString and assigns it to the Source field.
+func (o *Review) SetSource(v string) {
+	o.Source.Set(&v)
+}
+// SetSourceNil sets the value for Source to be an explicit nil
+func (o *Review) SetSourceNil() {
+	o.Source.Set(nil)
+}
+
+// UnsetSource ensures that no value is present for Source, not even an explicit nil
+func (o *Review) UnsetSource() {
+	o.Source.Unset()
+}
+
+// GetIsVerified returns the IsVerified field value
+func (o *Review) GetIsVerified() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.IsVerified
+}
+
+// GetIsVerifiedOk returns a tuple with the IsVerified field value
+// and a boolean to check if the value has been set.
+func (o *Review) GetIsVerifiedOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.IsVerified, true
+}
+
+// SetIsVerified sets field value
+func (o *Review) SetIsVerified(v bool) {
+	o.IsVerified = v
+}
+
+// GetVerificationLevel returns the VerificationLevel field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Review) GetVerificationLevel() string {
+	if o == nil || IsNil(o.VerificationLevel.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.VerificationLevel.Get()
+}
+
+// GetVerificationLevelOk returns a tuple with the VerificationLevel field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Review) GetVerificationLevelOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.VerificationLevel.Get(), o.VerificationLevel.IsSet()
+}
+
+// HasVerificationLevel returns a boolean if a field has been set.
+func (o *Review) HasVerificationLevel() bool {
+	if o != nil && o.VerificationLevel.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetVerificationLevel gets a reference to the given NullableString and assigns it to the VerificationLevel field.
+func (o *Review) SetVerificationLevel(v string) {
+	o.VerificationLevel.Set(&v)
+}
+// SetVerificationLevelNil sets the value for VerificationLevel to be an explicit nil
+func (o *Review) SetVerificationLevelNil() {
+	o.VerificationLevel.Set(nil)
+}
+
+// UnsetVerificationLevel ensures that no value is present for VerificationLevel, not even an explicit nil
+func (o *Review) UnsetVerificationLevel() {
+	o.VerificationLevel.Unset()
+}
+
+// GetVerificationSource returns the VerificationSource field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Review) GetVerificationSource() string {
+	if o == nil || IsNil(o.VerificationSource.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.VerificationSource.Get()
+}
+
+// GetVerificationSourceOk returns a tuple with the VerificationSource field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Review) GetVerificationSourceOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.VerificationSource.Get(), o.VerificationSource.IsSet()
+}
+
+// HasVerificationSource returns a boolean if a field has been set.
+func (o *Review) HasVerificationSource() bool {
+	if o != nil && o.VerificationSource.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetVerificationSource gets a reference to the given NullableString and assigns it to the VerificationSource field.
+func (o *Review) SetVerificationSource(v string) {
+	o.VerificationSource.Set(&v)
+}
+// SetVerificationSourceNil sets the value for VerificationSource to be an explicit nil
+func (o *Review) SetVerificationSourceNil() {
+	o.VerificationSource.Set(nil)
+}
+
+// UnsetVerificationSource ensures that no value is present for VerificationSource, not even an explicit nil
+func (o *Review) UnsetVerificationSource() {
+	o.VerificationSource.Unset()
+}
+
+// GetConsumer returns the Consumer field value
+func (o *Review) GetConsumer() Consumer {
+	if o == nil {
+		var ret Consumer
+		return ret
+	}
+
+	return o.Consumer
+}
+
+// GetConsumerOk returns a tuple with the Consumer field value
+// and a boolean to check if the value has been set.
+func (o *Review) GetConsumerOk() (*Consumer, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Consumer, true
+}
+
+// SetConsumer sets field value
+func (o *Review) SetConsumer(v Consumer) {
+	o.Consumer = v
+}
+
+// GetReply returns the Reply field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Review) GetReply() Reply {
+	if o == nil || IsNil(o.Reply.Get()) {
+		var ret Reply
+		return ret
+	}
+	return *o.Reply.Get()
+}
+
+// GetReplyOk returns a tuple with the Reply field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Review) GetReplyOk() (*Reply, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Reply.Get(), o.Reply.IsSet()
+}
+
+// HasReply returns a boolean if a field has been set.
+func (o *Review) HasReply() bool {
+	if o != nil && o.Reply.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetReply gets a reference to the given NullableReply and assigns it to the Reply field.
+func (o *Review) SetReply(v Reply) {
+	o.Reply.Set(&v)
+}
+// SetReplyNil sets the value for Reply to be an explicit nil
+func (o *Review) SetReplyNil() {
+	o.Reply.Set(nil)
+}
+
+// UnsetReply ensures that no value is present for Reply, not even an explicit nil
+func (o *Review) UnsetReply() {
+	o.Reply.Unset()
+}
+
+func (o Review) MarshalJSON() ([]byte, error) {
+	toSerialize,err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
+}
+
+func (o Review) ToMap() (map[string]interface{}, error) {
+	toSerialize := map[string]interface{}{}
+	toSerialize["id"] = o.Id
+	toSerialize["url"] = o.Url
+	if o.Title.IsSet() {
+		toSerialize["title"] = o.Title.Get()
+	}
+	toSerialize["text"] = o.Text
+	toSerialize["rating"] = o.Rating
+	if o.Language.IsSet() {
+		toSerialize["language"] = o.Language.Get()
+	}
+	if o.PublishedAt.IsSet() {
+		toSerialize["published_at"] = o.PublishedAt.Get()
+	}
+	if o.ExperiencedAt.IsSet() {
+		toSerialize["experienced_at"] = o.ExperiencedAt.Get()
+	}
+	if o.UpdatedAt.IsSet() {
+		toSerialize["updated_at"] = o.UpdatedAt.Get()
+	}
+	toSerialize["likes"] = o.Likes
+	if o.Source.IsSet() {
+		toSerialize["source"] = o.Source.Get()
+	}
+	toSerialize["is_verified"] = o.IsVerified
+	if o.VerificationLevel.IsSet() {
+		toSerialize["verification_level"] = o.VerificationLevel.Get()
+	}
+	if o.VerificationSource.IsSet() {
+		toSerialize["verification_source"] = o.VerificationSource.Get()
+	}
+	toSerialize["consumer"] = o.Consumer
+	if o.Reply.IsSet() {
+		toSerialize["reply"] = o.Reply.Get()
+	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
+	return toSerialize, nil
+}
+
+func (o *Review) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"id",
+		"url",
+		"text",
+		"rating",
+		"likes",
+		"is_verified",
+		"consumer",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
-	} else {
-		dst.Any = nil
 	}
 
-	// try to unmarshal JSON data into MapmapOfStringAny
-	err = json.Unmarshal(data, &dst.MapmapOfStringAny);
-	if err == nil {
-		jsonMapmapOfStringAny, _ := json.Marshal(dst.MapmapOfStringAny)
-		if string(jsonMapmapOfStringAny) == "{}" { // empty struct
-			dst.MapmapOfStringAny = nil
-		} else {
-			return nil // data stored in dst.MapmapOfStringAny, return on the first match
-		}
-	} else {
-		dst.MapmapOfStringAny = nil
+	varReview := _Review{}
+
+	err = json.Unmarshal(data, &varReview)
+
+	if err != nil {
+		return err
 	}
 
-	return fmt.Errorf("data failed to match schemas in anyOf(Review)")
+	*o = Review(varReview)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "url")
+		delete(additionalProperties, "title")
+		delete(additionalProperties, "text")
+		delete(additionalProperties, "rating")
+		delete(additionalProperties, "language")
+		delete(additionalProperties, "published_at")
+		delete(additionalProperties, "experienced_at")
+		delete(additionalProperties, "updated_at")
+		delete(additionalProperties, "likes")
+		delete(additionalProperties, "source")
+		delete(additionalProperties, "is_verified")
+		delete(additionalProperties, "verification_level")
+		delete(additionalProperties, "verification_source")
+		delete(additionalProperties, "consumer")
+		delete(additionalProperties, "reply")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
-
-// Marshal data from the first non-nil pointers in the struct to JSON
-func (src *Review) MarshalJSON() ([]byte, error) {
-	if src.Any != nil {
-		return json.Marshal(&src.Any)
-	}
-
-	if src.MapmapOfStringAny != nil {
-		return json.Marshal(&src.MapmapOfStringAny)
-	}
-
-	return nil, nil // no data in anyOf schemas
-}
-
 
 type NullableReview struct {
 	value *Review

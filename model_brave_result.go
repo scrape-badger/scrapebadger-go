@@ -27,7 +27,7 @@ type BraveResult struct {
 	Description NullableDescription `json:"description,omitempty"`
 	DisplayUrl *DisplayUrl `json:"display_url,omitempty"`
 	SiteName *SiteName `json:"site_name,omitempty"`
-	Language *Language `json:"language,omitempty"`
+	Language *Language1 `json:"language,omitempty"`
 	Type *Type `json:"type,omitempty"`
 	Subtype *Subtype `json:"subtype,omitempty"`
 	IsLive *IsLive `json:"is_live,omitempty"`
@@ -45,12 +45,12 @@ type BraveResult struct {
 	Article *Article `json:"article,omitempty"`
 	Book *Book `json:"book,omitempty"`
 	Organization *Organization `json:"organization,omitempty"`
-	Location *Location `json:"location,omitempty"`
+	Location *Location1 `json:"location,omitempty"`
 	Product *Product1 `json:"product,omitempty"`
 	ProductCluster *ProductCluster `json:"product_cluster,omitempty"`
 	Rating *Rating `json:"rating,omitempty"`
 	Recipe *Recipe `json:"recipe,omitempty"`
-	Review *Review `json:"review,omitempty"`
+	Review *Review1 `json:"review,omitempty"`
 	Software *Software `json:"software,omitempty"`
 	Faq *Faq `json:"faq,omitempty"`
 	Qa *Qa `json:"qa,omitempty"`
@@ -298,9 +298,9 @@ func (o *BraveResult) SetSiteName(v SiteName) {
 }
 
 // GetLanguage returns the Language field value if set, zero value otherwise.
-func (o *BraveResult) GetLanguage() Language {
+func (o *BraveResult) GetLanguage() Language1 {
 	if o == nil || IsNil(o.Language) {
-		var ret Language
+		var ret Language1
 		return ret
 	}
 	return *o.Language
@@ -308,7 +308,7 @@ func (o *BraveResult) GetLanguage() Language {
 
 // GetLanguageOk returns a tuple with the Language field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BraveResult) GetLanguageOk() (*Language, bool) {
+func (o *BraveResult) GetLanguageOk() (*Language1, bool) {
 	if o == nil || IsNil(o.Language) {
 		return nil, false
 	}
@@ -324,8 +324,8 @@ func (o *BraveResult) HasLanguage() bool {
 	return false
 }
 
-// SetLanguage gets a reference to the given Language and assigns it to the Language field.
-func (o *BraveResult) SetLanguage(v Language) {
+// SetLanguage gets a reference to the given Language1 and assigns it to the Language field.
+func (o *BraveResult) SetLanguage(v Language1) {
 	o.Language = &v
 }
 
@@ -874,9 +874,9 @@ func (o *BraveResult) SetOrganization(v Organization) {
 }
 
 // GetLocation returns the Location field value if set, zero value otherwise.
-func (o *BraveResult) GetLocation() Location {
+func (o *BraveResult) GetLocation() Location1 {
 	if o == nil || IsNil(o.Location) {
-		var ret Location
+		var ret Location1
 		return ret
 	}
 	return *o.Location
@@ -884,7 +884,7 @@ func (o *BraveResult) GetLocation() Location {
 
 // GetLocationOk returns a tuple with the Location field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BraveResult) GetLocationOk() (*Location, bool) {
+func (o *BraveResult) GetLocationOk() (*Location1, bool) {
 	if o == nil || IsNil(o.Location) {
 		return nil, false
 	}
@@ -900,8 +900,8 @@ func (o *BraveResult) HasLocation() bool {
 	return false
 }
 
-// SetLocation gets a reference to the given Location and assigns it to the Location field.
-func (o *BraveResult) SetLocation(v Location) {
+// SetLocation gets a reference to the given Location1 and assigns it to the Location field.
+func (o *BraveResult) SetLocation(v Location1) {
 	o.Location = &v
 }
 
@@ -1034,9 +1034,9 @@ func (o *BraveResult) SetRecipe(v Recipe) {
 }
 
 // GetReview returns the Review field value if set, zero value otherwise.
-func (o *BraveResult) GetReview() Review {
+func (o *BraveResult) GetReview() Review1 {
 	if o == nil || IsNil(o.Review) {
-		var ret Review
+		var ret Review1
 		return ret
 	}
 	return *o.Review
@@ -1044,7 +1044,7 @@ func (o *BraveResult) GetReview() Review {
 
 // GetReviewOk returns a tuple with the Review field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BraveResult) GetReviewOk() (*Review, bool) {
+func (o *BraveResult) GetReviewOk() (*Review1, bool) {
 	if o == nil || IsNil(o.Review) {
 		return nil, false
 	}
@@ -1060,8 +1060,8 @@ func (o *BraveResult) HasReview() bool {
 	return false
 }
 
-// SetReview gets a reference to the given Review and assigns it to the Review field.
-func (o *BraveResult) SetReview(v Review) {
+// SetReview gets a reference to the given Review1 and assigns it to the Review field.
+func (o *BraveResult) SetReview(v Review1) {
 	o.Review = &v
 }
 

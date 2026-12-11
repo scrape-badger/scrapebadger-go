@@ -141,6 +141,8 @@ type APIClient struct {
 
 	TikTokAPI *TikTokAPIService
 
+	TrustpilotAPI *TrustpilotAPIService
+
 	TwitterAPI *TwitterAPIService
 
 	VintedAPI *VintedAPIService
@@ -224,6 +226,7 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.RufusAPI = (*RufusAPIService)(&c.common)
 	c.TargetAPI = (*TargetAPIService)(&c.common)
 	c.TikTokAPI = (*TikTokAPIService)(&c.common)
+	c.TrustpilotAPI = (*TrustpilotAPIService)(&c.common)
 	c.TwitterAPI = (*TwitterAPIService)(&c.common)
 	c.VintedAPI = (*VintedAPIService)(&c.common)
 	c.WallapopAPI = (*WallapopAPIService)(&c.common)

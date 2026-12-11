@@ -12,61 +12,260 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"fmt"
 )
 
+// checks if the Location type satisfies the MappedNullable interface at compile time
+var _ MappedNullable = &Location{}
 
 // Location struct for Location
 type Location struct {
-	Any *interface{}
-	MapmapOfStringAny *map[string]interface{}
+	Address NullableString `json:"address,omitempty"`
+	City NullableString `json:"city,omitempty"`
+	ZipCode NullableString `json:"zip_code,omitempty"`
+	Country NullableString `json:"country,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
-// Unmarshal JSON data into any of the pointers in the struct
-func (dst *Location) UnmarshalJSON(data []byte) error {
-	var err error
-	// try to unmarshal JSON data into Any
-	err = json.Unmarshal(data, &dst.Any);
-	if err == nil {
-		jsonAny, _ := json.Marshal(dst.Any)
-		if string(jsonAny) == "{}" { // empty struct
-			dst.Any = nil
-		} else {
-			return nil // data stored in dst.Any, return on the first match
-		}
-	} else {
-		dst.Any = nil
-	}
+type _Location Location
 
-	// try to unmarshal JSON data into MapmapOfStringAny
-	err = json.Unmarshal(data, &dst.MapmapOfStringAny);
-	if err == nil {
-		jsonMapmapOfStringAny, _ := json.Marshal(dst.MapmapOfStringAny)
-		if string(jsonMapmapOfStringAny) == "{}" { // empty struct
-			dst.MapmapOfStringAny = nil
-		} else {
-			return nil // data stored in dst.MapmapOfStringAny, return on the first match
-		}
-	} else {
-		dst.MapmapOfStringAny = nil
-	}
-
-	return fmt.Errorf("data failed to match schemas in anyOf(Location)")
+// NewLocation instantiates a new Location object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewLocation() *Location {
+	this := Location{}
+	return &this
 }
 
-// Marshal data from the first non-nil pointers in the struct to JSON
-func (src *Location) MarshalJSON() ([]byte, error) {
-	if src.Any != nil {
-		return json.Marshal(&src.Any)
-	}
-
-	if src.MapmapOfStringAny != nil {
-		return json.Marshal(&src.MapmapOfStringAny)
-	}
-
-	return nil, nil // no data in anyOf schemas
+// NewLocationWithDefaults instantiates a new Location object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewLocationWithDefaults() *Location {
+	this := Location{}
+	return &this
 }
 
+// GetAddress returns the Address field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Location) GetAddress() string {
+	if o == nil || IsNil(o.Address.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Address.Get()
+}
+
+// GetAddressOk returns a tuple with the Address field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Location) GetAddressOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Address.Get(), o.Address.IsSet()
+}
+
+// HasAddress returns a boolean if a field has been set.
+func (o *Location) HasAddress() bool {
+	if o != nil && o.Address.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAddress gets a reference to the given NullableString and assigns it to the Address field.
+func (o *Location) SetAddress(v string) {
+	o.Address.Set(&v)
+}
+// SetAddressNil sets the value for Address to be an explicit nil
+func (o *Location) SetAddressNil() {
+	o.Address.Set(nil)
+}
+
+// UnsetAddress ensures that no value is present for Address, not even an explicit nil
+func (o *Location) UnsetAddress() {
+	o.Address.Unset()
+}
+
+// GetCity returns the City field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Location) GetCity() string {
+	if o == nil || IsNil(o.City.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.City.Get()
+}
+
+// GetCityOk returns a tuple with the City field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Location) GetCityOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.City.Get(), o.City.IsSet()
+}
+
+// HasCity returns a boolean if a field has been set.
+func (o *Location) HasCity() bool {
+	if o != nil && o.City.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCity gets a reference to the given NullableString and assigns it to the City field.
+func (o *Location) SetCity(v string) {
+	o.City.Set(&v)
+}
+// SetCityNil sets the value for City to be an explicit nil
+func (o *Location) SetCityNil() {
+	o.City.Set(nil)
+}
+
+// UnsetCity ensures that no value is present for City, not even an explicit nil
+func (o *Location) UnsetCity() {
+	o.City.Unset()
+}
+
+// GetZipCode returns the ZipCode field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Location) GetZipCode() string {
+	if o == nil || IsNil(o.ZipCode.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.ZipCode.Get()
+}
+
+// GetZipCodeOk returns a tuple with the ZipCode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Location) GetZipCodeOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ZipCode.Get(), o.ZipCode.IsSet()
+}
+
+// HasZipCode returns a boolean if a field has been set.
+func (o *Location) HasZipCode() bool {
+	if o != nil && o.ZipCode.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetZipCode gets a reference to the given NullableString and assigns it to the ZipCode field.
+func (o *Location) SetZipCode(v string) {
+	o.ZipCode.Set(&v)
+}
+// SetZipCodeNil sets the value for ZipCode to be an explicit nil
+func (o *Location) SetZipCodeNil() {
+	o.ZipCode.Set(nil)
+}
+
+// UnsetZipCode ensures that no value is present for ZipCode, not even an explicit nil
+func (o *Location) UnsetZipCode() {
+	o.ZipCode.Unset()
+}
+
+// GetCountry returns the Country field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Location) GetCountry() string {
+	if o == nil || IsNil(o.Country.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Country.Get()
+}
+
+// GetCountryOk returns a tuple with the Country field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Location) GetCountryOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Country.Get(), o.Country.IsSet()
+}
+
+// HasCountry returns a boolean if a field has been set.
+func (o *Location) HasCountry() bool {
+	if o != nil && o.Country.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCountry gets a reference to the given NullableString and assigns it to the Country field.
+func (o *Location) SetCountry(v string) {
+	o.Country.Set(&v)
+}
+// SetCountryNil sets the value for Country to be an explicit nil
+func (o *Location) SetCountryNil() {
+	o.Country.Set(nil)
+}
+
+// UnsetCountry ensures that no value is present for Country, not even an explicit nil
+func (o *Location) UnsetCountry() {
+	o.Country.Unset()
+}
+
+func (o Location) MarshalJSON() ([]byte, error) {
+	toSerialize,err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
+}
+
+func (o Location) ToMap() (map[string]interface{}, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Address.IsSet() {
+		toSerialize["address"] = o.Address.Get()
+	}
+	if o.City.IsSet() {
+		toSerialize["city"] = o.City.Get()
+	}
+	if o.ZipCode.IsSet() {
+		toSerialize["zip_code"] = o.ZipCode.Get()
+	}
+	if o.Country.IsSet() {
+		toSerialize["country"] = o.Country.Get()
+	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
+	return toSerialize, nil
+}
+
+func (o *Location) UnmarshalJSON(data []byte) (err error) {
+	varLocation := _Location{}
+
+	err = json.Unmarshal(data, &varLocation)
+
+	if err != nil {
+		return err
+	}
+
+	*o = Location(varLocation)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "address")
+		delete(additionalProperties, "city")
+		delete(additionalProperties, "zip_code")
+		delete(additionalProperties, "country")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
+}
 
 type NullableLocation struct {
 	value *Location

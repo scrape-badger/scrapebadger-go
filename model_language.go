@@ -15,45 +15,177 @@ import (
 	"fmt"
 )
 
+// checks if the Language type satisfies the MappedNullable interface at compile time
+var _ MappedNullable = &Language{}
 
 // Language struct for Language
 type Language struct {
-	String *string
+	Code string `json:"code"`
+	Name string `json:"name"`
+	ReviewCount int32 `json:"review_count"`
+	AdditionalProperties map[string]interface{}
 }
 
-// Unmarshal JSON data into any of the pointers in the struct
-func (dst *Language) UnmarshalJSON(data []byte) error {
-	var err error
-	// this object is nullable so check if the payload is null or empty string
-	if string(data) == "" || string(data) == "{}" {
-		return nil
+type _Language Language
+
+// NewLanguage instantiates a new Language object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewLanguage(code string, name string, reviewCount int32) *Language {
+	this := Language{}
+	this.Code = code
+	this.Name = name
+	this.ReviewCount = reviewCount
+	return &this
+}
+
+// NewLanguageWithDefaults instantiates a new Language object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewLanguageWithDefaults() *Language {
+	this := Language{}
+	return &this
+}
+
+// GetCode returns the Code field value
+func (o *Language) GetCode() string {
+	if o == nil {
+		var ret string
+		return ret
 	}
 
-	// try to unmarshal JSON data into String
-	err = json.Unmarshal(data, &dst.String);
-	if err == nil {
-		jsonString, _ := json.Marshal(dst.String)
-		if string(jsonString) == "{}" { // empty struct
-			dst.String = nil
-		} else {
-			return nil // data stored in dst.String, return on the first match
+	return o.Code
+}
+
+// GetCodeOk returns a tuple with the Code field value
+// and a boolean to check if the value has been set.
+func (o *Language) GetCodeOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Code, true
+}
+
+// SetCode sets field value
+func (o *Language) SetCode(v string) {
+	o.Code = v
+}
+
+// GetName returns the Name field value
+func (o *Language) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *Language) GetNameOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *Language) SetName(v string) {
+	o.Name = v
+}
+
+// GetReviewCount returns the ReviewCount field value
+func (o *Language) GetReviewCount() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.ReviewCount
+}
+
+// GetReviewCountOk returns a tuple with the ReviewCount field value
+// and a boolean to check if the value has been set.
+func (o *Language) GetReviewCountOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.ReviewCount, true
+}
+
+// SetReviewCount sets field value
+func (o *Language) SetReviewCount(v int32) {
+	o.ReviewCount = v
+}
+
+func (o Language) MarshalJSON() ([]byte, error) {
+	toSerialize,err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
+}
+
+func (o Language) ToMap() (map[string]interface{}, error) {
+	toSerialize := map[string]interface{}{}
+	toSerialize["code"] = o.Code
+	toSerialize["name"] = o.Name
+	toSerialize["review_count"] = o.ReviewCount
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
+	return toSerialize, nil
+}
+
+func (o *Language) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"code",
+		"name",
+		"review_count",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
-	} else {
-		dst.String = nil
 	}
 
-	return fmt.Errorf("data failed to match schemas in anyOf(Language)")
-}
+	varLanguage := _Language{}
 
-// Marshal data from the first non-nil pointers in the struct to JSON
-func (src *Language) MarshalJSON() ([]byte, error) {
-	if src.String != nil {
-		return json.Marshal(&src.String)
+	err = json.Unmarshal(data, &varLanguage)
+
+	if err != nil {
+		return err
 	}
 
-	return nil, nil // no data in anyOf schemas
-}
+	*o = Language(varLanguage)
 
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "code")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "review_count")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
+}
 
 type NullableLanguage struct {
 	value *Language

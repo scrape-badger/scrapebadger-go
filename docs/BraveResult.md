@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **Description** | Pointer to [**NullableDescription**](Description.md) |  | [optional] 
 **DisplayUrl** | Pointer to [**DisplayUrl**](DisplayUrl.md) |  | [optional] 
 **SiteName** | Pointer to [**SiteName**](SiteName.md) |  | [optional] 
-**Language** | Pointer to [**Language**](Language.md) |  | [optional] 
+**Language** | Pointer to [**Language1**](Language1.md) |  | [optional] 
 **Type** | Pointer to [**Type**](Type.md) |  | [optional] 
 **Subtype** | Pointer to [**Subtype**](Subtype.md) |  | [optional] 
 **IsLive** | Pointer to [**IsLive**](IsLive.md) |  | [optional] 
@@ -29,12 +29,12 @@ Name | Type | Description | Notes
 **Article** | Pointer to [**Article**](Article.md) |  | [optional] 
 **Book** | Pointer to [**Book**](Book.md) |  | [optional] 
 **Organization** | Pointer to [**Organization**](Organization.md) |  | [optional] 
-**Location** | Pointer to [**Location**](Location.md) |  | [optional] 
+**Location** | Pointer to [**Location1**](Location1.md) |  | [optional] 
 **Product** | Pointer to [**Product1**](Product1.md) |  | [optional] 
 **ProductCluster** | Pointer to [**ProductCluster**](ProductCluster.md) |  | [optional] 
 **Rating** | Pointer to [**Rating**](Rating.md) |  | [optional] 
 **Recipe** | Pointer to [**Recipe**](Recipe.md) |  | [optional] 
-**Review** | Pointer to [**Review**](Review.md) |  | [optional] 
+**Review** | Pointer to [**Review1**](Review1.md) |  | [optional] 
 **Software** | Pointer to [**Software**](Software.md) |  | [optional] 
 **Faq** | Pointer to [**Faq**](Faq.md) |  | [optional] 
 **Qa** | Pointer to [**Qa**](Qa.md) |  | [optional] 
@@ -238,20 +238,20 @@ HasSiteName returns a boolean if a field has been set.
 
 ### GetLanguage
 
-`func (o *BraveResult) GetLanguage() Language`
+`func (o *BraveResult) GetLanguage() Language1`
 
 GetLanguage returns the Language field if non-nil, zero value otherwise.
 
 ### GetLanguageOk
 
-`func (o *BraveResult) GetLanguageOk() (*Language, bool)`
+`func (o *BraveResult) GetLanguageOk() (*Language1, bool)`
 
 GetLanguageOk returns a tuple with the Language field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLanguage
 
-`func (o *BraveResult) SetLanguage(v Language)`
+`func (o *BraveResult) SetLanguage(v Language1)`
 
 SetLanguage sets Language field to given value.
 
@@ -688,20 +688,20 @@ HasOrganization returns a boolean if a field has been set.
 
 ### GetLocation
 
-`func (o *BraveResult) GetLocation() Location`
+`func (o *BraveResult) GetLocation() Location1`
 
 GetLocation returns the Location field if non-nil, zero value otherwise.
 
 ### GetLocationOk
 
-`func (o *BraveResult) GetLocationOk() (*Location, bool)`
+`func (o *BraveResult) GetLocationOk() (*Location1, bool)`
 
 GetLocationOk returns a tuple with the Location field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLocation
 
-`func (o *BraveResult) SetLocation(v Location)`
+`func (o *BraveResult) SetLocation(v Location1)`
 
 SetLocation sets Location field to given value.
 
@@ -813,20 +813,20 @@ HasRecipe returns a boolean if a field has been set.
 
 ### GetReview
 
-`func (o *BraveResult) GetReview() Review`
+`func (o *BraveResult) GetReview() Review1`
 
 GetReview returns the Review field if non-nil, zero value otherwise.
 
 ### GetReviewOk
 
-`func (o *BraveResult) GetReviewOk() (*Review, bool)`
+`func (o *BraveResult) GetReviewOk() (*Review1, bool)`
 
 GetReviewOk returns a tuple with the Review field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetReview
 
-`func (o *BraveResult) SetReview(v Review)`
+`func (o *BraveResult) SetReview(v Review1)`
 
 SetReview sets Review field to given value.
 
