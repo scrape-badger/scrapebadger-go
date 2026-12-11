@@ -3594,7 +3594,7 @@ func (r ApiGoogleGoogleLightWebSearchRequest) Nfpr(nfpr int32) ApiGoogleGoogleLi
 	return r
 }
 
-// Accepted for compatibility with &#x60;GET /v1/google/search&#x60;. It changes nothing here: Light links are always the result&#39;s own URL.
+// Accepted for compatibility with &#x60;GET /v1/google/search&#x60;. It does not apply to Light: a Light result whose link is still a Google redirect carries a &#x60;link_token&#x60; for &#x60;POST /v1/google/resolve&#x60;.
 func (r ApiGoogleGoogleLightWebSearchRequest) RequireResolvedLinks(requireResolvedLinks bool) ApiGoogleGoogleLightWebSearchRequest {
 	r.requireResolvedLinks = &requireResolvedLinks
 	return r
@@ -3840,7 +3840,7 @@ func (r ApiGoogleGoogleLightWebSearchRequest) Execute() (interface{}, *http.Resp
 /*
 GoogleGoogleLightWebSearch Google Light web search
 
-Google web results only: organic results, each with the result's own URL.
+Google web results only: organic results, most with the result's own URL.
 
 Costs 10 credits per successful request, compared with 20 credits for Google
 Search. Failed requests are not billed. A typical response takes about 1 second.
@@ -3852,8 +3852,12 @@ and `page_rank`. Fields without a value are left out, never null, so a result ca
 lack `displayed_link` or `snippet`. `organic_results` is `[]` when Google has no
 results for the query.
 
-`link` is always the result's own URL. Light results have no `link_token`, so they
-never need `POST /v1/google/resolve`.
+Most results come with `link` set to the result's own URL. A result whose URL Google
+still hides behind a redirect (`https://www.google.com/goto?url=...`) keeps that
+redirect in `link` and also carries `link_token` and `retry_after_seconds` (0 means it
+can be resolved right away). Send those results to `POST /v1/google/resolve` (0
+credits) to get their URLs. A result whose `link` is already the real URL has neither
+field.
 
 `num` (1-100), `start`, `site:` and `inurl:`, location (`location`, `uule`, or
 `lat`/`lon`/`radius`), `gl`, `hl`, `safe`, `tbs`, `lr`, `cr`, `nfpr`, `filter` and
@@ -7587,11 +7591,10 @@ Get the URLs of search results whose `link` is still a Google redirect. Costs 0 
 
 Google hides a result's URL behind a redirect (`https://www.google.com/goto?url=...`)
 and paces how fast a result page's links can be followed. `GET /v1/google/search`
-gives every organic result whose `link` is still such a redirect a `link_token` and
-`retry_after_seconds` (0 means it can be resolved right away). Both are null on a
-result whose `link` is already the real URL. Send the results that have a
-`link_token` here, 1 to 25 per call. `GET /v1/google/light/search` results always
-carry their own URL and never need this endpoint.
+and `GET /v1/google/light/search` give every organic result whose `link` is still
+such a redirect a `link_token` and `retry_after_seconds` (0 means it can be resolved
+right away). A result whose `link` is already the real URL has no token. Send the
+results that have a `link_token` here, 1 to 25 per call.
 
 Each row comes back in the order sent, in one of three states:
 

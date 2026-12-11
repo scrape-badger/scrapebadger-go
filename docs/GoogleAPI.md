@@ -1242,7 +1242,7 @@ func main() {
 	safe := "safe_example" // string | Safe search: off or active (optional) (default to "off")
 	filter := int32(56) // int32 |  (optional)
 	nfpr := int32(56) // int32 | Disable auto-correction (optional) (default to 0)
-	requireResolvedLinks := true // bool | Accepted for compatibility with `GET /v1/google/search`. It changes nothing here: Light links are always the result's own URL. (optional) (default to false)
+	requireResolvedLinks := true // bool | Accepted for compatibility with `GET /v1/google/search`. It does not apply to Light: a Light result whose link is still a Google redirect carries a `link_token` for `POST /v1/google/resolve`. (optional) (default to false)
 	output := "output_example" // string |  (optional) (default to "json")
 	oq := "oq_example" // string | Original query sent to Google. Defaults to q; an empty string omits it. (optional)
 	sourceid := "sourceid_example" // string | Google source identifier. Defaults to chrome; an empty string omits it. (optional)
@@ -1319,7 +1319,7 @@ Name | Type | Description  | Notes
  **safe** | **string** | Safe search: off or active | [default to &quot;off&quot;]
  **filter** | **int32** |  | 
  **nfpr** | **int32** | Disable auto-correction | [default to 0]
- **requireResolvedLinks** | **bool** | Accepted for compatibility with &#x60;GET /v1/google/search&#x60;. It changes nothing here: Light links are always the result&#39;s own URL. | [default to false]
+ **requireResolvedLinks** | **bool** | Accepted for compatibility with &#x60;GET /v1/google/search&#x60;. It does not apply to Light: a Light result whose link is still a Google redirect carries a &#x60;link_token&#x60; for &#x60;POST /v1/google/resolve&#x60;. | [default to false]
  **output** | **string** |  | [default to &quot;json&quot;]
  **oq** | **string** | Original query sent to Google. Defaults to q; an empty string omits it. | 
  **sourceid** | **string** | Google source identifier. Defaults to chrome; an empty string omits it. | 
