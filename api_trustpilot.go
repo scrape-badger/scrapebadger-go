@@ -88,7 +88,7 @@ TrustpilotGetBusiness Get business
 A business's Trustpilot profile: TrustScore, star distribution, categories, contact details, reply behaviour, AI review summary and topics, review languages and similar businesses. 10 credits.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param domain The business's website as Trustpilot lists it, as in trustpilot.com/review/<domain>: www.amazon.com, paypal.com/uk. A Trustpilot review page URL also works.
+ @param domain The business's website as Trustpilot lists it, as in trustpilot.com/review/<domain>: www.amazon.com, paypal.com/uk. A Trustpilot review page address also works, written without https://, such as www.trustpilot.com/review/www.amazon.com.
  @return ApiTrustpilotGetBusinessRequest
 */
 func (a *TrustpilotAPIService) TrustpilotGetBusiness(ctx context.Context, domain string) ApiTrustpilotGetBusinessRequest {
@@ -351,7 +351,7 @@ Filter by stars, language, period, verified, replied-to, text or topic. Trustpil
 10 pages of each list to visitors, so narrow the filters to reach older reviews.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param domain The business's website as Trustpilot lists it, as in trustpilot.com/review/<domain>: www.amazon.com, paypal.com/uk. A Trustpilot review page URL also works.
+ @param domain The business's website as Trustpilot lists it, as in trustpilot.com/review/<domain>: www.amazon.com, paypal.com/uk. A Trustpilot review page address also works, written without https://, such as www.trustpilot.com/review/www.amazon.com.
  @return ApiTrustpilotGetBusinessReviewsRequest
 */
 func (a *TrustpilotAPIService) TrustpilotGetBusinessReviews(ctx context.Context, domain string) ApiTrustpilotGetBusinessReviewsRequest {

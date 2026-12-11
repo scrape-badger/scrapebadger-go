@@ -34,7 +34,7 @@ import (
 )
 
 func main() {
-	domain := "domain_example" // string | The business's website as Trustpilot lists it, as in trustpilot.com/review/<domain>: www.amazon.com, paypal.com/uk. A Trustpilot review page URL also works.
+	domain := "domain_example" // string | The business's website as Trustpilot lists it, as in trustpilot.com/review/<domain>: www.amazon.com, paypal.com/uk. A Trustpilot review page address also works, written without https://, such as www.trustpilot.com/review/www.amazon.com.
 	prefer := "respond-async, wait=25" // string | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. (optional)
 	xCallbackURL := "xCallbackURL_example" // string | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. (optional)
 	idempotencyKey := "idempotencyKey_example" // string | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. (optional)
@@ -61,7 +61,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**domain** | **string** | The business&#39;s website as Trustpilot lists it, as in trustpilot.com/review/&lt;domain&gt;: www.amazon.com, paypal.com/uk. A Trustpilot review page URL also works. | 
+**domain** | **string** | The business&#39;s website as Trustpilot lists it, as in trustpilot.com/review/&lt;domain&gt;: www.amazon.com, paypal.com/uk. A Trustpilot review page address also works, written without https://, such as www.trustpilot.com/review/www.amazon.com. | 
 
 ### Other Parameters
 
@@ -118,7 +118,7 @@ import (
 )
 
 func main() {
-	domain := "domain_example" // string | The business's website as Trustpilot lists it, as in trustpilot.com/review/<domain>: www.amazon.com, paypal.com/uk. A Trustpilot review page URL also works.
+	domain := "domain_example" // string | The business's website as Trustpilot lists it, as in trustpilot.com/review/<domain>: www.amazon.com, paypal.com/uk. A Trustpilot review page address also works, written without https://, such as www.trustpilot.com/review/www.amazon.com.
 	page := int32(56) // int32 | 1-based page of 20 reviews. Trustpilot shows 10 pages of each list; narrow it with stars, languages or date to reach older reviews. (optional) (default to 1)
 	stars := "stars_example" // string | Comma-separated star ratings to keep, e.g. 1,2. (optional)
 	languages := "languages_example" // string | all, or a two-letter language code (see review_languages in the business). (optional) (default to "all")
@@ -154,7 +154,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**domain** | **string** | The business&#39;s website as Trustpilot lists it, as in trustpilot.com/review/&lt;domain&gt;: www.amazon.com, paypal.com/uk. A Trustpilot review page URL also works. | 
+**domain** | **string** | The business&#39;s website as Trustpilot lists it, as in trustpilot.com/review/&lt;domain&gt;: www.amazon.com, paypal.com/uk. A Trustpilot review page address also works, written without https://, such as www.trustpilot.com/review/www.amazon.com. | 
 
 ### Other Parameters
 
