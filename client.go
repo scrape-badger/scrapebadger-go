@@ -57,6 +57,8 @@ type APIClient struct {
 
 	AliExpressAPI *AliExpressAPIService
 
+	AllegroAPI *AllegroAPIService
+
 	AmazonAPI *AmazonAPIService
 
 	ApartmentsAPI *ApartmentsAPIService
@@ -184,6 +186,7 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.AccountAPI = (*AccountAPIService)(&c.common)
 	c.AirbnbAPI = (*AirbnbAPIService)(&c.common)
 	c.AliExpressAPI = (*AliExpressAPIService)(&c.common)
+	c.AllegroAPI = (*AllegroAPIService)(&c.common)
 	c.AmazonAPI = (*AmazonAPIService)(&c.common)
 	c.ApartmentsAPI = (*ApartmentsAPIService)(&c.common)
 	c.AppStoreAPI = (*AppStoreAPIService)(&c.common)
