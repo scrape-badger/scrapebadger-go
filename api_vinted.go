@@ -1523,11 +1523,10 @@ func (r ApiVintedReadVintedMobileDataRequest) Execute() (interface{}, *http.Resp
 /*
 VintedReadVintedMobileData Read Vinted mobile data
 
-Read catalog, listing, seller, review, sold-comparable, pricing, reference,
+Read catalog, listing, seller, review, reference,
 shipping-reference, homepage or help data. No Vinted account is required.
 Read-only: only the listed operations run.
 Returns operation, market, and Vinted's own JSON under data. One credit.
-Sold comparable prices are not guaranteed final negotiated sale prices.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param operation
