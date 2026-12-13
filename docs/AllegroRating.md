@@ -4,6 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**TranslatedComment** | Pointer to **string** |  | [optional] [default to ""]
+**TranslationLanguage** | Pointer to **string** |  | [optional] [default to ""]
+**SellerReply** | Pointer to [**NullableAllegroSellerReply**](AllegroSellerReply.md) |  | [optional] 
+**EditedAt** | Pointer to **NullableString** |  | [optional] 
+**EditedUtc** | Pointer to **NullableFloat32** |  | [optional] 
+**ExclusionCode** | Pointer to **string** |  | [optional] [default to ""]
+**ExclusionDescription** | Pointer to **string** |  | [optional] [default to ""]
 **Id** | **string** |  | 
 **Recommended** | **bool** |  | 
 **Comment** | **string** |  | 
@@ -35,6 +42,211 @@ will change when the set of required properties is changed
 NewAllegroRatingWithDefaults instantiates a new AllegroRating object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetTranslatedComment
+
+`func (o *AllegroRating) GetTranslatedComment() string`
+
+GetTranslatedComment returns the TranslatedComment field if non-nil, zero value otherwise.
+
+### GetTranslatedCommentOk
+
+`func (o *AllegroRating) GetTranslatedCommentOk() (*string, bool)`
+
+GetTranslatedCommentOk returns a tuple with the TranslatedComment field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTranslatedComment
+
+`func (o *AllegroRating) SetTranslatedComment(v string)`
+
+SetTranslatedComment sets TranslatedComment field to given value.
+
+### HasTranslatedComment
+
+`func (o *AllegroRating) HasTranslatedComment() bool`
+
+HasTranslatedComment returns a boolean if a field has been set.
+
+### GetTranslationLanguage
+
+`func (o *AllegroRating) GetTranslationLanguage() string`
+
+GetTranslationLanguage returns the TranslationLanguage field if non-nil, zero value otherwise.
+
+### GetTranslationLanguageOk
+
+`func (o *AllegroRating) GetTranslationLanguageOk() (*string, bool)`
+
+GetTranslationLanguageOk returns a tuple with the TranslationLanguage field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTranslationLanguage
+
+`func (o *AllegroRating) SetTranslationLanguage(v string)`
+
+SetTranslationLanguage sets TranslationLanguage field to given value.
+
+### HasTranslationLanguage
+
+`func (o *AllegroRating) HasTranslationLanguage() bool`
+
+HasTranslationLanguage returns a boolean if a field has been set.
+
+### GetSellerReply
+
+`func (o *AllegroRating) GetSellerReply() AllegroSellerReply`
+
+GetSellerReply returns the SellerReply field if non-nil, zero value otherwise.
+
+### GetSellerReplyOk
+
+`func (o *AllegroRating) GetSellerReplyOk() (*AllegroSellerReply, bool)`
+
+GetSellerReplyOk returns a tuple with the SellerReply field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSellerReply
+
+`func (o *AllegroRating) SetSellerReply(v AllegroSellerReply)`
+
+SetSellerReply sets SellerReply field to given value.
+
+### HasSellerReply
+
+`func (o *AllegroRating) HasSellerReply() bool`
+
+HasSellerReply returns a boolean if a field has been set.
+
+### SetSellerReplyNil
+
+`func (o *AllegroRating) SetSellerReplyNil(b bool)`
+
+ SetSellerReplyNil sets the value for SellerReply to be an explicit nil
+
+### UnsetSellerReply
+`func (o *AllegroRating) UnsetSellerReply()`
+
+UnsetSellerReply ensures that no value is present for SellerReply, not even an explicit nil
+### GetEditedAt
+
+`func (o *AllegroRating) GetEditedAt() string`
+
+GetEditedAt returns the EditedAt field if non-nil, zero value otherwise.
+
+### GetEditedAtOk
+
+`func (o *AllegroRating) GetEditedAtOk() (*string, bool)`
+
+GetEditedAtOk returns a tuple with the EditedAt field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEditedAt
+
+`func (o *AllegroRating) SetEditedAt(v string)`
+
+SetEditedAt sets EditedAt field to given value.
+
+### HasEditedAt
+
+`func (o *AllegroRating) HasEditedAt() bool`
+
+HasEditedAt returns a boolean if a field has been set.
+
+### SetEditedAtNil
+
+`func (o *AllegroRating) SetEditedAtNil(b bool)`
+
+ SetEditedAtNil sets the value for EditedAt to be an explicit nil
+
+### UnsetEditedAt
+`func (o *AllegroRating) UnsetEditedAt()`
+
+UnsetEditedAt ensures that no value is present for EditedAt, not even an explicit nil
+### GetEditedUtc
+
+`func (o *AllegroRating) GetEditedUtc() float32`
+
+GetEditedUtc returns the EditedUtc field if non-nil, zero value otherwise.
+
+### GetEditedUtcOk
+
+`func (o *AllegroRating) GetEditedUtcOk() (*float32, bool)`
+
+GetEditedUtcOk returns a tuple with the EditedUtc field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEditedUtc
+
+`func (o *AllegroRating) SetEditedUtc(v float32)`
+
+SetEditedUtc sets EditedUtc field to given value.
+
+### HasEditedUtc
+
+`func (o *AllegroRating) HasEditedUtc() bool`
+
+HasEditedUtc returns a boolean if a field has been set.
+
+### SetEditedUtcNil
+
+`func (o *AllegroRating) SetEditedUtcNil(b bool)`
+
+ SetEditedUtcNil sets the value for EditedUtc to be an explicit nil
+
+### UnsetEditedUtc
+`func (o *AllegroRating) UnsetEditedUtc()`
+
+UnsetEditedUtc ensures that no value is present for EditedUtc, not even an explicit nil
+### GetExclusionCode
+
+`func (o *AllegroRating) GetExclusionCode() string`
+
+GetExclusionCode returns the ExclusionCode field if non-nil, zero value otherwise.
+
+### GetExclusionCodeOk
+
+`func (o *AllegroRating) GetExclusionCodeOk() (*string, bool)`
+
+GetExclusionCodeOk returns a tuple with the ExclusionCode field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetExclusionCode
+
+`func (o *AllegroRating) SetExclusionCode(v string)`
+
+SetExclusionCode sets ExclusionCode field to given value.
+
+### HasExclusionCode
+
+`func (o *AllegroRating) HasExclusionCode() bool`
+
+HasExclusionCode returns a boolean if a field has been set.
+
+### GetExclusionDescription
+
+`func (o *AllegroRating) GetExclusionDescription() string`
+
+GetExclusionDescription returns the ExclusionDescription field if non-nil, zero value otherwise.
+
+### GetExclusionDescriptionOk
+
+`func (o *AllegroRating) GetExclusionDescriptionOk() (*string, bool)`
+
+GetExclusionDescriptionOk returns a tuple with the ExclusionDescription field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetExclusionDescription
+
+`func (o *AllegroRating) SetExclusionDescription(v string)`
+
+SetExclusionDescription sets ExclusionDescription field to given value.
+
+### HasExclusionDescription
+
+`func (o *AllegroRating) HasExclusionDescription() bool`
+
+HasExclusionDescription returns a boolean if a field has been set.
 
 ### GetId
 

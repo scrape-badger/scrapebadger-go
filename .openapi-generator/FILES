@@ -91,6 +91,7 @@ docs/AllegroRatings.md
 docs/AllegroRepresentativeOffer.md
 docs/AllegroReview.md
 docs/AllegroReviews.md
+docs/AllegroSellerReply.md
 docs/AllegroSellerSummary.md
 docs/AllegroShippingOption.md
 docs/AllegroShop.md
@@ -391,6 +392,7 @@ model_allegro_ratings.go
 model_allegro_representative_offer.go
 model_allegro_review.go
 model_allegro_reviews.go
+model_allegro_seller_reply.go
 model_allegro_seller_summary.go
 model_allegro_shipping_option.go
 model_allegro_shop.go

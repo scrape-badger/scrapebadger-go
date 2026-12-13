@@ -33,6 +33,35 @@ type AllegroDetail struct {
 	Rating NullableFloat32 `json:"rating"`
 	RatingCount NullableInt32 `json:"rating_count"`
 	Parameters map[string][]string `json:"parameters"`
+	OfferStatus *string `json:"offer_status,omitempty"`
+	OriginalTitle *string `json:"original_title,omitempty"`
+	BuyNow NullableBool `json:"buy_now,omitempty"`
+	BuyerCount NullableInt32 `json:"buyer_count,omitempty"`
+	OfferCount NullableInt32 `json:"offer_count,omitempty"`
+	ProductOffersUrl *string `json:"product_offers_url,omitempty"`
+	DispatchCountry *string `json:"dispatch_country,omitempty"`
+	DispatchCountryName *string `json:"dispatch_country_name,omitempty"`
+	ForeignDispatch NullableBool `json:"foreign_dispatch,omitempty"`
+	HandlingTimeLabel *string `json:"handling_time_label,omitempty"`
+	CheapestDeliveryPrice NullableString `json:"cheapest_delivery_price,omitempty"`
+	PriceWithDeliveryLabel *string `json:"price_with_delivery_label,omitempty"`
+	WarrantyPeriodLabel *string `json:"warranty_period_label,omitempty"`
+	WarrantyTypeLabel *string `json:"warranty_type_label,omitempty"`
+	ImpliedWarrantyPeriodLabel *string `json:"implied_warranty_period_label,omitempty"`
+	BusinessImpliedWarrantyPeriodLabel *string `json:"business_implied_warranty_period_label,omitempty"`
+	WithdrawalPeriodLabel *string `json:"withdrawal_period_label,omitempty"`
+	ReturnCostLabel *string `json:"return_cost_label,omitempty"`
+	SellerCompanyVerified NullableBool `json:"seller_company_verified,omitempty"`
+	SellerPositiveCountLastYear NullableInt32 `json:"seller_positive_count_last_year,omitempty"`
+	SellerNegativeCountLastYear NullableInt32 `json:"seller_negative_count_last_year,omitempty"`
+	SellerPositivePercentLastYear NullableFloat32 `json:"seller_positive_percent_last_year,omitempty"`
+	SellerNegativePercentLastYear NullableFloat32 `json:"seller_negative_percent_last_year,omitempty"`
+	StartedAt NullableString `json:"started_at,omitempty"`
+	StartedUtc NullableFloat32 `json:"started_utc,omitempty"`
+	EndingAt NullableString `json:"ending_at,omitempty"`
+	EndingUtc NullableFloat32 `json:"ending_utc,omitempty"`
+	EndedAt NullableString `json:"ended_at,omitempty"`
+	EndedUtc NullableFloat32 `json:"ended_utc,omitempty"`
 	ProductName *string `json:"product_name,omitempty"`
 	SellerLogo *string `json:"seller_logo,omitempty"`
 	Pharmacy NullableBool `json:"pharmacy,omitempty"`
@@ -94,6 +123,32 @@ func NewAllegroDetail(offerId string, productId string, title string, url string
 	this.Rating = rating
 	this.RatingCount = ratingCount
 	this.Parameters = parameters
+	var offerStatus string = ""
+	this.OfferStatus = &offerStatus
+	var originalTitle string = ""
+	this.OriginalTitle = &originalTitle
+	var productOffersUrl string = ""
+	this.ProductOffersUrl = &productOffersUrl
+	var dispatchCountry string = ""
+	this.DispatchCountry = &dispatchCountry
+	var dispatchCountryName string = ""
+	this.DispatchCountryName = &dispatchCountryName
+	var handlingTimeLabel string = ""
+	this.HandlingTimeLabel = &handlingTimeLabel
+	var priceWithDeliveryLabel string = ""
+	this.PriceWithDeliveryLabel = &priceWithDeliveryLabel
+	var warrantyPeriodLabel string = ""
+	this.WarrantyPeriodLabel = &warrantyPeriodLabel
+	var warrantyTypeLabel string = ""
+	this.WarrantyTypeLabel = &warrantyTypeLabel
+	var impliedWarrantyPeriodLabel string = ""
+	this.ImpliedWarrantyPeriodLabel = &impliedWarrantyPeriodLabel
+	var businessImpliedWarrantyPeriodLabel string = ""
+	this.BusinessImpliedWarrantyPeriodLabel = &businessImpliedWarrantyPeriodLabel
+	var withdrawalPeriodLabel string = ""
+	this.WithdrawalPeriodLabel = &withdrawalPeriodLabel
+	var returnCostLabel string = ""
+	this.ReturnCostLabel = &returnCostLabel
 	var productName string = ""
 	this.ProductName = &productName
 	var sellerLogo string = ""
@@ -143,6 +198,32 @@ func NewAllegroDetail(offerId string, productId string, title string, url string
 // but it doesn't guarantee that properties required by API are set
 func NewAllegroDetailWithDefaults() *AllegroDetail {
 	this := AllegroDetail{}
+	var offerStatus string = ""
+	this.OfferStatus = &offerStatus
+	var originalTitle string = ""
+	this.OriginalTitle = &originalTitle
+	var productOffersUrl string = ""
+	this.ProductOffersUrl = &productOffersUrl
+	var dispatchCountry string = ""
+	this.DispatchCountry = &dispatchCountry
+	var dispatchCountryName string = ""
+	this.DispatchCountryName = &dispatchCountryName
+	var handlingTimeLabel string = ""
+	this.HandlingTimeLabel = &handlingTimeLabel
+	var priceWithDeliveryLabel string = ""
+	this.PriceWithDeliveryLabel = &priceWithDeliveryLabel
+	var warrantyPeriodLabel string = ""
+	this.WarrantyPeriodLabel = &warrantyPeriodLabel
+	var warrantyTypeLabel string = ""
+	this.WarrantyTypeLabel = &warrantyTypeLabel
+	var impliedWarrantyPeriodLabel string = ""
+	this.ImpliedWarrantyPeriodLabel = &impliedWarrantyPeriodLabel
+	var businessImpliedWarrantyPeriodLabel string = ""
+	this.BusinessImpliedWarrantyPeriodLabel = &businessImpliedWarrantyPeriodLabel
+	var withdrawalPeriodLabel string = ""
+	this.WithdrawalPeriodLabel = &withdrawalPeriodLabel
+	var returnCostLabel string = ""
+	this.ReturnCostLabel = &returnCostLabel
 	var productName string = ""
 	this.ProductName = &productName
 	var sellerLogo string = ""
@@ -448,6 +529,1094 @@ func (o *AllegroDetail) GetParametersOk() (map[string][]string, bool) {
 // SetParameters sets field value
 func (o *AllegroDetail) SetParameters(v map[string][]string) {
 	o.Parameters = v
+}
+
+// GetOfferStatus returns the OfferStatus field value if set, zero value otherwise.
+func (o *AllegroDetail) GetOfferStatus() string {
+	if o == nil || IsNil(o.OfferStatus) {
+		var ret string
+		return ret
+	}
+	return *o.OfferStatus
+}
+
+// GetOfferStatusOk returns a tuple with the OfferStatus field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AllegroDetail) GetOfferStatusOk() (*string, bool) {
+	if o == nil || IsNil(o.OfferStatus) {
+		return nil, false
+	}
+	return o.OfferStatus, true
+}
+
+// HasOfferStatus returns a boolean if a field has been set.
+func (o *AllegroDetail) HasOfferStatus() bool {
+	if o != nil && !IsNil(o.OfferStatus) {
+		return true
+	}
+
+	return false
+}
+
+// SetOfferStatus gets a reference to the given string and assigns it to the OfferStatus field.
+func (o *AllegroDetail) SetOfferStatus(v string) {
+	o.OfferStatus = &v
+}
+
+// GetOriginalTitle returns the OriginalTitle field value if set, zero value otherwise.
+func (o *AllegroDetail) GetOriginalTitle() string {
+	if o == nil || IsNil(o.OriginalTitle) {
+		var ret string
+		return ret
+	}
+	return *o.OriginalTitle
+}
+
+// GetOriginalTitleOk returns a tuple with the OriginalTitle field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AllegroDetail) GetOriginalTitleOk() (*string, bool) {
+	if o == nil || IsNil(o.OriginalTitle) {
+		return nil, false
+	}
+	return o.OriginalTitle, true
+}
+
+// HasOriginalTitle returns a boolean if a field has been set.
+func (o *AllegroDetail) HasOriginalTitle() bool {
+	if o != nil && !IsNil(o.OriginalTitle) {
+		return true
+	}
+
+	return false
+}
+
+// SetOriginalTitle gets a reference to the given string and assigns it to the OriginalTitle field.
+func (o *AllegroDetail) SetOriginalTitle(v string) {
+	o.OriginalTitle = &v
+}
+
+// GetBuyNow returns the BuyNow field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AllegroDetail) GetBuyNow() bool {
+	if o == nil || IsNil(o.BuyNow.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.BuyNow.Get()
+}
+
+// GetBuyNowOk returns a tuple with the BuyNow field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AllegroDetail) GetBuyNowOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.BuyNow.Get(), o.BuyNow.IsSet()
+}
+
+// HasBuyNow returns a boolean if a field has been set.
+func (o *AllegroDetail) HasBuyNow() bool {
+	if o != nil && o.BuyNow.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBuyNow gets a reference to the given NullableBool and assigns it to the BuyNow field.
+func (o *AllegroDetail) SetBuyNow(v bool) {
+	o.BuyNow.Set(&v)
+}
+// SetBuyNowNil sets the value for BuyNow to be an explicit nil
+func (o *AllegroDetail) SetBuyNowNil() {
+	o.BuyNow.Set(nil)
+}
+
+// UnsetBuyNow ensures that no value is present for BuyNow, not even an explicit nil
+func (o *AllegroDetail) UnsetBuyNow() {
+	o.BuyNow.Unset()
+}
+
+// GetBuyerCount returns the BuyerCount field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AllegroDetail) GetBuyerCount() int32 {
+	if o == nil || IsNil(o.BuyerCount.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.BuyerCount.Get()
+}
+
+// GetBuyerCountOk returns a tuple with the BuyerCount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AllegroDetail) GetBuyerCountOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.BuyerCount.Get(), o.BuyerCount.IsSet()
+}
+
+// HasBuyerCount returns a boolean if a field has been set.
+func (o *AllegroDetail) HasBuyerCount() bool {
+	if o != nil && o.BuyerCount.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBuyerCount gets a reference to the given NullableInt32 and assigns it to the BuyerCount field.
+func (o *AllegroDetail) SetBuyerCount(v int32) {
+	o.BuyerCount.Set(&v)
+}
+// SetBuyerCountNil sets the value for BuyerCount to be an explicit nil
+func (o *AllegroDetail) SetBuyerCountNil() {
+	o.BuyerCount.Set(nil)
+}
+
+// UnsetBuyerCount ensures that no value is present for BuyerCount, not even an explicit nil
+func (o *AllegroDetail) UnsetBuyerCount() {
+	o.BuyerCount.Unset()
+}
+
+// GetOfferCount returns the OfferCount field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AllegroDetail) GetOfferCount() int32 {
+	if o == nil || IsNil(o.OfferCount.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.OfferCount.Get()
+}
+
+// GetOfferCountOk returns a tuple with the OfferCount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AllegroDetail) GetOfferCountOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.OfferCount.Get(), o.OfferCount.IsSet()
+}
+
+// HasOfferCount returns a boolean if a field has been set.
+func (o *AllegroDetail) HasOfferCount() bool {
+	if o != nil && o.OfferCount.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetOfferCount gets a reference to the given NullableInt32 and assigns it to the OfferCount field.
+func (o *AllegroDetail) SetOfferCount(v int32) {
+	o.OfferCount.Set(&v)
+}
+// SetOfferCountNil sets the value for OfferCount to be an explicit nil
+func (o *AllegroDetail) SetOfferCountNil() {
+	o.OfferCount.Set(nil)
+}
+
+// UnsetOfferCount ensures that no value is present for OfferCount, not even an explicit nil
+func (o *AllegroDetail) UnsetOfferCount() {
+	o.OfferCount.Unset()
+}
+
+// GetProductOffersUrl returns the ProductOffersUrl field value if set, zero value otherwise.
+func (o *AllegroDetail) GetProductOffersUrl() string {
+	if o == nil || IsNil(o.ProductOffersUrl) {
+		var ret string
+		return ret
+	}
+	return *o.ProductOffersUrl
+}
+
+// GetProductOffersUrlOk returns a tuple with the ProductOffersUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AllegroDetail) GetProductOffersUrlOk() (*string, bool) {
+	if o == nil || IsNil(o.ProductOffersUrl) {
+		return nil, false
+	}
+	return o.ProductOffersUrl, true
+}
+
+// HasProductOffersUrl returns a boolean if a field has been set.
+func (o *AllegroDetail) HasProductOffersUrl() bool {
+	if o != nil && !IsNil(o.ProductOffersUrl) {
+		return true
+	}
+
+	return false
+}
+
+// SetProductOffersUrl gets a reference to the given string and assigns it to the ProductOffersUrl field.
+func (o *AllegroDetail) SetProductOffersUrl(v string) {
+	o.ProductOffersUrl = &v
+}
+
+// GetDispatchCountry returns the DispatchCountry field value if set, zero value otherwise.
+func (o *AllegroDetail) GetDispatchCountry() string {
+	if o == nil || IsNil(o.DispatchCountry) {
+		var ret string
+		return ret
+	}
+	return *o.DispatchCountry
+}
+
+// GetDispatchCountryOk returns a tuple with the DispatchCountry field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AllegroDetail) GetDispatchCountryOk() (*string, bool) {
+	if o == nil || IsNil(o.DispatchCountry) {
+		return nil, false
+	}
+	return o.DispatchCountry, true
+}
+
+// HasDispatchCountry returns a boolean if a field has been set.
+func (o *AllegroDetail) HasDispatchCountry() bool {
+	if o != nil && !IsNil(o.DispatchCountry) {
+		return true
+	}
+
+	return false
+}
+
+// SetDispatchCountry gets a reference to the given string and assigns it to the DispatchCountry field.
+func (o *AllegroDetail) SetDispatchCountry(v string) {
+	o.DispatchCountry = &v
+}
+
+// GetDispatchCountryName returns the DispatchCountryName field value if set, zero value otherwise.
+func (o *AllegroDetail) GetDispatchCountryName() string {
+	if o == nil || IsNil(o.DispatchCountryName) {
+		var ret string
+		return ret
+	}
+	return *o.DispatchCountryName
+}
+
+// GetDispatchCountryNameOk returns a tuple with the DispatchCountryName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AllegroDetail) GetDispatchCountryNameOk() (*string, bool) {
+	if o == nil || IsNil(o.DispatchCountryName) {
+		return nil, false
+	}
+	return o.DispatchCountryName, true
+}
+
+// HasDispatchCountryName returns a boolean if a field has been set.
+func (o *AllegroDetail) HasDispatchCountryName() bool {
+	if o != nil && !IsNil(o.DispatchCountryName) {
+		return true
+	}
+
+	return false
+}
+
+// SetDispatchCountryName gets a reference to the given string and assigns it to the DispatchCountryName field.
+func (o *AllegroDetail) SetDispatchCountryName(v string) {
+	o.DispatchCountryName = &v
+}
+
+// GetForeignDispatch returns the ForeignDispatch field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AllegroDetail) GetForeignDispatch() bool {
+	if o == nil || IsNil(o.ForeignDispatch.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.ForeignDispatch.Get()
+}
+
+// GetForeignDispatchOk returns a tuple with the ForeignDispatch field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AllegroDetail) GetForeignDispatchOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ForeignDispatch.Get(), o.ForeignDispatch.IsSet()
+}
+
+// HasForeignDispatch returns a boolean if a field has been set.
+func (o *AllegroDetail) HasForeignDispatch() bool {
+	if o != nil && o.ForeignDispatch.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetForeignDispatch gets a reference to the given NullableBool and assigns it to the ForeignDispatch field.
+func (o *AllegroDetail) SetForeignDispatch(v bool) {
+	o.ForeignDispatch.Set(&v)
+}
+// SetForeignDispatchNil sets the value for ForeignDispatch to be an explicit nil
+func (o *AllegroDetail) SetForeignDispatchNil() {
+	o.ForeignDispatch.Set(nil)
+}
+
+// UnsetForeignDispatch ensures that no value is present for ForeignDispatch, not even an explicit nil
+func (o *AllegroDetail) UnsetForeignDispatch() {
+	o.ForeignDispatch.Unset()
+}
+
+// GetHandlingTimeLabel returns the HandlingTimeLabel field value if set, zero value otherwise.
+func (o *AllegroDetail) GetHandlingTimeLabel() string {
+	if o == nil || IsNil(o.HandlingTimeLabel) {
+		var ret string
+		return ret
+	}
+	return *o.HandlingTimeLabel
+}
+
+// GetHandlingTimeLabelOk returns a tuple with the HandlingTimeLabel field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AllegroDetail) GetHandlingTimeLabelOk() (*string, bool) {
+	if o == nil || IsNil(o.HandlingTimeLabel) {
+		return nil, false
+	}
+	return o.HandlingTimeLabel, true
+}
+
+// HasHandlingTimeLabel returns a boolean if a field has been set.
+func (o *AllegroDetail) HasHandlingTimeLabel() bool {
+	if o != nil && !IsNil(o.HandlingTimeLabel) {
+		return true
+	}
+
+	return false
+}
+
+// SetHandlingTimeLabel gets a reference to the given string and assigns it to the HandlingTimeLabel field.
+func (o *AllegroDetail) SetHandlingTimeLabel(v string) {
+	o.HandlingTimeLabel = &v
+}
+
+// GetCheapestDeliveryPrice returns the CheapestDeliveryPrice field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AllegroDetail) GetCheapestDeliveryPrice() string {
+	if o == nil || IsNil(o.CheapestDeliveryPrice.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.CheapestDeliveryPrice.Get()
+}
+
+// GetCheapestDeliveryPriceOk returns a tuple with the CheapestDeliveryPrice field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AllegroDetail) GetCheapestDeliveryPriceOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.CheapestDeliveryPrice.Get(), o.CheapestDeliveryPrice.IsSet()
+}
+
+// HasCheapestDeliveryPrice returns a boolean if a field has been set.
+func (o *AllegroDetail) HasCheapestDeliveryPrice() bool {
+	if o != nil && o.CheapestDeliveryPrice.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCheapestDeliveryPrice gets a reference to the given NullableString and assigns it to the CheapestDeliveryPrice field.
+func (o *AllegroDetail) SetCheapestDeliveryPrice(v string) {
+	o.CheapestDeliveryPrice.Set(&v)
+}
+// SetCheapestDeliveryPriceNil sets the value for CheapestDeliveryPrice to be an explicit nil
+func (o *AllegroDetail) SetCheapestDeliveryPriceNil() {
+	o.CheapestDeliveryPrice.Set(nil)
+}
+
+// UnsetCheapestDeliveryPrice ensures that no value is present for CheapestDeliveryPrice, not even an explicit nil
+func (o *AllegroDetail) UnsetCheapestDeliveryPrice() {
+	o.CheapestDeliveryPrice.Unset()
+}
+
+// GetPriceWithDeliveryLabel returns the PriceWithDeliveryLabel field value if set, zero value otherwise.
+func (o *AllegroDetail) GetPriceWithDeliveryLabel() string {
+	if o == nil || IsNil(o.PriceWithDeliveryLabel) {
+		var ret string
+		return ret
+	}
+	return *o.PriceWithDeliveryLabel
+}
+
+// GetPriceWithDeliveryLabelOk returns a tuple with the PriceWithDeliveryLabel field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AllegroDetail) GetPriceWithDeliveryLabelOk() (*string, bool) {
+	if o == nil || IsNil(o.PriceWithDeliveryLabel) {
+		return nil, false
+	}
+	return o.PriceWithDeliveryLabel, true
+}
+
+// HasPriceWithDeliveryLabel returns a boolean if a field has been set.
+func (o *AllegroDetail) HasPriceWithDeliveryLabel() bool {
+	if o != nil && !IsNil(o.PriceWithDeliveryLabel) {
+		return true
+	}
+
+	return false
+}
+
+// SetPriceWithDeliveryLabel gets a reference to the given string and assigns it to the PriceWithDeliveryLabel field.
+func (o *AllegroDetail) SetPriceWithDeliveryLabel(v string) {
+	o.PriceWithDeliveryLabel = &v
+}
+
+// GetWarrantyPeriodLabel returns the WarrantyPeriodLabel field value if set, zero value otherwise.
+func (o *AllegroDetail) GetWarrantyPeriodLabel() string {
+	if o == nil || IsNil(o.WarrantyPeriodLabel) {
+		var ret string
+		return ret
+	}
+	return *o.WarrantyPeriodLabel
+}
+
+// GetWarrantyPeriodLabelOk returns a tuple with the WarrantyPeriodLabel field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AllegroDetail) GetWarrantyPeriodLabelOk() (*string, bool) {
+	if o == nil || IsNil(o.WarrantyPeriodLabel) {
+		return nil, false
+	}
+	return o.WarrantyPeriodLabel, true
+}
+
+// HasWarrantyPeriodLabel returns a boolean if a field has been set.
+func (o *AllegroDetail) HasWarrantyPeriodLabel() bool {
+	if o != nil && !IsNil(o.WarrantyPeriodLabel) {
+		return true
+	}
+
+	return false
+}
+
+// SetWarrantyPeriodLabel gets a reference to the given string and assigns it to the WarrantyPeriodLabel field.
+func (o *AllegroDetail) SetWarrantyPeriodLabel(v string) {
+	o.WarrantyPeriodLabel = &v
+}
+
+// GetWarrantyTypeLabel returns the WarrantyTypeLabel field value if set, zero value otherwise.
+func (o *AllegroDetail) GetWarrantyTypeLabel() string {
+	if o == nil || IsNil(o.WarrantyTypeLabel) {
+		var ret string
+		return ret
+	}
+	return *o.WarrantyTypeLabel
+}
+
+// GetWarrantyTypeLabelOk returns a tuple with the WarrantyTypeLabel field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AllegroDetail) GetWarrantyTypeLabelOk() (*string, bool) {
+	if o == nil || IsNil(o.WarrantyTypeLabel) {
+		return nil, false
+	}
+	return o.WarrantyTypeLabel, true
+}
+
+// HasWarrantyTypeLabel returns a boolean if a field has been set.
+func (o *AllegroDetail) HasWarrantyTypeLabel() bool {
+	if o != nil && !IsNil(o.WarrantyTypeLabel) {
+		return true
+	}
+
+	return false
+}
+
+// SetWarrantyTypeLabel gets a reference to the given string and assigns it to the WarrantyTypeLabel field.
+func (o *AllegroDetail) SetWarrantyTypeLabel(v string) {
+	o.WarrantyTypeLabel = &v
+}
+
+// GetImpliedWarrantyPeriodLabel returns the ImpliedWarrantyPeriodLabel field value if set, zero value otherwise.
+func (o *AllegroDetail) GetImpliedWarrantyPeriodLabel() string {
+	if o == nil || IsNil(o.ImpliedWarrantyPeriodLabel) {
+		var ret string
+		return ret
+	}
+	return *o.ImpliedWarrantyPeriodLabel
+}
+
+// GetImpliedWarrantyPeriodLabelOk returns a tuple with the ImpliedWarrantyPeriodLabel field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AllegroDetail) GetImpliedWarrantyPeriodLabelOk() (*string, bool) {
+	if o == nil || IsNil(o.ImpliedWarrantyPeriodLabel) {
+		return nil, false
+	}
+	return o.ImpliedWarrantyPeriodLabel, true
+}
+
+// HasImpliedWarrantyPeriodLabel returns a boolean if a field has been set.
+func (o *AllegroDetail) HasImpliedWarrantyPeriodLabel() bool {
+	if o != nil && !IsNil(o.ImpliedWarrantyPeriodLabel) {
+		return true
+	}
+
+	return false
+}
+
+// SetImpliedWarrantyPeriodLabel gets a reference to the given string and assigns it to the ImpliedWarrantyPeriodLabel field.
+func (o *AllegroDetail) SetImpliedWarrantyPeriodLabel(v string) {
+	o.ImpliedWarrantyPeriodLabel = &v
+}
+
+// GetBusinessImpliedWarrantyPeriodLabel returns the BusinessImpliedWarrantyPeriodLabel field value if set, zero value otherwise.
+func (o *AllegroDetail) GetBusinessImpliedWarrantyPeriodLabel() string {
+	if o == nil || IsNil(o.BusinessImpliedWarrantyPeriodLabel) {
+		var ret string
+		return ret
+	}
+	return *o.BusinessImpliedWarrantyPeriodLabel
+}
+
+// GetBusinessImpliedWarrantyPeriodLabelOk returns a tuple with the BusinessImpliedWarrantyPeriodLabel field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AllegroDetail) GetBusinessImpliedWarrantyPeriodLabelOk() (*string, bool) {
+	if o == nil || IsNil(o.BusinessImpliedWarrantyPeriodLabel) {
+		return nil, false
+	}
+	return o.BusinessImpliedWarrantyPeriodLabel, true
+}
+
+// HasBusinessImpliedWarrantyPeriodLabel returns a boolean if a field has been set.
+func (o *AllegroDetail) HasBusinessImpliedWarrantyPeriodLabel() bool {
+	if o != nil && !IsNil(o.BusinessImpliedWarrantyPeriodLabel) {
+		return true
+	}
+
+	return false
+}
+
+// SetBusinessImpliedWarrantyPeriodLabel gets a reference to the given string and assigns it to the BusinessImpliedWarrantyPeriodLabel field.
+func (o *AllegroDetail) SetBusinessImpliedWarrantyPeriodLabel(v string) {
+	o.BusinessImpliedWarrantyPeriodLabel = &v
+}
+
+// GetWithdrawalPeriodLabel returns the WithdrawalPeriodLabel field value if set, zero value otherwise.
+func (o *AllegroDetail) GetWithdrawalPeriodLabel() string {
+	if o == nil || IsNil(o.WithdrawalPeriodLabel) {
+		var ret string
+		return ret
+	}
+	return *o.WithdrawalPeriodLabel
+}
+
+// GetWithdrawalPeriodLabelOk returns a tuple with the WithdrawalPeriodLabel field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AllegroDetail) GetWithdrawalPeriodLabelOk() (*string, bool) {
+	if o == nil || IsNil(o.WithdrawalPeriodLabel) {
+		return nil, false
+	}
+	return o.WithdrawalPeriodLabel, true
+}
+
+// HasWithdrawalPeriodLabel returns a boolean if a field has been set.
+func (o *AllegroDetail) HasWithdrawalPeriodLabel() bool {
+	if o != nil && !IsNil(o.WithdrawalPeriodLabel) {
+		return true
+	}
+
+	return false
+}
+
+// SetWithdrawalPeriodLabel gets a reference to the given string and assigns it to the WithdrawalPeriodLabel field.
+func (o *AllegroDetail) SetWithdrawalPeriodLabel(v string) {
+	o.WithdrawalPeriodLabel = &v
+}
+
+// GetReturnCostLabel returns the ReturnCostLabel field value if set, zero value otherwise.
+func (o *AllegroDetail) GetReturnCostLabel() string {
+	if o == nil || IsNil(o.ReturnCostLabel) {
+		var ret string
+		return ret
+	}
+	return *o.ReturnCostLabel
+}
+
+// GetReturnCostLabelOk returns a tuple with the ReturnCostLabel field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AllegroDetail) GetReturnCostLabelOk() (*string, bool) {
+	if o == nil || IsNil(o.ReturnCostLabel) {
+		return nil, false
+	}
+	return o.ReturnCostLabel, true
+}
+
+// HasReturnCostLabel returns a boolean if a field has been set.
+func (o *AllegroDetail) HasReturnCostLabel() bool {
+	if o != nil && !IsNil(o.ReturnCostLabel) {
+		return true
+	}
+
+	return false
+}
+
+// SetReturnCostLabel gets a reference to the given string and assigns it to the ReturnCostLabel field.
+func (o *AllegroDetail) SetReturnCostLabel(v string) {
+	o.ReturnCostLabel = &v
+}
+
+// GetSellerCompanyVerified returns the SellerCompanyVerified field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AllegroDetail) GetSellerCompanyVerified() bool {
+	if o == nil || IsNil(o.SellerCompanyVerified.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.SellerCompanyVerified.Get()
+}
+
+// GetSellerCompanyVerifiedOk returns a tuple with the SellerCompanyVerified field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AllegroDetail) GetSellerCompanyVerifiedOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.SellerCompanyVerified.Get(), o.SellerCompanyVerified.IsSet()
+}
+
+// HasSellerCompanyVerified returns a boolean if a field has been set.
+func (o *AllegroDetail) HasSellerCompanyVerified() bool {
+	if o != nil && o.SellerCompanyVerified.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSellerCompanyVerified gets a reference to the given NullableBool and assigns it to the SellerCompanyVerified field.
+func (o *AllegroDetail) SetSellerCompanyVerified(v bool) {
+	o.SellerCompanyVerified.Set(&v)
+}
+// SetSellerCompanyVerifiedNil sets the value for SellerCompanyVerified to be an explicit nil
+func (o *AllegroDetail) SetSellerCompanyVerifiedNil() {
+	o.SellerCompanyVerified.Set(nil)
+}
+
+// UnsetSellerCompanyVerified ensures that no value is present for SellerCompanyVerified, not even an explicit nil
+func (o *AllegroDetail) UnsetSellerCompanyVerified() {
+	o.SellerCompanyVerified.Unset()
+}
+
+// GetSellerPositiveCountLastYear returns the SellerPositiveCountLastYear field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AllegroDetail) GetSellerPositiveCountLastYear() int32 {
+	if o == nil || IsNil(o.SellerPositiveCountLastYear.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.SellerPositiveCountLastYear.Get()
+}
+
+// GetSellerPositiveCountLastYearOk returns a tuple with the SellerPositiveCountLastYear field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AllegroDetail) GetSellerPositiveCountLastYearOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.SellerPositiveCountLastYear.Get(), o.SellerPositiveCountLastYear.IsSet()
+}
+
+// HasSellerPositiveCountLastYear returns a boolean if a field has been set.
+func (o *AllegroDetail) HasSellerPositiveCountLastYear() bool {
+	if o != nil && o.SellerPositiveCountLastYear.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSellerPositiveCountLastYear gets a reference to the given NullableInt32 and assigns it to the SellerPositiveCountLastYear field.
+func (o *AllegroDetail) SetSellerPositiveCountLastYear(v int32) {
+	o.SellerPositiveCountLastYear.Set(&v)
+}
+// SetSellerPositiveCountLastYearNil sets the value for SellerPositiveCountLastYear to be an explicit nil
+func (o *AllegroDetail) SetSellerPositiveCountLastYearNil() {
+	o.SellerPositiveCountLastYear.Set(nil)
+}
+
+// UnsetSellerPositiveCountLastYear ensures that no value is present for SellerPositiveCountLastYear, not even an explicit nil
+func (o *AllegroDetail) UnsetSellerPositiveCountLastYear() {
+	o.SellerPositiveCountLastYear.Unset()
+}
+
+// GetSellerNegativeCountLastYear returns the SellerNegativeCountLastYear field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AllegroDetail) GetSellerNegativeCountLastYear() int32 {
+	if o == nil || IsNil(o.SellerNegativeCountLastYear.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.SellerNegativeCountLastYear.Get()
+}
+
+// GetSellerNegativeCountLastYearOk returns a tuple with the SellerNegativeCountLastYear field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AllegroDetail) GetSellerNegativeCountLastYearOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.SellerNegativeCountLastYear.Get(), o.SellerNegativeCountLastYear.IsSet()
+}
+
+// HasSellerNegativeCountLastYear returns a boolean if a field has been set.
+func (o *AllegroDetail) HasSellerNegativeCountLastYear() bool {
+	if o != nil && o.SellerNegativeCountLastYear.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSellerNegativeCountLastYear gets a reference to the given NullableInt32 and assigns it to the SellerNegativeCountLastYear field.
+func (o *AllegroDetail) SetSellerNegativeCountLastYear(v int32) {
+	o.SellerNegativeCountLastYear.Set(&v)
+}
+// SetSellerNegativeCountLastYearNil sets the value for SellerNegativeCountLastYear to be an explicit nil
+func (o *AllegroDetail) SetSellerNegativeCountLastYearNil() {
+	o.SellerNegativeCountLastYear.Set(nil)
+}
+
+// UnsetSellerNegativeCountLastYear ensures that no value is present for SellerNegativeCountLastYear, not even an explicit nil
+func (o *AllegroDetail) UnsetSellerNegativeCountLastYear() {
+	o.SellerNegativeCountLastYear.Unset()
+}
+
+// GetSellerPositivePercentLastYear returns the SellerPositivePercentLastYear field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AllegroDetail) GetSellerPositivePercentLastYear() float32 {
+	if o == nil || IsNil(o.SellerPositivePercentLastYear.Get()) {
+		var ret float32
+		return ret
+	}
+	return *o.SellerPositivePercentLastYear.Get()
+}
+
+// GetSellerPositivePercentLastYearOk returns a tuple with the SellerPositivePercentLastYear field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AllegroDetail) GetSellerPositivePercentLastYearOk() (*float32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.SellerPositivePercentLastYear.Get(), o.SellerPositivePercentLastYear.IsSet()
+}
+
+// HasSellerPositivePercentLastYear returns a boolean if a field has been set.
+func (o *AllegroDetail) HasSellerPositivePercentLastYear() bool {
+	if o != nil && o.SellerPositivePercentLastYear.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSellerPositivePercentLastYear gets a reference to the given NullableFloat32 and assigns it to the SellerPositivePercentLastYear field.
+func (o *AllegroDetail) SetSellerPositivePercentLastYear(v float32) {
+	o.SellerPositivePercentLastYear.Set(&v)
+}
+// SetSellerPositivePercentLastYearNil sets the value for SellerPositivePercentLastYear to be an explicit nil
+func (o *AllegroDetail) SetSellerPositivePercentLastYearNil() {
+	o.SellerPositivePercentLastYear.Set(nil)
+}
+
+// UnsetSellerPositivePercentLastYear ensures that no value is present for SellerPositivePercentLastYear, not even an explicit nil
+func (o *AllegroDetail) UnsetSellerPositivePercentLastYear() {
+	o.SellerPositivePercentLastYear.Unset()
+}
+
+// GetSellerNegativePercentLastYear returns the SellerNegativePercentLastYear field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AllegroDetail) GetSellerNegativePercentLastYear() float32 {
+	if o == nil || IsNil(o.SellerNegativePercentLastYear.Get()) {
+		var ret float32
+		return ret
+	}
+	return *o.SellerNegativePercentLastYear.Get()
+}
+
+// GetSellerNegativePercentLastYearOk returns a tuple with the SellerNegativePercentLastYear field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AllegroDetail) GetSellerNegativePercentLastYearOk() (*float32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.SellerNegativePercentLastYear.Get(), o.SellerNegativePercentLastYear.IsSet()
+}
+
+// HasSellerNegativePercentLastYear returns a boolean if a field has been set.
+func (o *AllegroDetail) HasSellerNegativePercentLastYear() bool {
+	if o != nil && o.SellerNegativePercentLastYear.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSellerNegativePercentLastYear gets a reference to the given NullableFloat32 and assigns it to the SellerNegativePercentLastYear field.
+func (o *AllegroDetail) SetSellerNegativePercentLastYear(v float32) {
+	o.SellerNegativePercentLastYear.Set(&v)
+}
+// SetSellerNegativePercentLastYearNil sets the value for SellerNegativePercentLastYear to be an explicit nil
+func (o *AllegroDetail) SetSellerNegativePercentLastYearNil() {
+	o.SellerNegativePercentLastYear.Set(nil)
+}
+
+// UnsetSellerNegativePercentLastYear ensures that no value is present for SellerNegativePercentLastYear, not even an explicit nil
+func (o *AllegroDetail) UnsetSellerNegativePercentLastYear() {
+	o.SellerNegativePercentLastYear.Unset()
+}
+
+// GetStartedAt returns the StartedAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AllegroDetail) GetStartedAt() string {
+	if o == nil || IsNil(o.StartedAt.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.StartedAt.Get()
+}
+
+// GetStartedAtOk returns a tuple with the StartedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AllegroDetail) GetStartedAtOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.StartedAt.Get(), o.StartedAt.IsSet()
+}
+
+// HasStartedAt returns a boolean if a field has been set.
+func (o *AllegroDetail) HasStartedAt() bool {
+	if o != nil && o.StartedAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStartedAt gets a reference to the given NullableString and assigns it to the StartedAt field.
+func (o *AllegroDetail) SetStartedAt(v string) {
+	o.StartedAt.Set(&v)
+}
+// SetStartedAtNil sets the value for StartedAt to be an explicit nil
+func (o *AllegroDetail) SetStartedAtNil() {
+	o.StartedAt.Set(nil)
+}
+
+// UnsetStartedAt ensures that no value is present for StartedAt, not even an explicit nil
+func (o *AllegroDetail) UnsetStartedAt() {
+	o.StartedAt.Unset()
+}
+
+// GetStartedUtc returns the StartedUtc field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AllegroDetail) GetStartedUtc() float32 {
+	if o == nil || IsNil(o.StartedUtc.Get()) {
+		var ret float32
+		return ret
+	}
+	return *o.StartedUtc.Get()
+}
+
+// GetStartedUtcOk returns a tuple with the StartedUtc field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AllegroDetail) GetStartedUtcOk() (*float32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.StartedUtc.Get(), o.StartedUtc.IsSet()
+}
+
+// HasStartedUtc returns a boolean if a field has been set.
+func (o *AllegroDetail) HasStartedUtc() bool {
+	if o != nil && o.StartedUtc.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStartedUtc gets a reference to the given NullableFloat32 and assigns it to the StartedUtc field.
+func (o *AllegroDetail) SetStartedUtc(v float32) {
+	o.StartedUtc.Set(&v)
+}
+// SetStartedUtcNil sets the value for StartedUtc to be an explicit nil
+func (o *AllegroDetail) SetStartedUtcNil() {
+	o.StartedUtc.Set(nil)
+}
+
+// UnsetStartedUtc ensures that no value is present for StartedUtc, not even an explicit nil
+func (o *AllegroDetail) UnsetStartedUtc() {
+	o.StartedUtc.Unset()
+}
+
+// GetEndingAt returns the EndingAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AllegroDetail) GetEndingAt() string {
+	if o == nil || IsNil(o.EndingAt.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.EndingAt.Get()
+}
+
+// GetEndingAtOk returns a tuple with the EndingAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AllegroDetail) GetEndingAtOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.EndingAt.Get(), o.EndingAt.IsSet()
+}
+
+// HasEndingAt returns a boolean if a field has been set.
+func (o *AllegroDetail) HasEndingAt() bool {
+	if o != nil && o.EndingAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEndingAt gets a reference to the given NullableString and assigns it to the EndingAt field.
+func (o *AllegroDetail) SetEndingAt(v string) {
+	o.EndingAt.Set(&v)
+}
+// SetEndingAtNil sets the value for EndingAt to be an explicit nil
+func (o *AllegroDetail) SetEndingAtNil() {
+	o.EndingAt.Set(nil)
+}
+
+// UnsetEndingAt ensures that no value is present for EndingAt, not even an explicit nil
+func (o *AllegroDetail) UnsetEndingAt() {
+	o.EndingAt.Unset()
+}
+
+// GetEndingUtc returns the EndingUtc field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AllegroDetail) GetEndingUtc() float32 {
+	if o == nil || IsNil(o.EndingUtc.Get()) {
+		var ret float32
+		return ret
+	}
+	return *o.EndingUtc.Get()
+}
+
+// GetEndingUtcOk returns a tuple with the EndingUtc field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AllegroDetail) GetEndingUtcOk() (*float32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.EndingUtc.Get(), o.EndingUtc.IsSet()
+}
+
+// HasEndingUtc returns a boolean if a field has been set.
+func (o *AllegroDetail) HasEndingUtc() bool {
+	if o != nil && o.EndingUtc.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEndingUtc gets a reference to the given NullableFloat32 and assigns it to the EndingUtc field.
+func (o *AllegroDetail) SetEndingUtc(v float32) {
+	o.EndingUtc.Set(&v)
+}
+// SetEndingUtcNil sets the value for EndingUtc to be an explicit nil
+func (o *AllegroDetail) SetEndingUtcNil() {
+	o.EndingUtc.Set(nil)
+}
+
+// UnsetEndingUtc ensures that no value is present for EndingUtc, not even an explicit nil
+func (o *AllegroDetail) UnsetEndingUtc() {
+	o.EndingUtc.Unset()
+}
+
+// GetEndedAt returns the EndedAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AllegroDetail) GetEndedAt() string {
+	if o == nil || IsNil(o.EndedAt.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.EndedAt.Get()
+}
+
+// GetEndedAtOk returns a tuple with the EndedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AllegroDetail) GetEndedAtOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.EndedAt.Get(), o.EndedAt.IsSet()
+}
+
+// HasEndedAt returns a boolean if a field has been set.
+func (o *AllegroDetail) HasEndedAt() bool {
+	if o != nil && o.EndedAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEndedAt gets a reference to the given NullableString and assigns it to the EndedAt field.
+func (o *AllegroDetail) SetEndedAt(v string) {
+	o.EndedAt.Set(&v)
+}
+// SetEndedAtNil sets the value for EndedAt to be an explicit nil
+func (o *AllegroDetail) SetEndedAtNil() {
+	o.EndedAt.Set(nil)
+}
+
+// UnsetEndedAt ensures that no value is present for EndedAt, not even an explicit nil
+func (o *AllegroDetail) UnsetEndedAt() {
+	o.EndedAt.Unset()
+}
+
+// GetEndedUtc returns the EndedUtc field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AllegroDetail) GetEndedUtc() float32 {
+	if o == nil || IsNil(o.EndedUtc.Get()) {
+		var ret float32
+		return ret
+	}
+	return *o.EndedUtc.Get()
+}
+
+// GetEndedUtcOk returns a tuple with the EndedUtc field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AllegroDetail) GetEndedUtcOk() (*float32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.EndedUtc.Get(), o.EndedUtc.IsSet()
+}
+
+// HasEndedUtc returns a boolean if a field has been set.
+func (o *AllegroDetail) HasEndedUtc() bool {
+	if o != nil && o.EndedUtc.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEndedUtc gets a reference to the given NullableFloat32 and assigns it to the EndedUtc field.
+func (o *AllegroDetail) SetEndedUtc(v float32) {
+	o.EndedUtc.Set(&v)
+}
+// SetEndedUtcNil sets the value for EndedUtc to be an explicit nil
+func (o *AllegroDetail) SetEndedUtcNil() {
+	o.EndedUtc.Set(nil)
+}
+
+// UnsetEndedUtc ensures that no value is present for EndedUtc, not even an explicit nil
+func (o *AllegroDetail) UnsetEndedUtc() {
+	o.EndedUtc.Unset()
 }
 
 // GetProductName returns the ProductName field value if set, zero value otherwise.
@@ -1508,6 +2677,93 @@ func (o AllegroDetail) ToMap() (map[string]interface{}, error) {
 	toSerialize["rating"] = o.Rating.Get()
 	toSerialize["rating_count"] = o.RatingCount.Get()
 	toSerialize["parameters"] = o.Parameters
+	if !IsNil(o.OfferStatus) {
+		toSerialize["offer_status"] = o.OfferStatus
+	}
+	if !IsNil(o.OriginalTitle) {
+		toSerialize["original_title"] = o.OriginalTitle
+	}
+	if o.BuyNow.IsSet() {
+		toSerialize["buy_now"] = o.BuyNow.Get()
+	}
+	if o.BuyerCount.IsSet() {
+		toSerialize["buyer_count"] = o.BuyerCount.Get()
+	}
+	if o.OfferCount.IsSet() {
+		toSerialize["offer_count"] = o.OfferCount.Get()
+	}
+	if !IsNil(o.ProductOffersUrl) {
+		toSerialize["product_offers_url"] = o.ProductOffersUrl
+	}
+	if !IsNil(o.DispatchCountry) {
+		toSerialize["dispatch_country"] = o.DispatchCountry
+	}
+	if !IsNil(o.DispatchCountryName) {
+		toSerialize["dispatch_country_name"] = o.DispatchCountryName
+	}
+	if o.ForeignDispatch.IsSet() {
+		toSerialize["foreign_dispatch"] = o.ForeignDispatch.Get()
+	}
+	if !IsNil(o.HandlingTimeLabel) {
+		toSerialize["handling_time_label"] = o.HandlingTimeLabel
+	}
+	if o.CheapestDeliveryPrice.IsSet() {
+		toSerialize["cheapest_delivery_price"] = o.CheapestDeliveryPrice.Get()
+	}
+	if !IsNil(o.PriceWithDeliveryLabel) {
+		toSerialize["price_with_delivery_label"] = o.PriceWithDeliveryLabel
+	}
+	if !IsNil(o.WarrantyPeriodLabel) {
+		toSerialize["warranty_period_label"] = o.WarrantyPeriodLabel
+	}
+	if !IsNil(o.WarrantyTypeLabel) {
+		toSerialize["warranty_type_label"] = o.WarrantyTypeLabel
+	}
+	if !IsNil(o.ImpliedWarrantyPeriodLabel) {
+		toSerialize["implied_warranty_period_label"] = o.ImpliedWarrantyPeriodLabel
+	}
+	if !IsNil(o.BusinessImpliedWarrantyPeriodLabel) {
+		toSerialize["business_implied_warranty_period_label"] = o.BusinessImpliedWarrantyPeriodLabel
+	}
+	if !IsNil(o.WithdrawalPeriodLabel) {
+		toSerialize["withdrawal_period_label"] = o.WithdrawalPeriodLabel
+	}
+	if !IsNil(o.ReturnCostLabel) {
+		toSerialize["return_cost_label"] = o.ReturnCostLabel
+	}
+	if o.SellerCompanyVerified.IsSet() {
+		toSerialize["seller_company_verified"] = o.SellerCompanyVerified.Get()
+	}
+	if o.SellerPositiveCountLastYear.IsSet() {
+		toSerialize["seller_positive_count_last_year"] = o.SellerPositiveCountLastYear.Get()
+	}
+	if o.SellerNegativeCountLastYear.IsSet() {
+		toSerialize["seller_negative_count_last_year"] = o.SellerNegativeCountLastYear.Get()
+	}
+	if o.SellerPositivePercentLastYear.IsSet() {
+		toSerialize["seller_positive_percent_last_year"] = o.SellerPositivePercentLastYear.Get()
+	}
+	if o.SellerNegativePercentLastYear.IsSet() {
+		toSerialize["seller_negative_percent_last_year"] = o.SellerNegativePercentLastYear.Get()
+	}
+	if o.StartedAt.IsSet() {
+		toSerialize["started_at"] = o.StartedAt.Get()
+	}
+	if o.StartedUtc.IsSet() {
+		toSerialize["started_utc"] = o.StartedUtc.Get()
+	}
+	if o.EndingAt.IsSet() {
+		toSerialize["ending_at"] = o.EndingAt.Get()
+	}
+	if o.EndingUtc.IsSet() {
+		toSerialize["ending_utc"] = o.EndingUtc.Get()
+	}
+	if o.EndedAt.IsSet() {
+		toSerialize["ended_at"] = o.EndedAt.Get()
+	}
+	if o.EndedUtc.IsSet() {
+		toSerialize["ended_utc"] = o.EndedUtc.Get()
+	}
 	if !IsNil(o.ProductName) {
 		toSerialize["product_name"] = o.ProductName
 	}

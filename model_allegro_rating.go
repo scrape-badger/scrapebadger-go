@@ -21,6 +21,13 @@ var _ MappedNullable = &AllegroRating{}
 
 // AllegroRating struct for AllegroRating
 type AllegroRating struct {
+	TranslatedComment *string `json:"translated_comment,omitempty"`
+	TranslationLanguage *string `json:"translation_language,omitempty"`
+	SellerReply NullableAllegroSellerReply `json:"seller_reply,omitempty"`
+	EditedAt NullableString `json:"edited_at,omitempty"`
+	EditedUtc NullableFloat32 `json:"edited_utc,omitempty"`
+	ExclusionCode *string `json:"exclusion_code,omitempty"`
+	ExclusionDescription *string `json:"exclusion_description,omitempty"`
 	Id string `json:"id"`
 	Recommended bool `json:"recommended"`
 	Comment string `json:"comment"`
@@ -43,6 +50,14 @@ type _AllegroRating AllegroRating
 // will change when the set of required properties is changed
 func NewAllegroRating(id string, recommended bool, comment string, language string, ratedAgain bool, excluded bool, reasons []string, offers []AllegroRatedOffer, createdAt string, createdUtc float32, updatedAt NullableString, updatedUtc NullableFloat32) *AllegroRating {
 	this := AllegroRating{}
+	var translatedComment string = ""
+	this.TranslatedComment = &translatedComment
+	var translationLanguage string = ""
+	this.TranslationLanguage = &translationLanguage
+	var exclusionCode string = ""
+	this.ExclusionCode = &exclusionCode
+	var exclusionDescription string = ""
+	this.ExclusionDescription = &exclusionDescription
 	this.Id = id
 	this.Recommended = recommended
 	this.Comment = comment
@@ -63,7 +78,269 @@ func NewAllegroRating(id string, recommended bool, comment string, language stri
 // but it doesn't guarantee that properties required by API are set
 func NewAllegroRatingWithDefaults() *AllegroRating {
 	this := AllegroRating{}
+	var translatedComment string = ""
+	this.TranslatedComment = &translatedComment
+	var translationLanguage string = ""
+	this.TranslationLanguage = &translationLanguage
+	var exclusionCode string = ""
+	this.ExclusionCode = &exclusionCode
+	var exclusionDescription string = ""
+	this.ExclusionDescription = &exclusionDescription
 	return &this
+}
+
+// GetTranslatedComment returns the TranslatedComment field value if set, zero value otherwise.
+func (o *AllegroRating) GetTranslatedComment() string {
+	if o == nil || IsNil(o.TranslatedComment) {
+		var ret string
+		return ret
+	}
+	return *o.TranslatedComment
+}
+
+// GetTranslatedCommentOk returns a tuple with the TranslatedComment field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AllegroRating) GetTranslatedCommentOk() (*string, bool) {
+	if o == nil || IsNil(o.TranslatedComment) {
+		return nil, false
+	}
+	return o.TranslatedComment, true
+}
+
+// HasTranslatedComment returns a boolean if a field has been set.
+func (o *AllegroRating) HasTranslatedComment() bool {
+	if o != nil && !IsNil(o.TranslatedComment) {
+		return true
+	}
+
+	return false
+}
+
+// SetTranslatedComment gets a reference to the given string and assigns it to the TranslatedComment field.
+func (o *AllegroRating) SetTranslatedComment(v string) {
+	o.TranslatedComment = &v
+}
+
+// GetTranslationLanguage returns the TranslationLanguage field value if set, zero value otherwise.
+func (o *AllegroRating) GetTranslationLanguage() string {
+	if o == nil || IsNil(o.TranslationLanguage) {
+		var ret string
+		return ret
+	}
+	return *o.TranslationLanguage
+}
+
+// GetTranslationLanguageOk returns a tuple with the TranslationLanguage field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AllegroRating) GetTranslationLanguageOk() (*string, bool) {
+	if o == nil || IsNil(o.TranslationLanguage) {
+		return nil, false
+	}
+	return o.TranslationLanguage, true
+}
+
+// HasTranslationLanguage returns a boolean if a field has been set.
+func (o *AllegroRating) HasTranslationLanguage() bool {
+	if o != nil && !IsNil(o.TranslationLanguage) {
+		return true
+	}
+
+	return false
+}
+
+// SetTranslationLanguage gets a reference to the given string and assigns it to the TranslationLanguage field.
+func (o *AllegroRating) SetTranslationLanguage(v string) {
+	o.TranslationLanguage = &v
+}
+
+// GetSellerReply returns the SellerReply field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AllegroRating) GetSellerReply() AllegroSellerReply {
+	if o == nil || IsNil(o.SellerReply.Get()) {
+		var ret AllegroSellerReply
+		return ret
+	}
+	return *o.SellerReply.Get()
+}
+
+// GetSellerReplyOk returns a tuple with the SellerReply field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AllegroRating) GetSellerReplyOk() (*AllegroSellerReply, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.SellerReply.Get(), o.SellerReply.IsSet()
+}
+
+// HasSellerReply returns a boolean if a field has been set.
+func (o *AllegroRating) HasSellerReply() bool {
+	if o != nil && o.SellerReply.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSellerReply gets a reference to the given NullableAllegroSellerReply and assigns it to the SellerReply field.
+func (o *AllegroRating) SetSellerReply(v AllegroSellerReply) {
+	o.SellerReply.Set(&v)
+}
+// SetSellerReplyNil sets the value for SellerReply to be an explicit nil
+func (o *AllegroRating) SetSellerReplyNil() {
+	o.SellerReply.Set(nil)
+}
+
+// UnsetSellerReply ensures that no value is present for SellerReply, not even an explicit nil
+func (o *AllegroRating) UnsetSellerReply() {
+	o.SellerReply.Unset()
+}
+
+// GetEditedAt returns the EditedAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AllegroRating) GetEditedAt() string {
+	if o == nil || IsNil(o.EditedAt.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.EditedAt.Get()
+}
+
+// GetEditedAtOk returns a tuple with the EditedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AllegroRating) GetEditedAtOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.EditedAt.Get(), o.EditedAt.IsSet()
+}
+
+// HasEditedAt returns a boolean if a field has been set.
+func (o *AllegroRating) HasEditedAt() bool {
+	if o != nil && o.EditedAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEditedAt gets a reference to the given NullableString and assigns it to the EditedAt field.
+func (o *AllegroRating) SetEditedAt(v string) {
+	o.EditedAt.Set(&v)
+}
+// SetEditedAtNil sets the value for EditedAt to be an explicit nil
+func (o *AllegroRating) SetEditedAtNil() {
+	o.EditedAt.Set(nil)
+}
+
+// UnsetEditedAt ensures that no value is present for EditedAt, not even an explicit nil
+func (o *AllegroRating) UnsetEditedAt() {
+	o.EditedAt.Unset()
+}
+
+// GetEditedUtc returns the EditedUtc field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AllegroRating) GetEditedUtc() float32 {
+	if o == nil || IsNil(o.EditedUtc.Get()) {
+		var ret float32
+		return ret
+	}
+	return *o.EditedUtc.Get()
+}
+
+// GetEditedUtcOk returns a tuple with the EditedUtc field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AllegroRating) GetEditedUtcOk() (*float32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.EditedUtc.Get(), o.EditedUtc.IsSet()
+}
+
+// HasEditedUtc returns a boolean if a field has been set.
+func (o *AllegroRating) HasEditedUtc() bool {
+	if o != nil && o.EditedUtc.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEditedUtc gets a reference to the given NullableFloat32 and assigns it to the EditedUtc field.
+func (o *AllegroRating) SetEditedUtc(v float32) {
+	o.EditedUtc.Set(&v)
+}
+// SetEditedUtcNil sets the value for EditedUtc to be an explicit nil
+func (o *AllegroRating) SetEditedUtcNil() {
+	o.EditedUtc.Set(nil)
+}
+
+// UnsetEditedUtc ensures that no value is present for EditedUtc, not even an explicit nil
+func (o *AllegroRating) UnsetEditedUtc() {
+	o.EditedUtc.Unset()
+}
+
+// GetExclusionCode returns the ExclusionCode field value if set, zero value otherwise.
+func (o *AllegroRating) GetExclusionCode() string {
+	if o == nil || IsNil(o.ExclusionCode) {
+		var ret string
+		return ret
+	}
+	return *o.ExclusionCode
+}
+
+// GetExclusionCodeOk returns a tuple with the ExclusionCode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AllegroRating) GetExclusionCodeOk() (*string, bool) {
+	if o == nil || IsNil(o.ExclusionCode) {
+		return nil, false
+	}
+	return o.ExclusionCode, true
+}
+
+// HasExclusionCode returns a boolean if a field has been set.
+func (o *AllegroRating) HasExclusionCode() bool {
+	if o != nil && !IsNil(o.ExclusionCode) {
+		return true
+	}
+
+	return false
+}
+
+// SetExclusionCode gets a reference to the given string and assigns it to the ExclusionCode field.
+func (o *AllegroRating) SetExclusionCode(v string) {
+	o.ExclusionCode = &v
+}
+
+// GetExclusionDescription returns the ExclusionDescription field value if set, zero value otherwise.
+func (o *AllegroRating) GetExclusionDescription() string {
+	if o == nil || IsNil(o.ExclusionDescription) {
+		var ret string
+		return ret
+	}
+	return *o.ExclusionDescription
+}
+
+// GetExclusionDescriptionOk returns a tuple with the ExclusionDescription field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AllegroRating) GetExclusionDescriptionOk() (*string, bool) {
+	if o == nil || IsNil(o.ExclusionDescription) {
+		return nil, false
+	}
+	return o.ExclusionDescription, true
+}
+
+// HasExclusionDescription returns a boolean if a field has been set.
+func (o *AllegroRating) HasExclusionDescription() bool {
+	if o != nil && !IsNil(o.ExclusionDescription) {
+		return true
+	}
+
+	return false
+}
+
+// SetExclusionDescription gets a reference to the given string and assigns it to the ExclusionDescription field.
+func (o *AllegroRating) SetExclusionDescription(v string) {
+	o.ExclusionDescription = &v
 }
 
 // GetId returns the Id field value
@@ -372,6 +649,27 @@ func (o AllegroRating) MarshalJSON() ([]byte, error) {
 
 func (o AllegroRating) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.TranslatedComment) {
+		toSerialize["translated_comment"] = o.TranslatedComment
+	}
+	if !IsNil(o.TranslationLanguage) {
+		toSerialize["translation_language"] = o.TranslationLanguage
+	}
+	if o.SellerReply.IsSet() {
+		toSerialize["seller_reply"] = o.SellerReply.Get()
+	}
+	if o.EditedAt.IsSet() {
+		toSerialize["edited_at"] = o.EditedAt.Get()
+	}
+	if o.EditedUtc.IsSet() {
+		toSerialize["edited_utc"] = o.EditedUtc.Get()
+	}
+	if !IsNil(o.ExclusionCode) {
+		toSerialize["exclusion_code"] = o.ExclusionCode
+	}
+	if !IsNil(o.ExclusionDescription) {
+		toSerialize["exclusion_description"] = o.ExclusionDescription
+	}
 	toSerialize["id"] = o.Id
 	toSerialize["recommended"] = o.Recommended
 	toSerialize["comment"] = o.Comment
