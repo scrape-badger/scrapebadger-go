@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **Body** | **string** |  | 
 **PublishedAt** | **string** |  | 
 **PublishedUtc** | **float32** |  | 
+**FeatureMentions** | Pointer to [**[]AllegroFeatureMention**](AllegroFeatureMention.md) |  | [optional] 
 **HelpfulPercent** | Pointer to **NullableFloat32** |  | [optional] 
 **UnhelpfulPercent** | Pointer to **NullableFloat32** |  | [optional] 
 **Flags** | **[]string** |  | 
@@ -122,6 +123,31 @@ and a boolean to check if the value has been set.
 
 SetPublishedUtc sets PublishedUtc field to given value.
 
+
+### GetFeatureMentions
+
+`func (o *AllegroOpinion) GetFeatureMentions() []AllegroFeatureMention`
+
+GetFeatureMentions returns the FeatureMentions field if non-nil, zero value otherwise.
+
+### GetFeatureMentionsOk
+
+`func (o *AllegroOpinion) GetFeatureMentionsOk() (*[]AllegroFeatureMention, bool)`
+
+GetFeatureMentionsOk returns a tuple with the FeatureMentions field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFeatureMentions
+
+`func (o *AllegroOpinion) SetFeatureMentions(v []AllegroFeatureMention)`
+
+SetFeatureMentions sets FeatureMentions field to given value.
+
+### HasFeatureMentions
+
+`func (o *AllegroOpinion) HasFeatureMentions() bool`
+
+HasFeatureMentions returns a boolean if a field has been set.
 
 ### GetHelpfulPercent
 

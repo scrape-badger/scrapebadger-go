@@ -78,6 +78,20 @@ func Test_scrapebadger_AllegroAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test AllegroAPIService AllegroGetRepresentativeOffer", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var productId string
+
+		resp, httpRes, err := apiClient.AllegroAPI.AllegroGetRepresentativeOffer(context.Background(), productId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test AllegroAPIService AllegroGetSellerOffers", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test

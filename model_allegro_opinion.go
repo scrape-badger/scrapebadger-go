@@ -25,6 +25,7 @@ type AllegroOpinion struct {
 	Body string `json:"body"`
 	PublishedAt string `json:"published_at"`
 	PublishedUtc float32 `json:"published_utc"`
+	FeatureMentions []AllegroFeatureMention `json:"feature_mentions,omitempty"`
 	HelpfulPercent NullableFloat32 `json:"helpful_percent,omitempty"`
 	UnhelpfulPercent NullableFloat32 `json:"unhelpful_percent,omitempty"`
 	Flags []string `json:"flags"`
@@ -172,6 +173,38 @@ func (o *AllegroOpinion) GetPublishedUtcOk() (*float32, bool) {
 // SetPublishedUtc sets field value
 func (o *AllegroOpinion) SetPublishedUtc(v float32) {
 	o.PublishedUtc = v
+}
+
+// GetFeatureMentions returns the FeatureMentions field value if set, zero value otherwise.
+func (o *AllegroOpinion) GetFeatureMentions() []AllegroFeatureMention {
+	if o == nil || IsNil(o.FeatureMentions) {
+		var ret []AllegroFeatureMention
+		return ret
+	}
+	return o.FeatureMentions
+}
+
+// GetFeatureMentionsOk returns a tuple with the FeatureMentions field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AllegroOpinion) GetFeatureMentionsOk() ([]AllegroFeatureMention, bool) {
+	if o == nil || IsNil(o.FeatureMentions) {
+		return nil, false
+	}
+	return o.FeatureMentions, true
+}
+
+// HasFeatureMentions returns a boolean if a field has been set.
+func (o *AllegroOpinion) HasFeatureMentions() bool {
+	if o != nil && !IsNil(o.FeatureMentions) {
+		return true
+	}
+
+	return false
+}
+
+// SetFeatureMentions gets a reference to the given []AllegroFeatureMention and assigns it to the FeatureMentions field.
+func (o *AllegroOpinion) SetFeatureMentions(v []AllegroFeatureMention) {
+	o.FeatureMentions = v
 }
 
 // GetHelpfulPercent returns the HelpfulPercent field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -584,6 +617,9 @@ func (o AllegroOpinion) ToMap() (map[string]interface{}, error) {
 	toSerialize["body"] = o.Body
 	toSerialize["published_at"] = o.PublishedAt
 	toSerialize["published_utc"] = o.PublishedUtc
+	if !IsNil(o.FeatureMentions) {
+		toSerialize["feature_mentions"] = o.FeatureMentions
+	}
 	if o.HelpfulPercent.IsSet() {
 		toSerialize["helpful_percent"] = o.HelpfulPercent.Get()
 	}
