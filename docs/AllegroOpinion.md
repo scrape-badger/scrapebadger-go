@@ -8,6 +8,8 @@ Name | Type | Description | Notes
 **Body** | **string** |  | 
 **PublishedAt** | **string** |  | 
 **PublishedUtc** | **float32** |  | 
+**HelpfulPercent** | Pointer to **NullableFloat32** |  | [optional] 
+**UnhelpfulPercent** | Pointer to **NullableFloat32** |  | [optional] 
 **Flags** | **[]string** |  | 
 **TranslatedBody** | **string** |  | 
 **TranslatedPros** | **string** |  | 
@@ -121,6 +123,76 @@ and a boolean to check if the value has been set.
 SetPublishedUtc sets PublishedUtc field to given value.
 
 
+### GetHelpfulPercent
+
+`func (o *AllegroOpinion) GetHelpfulPercent() float32`
+
+GetHelpfulPercent returns the HelpfulPercent field if non-nil, zero value otherwise.
+
+### GetHelpfulPercentOk
+
+`func (o *AllegroOpinion) GetHelpfulPercentOk() (*float32, bool)`
+
+GetHelpfulPercentOk returns a tuple with the HelpfulPercent field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetHelpfulPercent
+
+`func (o *AllegroOpinion) SetHelpfulPercent(v float32)`
+
+SetHelpfulPercent sets HelpfulPercent field to given value.
+
+### HasHelpfulPercent
+
+`func (o *AllegroOpinion) HasHelpfulPercent() bool`
+
+HasHelpfulPercent returns a boolean if a field has been set.
+
+### SetHelpfulPercentNil
+
+`func (o *AllegroOpinion) SetHelpfulPercentNil(b bool)`
+
+ SetHelpfulPercentNil sets the value for HelpfulPercent to be an explicit nil
+
+### UnsetHelpfulPercent
+`func (o *AllegroOpinion) UnsetHelpfulPercent()`
+
+UnsetHelpfulPercent ensures that no value is present for HelpfulPercent, not even an explicit nil
+### GetUnhelpfulPercent
+
+`func (o *AllegroOpinion) GetUnhelpfulPercent() float32`
+
+GetUnhelpfulPercent returns the UnhelpfulPercent field if non-nil, zero value otherwise.
+
+### GetUnhelpfulPercentOk
+
+`func (o *AllegroOpinion) GetUnhelpfulPercentOk() (*float32, bool)`
+
+GetUnhelpfulPercentOk returns a tuple with the UnhelpfulPercent field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUnhelpfulPercent
+
+`func (o *AllegroOpinion) SetUnhelpfulPercent(v float32)`
+
+SetUnhelpfulPercent sets UnhelpfulPercent field to given value.
+
+### HasUnhelpfulPercent
+
+`func (o *AllegroOpinion) HasUnhelpfulPercent() bool`
+
+HasUnhelpfulPercent returns a boolean if a field has been set.
+
+### SetUnhelpfulPercentNil
+
+`func (o *AllegroOpinion) SetUnhelpfulPercentNil(b bool)`
+
+ SetUnhelpfulPercentNil sets the value for UnhelpfulPercent to be an explicit nil
+
+### UnsetUnhelpfulPercent
+`func (o *AllegroOpinion) UnsetUnhelpfulPercent()`
+
+UnsetUnhelpfulPercent ensures that no value is present for UnhelpfulPercent, not even an explicit nil
 ### GetFlags
 
 `func (o *AllegroOpinion) GetFlags() []string`

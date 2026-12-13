@@ -25,6 +25,8 @@ type AllegroOpinion struct {
 	Body string `json:"body"`
 	PublishedAt string `json:"published_at"`
 	PublishedUtc float32 `json:"published_utc"`
+	HelpfulPercent NullableFloat32 `json:"helpful_percent,omitempty"`
+	UnhelpfulPercent NullableFloat32 `json:"unhelpful_percent,omitempty"`
 	Flags []string `json:"flags"`
 	TranslatedBody string `json:"translated_body"`
 	TranslatedPros string `json:"translated_pros"`
@@ -170,6 +172,90 @@ func (o *AllegroOpinion) GetPublishedUtcOk() (*float32, bool) {
 // SetPublishedUtc sets field value
 func (o *AllegroOpinion) SetPublishedUtc(v float32) {
 	o.PublishedUtc = v
+}
+
+// GetHelpfulPercent returns the HelpfulPercent field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AllegroOpinion) GetHelpfulPercent() float32 {
+	if o == nil || IsNil(o.HelpfulPercent.Get()) {
+		var ret float32
+		return ret
+	}
+	return *o.HelpfulPercent.Get()
+}
+
+// GetHelpfulPercentOk returns a tuple with the HelpfulPercent field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AllegroOpinion) GetHelpfulPercentOk() (*float32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.HelpfulPercent.Get(), o.HelpfulPercent.IsSet()
+}
+
+// HasHelpfulPercent returns a boolean if a field has been set.
+func (o *AllegroOpinion) HasHelpfulPercent() bool {
+	if o != nil && o.HelpfulPercent.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetHelpfulPercent gets a reference to the given NullableFloat32 and assigns it to the HelpfulPercent field.
+func (o *AllegroOpinion) SetHelpfulPercent(v float32) {
+	o.HelpfulPercent.Set(&v)
+}
+// SetHelpfulPercentNil sets the value for HelpfulPercent to be an explicit nil
+func (o *AllegroOpinion) SetHelpfulPercentNil() {
+	o.HelpfulPercent.Set(nil)
+}
+
+// UnsetHelpfulPercent ensures that no value is present for HelpfulPercent, not even an explicit nil
+func (o *AllegroOpinion) UnsetHelpfulPercent() {
+	o.HelpfulPercent.Unset()
+}
+
+// GetUnhelpfulPercent returns the UnhelpfulPercent field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AllegroOpinion) GetUnhelpfulPercent() float32 {
+	if o == nil || IsNil(o.UnhelpfulPercent.Get()) {
+		var ret float32
+		return ret
+	}
+	return *o.UnhelpfulPercent.Get()
+}
+
+// GetUnhelpfulPercentOk returns a tuple with the UnhelpfulPercent field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AllegroOpinion) GetUnhelpfulPercentOk() (*float32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.UnhelpfulPercent.Get(), o.UnhelpfulPercent.IsSet()
+}
+
+// HasUnhelpfulPercent returns a boolean if a field has been set.
+func (o *AllegroOpinion) HasUnhelpfulPercent() bool {
+	if o != nil && o.UnhelpfulPercent.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetUnhelpfulPercent gets a reference to the given NullableFloat32 and assigns it to the UnhelpfulPercent field.
+func (o *AllegroOpinion) SetUnhelpfulPercent(v float32) {
+	o.UnhelpfulPercent.Set(&v)
+}
+// SetUnhelpfulPercentNil sets the value for UnhelpfulPercent to be an explicit nil
+func (o *AllegroOpinion) SetUnhelpfulPercentNil() {
+	o.UnhelpfulPercent.Set(nil)
+}
+
+// UnsetUnhelpfulPercent ensures that no value is present for UnhelpfulPercent, not even an explicit nil
+func (o *AllegroOpinion) UnsetUnhelpfulPercent() {
+	o.UnhelpfulPercent.Unset()
 }
 
 // GetFlags returns the Flags field value
@@ -498,6 +584,12 @@ func (o AllegroOpinion) ToMap() (map[string]interface{}, error) {
 	toSerialize["body"] = o.Body
 	toSerialize["published_at"] = o.PublishedAt
 	toSerialize["published_utc"] = o.PublishedUtc
+	if o.HelpfulPercent.IsSet() {
+		toSerialize["helpful_percent"] = o.HelpfulPercent.Get()
+	}
+	if o.UnhelpfulPercent.IsSet() {
+		toSerialize["unhelpful_percent"] = o.UnhelpfulPercent.Get()
+	}
 	toSerialize["flags"] = o.Flags
 	toSerialize["translated_body"] = o.TranslatedBody
 	toSerialize["translated_pros"] = o.TranslatedPros

@@ -16,6 +16,14 @@ Name | Type | Description | Notes
 **Rating** | **NullableFloat32** |  | 
 **RatingCount** | **NullableInt32** |  | 
 **Parameters** | **map[string][]string** |  | 
+**ProductName** | Pointer to **string** |  | [optional] [default to ""]
+**SellerLogo** | Pointer to **string** |  | [optional] [default to ""]
+**Pharmacy** | Pointer to **NullableBool** |  | [optional] 
+**Auction** | Pointer to **NullableBool** |  | [optional] 
+**CategoryId** | Pointer to **string** |  | [optional] [default to ""]
+**CategoryName** | Pointer to **string** |  | [optional] [default to ""]
+**ShippingCountry** | Pointer to **string** |  | [optional] [default to ""]
+**Gallery** | Pointer to [**[]AllegroGalleryImage**](AllegroGalleryImage.md) |  | [optional] 
 **ShippingOptions** | [**[]AllegroShippingOption**](AllegroShippingOption.md) |  | 
 **ReturnPolicyUrl** | **string** |  | 
 **ReturnPolicyCategory** | **string** |  | 
@@ -336,6 +344,226 @@ and a boolean to check if the value has been set.
 
 SetParameters sets Parameters field to given value.
 
+
+### GetProductName
+
+`func (o *AllegroDetail) GetProductName() string`
+
+GetProductName returns the ProductName field if non-nil, zero value otherwise.
+
+### GetProductNameOk
+
+`func (o *AllegroDetail) GetProductNameOk() (*string, bool)`
+
+GetProductNameOk returns a tuple with the ProductName field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetProductName
+
+`func (o *AllegroDetail) SetProductName(v string)`
+
+SetProductName sets ProductName field to given value.
+
+### HasProductName
+
+`func (o *AllegroDetail) HasProductName() bool`
+
+HasProductName returns a boolean if a field has been set.
+
+### GetSellerLogo
+
+`func (o *AllegroDetail) GetSellerLogo() string`
+
+GetSellerLogo returns the SellerLogo field if non-nil, zero value otherwise.
+
+### GetSellerLogoOk
+
+`func (o *AllegroDetail) GetSellerLogoOk() (*string, bool)`
+
+GetSellerLogoOk returns a tuple with the SellerLogo field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSellerLogo
+
+`func (o *AllegroDetail) SetSellerLogo(v string)`
+
+SetSellerLogo sets SellerLogo field to given value.
+
+### HasSellerLogo
+
+`func (o *AllegroDetail) HasSellerLogo() bool`
+
+HasSellerLogo returns a boolean if a field has been set.
+
+### GetPharmacy
+
+`func (o *AllegroDetail) GetPharmacy() bool`
+
+GetPharmacy returns the Pharmacy field if non-nil, zero value otherwise.
+
+### GetPharmacyOk
+
+`func (o *AllegroDetail) GetPharmacyOk() (*bool, bool)`
+
+GetPharmacyOk returns a tuple with the Pharmacy field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPharmacy
+
+`func (o *AllegroDetail) SetPharmacy(v bool)`
+
+SetPharmacy sets Pharmacy field to given value.
+
+### HasPharmacy
+
+`func (o *AllegroDetail) HasPharmacy() bool`
+
+HasPharmacy returns a boolean if a field has been set.
+
+### SetPharmacyNil
+
+`func (o *AllegroDetail) SetPharmacyNil(b bool)`
+
+ SetPharmacyNil sets the value for Pharmacy to be an explicit nil
+
+### UnsetPharmacy
+`func (o *AllegroDetail) UnsetPharmacy()`
+
+UnsetPharmacy ensures that no value is present for Pharmacy, not even an explicit nil
+### GetAuction
+
+`func (o *AllegroDetail) GetAuction() bool`
+
+GetAuction returns the Auction field if non-nil, zero value otherwise.
+
+### GetAuctionOk
+
+`func (o *AllegroDetail) GetAuctionOk() (*bool, bool)`
+
+GetAuctionOk returns a tuple with the Auction field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAuction
+
+`func (o *AllegroDetail) SetAuction(v bool)`
+
+SetAuction sets Auction field to given value.
+
+### HasAuction
+
+`func (o *AllegroDetail) HasAuction() bool`
+
+HasAuction returns a boolean if a field has been set.
+
+### SetAuctionNil
+
+`func (o *AllegroDetail) SetAuctionNil(b bool)`
+
+ SetAuctionNil sets the value for Auction to be an explicit nil
+
+### UnsetAuction
+`func (o *AllegroDetail) UnsetAuction()`
+
+UnsetAuction ensures that no value is present for Auction, not even an explicit nil
+### GetCategoryId
+
+`func (o *AllegroDetail) GetCategoryId() string`
+
+GetCategoryId returns the CategoryId field if non-nil, zero value otherwise.
+
+### GetCategoryIdOk
+
+`func (o *AllegroDetail) GetCategoryIdOk() (*string, bool)`
+
+GetCategoryIdOk returns a tuple with the CategoryId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCategoryId
+
+`func (o *AllegroDetail) SetCategoryId(v string)`
+
+SetCategoryId sets CategoryId field to given value.
+
+### HasCategoryId
+
+`func (o *AllegroDetail) HasCategoryId() bool`
+
+HasCategoryId returns a boolean if a field has been set.
+
+### GetCategoryName
+
+`func (o *AllegroDetail) GetCategoryName() string`
+
+GetCategoryName returns the CategoryName field if non-nil, zero value otherwise.
+
+### GetCategoryNameOk
+
+`func (o *AllegroDetail) GetCategoryNameOk() (*string, bool)`
+
+GetCategoryNameOk returns a tuple with the CategoryName field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCategoryName
+
+`func (o *AllegroDetail) SetCategoryName(v string)`
+
+SetCategoryName sets CategoryName field to given value.
+
+### HasCategoryName
+
+`func (o *AllegroDetail) HasCategoryName() bool`
+
+HasCategoryName returns a boolean if a field has been set.
+
+### GetShippingCountry
+
+`func (o *AllegroDetail) GetShippingCountry() string`
+
+GetShippingCountry returns the ShippingCountry field if non-nil, zero value otherwise.
+
+### GetShippingCountryOk
+
+`func (o *AllegroDetail) GetShippingCountryOk() (*string, bool)`
+
+GetShippingCountryOk returns a tuple with the ShippingCountry field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetShippingCountry
+
+`func (o *AllegroDetail) SetShippingCountry(v string)`
+
+SetShippingCountry sets ShippingCountry field to given value.
+
+### HasShippingCountry
+
+`func (o *AllegroDetail) HasShippingCountry() bool`
+
+HasShippingCountry returns a boolean if a field has been set.
+
+### GetGallery
+
+`func (o *AllegroDetail) GetGallery() []AllegroGalleryImage`
+
+GetGallery returns the Gallery field if non-nil, zero value otherwise.
+
+### GetGalleryOk
+
+`func (o *AllegroDetail) GetGalleryOk() (*[]AllegroGalleryImage, bool)`
+
+GetGalleryOk returns a tuple with the Gallery field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetGallery
+
+`func (o *AllegroDetail) SetGallery(v []AllegroGalleryImage)`
+
+SetGallery sets Gallery field to given value.
+
+### HasGallery
+
+`func (o *AllegroDetail) HasGallery() bool`
+
+HasGallery returns a boolean if a field has been set.
 
 ### GetShippingOptions
 

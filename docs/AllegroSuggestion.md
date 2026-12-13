@@ -4,6 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**CompletionText** | Pointer to **string** |  | [optional] [default to ""]
+**ImageSize** | Pointer to **string** |  | [optional] [default to ""]
+**ImageAspect** | Pointer to **NullableFloat32** |  | [optional] 
 **GroupType** | **string** |  | 
 **DisplayType** | **string** |  | 
 **Query** | **string** |  | 
@@ -31,6 +34,91 @@ NewAllegroSuggestionWithDefaults instantiates a new AllegroSuggestion object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
+### GetCompletionText
+
+`func (o *AllegroSuggestion) GetCompletionText() string`
+
+GetCompletionText returns the CompletionText field if non-nil, zero value otherwise.
+
+### GetCompletionTextOk
+
+`func (o *AllegroSuggestion) GetCompletionTextOk() (*string, bool)`
+
+GetCompletionTextOk returns a tuple with the CompletionText field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCompletionText
+
+`func (o *AllegroSuggestion) SetCompletionText(v string)`
+
+SetCompletionText sets CompletionText field to given value.
+
+### HasCompletionText
+
+`func (o *AllegroSuggestion) HasCompletionText() bool`
+
+HasCompletionText returns a boolean if a field has been set.
+
+### GetImageSize
+
+`func (o *AllegroSuggestion) GetImageSize() string`
+
+GetImageSize returns the ImageSize field if non-nil, zero value otherwise.
+
+### GetImageSizeOk
+
+`func (o *AllegroSuggestion) GetImageSizeOk() (*string, bool)`
+
+GetImageSizeOk returns a tuple with the ImageSize field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetImageSize
+
+`func (o *AllegroSuggestion) SetImageSize(v string)`
+
+SetImageSize sets ImageSize field to given value.
+
+### HasImageSize
+
+`func (o *AllegroSuggestion) HasImageSize() bool`
+
+HasImageSize returns a boolean if a field has been set.
+
+### GetImageAspect
+
+`func (o *AllegroSuggestion) GetImageAspect() float32`
+
+GetImageAspect returns the ImageAspect field if non-nil, zero value otherwise.
+
+### GetImageAspectOk
+
+`func (o *AllegroSuggestion) GetImageAspectOk() (*float32, bool)`
+
+GetImageAspectOk returns a tuple with the ImageAspect field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetImageAspect
+
+`func (o *AllegroSuggestion) SetImageAspect(v float32)`
+
+SetImageAspect sets ImageAspect field to given value.
+
+### HasImageAspect
+
+`func (o *AllegroSuggestion) HasImageAspect() bool`
+
+HasImageAspect returns a boolean if a field has been set.
+
+### SetImageAspectNil
+
+`func (o *AllegroSuggestion) SetImageAspectNil(b bool)`
+
+ SetImageAspectNil sets the value for ImageAspect to be an explicit nil
+
+### UnsetImageAspect
+`func (o *AllegroSuggestion) UnsetImageAspect()`
+
+UnsetImageAspect ensures that no value is present for ImageAspect, not even an explicit nil
 ### GetGroupType
 
 `func (o *AllegroSuggestion) GetGroupType() string`

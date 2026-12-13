@@ -33,6 +33,14 @@ type AllegroDetail struct {
 	Rating NullableFloat32 `json:"rating"`
 	RatingCount NullableInt32 `json:"rating_count"`
 	Parameters map[string][]string `json:"parameters"`
+	ProductName *string `json:"product_name,omitempty"`
+	SellerLogo *string `json:"seller_logo,omitempty"`
+	Pharmacy NullableBool `json:"pharmacy,omitempty"`
+	Auction NullableBool `json:"auction,omitempty"`
+	CategoryId *string `json:"category_id,omitempty"`
+	CategoryName *string `json:"category_name,omitempty"`
+	ShippingCountry *string `json:"shipping_country,omitempty"`
+	Gallery []AllegroGalleryImage `json:"gallery,omitempty"`
 	ShippingOptions []AllegroShippingOption `json:"shipping_options"`
 	ReturnPolicyUrl string `json:"return_policy_url"`
 	ReturnPolicyCategory string `json:"return_policy_category"`
@@ -86,6 +94,16 @@ func NewAllegroDetail(offerId string, productId string, title string, url string
 	this.Rating = rating
 	this.RatingCount = ratingCount
 	this.Parameters = parameters
+	var productName string = ""
+	this.ProductName = &productName
+	var sellerLogo string = ""
+	this.SellerLogo = &sellerLogo
+	var categoryId string = ""
+	this.CategoryId = &categoryId
+	var categoryName string = ""
+	this.CategoryName = &categoryName
+	var shippingCountry string = ""
+	this.ShippingCountry = &shippingCountry
 	this.ShippingOptions = shippingOptions
 	this.ReturnPolicyUrl = returnPolicyUrl
 	this.ReturnPolicyCategory = returnPolicyCategory
@@ -125,6 +143,16 @@ func NewAllegroDetail(offerId string, productId string, title string, url string
 // but it doesn't guarantee that properties required by API are set
 func NewAllegroDetailWithDefaults() *AllegroDetail {
 	this := AllegroDetail{}
+	var productName string = ""
+	this.ProductName = &productName
+	var sellerLogo string = ""
+	this.SellerLogo = &sellerLogo
+	var categoryId string = ""
+	this.CategoryId = &categoryId
+	var categoryName string = ""
+	this.CategoryName = &categoryName
+	var shippingCountry string = ""
+	this.ShippingCountry = &shippingCountry
 	return &this
 }
 
@@ -420,6 +448,282 @@ func (o *AllegroDetail) GetParametersOk() (map[string][]string, bool) {
 // SetParameters sets field value
 func (o *AllegroDetail) SetParameters(v map[string][]string) {
 	o.Parameters = v
+}
+
+// GetProductName returns the ProductName field value if set, zero value otherwise.
+func (o *AllegroDetail) GetProductName() string {
+	if o == nil || IsNil(o.ProductName) {
+		var ret string
+		return ret
+	}
+	return *o.ProductName
+}
+
+// GetProductNameOk returns a tuple with the ProductName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AllegroDetail) GetProductNameOk() (*string, bool) {
+	if o == nil || IsNil(o.ProductName) {
+		return nil, false
+	}
+	return o.ProductName, true
+}
+
+// HasProductName returns a boolean if a field has been set.
+func (o *AllegroDetail) HasProductName() bool {
+	if o != nil && !IsNil(o.ProductName) {
+		return true
+	}
+
+	return false
+}
+
+// SetProductName gets a reference to the given string and assigns it to the ProductName field.
+func (o *AllegroDetail) SetProductName(v string) {
+	o.ProductName = &v
+}
+
+// GetSellerLogo returns the SellerLogo field value if set, zero value otherwise.
+func (o *AllegroDetail) GetSellerLogo() string {
+	if o == nil || IsNil(o.SellerLogo) {
+		var ret string
+		return ret
+	}
+	return *o.SellerLogo
+}
+
+// GetSellerLogoOk returns a tuple with the SellerLogo field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AllegroDetail) GetSellerLogoOk() (*string, bool) {
+	if o == nil || IsNil(o.SellerLogo) {
+		return nil, false
+	}
+	return o.SellerLogo, true
+}
+
+// HasSellerLogo returns a boolean if a field has been set.
+func (o *AllegroDetail) HasSellerLogo() bool {
+	if o != nil && !IsNil(o.SellerLogo) {
+		return true
+	}
+
+	return false
+}
+
+// SetSellerLogo gets a reference to the given string and assigns it to the SellerLogo field.
+func (o *AllegroDetail) SetSellerLogo(v string) {
+	o.SellerLogo = &v
+}
+
+// GetPharmacy returns the Pharmacy field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AllegroDetail) GetPharmacy() bool {
+	if o == nil || IsNil(o.Pharmacy.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.Pharmacy.Get()
+}
+
+// GetPharmacyOk returns a tuple with the Pharmacy field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AllegroDetail) GetPharmacyOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Pharmacy.Get(), o.Pharmacy.IsSet()
+}
+
+// HasPharmacy returns a boolean if a field has been set.
+func (o *AllegroDetail) HasPharmacy() bool {
+	if o != nil && o.Pharmacy.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPharmacy gets a reference to the given NullableBool and assigns it to the Pharmacy field.
+func (o *AllegroDetail) SetPharmacy(v bool) {
+	o.Pharmacy.Set(&v)
+}
+// SetPharmacyNil sets the value for Pharmacy to be an explicit nil
+func (o *AllegroDetail) SetPharmacyNil() {
+	o.Pharmacy.Set(nil)
+}
+
+// UnsetPharmacy ensures that no value is present for Pharmacy, not even an explicit nil
+func (o *AllegroDetail) UnsetPharmacy() {
+	o.Pharmacy.Unset()
+}
+
+// GetAuction returns the Auction field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AllegroDetail) GetAuction() bool {
+	if o == nil || IsNil(o.Auction.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.Auction.Get()
+}
+
+// GetAuctionOk returns a tuple with the Auction field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AllegroDetail) GetAuctionOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Auction.Get(), o.Auction.IsSet()
+}
+
+// HasAuction returns a boolean if a field has been set.
+func (o *AllegroDetail) HasAuction() bool {
+	if o != nil && o.Auction.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAuction gets a reference to the given NullableBool and assigns it to the Auction field.
+func (o *AllegroDetail) SetAuction(v bool) {
+	o.Auction.Set(&v)
+}
+// SetAuctionNil sets the value for Auction to be an explicit nil
+func (o *AllegroDetail) SetAuctionNil() {
+	o.Auction.Set(nil)
+}
+
+// UnsetAuction ensures that no value is present for Auction, not even an explicit nil
+func (o *AllegroDetail) UnsetAuction() {
+	o.Auction.Unset()
+}
+
+// GetCategoryId returns the CategoryId field value if set, zero value otherwise.
+func (o *AllegroDetail) GetCategoryId() string {
+	if o == nil || IsNil(o.CategoryId) {
+		var ret string
+		return ret
+	}
+	return *o.CategoryId
+}
+
+// GetCategoryIdOk returns a tuple with the CategoryId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AllegroDetail) GetCategoryIdOk() (*string, bool) {
+	if o == nil || IsNil(o.CategoryId) {
+		return nil, false
+	}
+	return o.CategoryId, true
+}
+
+// HasCategoryId returns a boolean if a field has been set.
+func (o *AllegroDetail) HasCategoryId() bool {
+	if o != nil && !IsNil(o.CategoryId) {
+		return true
+	}
+
+	return false
+}
+
+// SetCategoryId gets a reference to the given string and assigns it to the CategoryId field.
+func (o *AllegroDetail) SetCategoryId(v string) {
+	o.CategoryId = &v
+}
+
+// GetCategoryName returns the CategoryName field value if set, zero value otherwise.
+func (o *AllegroDetail) GetCategoryName() string {
+	if o == nil || IsNil(o.CategoryName) {
+		var ret string
+		return ret
+	}
+	return *o.CategoryName
+}
+
+// GetCategoryNameOk returns a tuple with the CategoryName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AllegroDetail) GetCategoryNameOk() (*string, bool) {
+	if o == nil || IsNil(o.CategoryName) {
+		return nil, false
+	}
+	return o.CategoryName, true
+}
+
+// HasCategoryName returns a boolean if a field has been set.
+func (o *AllegroDetail) HasCategoryName() bool {
+	if o != nil && !IsNil(o.CategoryName) {
+		return true
+	}
+
+	return false
+}
+
+// SetCategoryName gets a reference to the given string and assigns it to the CategoryName field.
+func (o *AllegroDetail) SetCategoryName(v string) {
+	o.CategoryName = &v
+}
+
+// GetShippingCountry returns the ShippingCountry field value if set, zero value otherwise.
+func (o *AllegroDetail) GetShippingCountry() string {
+	if o == nil || IsNil(o.ShippingCountry) {
+		var ret string
+		return ret
+	}
+	return *o.ShippingCountry
+}
+
+// GetShippingCountryOk returns a tuple with the ShippingCountry field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AllegroDetail) GetShippingCountryOk() (*string, bool) {
+	if o == nil || IsNil(o.ShippingCountry) {
+		return nil, false
+	}
+	return o.ShippingCountry, true
+}
+
+// HasShippingCountry returns a boolean if a field has been set.
+func (o *AllegroDetail) HasShippingCountry() bool {
+	if o != nil && !IsNil(o.ShippingCountry) {
+		return true
+	}
+
+	return false
+}
+
+// SetShippingCountry gets a reference to the given string and assigns it to the ShippingCountry field.
+func (o *AllegroDetail) SetShippingCountry(v string) {
+	o.ShippingCountry = &v
+}
+
+// GetGallery returns the Gallery field value if set, zero value otherwise.
+func (o *AllegroDetail) GetGallery() []AllegroGalleryImage {
+	if o == nil || IsNil(o.Gallery) {
+		var ret []AllegroGalleryImage
+		return ret
+	}
+	return o.Gallery
+}
+
+// GetGalleryOk returns a tuple with the Gallery field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AllegroDetail) GetGalleryOk() ([]AllegroGalleryImage, bool) {
+	if o == nil || IsNil(o.Gallery) {
+		return nil, false
+	}
+	return o.Gallery, true
+}
+
+// HasGallery returns a boolean if a field has been set.
+func (o *AllegroDetail) HasGallery() bool {
+	if o != nil && !IsNil(o.Gallery) {
+		return true
+	}
+
+	return false
+}
+
+// SetGallery gets a reference to the given []AllegroGalleryImage and assigns it to the Gallery field.
+func (o *AllegroDetail) SetGallery(v []AllegroGalleryImage) {
+	o.Gallery = v
 }
 
 // GetShippingOptions returns the ShippingOptions field value
@@ -1204,6 +1508,30 @@ func (o AllegroDetail) ToMap() (map[string]interface{}, error) {
 	toSerialize["rating"] = o.Rating.Get()
 	toSerialize["rating_count"] = o.RatingCount.Get()
 	toSerialize["parameters"] = o.Parameters
+	if !IsNil(o.ProductName) {
+		toSerialize["product_name"] = o.ProductName
+	}
+	if !IsNil(o.SellerLogo) {
+		toSerialize["seller_logo"] = o.SellerLogo
+	}
+	if o.Pharmacy.IsSet() {
+		toSerialize["pharmacy"] = o.Pharmacy.Get()
+	}
+	if o.Auction.IsSet() {
+		toSerialize["auction"] = o.Auction.Get()
+	}
+	if !IsNil(o.CategoryId) {
+		toSerialize["category_id"] = o.CategoryId
+	}
+	if !IsNil(o.CategoryName) {
+		toSerialize["category_name"] = o.CategoryName
+	}
+	if !IsNil(o.ShippingCountry) {
+		toSerialize["shipping_country"] = o.ShippingCountry
+	}
+	if !IsNil(o.Gallery) {
+		toSerialize["gallery"] = o.Gallery
+	}
 	toSerialize["shipping_options"] = o.ShippingOptions
 	toSerialize["return_policy_url"] = o.ReturnPolicyUrl
 	toSerialize["return_policy_category"] = o.ReturnPolicyCategory

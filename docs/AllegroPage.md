@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**SuggestedCategoryPath** | Pointer to [**[]AllegroCategoryNode**](AllegroCategoryNode.md) | Localized suggested category hierarchy, from root to leaf. | [optional] 
 **SearchPhrase** | **string** |  | 
 **Order** | **string** |  | 
 **AvailableCount** | **NullableInt32** |  | 
@@ -36,6 +37,31 @@ will change when the set of required properties is changed
 NewAllegroPageWithDefaults instantiates a new AllegroPage object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetSuggestedCategoryPath
+
+`func (o *AllegroPage) GetSuggestedCategoryPath() []AllegroCategoryNode`
+
+GetSuggestedCategoryPath returns the SuggestedCategoryPath field if non-nil, zero value otherwise.
+
+### GetSuggestedCategoryPathOk
+
+`func (o *AllegroPage) GetSuggestedCategoryPathOk() (*[]AllegroCategoryNode, bool)`
+
+GetSuggestedCategoryPathOk returns a tuple with the SuggestedCategoryPath field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSuggestedCategoryPath
+
+`func (o *AllegroPage) SetSuggestedCategoryPath(v []AllegroCategoryNode)`
+
+SetSuggestedCategoryPath sets SuggestedCategoryPath field to given value.
+
+### HasSuggestedCategoryPath
+
+`func (o *AllegroPage) HasSuggestedCategoryPath() bool`
+
+HasSuggestedCategoryPath returns a boolean if a field has been set.
 
 ### GetSearchPhrase
 

@@ -16,6 +16,13 @@ Name | Type | Description | Notes
 **Rating** | **NullableFloat32** |  | 
 **RatingCount** | **NullableInt32** |  | 
 **Parameters** | **map[string][]string** |  | 
+**LargeImage** | Pointer to **string** |  | [optional] [default to ""]
+**BundleLabel** | Pointer to **string** |  | [optional] [default to ""]
+**VariantsLabel** | Pointer to **string** |  | [optional] [default to ""]
+**DispatchLabels** | Pointer to **[]string** |  | [optional] 
+**SmartLabels** | Pointer to **[]string** |  | [optional] 
+**EnergyLabelIcon** | Pointer to **string** |  | [optional] [default to ""]
+**PromotionEmphasized** | Pointer to **NullableBool** |  | [optional] 
 **ProductName** | **string** |  | 
 **RepresentativeOfferId** | **string** |  | 
 **ProductUrl** | **string** |  | 
@@ -337,6 +344,191 @@ and a boolean to check if the value has been set.
 SetParameters sets Parameters field to given value.
 
 
+### GetLargeImage
+
+`func (o *AllegroItem) GetLargeImage() string`
+
+GetLargeImage returns the LargeImage field if non-nil, zero value otherwise.
+
+### GetLargeImageOk
+
+`func (o *AllegroItem) GetLargeImageOk() (*string, bool)`
+
+GetLargeImageOk returns a tuple with the LargeImage field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLargeImage
+
+`func (o *AllegroItem) SetLargeImage(v string)`
+
+SetLargeImage sets LargeImage field to given value.
+
+### HasLargeImage
+
+`func (o *AllegroItem) HasLargeImage() bool`
+
+HasLargeImage returns a boolean if a field has been set.
+
+### GetBundleLabel
+
+`func (o *AllegroItem) GetBundleLabel() string`
+
+GetBundleLabel returns the BundleLabel field if non-nil, zero value otherwise.
+
+### GetBundleLabelOk
+
+`func (o *AllegroItem) GetBundleLabelOk() (*string, bool)`
+
+GetBundleLabelOk returns a tuple with the BundleLabel field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBundleLabel
+
+`func (o *AllegroItem) SetBundleLabel(v string)`
+
+SetBundleLabel sets BundleLabel field to given value.
+
+### HasBundleLabel
+
+`func (o *AllegroItem) HasBundleLabel() bool`
+
+HasBundleLabel returns a boolean if a field has been set.
+
+### GetVariantsLabel
+
+`func (o *AllegroItem) GetVariantsLabel() string`
+
+GetVariantsLabel returns the VariantsLabel field if non-nil, zero value otherwise.
+
+### GetVariantsLabelOk
+
+`func (o *AllegroItem) GetVariantsLabelOk() (*string, bool)`
+
+GetVariantsLabelOk returns a tuple with the VariantsLabel field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetVariantsLabel
+
+`func (o *AllegroItem) SetVariantsLabel(v string)`
+
+SetVariantsLabel sets VariantsLabel field to given value.
+
+### HasVariantsLabel
+
+`func (o *AllegroItem) HasVariantsLabel() bool`
+
+HasVariantsLabel returns a boolean if a field has been set.
+
+### GetDispatchLabels
+
+`func (o *AllegroItem) GetDispatchLabels() []string`
+
+GetDispatchLabels returns the DispatchLabels field if non-nil, zero value otherwise.
+
+### GetDispatchLabelsOk
+
+`func (o *AllegroItem) GetDispatchLabelsOk() (*[]string, bool)`
+
+GetDispatchLabelsOk returns a tuple with the DispatchLabels field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDispatchLabels
+
+`func (o *AllegroItem) SetDispatchLabels(v []string)`
+
+SetDispatchLabels sets DispatchLabels field to given value.
+
+### HasDispatchLabels
+
+`func (o *AllegroItem) HasDispatchLabels() bool`
+
+HasDispatchLabels returns a boolean if a field has been set.
+
+### GetSmartLabels
+
+`func (o *AllegroItem) GetSmartLabels() []string`
+
+GetSmartLabels returns the SmartLabels field if non-nil, zero value otherwise.
+
+### GetSmartLabelsOk
+
+`func (o *AllegroItem) GetSmartLabelsOk() (*[]string, bool)`
+
+GetSmartLabelsOk returns a tuple with the SmartLabels field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSmartLabels
+
+`func (o *AllegroItem) SetSmartLabels(v []string)`
+
+SetSmartLabels sets SmartLabels field to given value.
+
+### HasSmartLabels
+
+`func (o *AllegroItem) HasSmartLabels() bool`
+
+HasSmartLabels returns a boolean if a field has been set.
+
+### GetEnergyLabelIcon
+
+`func (o *AllegroItem) GetEnergyLabelIcon() string`
+
+GetEnergyLabelIcon returns the EnergyLabelIcon field if non-nil, zero value otherwise.
+
+### GetEnergyLabelIconOk
+
+`func (o *AllegroItem) GetEnergyLabelIconOk() (*string, bool)`
+
+GetEnergyLabelIconOk returns a tuple with the EnergyLabelIcon field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEnergyLabelIcon
+
+`func (o *AllegroItem) SetEnergyLabelIcon(v string)`
+
+SetEnergyLabelIcon sets EnergyLabelIcon field to given value.
+
+### HasEnergyLabelIcon
+
+`func (o *AllegroItem) HasEnergyLabelIcon() bool`
+
+HasEnergyLabelIcon returns a boolean if a field has been set.
+
+### GetPromotionEmphasized
+
+`func (o *AllegroItem) GetPromotionEmphasized() bool`
+
+GetPromotionEmphasized returns the PromotionEmphasized field if non-nil, zero value otherwise.
+
+### GetPromotionEmphasizedOk
+
+`func (o *AllegroItem) GetPromotionEmphasizedOk() (*bool, bool)`
+
+GetPromotionEmphasizedOk returns a tuple with the PromotionEmphasized field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPromotionEmphasized
+
+`func (o *AllegroItem) SetPromotionEmphasized(v bool)`
+
+SetPromotionEmphasized sets PromotionEmphasized field to given value.
+
+### HasPromotionEmphasized
+
+`func (o *AllegroItem) HasPromotionEmphasized() bool`
+
+HasPromotionEmphasized returns a boolean if a field has been set.
+
+### SetPromotionEmphasizedNil
+
+`func (o *AllegroItem) SetPromotionEmphasizedNil(b bool)`
+
+ SetPromotionEmphasizedNil sets the value for PromotionEmphasized to be an explicit nil
+
+### UnsetPromotionEmphasized
+`func (o *AllegroItem) UnsetPromotionEmphasized()`
+
+UnsetPromotionEmphasized ensures that no value is present for PromotionEmphasized, not even an explicit nil
 ### GetProductName
 
 `func (o *AllegroItem) GetProductName() string`

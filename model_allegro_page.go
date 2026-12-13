@@ -21,6 +21,8 @@ var _ MappedNullable = &AllegroPage{}
 
 // AllegroPage struct for AllegroPage
 type AllegroPage struct {
+	// Localized suggested category hierarchy, from root to leaf.
+	SuggestedCategoryPath []AllegroCategoryNode `json:"suggested_category_path,omitempty"`
 	SearchPhrase string `json:"search_phrase"`
 	Order string `json:"order"`
 	AvailableCount NullableInt32 `json:"available_count"`
@@ -66,6 +68,38 @@ func NewAllegroPage(searchPhrase string, order string, availableCount NullableIn
 func NewAllegroPageWithDefaults() *AllegroPage {
 	this := AllegroPage{}
 	return &this
+}
+
+// GetSuggestedCategoryPath returns the SuggestedCategoryPath field value if set, zero value otherwise.
+func (o *AllegroPage) GetSuggestedCategoryPath() []AllegroCategoryNode {
+	if o == nil || IsNil(o.SuggestedCategoryPath) {
+		var ret []AllegroCategoryNode
+		return ret
+	}
+	return o.SuggestedCategoryPath
+}
+
+// GetSuggestedCategoryPathOk returns a tuple with the SuggestedCategoryPath field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AllegroPage) GetSuggestedCategoryPathOk() ([]AllegroCategoryNode, bool) {
+	if o == nil || IsNil(o.SuggestedCategoryPath) {
+		return nil, false
+	}
+	return o.SuggestedCategoryPath, true
+}
+
+// HasSuggestedCategoryPath returns a boolean if a field has been set.
+func (o *AllegroPage) HasSuggestedCategoryPath() bool {
+	if o != nil && !IsNil(o.SuggestedCategoryPath) {
+		return true
+	}
+
+	return false
+}
+
+// SetSuggestedCategoryPath gets a reference to the given []AllegroCategoryNode and assigns it to the SuggestedCategoryPath field.
+func (o *AllegroPage) SetSuggestedCategoryPath(v []AllegroCategoryNode) {
+	o.SuggestedCategoryPath = v
 }
 
 // GetSearchPhrase returns the SearchPhrase field value
@@ -402,6 +436,9 @@ func (o AllegroPage) MarshalJSON() ([]byte, error) {
 
 func (o AllegroPage) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.SuggestedCategoryPath) {
+		toSerialize["suggested_category_path"] = o.SuggestedCategoryPath
+	}
 	toSerialize["search_phrase"] = o.SearchPhrase
 	toSerialize["order"] = o.Order
 	toSerialize["available_count"] = o.AvailableCount.Get()

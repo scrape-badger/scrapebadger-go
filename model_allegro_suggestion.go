@@ -21,6 +21,9 @@ var _ MappedNullable = &AllegroSuggestion{}
 
 // AllegroSuggestion struct for AllegroSuggestion
 type AllegroSuggestion struct {
+	CompletionText *string `json:"completion_text,omitempty"`
+	ImageSize *string `json:"image_size,omitempty"`
+	ImageAspect NullableFloat32 `json:"image_aspect,omitempty"`
 	GroupType string `json:"group_type"`
 	DisplayType string `json:"display_type"`
 	Query string `json:"query"`
@@ -38,6 +41,10 @@ type _AllegroSuggestion AllegroSuggestion
 // will change when the set of required properties is changed
 func NewAllegroSuggestion(groupType string, displayType string, query string, label string, image string, type_ string, url string) *AllegroSuggestion {
 	this := AllegroSuggestion{}
+	var completionText string = ""
+	this.CompletionText = &completionText
+	var imageSize string = ""
+	this.ImageSize = &imageSize
 	this.GroupType = groupType
 	this.DisplayType = displayType
 	this.Query = query
@@ -53,7 +60,117 @@ func NewAllegroSuggestion(groupType string, displayType string, query string, la
 // but it doesn't guarantee that properties required by API are set
 func NewAllegroSuggestionWithDefaults() *AllegroSuggestion {
 	this := AllegroSuggestion{}
+	var completionText string = ""
+	this.CompletionText = &completionText
+	var imageSize string = ""
+	this.ImageSize = &imageSize
 	return &this
+}
+
+// GetCompletionText returns the CompletionText field value if set, zero value otherwise.
+func (o *AllegroSuggestion) GetCompletionText() string {
+	if o == nil || IsNil(o.CompletionText) {
+		var ret string
+		return ret
+	}
+	return *o.CompletionText
+}
+
+// GetCompletionTextOk returns a tuple with the CompletionText field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AllegroSuggestion) GetCompletionTextOk() (*string, bool) {
+	if o == nil || IsNil(o.CompletionText) {
+		return nil, false
+	}
+	return o.CompletionText, true
+}
+
+// HasCompletionText returns a boolean if a field has been set.
+func (o *AllegroSuggestion) HasCompletionText() bool {
+	if o != nil && !IsNil(o.CompletionText) {
+		return true
+	}
+
+	return false
+}
+
+// SetCompletionText gets a reference to the given string and assigns it to the CompletionText field.
+func (o *AllegroSuggestion) SetCompletionText(v string) {
+	o.CompletionText = &v
+}
+
+// GetImageSize returns the ImageSize field value if set, zero value otherwise.
+func (o *AllegroSuggestion) GetImageSize() string {
+	if o == nil || IsNil(o.ImageSize) {
+		var ret string
+		return ret
+	}
+	return *o.ImageSize
+}
+
+// GetImageSizeOk returns a tuple with the ImageSize field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AllegroSuggestion) GetImageSizeOk() (*string, bool) {
+	if o == nil || IsNil(o.ImageSize) {
+		return nil, false
+	}
+	return o.ImageSize, true
+}
+
+// HasImageSize returns a boolean if a field has been set.
+func (o *AllegroSuggestion) HasImageSize() bool {
+	if o != nil && !IsNil(o.ImageSize) {
+		return true
+	}
+
+	return false
+}
+
+// SetImageSize gets a reference to the given string and assigns it to the ImageSize field.
+func (o *AllegroSuggestion) SetImageSize(v string) {
+	o.ImageSize = &v
+}
+
+// GetImageAspect returns the ImageAspect field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AllegroSuggestion) GetImageAspect() float32 {
+	if o == nil || IsNil(o.ImageAspect.Get()) {
+		var ret float32
+		return ret
+	}
+	return *o.ImageAspect.Get()
+}
+
+// GetImageAspectOk returns a tuple with the ImageAspect field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AllegroSuggestion) GetImageAspectOk() (*float32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ImageAspect.Get(), o.ImageAspect.IsSet()
+}
+
+// HasImageAspect returns a boolean if a field has been set.
+func (o *AllegroSuggestion) HasImageAspect() bool {
+	if o != nil && o.ImageAspect.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetImageAspect gets a reference to the given NullableFloat32 and assigns it to the ImageAspect field.
+func (o *AllegroSuggestion) SetImageAspect(v float32) {
+	o.ImageAspect.Set(&v)
+}
+// SetImageAspectNil sets the value for ImageAspect to be an explicit nil
+func (o *AllegroSuggestion) SetImageAspectNil() {
+	o.ImageAspect.Set(nil)
+}
+
+// UnsetImageAspect ensures that no value is present for ImageAspect, not even an explicit nil
+func (o *AllegroSuggestion) UnsetImageAspect() {
+	o.ImageAspect.Unset()
 }
 
 // GetGroupType returns the GroupType field value
@@ -234,6 +351,15 @@ func (o AllegroSuggestion) MarshalJSON() ([]byte, error) {
 
 func (o AllegroSuggestion) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.CompletionText) {
+		toSerialize["completion_text"] = o.CompletionText
+	}
+	if !IsNil(o.ImageSize) {
+		toSerialize["image_size"] = o.ImageSize
+	}
+	if o.ImageAspect.IsSet() {
+		toSerialize["image_aspect"] = o.ImageAspect.Get()
+	}
 	toSerialize["group_type"] = o.GroupType
 	toSerialize["display_type"] = o.DisplayType
 	toSerialize["query"] = o.Query

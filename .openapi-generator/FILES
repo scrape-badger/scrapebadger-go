@@ -75,8 +75,10 @@ docs/AirbnbAPI.md
 docs/AliExpressAPI.md
 docs/AllegroAPI.md
 docs/AllegroBreadcrumb.md
+docs/AllegroCategoryNode.md
 docs/AllegroDetail.md
 docs/AllegroFeature.md
+docs/AllegroGalleryImage.md
 docs/AllegroItem.md
 docs/AllegroOpinion.md
 docs/AllegroOpinions.md
@@ -371,8 +373,10 @@ model_age.go
 model_agent_trial_info.go
 model_ai_summary.go
 model_allegro_breadcrumb.go
+model_allegro_category_node.go
 model_allegro_detail.go
 model_allegro_feature.go
+model_allegro_gallery_image.go
 model_allegro_item.go
 model_allegro_opinion.go
 model_allegro_opinions.go

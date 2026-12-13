@@ -33,6 +33,13 @@ type AllegroItem struct {
 	Rating NullableFloat32 `json:"rating"`
 	RatingCount NullableInt32 `json:"rating_count"`
 	Parameters map[string][]string `json:"parameters"`
+	LargeImage *string `json:"large_image,omitempty"`
+	BundleLabel *string `json:"bundle_label,omitempty"`
+	VariantsLabel *string `json:"variants_label,omitempty"`
+	DispatchLabels []string `json:"dispatch_labels,omitempty"`
+	SmartLabels []string `json:"smart_labels,omitempty"`
+	EnergyLabelIcon *string `json:"energy_label_icon,omitempty"`
+	PromotionEmphasized NullableBool `json:"promotion_emphasized,omitempty"`
 	ProductName string `json:"product_name"`
 	RepresentativeOfferId string `json:"representative_offer_id"`
 	ProductUrl string `json:"product_url"`
@@ -86,6 +93,14 @@ func NewAllegroItem(offerId string, productId string, title string, url string, 
 	this.Rating = rating
 	this.RatingCount = ratingCount
 	this.Parameters = parameters
+	var largeImage string = ""
+	this.LargeImage = &largeImage
+	var bundleLabel string = ""
+	this.BundleLabel = &bundleLabel
+	var variantsLabel string = ""
+	this.VariantsLabel = &variantsLabel
+	var energyLabelIcon string = ""
+	this.EnergyLabelIcon = &energyLabelIcon
 	this.ProductName = productName
 	this.RepresentativeOfferId = representativeOfferId
 	this.ProductUrl = productUrl
@@ -125,6 +140,14 @@ func NewAllegroItem(offerId string, productId string, title string, url string, 
 // but it doesn't guarantee that properties required by API are set
 func NewAllegroItemWithDefaults() *AllegroItem {
 	this := AllegroItem{}
+	var largeImage string = ""
+	this.LargeImage = &largeImage
+	var bundleLabel string = ""
+	this.BundleLabel = &bundleLabel
+	var variantsLabel string = ""
+	this.VariantsLabel = &variantsLabel
+	var energyLabelIcon string = ""
+	this.EnergyLabelIcon = &energyLabelIcon
 	return &this
 }
 
@@ -420,6 +443,240 @@ func (o *AllegroItem) GetParametersOk() (map[string][]string, bool) {
 // SetParameters sets field value
 func (o *AllegroItem) SetParameters(v map[string][]string) {
 	o.Parameters = v
+}
+
+// GetLargeImage returns the LargeImage field value if set, zero value otherwise.
+func (o *AllegroItem) GetLargeImage() string {
+	if o == nil || IsNil(o.LargeImage) {
+		var ret string
+		return ret
+	}
+	return *o.LargeImage
+}
+
+// GetLargeImageOk returns a tuple with the LargeImage field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AllegroItem) GetLargeImageOk() (*string, bool) {
+	if o == nil || IsNil(o.LargeImage) {
+		return nil, false
+	}
+	return o.LargeImage, true
+}
+
+// HasLargeImage returns a boolean if a field has been set.
+func (o *AllegroItem) HasLargeImage() bool {
+	if o != nil && !IsNil(o.LargeImage) {
+		return true
+	}
+
+	return false
+}
+
+// SetLargeImage gets a reference to the given string and assigns it to the LargeImage field.
+func (o *AllegroItem) SetLargeImage(v string) {
+	o.LargeImage = &v
+}
+
+// GetBundleLabel returns the BundleLabel field value if set, zero value otherwise.
+func (o *AllegroItem) GetBundleLabel() string {
+	if o == nil || IsNil(o.BundleLabel) {
+		var ret string
+		return ret
+	}
+	return *o.BundleLabel
+}
+
+// GetBundleLabelOk returns a tuple with the BundleLabel field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AllegroItem) GetBundleLabelOk() (*string, bool) {
+	if o == nil || IsNil(o.BundleLabel) {
+		return nil, false
+	}
+	return o.BundleLabel, true
+}
+
+// HasBundleLabel returns a boolean if a field has been set.
+func (o *AllegroItem) HasBundleLabel() bool {
+	if o != nil && !IsNil(o.BundleLabel) {
+		return true
+	}
+
+	return false
+}
+
+// SetBundleLabel gets a reference to the given string and assigns it to the BundleLabel field.
+func (o *AllegroItem) SetBundleLabel(v string) {
+	o.BundleLabel = &v
+}
+
+// GetVariantsLabel returns the VariantsLabel field value if set, zero value otherwise.
+func (o *AllegroItem) GetVariantsLabel() string {
+	if o == nil || IsNil(o.VariantsLabel) {
+		var ret string
+		return ret
+	}
+	return *o.VariantsLabel
+}
+
+// GetVariantsLabelOk returns a tuple with the VariantsLabel field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AllegroItem) GetVariantsLabelOk() (*string, bool) {
+	if o == nil || IsNil(o.VariantsLabel) {
+		return nil, false
+	}
+	return o.VariantsLabel, true
+}
+
+// HasVariantsLabel returns a boolean if a field has been set.
+func (o *AllegroItem) HasVariantsLabel() bool {
+	if o != nil && !IsNil(o.VariantsLabel) {
+		return true
+	}
+
+	return false
+}
+
+// SetVariantsLabel gets a reference to the given string and assigns it to the VariantsLabel field.
+func (o *AllegroItem) SetVariantsLabel(v string) {
+	o.VariantsLabel = &v
+}
+
+// GetDispatchLabels returns the DispatchLabels field value if set, zero value otherwise.
+func (o *AllegroItem) GetDispatchLabels() []string {
+	if o == nil || IsNil(o.DispatchLabels) {
+		var ret []string
+		return ret
+	}
+	return o.DispatchLabels
+}
+
+// GetDispatchLabelsOk returns a tuple with the DispatchLabels field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AllegroItem) GetDispatchLabelsOk() ([]string, bool) {
+	if o == nil || IsNil(o.DispatchLabels) {
+		return nil, false
+	}
+	return o.DispatchLabels, true
+}
+
+// HasDispatchLabels returns a boolean if a field has been set.
+func (o *AllegroItem) HasDispatchLabels() bool {
+	if o != nil && !IsNil(o.DispatchLabels) {
+		return true
+	}
+
+	return false
+}
+
+// SetDispatchLabels gets a reference to the given []string and assigns it to the DispatchLabels field.
+func (o *AllegroItem) SetDispatchLabels(v []string) {
+	o.DispatchLabels = v
+}
+
+// GetSmartLabels returns the SmartLabels field value if set, zero value otherwise.
+func (o *AllegroItem) GetSmartLabels() []string {
+	if o == nil || IsNil(o.SmartLabels) {
+		var ret []string
+		return ret
+	}
+	return o.SmartLabels
+}
+
+// GetSmartLabelsOk returns a tuple with the SmartLabels field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AllegroItem) GetSmartLabelsOk() ([]string, bool) {
+	if o == nil || IsNil(o.SmartLabels) {
+		return nil, false
+	}
+	return o.SmartLabels, true
+}
+
+// HasSmartLabels returns a boolean if a field has been set.
+func (o *AllegroItem) HasSmartLabels() bool {
+	if o != nil && !IsNil(o.SmartLabels) {
+		return true
+	}
+
+	return false
+}
+
+// SetSmartLabels gets a reference to the given []string and assigns it to the SmartLabels field.
+func (o *AllegroItem) SetSmartLabels(v []string) {
+	o.SmartLabels = v
+}
+
+// GetEnergyLabelIcon returns the EnergyLabelIcon field value if set, zero value otherwise.
+func (o *AllegroItem) GetEnergyLabelIcon() string {
+	if o == nil || IsNil(o.EnergyLabelIcon) {
+		var ret string
+		return ret
+	}
+	return *o.EnergyLabelIcon
+}
+
+// GetEnergyLabelIconOk returns a tuple with the EnergyLabelIcon field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AllegroItem) GetEnergyLabelIconOk() (*string, bool) {
+	if o == nil || IsNil(o.EnergyLabelIcon) {
+		return nil, false
+	}
+	return o.EnergyLabelIcon, true
+}
+
+// HasEnergyLabelIcon returns a boolean if a field has been set.
+func (o *AllegroItem) HasEnergyLabelIcon() bool {
+	if o != nil && !IsNil(o.EnergyLabelIcon) {
+		return true
+	}
+
+	return false
+}
+
+// SetEnergyLabelIcon gets a reference to the given string and assigns it to the EnergyLabelIcon field.
+func (o *AllegroItem) SetEnergyLabelIcon(v string) {
+	o.EnergyLabelIcon = &v
+}
+
+// GetPromotionEmphasized returns the PromotionEmphasized field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AllegroItem) GetPromotionEmphasized() bool {
+	if o == nil || IsNil(o.PromotionEmphasized.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.PromotionEmphasized.Get()
+}
+
+// GetPromotionEmphasizedOk returns a tuple with the PromotionEmphasized field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AllegroItem) GetPromotionEmphasizedOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.PromotionEmphasized.Get(), o.PromotionEmphasized.IsSet()
+}
+
+// HasPromotionEmphasized returns a boolean if a field has been set.
+func (o *AllegroItem) HasPromotionEmphasized() bool {
+	if o != nil && o.PromotionEmphasized.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPromotionEmphasized gets a reference to the given NullableBool and assigns it to the PromotionEmphasized field.
+func (o *AllegroItem) SetPromotionEmphasized(v bool) {
+	o.PromotionEmphasized.Set(&v)
+}
+// SetPromotionEmphasizedNil sets the value for PromotionEmphasized to be an explicit nil
+func (o *AllegroItem) SetPromotionEmphasizedNil() {
+	o.PromotionEmphasized.Set(nil)
+}
+
+// UnsetPromotionEmphasized ensures that no value is present for PromotionEmphasized, not even an explicit nil
+func (o *AllegroItem) UnsetPromotionEmphasized() {
+	o.PromotionEmphasized.Unset()
 }
 
 // GetProductName returns the ProductName field value
@@ -1206,6 +1463,27 @@ func (o AllegroItem) ToMap() (map[string]interface{}, error) {
 	toSerialize["rating"] = o.Rating.Get()
 	toSerialize["rating_count"] = o.RatingCount.Get()
 	toSerialize["parameters"] = o.Parameters
+	if !IsNil(o.LargeImage) {
+		toSerialize["large_image"] = o.LargeImage
+	}
+	if !IsNil(o.BundleLabel) {
+		toSerialize["bundle_label"] = o.BundleLabel
+	}
+	if !IsNil(o.VariantsLabel) {
+		toSerialize["variants_label"] = o.VariantsLabel
+	}
+	if !IsNil(o.DispatchLabels) {
+		toSerialize["dispatch_labels"] = o.DispatchLabels
+	}
+	if !IsNil(o.SmartLabels) {
+		toSerialize["smart_labels"] = o.SmartLabels
+	}
+	if !IsNil(o.EnergyLabelIcon) {
+		toSerialize["energy_label_icon"] = o.EnergyLabelIcon
+	}
+	if o.PromotionEmphasized.IsSet() {
+		toSerialize["promotion_emphasized"] = o.PromotionEmphasized.Get()
+	}
 	toSerialize["product_name"] = o.ProductName
 	toSerialize["representative_offer_id"] = o.RepresentativeOfferId
 	toSerialize["product_url"] = o.ProductUrl
