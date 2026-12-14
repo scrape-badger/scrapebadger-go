@@ -44,19 +44,19 @@ func (r ApiCopilotAskCopilotAQuestionRequest) Prompt(prompt string) ApiCopilotAs
 	return r
 }
 
-// ISO-3166 alpha-2 country to ask from, e.g. &#39;JP&#39;, &#39;US&#39;, &#39;GB&#39;. Unless &#x60;market&#x60; is set, Copilot also answers in that country&#39;s market.
+// ISO-3166 alpha-2 country to ask from, e.g. &#39;JP&#39;, &#39;US&#39;, &#39;KR&#39;. Also selects the initial Bing market unless you specify one.
 func (r ApiCopilotAskCopilotAQuestionRequest) Country(country string) ApiCopilotAskCopilotAQuestionRequest {
 	r.country = &country
 	return r
 }
 
-// Bing market (language-COUNTRY), e.g. &#39;ja-JP&#39;, &#39;en-GB&#39;. Defaults to the country&#39;s.
+// Initial Bing market, e.g. &#39;ja-JP&#39;. If Bing&#39;s regional page is missing, Copilot may retry in the same language on the US market. Check the returned &#x60;market&#x60;. Set &#x60;country&#x60;, &#x60;market&#x60; and &#x60;strict_country&#x3D;true&#x60; to require an exact market.
 func (r ApiCopilotAskCopilotAQuestionRequest) Market(market string) ApiCopilotAskCopilotAQuestionRequest {
 	r.market = &market
 	return r
 }
 
-// Answer only from &#x60;country&#x60;, never from another country; 503 &#x60;country_unavailable&#x60; (not billed) when that country is unavailable right now. Requires &#x60;country&#x60;.
+// Keep the request in the specified &#x60;country&#x60; (required). Set &#x60;market&#x60; too to require both. An unavailable country returns an unbilled 503 &#x60;country_unavailable&#x60;.
 func (r ApiCopilotAskCopilotAQuestionRequest) StrictCountry(strictCountry bool) ApiCopilotAskCopilotAQuestionRequest {
 	r.strictCountry = &strictCountry
 	return r
@@ -902,19 +902,19 @@ func (r ApiCopilotMeasureABrandSVisibilityInACopilotAnswerRequest) Competitors(c
 	return r
 }
 
-// ISO-3166 alpha-2 country to ask from, e.g. &#39;JP&#39;, &#39;US&#39;, &#39;GB&#39;. Unless &#x60;market&#x60; is set, Copilot also answers in that country&#39;s market.
+// ISO-3166 alpha-2 country to ask from, e.g. &#39;JP&#39;, &#39;US&#39;, &#39;KR&#39;. Also selects the initial Bing market unless you specify one.
 func (r ApiCopilotMeasureABrandSVisibilityInACopilotAnswerRequest) Country(country string) ApiCopilotMeasureABrandSVisibilityInACopilotAnswerRequest {
 	r.country = &country
 	return r
 }
 
-// Bing market (language-COUNTRY), e.g. &#39;ja-JP&#39;, &#39;en-GB&#39;. Defaults to the country&#39;s.
+// Initial Bing market, e.g. &#39;ja-JP&#39;. If Bing&#39;s regional page is missing, Copilot may retry in the same language on the US market. Check the returned &#x60;market&#x60;. Set &#x60;country&#x60;, &#x60;market&#x60; and &#x60;strict_country&#x3D;true&#x60; to require an exact market.
 func (r ApiCopilotMeasureABrandSVisibilityInACopilotAnswerRequest) Market(market string) ApiCopilotMeasureABrandSVisibilityInACopilotAnswerRequest {
 	r.market = &market
 	return r
 }
 
-// Answer only from &#x60;country&#x60;, never from another country; 503 &#x60;country_unavailable&#x60; (not billed) when that country is unavailable right now. Requires &#x60;country&#x60;.
+// Keep the request in the specified &#x60;country&#x60; (required). Set &#x60;market&#x60; too to require both. An unavailable country returns an unbilled 503 &#x60;country_unavailable&#x60;.
 func (r ApiCopilotMeasureABrandSVisibilityInACopilotAnswerRequest) StrictCountry(strictCountry bool) ApiCopilotMeasureABrandSVisibilityInACopilotAnswerRequest {
 	r.strictCountry = &strictCountry
 	return r
