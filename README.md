@@ -12,7 +12,7 @@
 
 Official **Go** SDK for [ScrapeBadger](https://scrapebadger.com/?utm_source=sdk-readme&utm_medium=referral&utm_campaign=scrapebadger-go) — one API key for
 30+ scraping APIs: Twitter/X, Reddit, Facebook, Instagram, TikTok, YouTube, Amazon, eBay,
-Walmart, Vinted, Google (18 products), Bing, Yahoo, ChatGPT, Perplexity, real estate, and
+Walmart, Vinted, Google (18 products), Bing, Yahoo, ChatGPT, Gemini, real estate, and
 any URL via the general Web Scraping API. Generated from the ScrapeBadger OpenAPI spec —
 always in sync with the API. ⚠️ This repository is regenerated automatically; don't send
 PRs here, request changes via the [roadmap](https://github.com/scrape-badger/roadmap).
@@ -546,12 +546,6 @@ Class | Method | HTTP request | Description
 *NaverAPI* | [**NaverShoppingVertical**](docs/NaverAPI.md#navershoppingvertical) | **Get** /v1/naver/shopping/verticals/{vertical} | Shopping vertical
 *NaverAPI* | [**NaverVideoSearch**](docs/NaverAPI.md#navervideosearch) | **Get** /v1/naver/video | Video search
 *NaverAPI* | [**NaverWebVerticalSearch**](docs/NaverAPI.md#naverwebverticalsearch) | **Get** /v1/naver/search/web | Web vertical search
-*PerplexityAPI* | [**PerplexityAskPerplexityAQuestion**](docs/PerplexityAPI.md#perplexityaskperplexityaquestion) | **Get** /v1/perplexity/ask | Ask Perplexity a question
-*PerplexityAPI* | [**PerplexityAskPerplexityAQuestionPost**](docs/PerplexityAPI.md#perplexityaskperplexityaquestionpost) | **Post** /v1/perplexity/ask | Ask Perplexity a question (POST)
-*PerplexityAPI* | [**PerplexityMeasureABrandSVisibilityInAPerplexityAnswer**](docs/PerplexityAPI.md#perplexitymeasureabrandsvisibilityinaperplexityanswer) | **Get** /v1/perplexity/brand-visibility | Measure a brand&#39;s visibility in a Perplexity answer
-*PerplexityAPI* | [**PerplexityMeasureABrandSVisibilityInAPerplexityAnswerPost**](docs/PerplexityAPI.md#perplexitymeasureabrandsvisibilityinaperplexityanswerpost) | **Post** /v1/perplexity/brand-visibility | Measure a brand&#39;s visibility in a Perplexity answer (POST)
-*PerplexityAPI* | [**PerplexityPerplexityScraperHealthCheck**](docs/PerplexityAPI.md#perplexityperplexityscraperhealthcheck) | **Get** /v1/perplexity/health | Perplexity scraper health check
-*PerplexityAPI* | [**PerplexityPerplexityScraperHealthCheckHead**](docs/PerplexityAPI.md#perplexityperplexityscraperhealthcheckhead) | **Head** /v1/perplexity/health | Perplexity scraper health check
 *QuoteAPI* | [**QuoteQuoteACall**](docs/QuoteAPI.md#quotequoteacall) | **Post** /v1/quote | Quote a call
 *RealtorAPI* | [**RealtorGetFullPropertyDetail**](docs/RealtorAPI.md#realtorgetfullpropertydetail) | **Get** /v1/realtor/properties/{property_id} | Get full property detail
 *RealtorAPI* | [**RealtorListMarkets**](docs/RealtorAPI.md#realtorlistmarkets) | **Get** /v1/realtor/markets | List markets

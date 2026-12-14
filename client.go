@@ -123,8 +123,6 @@ type APIClient struct {
 
 	NaverAPI *NaverAPIService
 
-	PerplexityAPI *PerplexityAPIService
-
 	QuoteAPI *QuoteAPIService
 
 	RealtorAPI *RealtorAPIService
@@ -219,7 +217,6 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.LoopNetAPI = (*LoopNetAPIService)(&c.common)
 	c.MetaAiAPI = (*MetaAiAPIService)(&c.common)
 	c.NaverAPI = (*NaverAPIService)(&c.common)
-	c.PerplexityAPI = (*PerplexityAPIService)(&c.common)
 	c.QuoteAPI = (*QuoteAPIService)(&c.common)
 	c.RealtorAPI = (*RealtorAPIService)(&c.common)
 	c.RedditAPI = (*RedditAPIService)(&c.common)
