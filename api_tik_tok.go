@@ -1662,6 +1662,7 @@ type ApiTiktokGetHashtagVideosRequest struct {
 	region *string
 	count *int32
 	cursor *string
+	source *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -1684,6 +1685,12 @@ func (r ApiTiktokGetHashtagVideosRequest) Count(count int32) ApiTiktokGetHashtag
 // Pagination cursor from a prior page&#39;s pagination.cursor
 func (r ApiTiktokGetHashtagVideosRequest) Cursor(cursor string) ApiTiktokGetHashtagVideosRequest {
 	r.cursor = &cursor
+	return r
+}
+
+// Video source. &#x60;auto&#x60; (default) returns the app feed: cookie-free downloadable media, newest videos only, without the web-only &#x60;anchors&#x60; (e.g. the CapCut template anchor) or &#x60;text_language&#x60;. &#x60;web&#x60; returns the web feed with those &#x60;anchors&#x60; and &#x60;text_language&#x60; and a broader ranked page, but withholds media URLs. Set it on the first page.
+func (r ApiTiktokGetHashtagVideosRequest) Source(source string) ApiTiktokGetHashtagVideosRequest {
+	r.source = &source
 	return r
 }
 
@@ -1786,6 +1793,12 @@ func (a *TikTokAPIService) TiktokGetHashtagVideosExecute(r ApiTiktokGetHashtagVi
 	}
 	if r.cursor != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "cursor", r.cursor, "form", "")
+	}
+	if r.source != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "source", r.source, "form", "")
+	} else {
+		var defaultValue string = "auto"
+		r.source = &defaultValue
 	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
@@ -2336,6 +2349,7 @@ type ApiTiktokGetMusicVideosRequest struct {
 	region *string
 	count *int32
 	cursor *string
+	source *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -2358,6 +2372,12 @@ func (r ApiTiktokGetMusicVideosRequest) Count(count int32) ApiTiktokGetMusicVide
 // Pagination cursor from a prior page&#39;s pagination.cursor
 func (r ApiTiktokGetMusicVideosRequest) Cursor(cursor string) ApiTiktokGetMusicVideosRequest {
 	r.cursor = &cursor
+	return r
+}
+
+// Video source. &#x60;auto&#x60; (default) returns the app feed: cookie-free downloadable media, newest videos only, without the web-only &#x60;anchors&#x60; or &#x60;text_language&#x60;. &#x60;web&#x60; returns the web feed with those &#x60;anchors&#x60; and &#x60;text_language&#x60; and a broader ranked page, but withholds media URLs. Set it on the first page.
+func (r ApiTiktokGetMusicVideosRequest) Source(source string) ApiTiktokGetMusicVideosRequest {
+	r.source = &source
 	return r
 }
 
@@ -2460,6 +2480,12 @@ func (a *TikTokAPIService) TiktokGetMusicVideosExecute(r ApiTiktokGetMusicVideos
 	}
 	if r.cursor != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "cursor", r.cursor, "form", "")
+	}
+	if r.source != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "source", r.source, "form", "")
+	} else {
+		var defaultValue string = "auto"
+		r.source = &defaultValue
 	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")

@@ -46,7 +46,6 @@ api_reddit.go
 api_redfin.go
 api_requests.go
 api_results.go
-api_rufus.go
 api_target.go
 api_tik_tok.go
 api_trustpilot.go
@@ -288,8 +287,6 @@ docs/Review.md
 docs/Review1.md
 docs/ReviewResponse.md
 docs/ReviewsResponse.md
-docs/RufusAPI.md
-docs/RufusAskRequest.md
 docs/ScreenshotRequest.md
 docs/SearchBusiness.md
 docs/Searchterm.md
@@ -550,7 +547,6 @@ model_review.go
 model_review_1.go
 model_review_response.go
 model_reviews_response.go
-model_rufus_ask_request.go
 model_screenshot_request.go
 model_search_business.go
 model_searchterm.go
@@ -656,7 +652,6 @@ test/api_reddit_test.go
 test/api_redfin_test.go
 test/api_requests_test.go
 test/api_results_test.go
-test/api_rufus_test.go
 test/api_target_test.go
 test/api_tik_tok_test.go
 test/api_trustpilot_test.go
