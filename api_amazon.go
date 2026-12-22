@@ -1233,31 +1233,31 @@ func (r ApiAmazonGetProductReviewsRequest) MediaOnly(mediaOnly bool) ApiAmazonGe
 	return r
 }
 
-// public: the reviews shown on the product page (fast; a subset) | full: the deeper review history, collected across Amazon&#39;s review pages (slower)
+// public: the reviews Amazon shows on the product page to visitors who are not signed in | full: no longer available (an unbilled 422 mode_unavailable)
 func (r ApiAmazonGetProductReviewsRequest) Mode(mode string) ApiAmazonGetProductReviewsRequest {
 	r.mode = &mode
 	return r
 }
 
-// full mode: pages to walk per star sweep
+// Ignored (belonged to mode&#x3D;full, no longer available)
 func (r ApiAmazonGetProductReviewsRequest) MaxPages(maxPages int32) ApiAmazonGetProductReviewsRequest {
 	r.maxPages = &maxPages
 	return r
 }
 
-// full mode: sweep each star filter and merge + dedupe
+// Ignored (belonged to mode&#x3D;full, no longer available)
 func (r ApiAmazonGetProductReviewsRequest) PerStar(perStar bool) ApiAmazonGetProductReviewsRequest {
 	r.perStar = &perStar
 	return r
 }
 
-// full mode: stop at this many distinct reviews
+// Ignored (belonged to mode&#x3D;full, no longer available)
 func (r ApiAmazonGetProductReviewsRequest) Limit(limit int32) ApiAmazonGetProductReviewsRequest {
 	r.limit = &limit
 	return r
 }
 
-// full mode, amazon.com only: URL (or slug) of a current woot.com offer page for the same product. Its reviews are merged in, deduplicated by review id.
+// Ignored (belonged to mode&#x3D;full, no longer available)
 func (r ApiAmazonGetProductReviewsRequest) WootOffer(wootOffer string) ApiAmazonGetProductReviewsRequest {
 	r.wootOffer = &wootOffer
 	return r
@@ -1312,26 +1312,25 @@ func (r ApiAmazonGetProductReviewsRequest) Execute() (interface{}, *http.Respons
 /*
 AmazonGetProductReviews Get product reviews
 
-Customer reviews for an ASIN, filtered, sorted and paginated.
+Public customer reviews for an ASIN, filtered, sorted and paginated.
 
-``mode=public`` (the default) returns the reviews shown on the product page:
-a subset of the full history (``ratings_total`` reports the true total).
-``pagination`` gives the filtered count and the last page, so paging past it
-returns an empty list. When Amazon shows a product's reviews only to signed-in
-visitors the answer is an unbilled 422 ``reviews_require_sign_in`` (not a
-temporary block: retrying will not help), never an empty 200; on amazon.com
-Amazon currently does this for most products. An unrecognised
-``star`` or ``sort_by`` is rejected with 422 rather than silently answered
-with unfiltered reviews.
+Only public reviews: the reviews Amazon shows on the product page to visitors who are
+not signed in. That is the top reviews from the marketplace and, where Amazon shows
+them, top reviews from other countries (``is_global_review`` true, with
+``review_country``). Every answer says so with ``public_reviews_only: true`` and a
+``note``. ``rating``, ``ratings_total`` and ``rating_breakdown`` cover all of the
+product's ratings, so ``ratings_total`` is usually far larger than the number of
+reviews returned. ``star``, ``verified_only``, ``media_only``, ``sort_by`` and ``page``
+apply to the public reviews; ``pagination`` gives the filtered count and the last page,
+so paging past it returns an empty list. When Amazon shows a product's reviews only to
+signed-in visitors the answer is an unbilled 422 ``reviews_require_sign_in`` (not a
+temporary block: retrying will not help), never an empty 200; on amazon.com Amazon
+currently does this for most products. An unrecognised ``star`` or ``sort_by`` is
+rejected with 422 rather than silently answered with unfiltered reviews.
 
-``mode=full`` collects the deeper review history across Amazon's review
-pages until Amazon shows no new reviews; ``max_pages``, ``per_star`` and
-``limit`` bound it. It is not available on every marketplace (an unsupported
-one answers 503). With ``woot_offer`` (amazon.com only) the reviews on that
-woot.com offer page are merged in, deduplicated by review id. The same
-filter, sort and pagination contract applies to the collected set. When no
-reviews could be read the answer is a 503 (not billed; retry later), never
-an empty 200 that reads as "no reviews".
+``mode=full``, the deeper review history, is no longer available: it answers an
+unbilled 422 ``mode_unavailable``. ``max_pages``, ``per_star``, ``limit`` and
+``woot_offer`` belonged to it and are ignored.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param asin
