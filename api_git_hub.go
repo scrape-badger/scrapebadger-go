@@ -28,14 +28,14 @@ type ApiGithubGetProfileRequest struct {
 	ApiService *GitHubAPIService
 	username string
 	tab *string
-	year *int32
-	page *int32
+	year *int64
+	page *int64
 	nextPageToken *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -47,13 +47,13 @@ func (r ApiGithubGetProfileRequest) Tab(tab string) ApiGithubGetProfileRequest {
 }
 
 // Overview only: 1970 through the current UTC year; activity is December or current month
-func (r ApiGithubGetProfileRequest) Year(year int32) ApiGithubGetProfileRequest {
+func (r ApiGithubGetProfileRequest) Year(year int64) ApiGithubGetProfileRequest {
 	r.year = &year
 	return r
 }
 
 // Repositories only: page number, 30 rows per page
-func (r ApiGithubGetProfileRequest) Page(page int32) ApiGithubGetProfileRequest {
+func (r ApiGithubGetProfileRequest) Page(page int64) ApiGithubGetProfileRequest {
 	r.page = &page
 	return r
 }
@@ -89,7 +89,7 @@ func (r ApiGithubGetProfileRequest) Async(async bool) ApiGithubGetProfileRequest
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGithubGetProfileRequest) AsyncWait(asyncWait int32) ApiGithubGetProfileRequest {
+func (r ApiGithubGetProfileRequest) AsyncWait(asyncWait int64) ApiGithubGetProfileRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -277,7 +277,7 @@ type ApiGithubGetRepositoryRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -307,7 +307,7 @@ func (r ApiGithubGetRepositoryRequest) Async(async bool) ApiGithubGetRepositoryR
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGithubGetRepositoryRequest) AsyncWait(asyncWait int32) ApiGithubGetRepositoryRequest {
+func (r ApiGithubGetRepositoryRequest) AsyncWait(asyncWait int64) ApiGithubGetRepositoryRequest {
 	r.asyncWait = &asyncWait
 	return r
 }

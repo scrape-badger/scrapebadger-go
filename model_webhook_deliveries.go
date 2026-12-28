@@ -22,7 +22,7 @@ var _ MappedNullable = &WebhookDeliveries{}
 // WebhookDeliveries struct for WebhookDeliveries
 type WebhookDeliveries struct {
 	Deliveries []WebhookDelivery `json:"deliveries"`
-	WindowHours int32 `json:"window_hours"`
+	WindowHours int64 `json:"window_hours"`
 }
 
 type _WebhookDeliveries WebhookDeliveries
@@ -31,7 +31,7 @@ type _WebhookDeliveries WebhookDeliveries
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewWebhookDeliveries(deliveries []WebhookDelivery, windowHours int32) *WebhookDeliveries {
+func NewWebhookDeliveries(deliveries []WebhookDelivery, windowHours int64) *WebhookDeliveries {
 	this := WebhookDeliveries{}
 	this.Deliveries = deliveries
 	this.WindowHours = windowHours
@@ -71,9 +71,9 @@ func (o *WebhookDeliveries) SetDeliveries(v []WebhookDelivery) {
 }
 
 // GetWindowHours returns the WindowHours field value
-func (o *WebhookDeliveries) GetWindowHours() int32 {
+func (o *WebhookDeliveries) GetWindowHours() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -82,7 +82,7 @@ func (o *WebhookDeliveries) GetWindowHours() int32 {
 
 // GetWindowHoursOk returns a tuple with the WindowHours field value
 // and a boolean to check if the value has been set.
-func (o *WebhookDeliveries) GetWindowHoursOk() (*int32, bool) {
+func (o *WebhookDeliveries) GetWindowHoursOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -90,7 +90,7 @@ func (o *WebhookDeliveries) GetWindowHoursOk() (*int32, bool) {
 }
 
 // SetWindowHours sets field value
-func (o *WebhookDeliveries) SetWindowHours(v int32) {
+func (o *WebhookDeliveries) SetWindowHours(v int64) {
 	o.WindowHours = v
 }
 

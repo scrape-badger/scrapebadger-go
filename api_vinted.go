@@ -26,13 +26,13 @@ type VintedAPIService service
 type ApiVintedGetItemDetailsRequest struct {
 	ctx context.Context
 	ApiService *VintedAPIService
-	itemId int32
+	itemId int64
 	market *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -67,7 +67,7 @@ func (r ApiVintedGetItemDetailsRequest) Async(async bool) ApiVintedGetItemDetail
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiVintedGetItemDetailsRequest) AsyncWait(asyncWait int32) ApiVintedGetItemDetailsRequest {
+func (r ApiVintedGetItemDetailsRequest) AsyncWait(asyncWait int64) ApiVintedGetItemDetailsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -97,7 +97,7 @@ Get detailed information about a Vinted item.
  @param itemId
  @return ApiVintedGetItemDetailsRequest
 */
-func (a *VintedAPIService) VintedGetItemDetails(ctx context.Context, itemId int32) ApiVintedGetItemDetailsRequest {
+func (a *VintedAPIService) VintedGetItemDetails(ctx context.Context, itemId int64) ApiVintedGetItemDetailsRequest {
 	return ApiVintedGetItemDetailsRequest{
 		ApiService: a,
 		ctx: ctx,
@@ -236,13 +236,13 @@ func (a *VintedAPIService) VintedGetItemDetailsExecute(r ApiVintedGetItemDetails
 type ApiVintedGetUserProfileRequest struct {
 	ctx context.Context
 	ApiService *VintedAPIService
-	userId int32
+	userId int64
 	market *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -277,7 +277,7 @@ func (r ApiVintedGetUserProfileRequest) Async(async bool) ApiVintedGetUserProfil
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiVintedGetUserProfileRequest) AsyncWait(asyncWait int32) ApiVintedGetUserProfileRequest {
+func (r ApiVintedGetUserProfileRequest) AsyncWait(asyncWait int64) ApiVintedGetUserProfileRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -307,7 +307,7 @@ Get a Vinted user's profile.
  @param userId
  @return ApiVintedGetUserProfileRequest
 */
-func (a *VintedAPIService) VintedGetUserProfile(ctx context.Context, userId int32) ApiVintedGetUserProfileRequest {
+func (a *VintedAPIService) VintedGetUserProfile(ctx context.Context, userId int64) ApiVintedGetUserProfileRequest {
 	return ApiVintedGetUserProfileRequest{
 		ApiService: a,
 		ctx: ctx,
@@ -446,15 +446,15 @@ func (a *VintedAPIService) VintedGetUserProfileExecute(r ApiVintedGetUserProfile
 type ApiVintedGetUserSListedItemsRequest struct {
 	ctx context.Context
 	ApiService *VintedAPIService
-	userId int32
+	userId int64
 	market *string
-	page *int32
-	perPage *int32
+	page *int64
+	perPage *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -464,12 +464,12 @@ func (r ApiVintedGetUserSListedItemsRequest) Market(market string) ApiVintedGetU
 	return r
 }
 
-func (r ApiVintedGetUserSListedItemsRequest) Page(page int32) ApiVintedGetUserSListedItemsRequest {
+func (r ApiVintedGetUserSListedItemsRequest) Page(page int64) ApiVintedGetUserSListedItemsRequest {
 	r.page = &page
 	return r
 }
 
-func (r ApiVintedGetUserSListedItemsRequest) PerPage(perPage int32) ApiVintedGetUserSListedItemsRequest {
+func (r ApiVintedGetUserSListedItemsRequest) PerPage(perPage int64) ApiVintedGetUserSListedItemsRequest {
 	r.perPage = &perPage
 	return r
 }
@@ -499,7 +499,7 @@ func (r ApiVintedGetUserSListedItemsRequest) Async(async bool) ApiVintedGetUserS
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiVintedGetUserSListedItemsRequest) AsyncWait(asyncWait int32) ApiVintedGetUserSListedItemsRequest {
+func (r ApiVintedGetUserSListedItemsRequest) AsyncWait(asyncWait int64) ApiVintedGetUserSListedItemsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -529,7 +529,7 @@ Get items listed by a Vinted user.
  @param userId
  @return ApiVintedGetUserSListedItemsRequest
 */
-func (a *VintedAPIService) VintedGetUserSListedItems(ctx context.Context, userId int32) ApiVintedGetUserSListedItemsRequest {
+func (a *VintedAPIService) VintedGetUserSListedItems(ctx context.Context, userId int64) ApiVintedGetUserSListedItemsRequest {
 	return ApiVintedGetUserSListedItemsRequest{
 		ApiService: a,
 		ctx: ctx,
@@ -568,13 +568,13 @@ func (a *VintedAPIService) VintedGetUserSListedItemsExecute(r ApiVintedGetUserSL
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.perPage != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "per_page", r.perPage, "form", "")
 	} else {
-		var defaultValue int32 = 20
+		var defaultValue int64 = 20
 		r.perPage = &defaultValue
 	}
 	if r.async != nil {
@@ -685,7 +685,7 @@ type ApiVintedListColorsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -720,7 +720,7 @@ func (r ApiVintedListColorsRequest) Async(async bool) ApiVintedListColorsRequest
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiVintedListColorsRequest) AsyncWait(asyncWait int32) ApiVintedListColorsRequest {
+func (r ApiVintedListColorsRequest) AsyncWait(asyncWait int64) ApiVintedListColorsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -891,7 +891,7 @@ type ApiVintedListItemConditionsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -926,7 +926,7 @@ func (r ApiVintedListItemConditionsRequest) Async(async bool) ApiVintedListItemC
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiVintedListItemConditionsRequest) AsyncWait(asyncWait int32) ApiVintedListItemConditionsRequest {
+func (r ApiVintedListItemConditionsRequest) AsyncWait(asyncWait int64) ApiVintedListItemConditionsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1096,7 +1096,7 @@ type ApiVintedListMarketsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1126,7 +1126,7 @@ func (r ApiVintedListMarketsRequest) Async(async bool) ApiVintedListMarketsReque
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiVintedListMarketsRequest) AsyncWait(asyncWait int32) ApiVintedListMarketsRequest {
+func (r ApiVintedListMarketsRequest) AsyncWait(asyncWait int64) ApiVintedListMarketsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1279,7 +1279,7 @@ type ApiVintedListPublicVintedMobileOperationsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1309,7 +1309,7 @@ func (r ApiVintedListPublicVintedMobileOperationsRequest) Async(async bool) ApiV
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiVintedListPublicVintedMobileOperationsRequest) AsyncWait(asyncWait int32) ApiVintedListPublicVintedMobileOperationsRequest {
+func (r ApiVintedListPublicVintedMobileOperationsRequest) AsyncWait(asyncWait int64) ApiVintedListPublicVintedMobileOperationsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1464,7 +1464,7 @@ type ApiVintedReadVintedMobileDataRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1499,7 +1499,7 @@ func (r ApiVintedReadVintedMobileDataRequest) Async(async bool) ApiVintedReadVin
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiVintedReadVintedMobileDataRequest) AsyncWait(asyncWait int32) ApiVintedReadVintedMobileDataRequest {
+func (r ApiVintedReadVintedMobileDataRequest) AsyncWait(asyncWait int64) ApiVintedReadVintedMobileDataRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1676,7 +1676,7 @@ type ApiVintedSearchBrandsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1717,7 +1717,7 @@ func (r ApiVintedSearchBrandsRequest) Async(async bool) ApiVintedSearchBrandsReq
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiVintedSearchBrandsRequest) AsyncWait(asyncWait int32) ApiVintedSearchBrandsRequest {
+func (r ApiVintedSearchBrandsRequest) AsyncWait(asyncWait int64) ApiVintedSearchBrandsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1892,7 +1892,7 @@ type ApiVintedSearchByImageRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1927,7 +1927,7 @@ func (r ApiVintedSearchByImageRequest) Async(async bool) ApiVintedSearchByImageR
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiVintedSearchByImageRequest) AsyncWait(asyncWait int32) ApiVintedSearchByImageRequest {
+func (r ApiVintedSearchByImageRequest) AsyncWait(asyncWait int64) ApiVintedSearchByImageRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2102,16 +2102,16 @@ type ApiVintedSearchVintedItemsRequest struct {
 	query *string
 	market *string
 	sellerCountry *string
-	page *int32
-	perPage *int32
-	priceFrom *float32
-	priceTo *float32
+	page *int64
+	perPage *int64
+	priceFrom *float64
+	priceTo *float64
 	brandIds *string
 	catalogIds *string
 	colorIds *string
 	sizeIds *string
 	materialIds *string
-	time *int32
+	time *int64
 	searchSessionId *string
 	statusIds *string
 	order *string
@@ -2119,7 +2119,7 @@ type ApiVintedSearchVintedItemsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2142,22 +2142,22 @@ func (r ApiVintedSearchVintedItemsRequest) SellerCountry(sellerCountry string) A
 	return r
 }
 
-func (r ApiVintedSearchVintedItemsRequest) Page(page int32) ApiVintedSearchVintedItemsRequest {
+func (r ApiVintedSearchVintedItemsRequest) Page(page int64) ApiVintedSearchVintedItemsRequest {
 	r.page = &page
 	return r
 }
 
-func (r ApiVintedSearchVintedItemsRequest) PerPage(perPage int32) ApiVintedSearchVintedItemsRequest {
+func (r ApiVintedSearchVintedItemsRequest) PerPage(perPage int64) ApiVintedSearchVintedItemsRequest {
 	r.perPage = &perPage
 	return r
 }
 
-func (r ApiVintedSearchVintedItemsRequest) PriceFrom(priceFrom float32) ApiVintedSearchVintedItemsRequest {
+func (r ApiVintedSearchVintedItemsRequest) PriceFrom(priceFrom float64) ApiVintedSearchVintedItemsRequest {
 	r.priceFrom = &priceFrom
 	return r
 }
 
-func (r ApiVintedSearchVintedItemsRequest) PriceTo(priceTo float32) ApiVintedSearchVintedItemsRequest {
+func (r ApiVintedSearchVintedItemsRequest) PriceTo(priceTo float64) ApiVintedSearchVintedItemsRequest {
 	r.priceTo = &priceTo
 	return r
 }
@@ -2192,7 +2192,7 @@ func (r ApiVintedSearchVintedItemsRequest) MaterialIds(materialIds string) ApiVi
 }
 
 // Pagination time returned by the preceding page
-func (r ApiVintedSearchVintedItemsRequest) Time(time int32) ApiVintedSearchVintedItemsRequest {
+func (r ApiVintedSearchVintedItemsRequest) Time(time int64) ApiVintedSearchVintedItemsRequest {
 	r.time = &time
 	return r
 }
@@ -2239,7 +2239,7 @@ func (r ApiVintedSearchVintedItemsRequest) Async(async bool) ApiVintedSearchVint
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiVintedSearchVintedItemsRequest) AsyncWait(asyncWait int32) ApiVintedSearchVintedItemsRequest {
+func (r ApiVintedSearchVintedItemsRequest) AsyncWait(asyncWait int64) ApiVintedSearchVintedItemsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2312,13 +2312,13 @@ func (a *VintedAPIService) VintedSearchVintedItemsExecute(r ApiVintedSearchVinte
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.perPage != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "per_page", r.perPage, "form", "")
 	} else {
-		var defaultValue int32 = 20
+		var defaultValue int64 = 20
 		r.perPage = &defaultValue
 	}
 	if r.priceFrom != nil {

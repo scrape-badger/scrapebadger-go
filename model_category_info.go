@@ -23,7 +23,7 @@ type CategoryInfo struct {
 	Id string `json:"id"`
 	Name string `json:"name"`
 	ParentId NullableString `json:"parent_id,omitempty"`
-	BusinessCount NullableInt32 `json:"business_count,omitempty"`
+	BusinessCount NullableInt64 `json:"business_count,omitempty"`
 	Subcategories []CategoryLevel `json:"subcategories"`
 	AdditionalProperties map[string]interface{}
 }
@@ -141,9 +141,9 @@ func (o *CategoryInfo) UnsetParentId() {
 }
 
 // GetBusinessCount returns the BusinessCount field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CategoryInfo) GetBusinessCount() int32 {
+func (o *CategoryInfo) GetBusinessCount() int64 {
 	if o == nil || IsNil(o.BusinessCount.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.BusinessCount.Get()
@@ -152,7 +152,7 @@ func (o *CategoryInfo) GetBusinessCount() int32 {
 // GetBusinessCountOk returns a tuple with the BusinessCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CategoryInfo) GetBusinessCountOk() (*int32, bool) {
+func (o *CategoryInfo) GetBusinessCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -168,8 +168,8 @@ func (o *CategoryInfo) HasBusinessCount() bool {
 	return false
 }
 
-// SetBusinessCount gets a reference to the given NullableInt32 and assigns it to the BusinessCount field.
-func (o *CategoryInfo) SetBusinessCount(v int32) {
+// SetBusinessCount gets a reference to the given NullableInt64 and assigns it to the BusinessCount field.
+func (o *CategoryInfo) SetBusinessCount(v int64) {
 	o.BusinessCount.Set(&v)
 }
 // SetBusinessCountNil sets the value for BusinessCount to be an explicit nil

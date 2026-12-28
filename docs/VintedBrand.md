@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int32** |  | 
+**Id** | **int64** |  | 
 **Title** | **string** |  | 
 **Slug** | **string** |  | 
-**ItemCount** | Pointer to **int32** |  | [optional] [default to 0]
-**FavouriteCount** | Pointer to **int32** |  | [optional] [default to 0]
+**ItemCount** | Pointer to **int64** |  | [optional] [default to 0]
+**FavouriteCount** | Pointer to **int64** |  | [optional] [default to 0]
 **IsLuxury** | Pointer to **bool** |  | [optional] [default to false]
 **Url** | Pointer to **NullableString** |  | [optional] 
 
@@ -16,7 +16,7 @@ Name | Type | Description | Notes
 
 ### NewVintedBrand
 
-`func NewVintedBrand(id int32, title string, slug string, ) *VintedBrand`
+`func NewVintedBrand(id int64, title string, slug string, ) *VintedBrand`
 
 NewVintedBrand instantiates a new VintedBrand object
 This constructor will assign default values to properties that have it defined,
@@ -33,20 +33,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *VintedBrand) GetId() int32`
+`func (o *VintedBrand) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *VintedBrand) GetIdOk() (*int32, bool)`
+`func (o *VintedBrand) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *VintedBrand) SetId(v int32)`
+`func (o *VintedBrand) SetId(v int64)`
 
 SetId sets Id field to given value.
 
@@ -93,20 +93,20 @@ SetSlug sets Slug field to given value.
 
 ### GetItemCount
 
-`func (o *VintedBrand) GetItemCount() int32`
+`func (o *VintedBrand) GetItemCount() int64`
 
 GetItemCount returns the ItemCount field if non-nil, zero value otherwise.
 
 ### GetItemCountOk
 
-`func (o *VintedBrand) GetItemCountOk() (*int32, bool)`
+`func (o *VintedBrand) GetItemCountOk() (*int64, bool)`
 
 GetItemCountOk returns a tuple with the ItemCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetItemCount
 
-`func (o *VintedBrand) SetItemCount(v int32)`
+`func (o *VintedBrand) SetItemCount(v int64)`
 
 SetItemCount sets ItemCount field to given value.
 
@@ -118,20 +118,20 @@ HasItemCount returns a boolean if a field has been set.
 
 ### GetFavouriteCount
 
-`func (o *VintedBrand) GetFavouriteCount() int32`
+`func (o *VintedBrand) GetFavouriteCount() int64`
 
 GetFavouriteCount returns the FavouriteCount field if non-nil, zero value otherwise.
 
 ### GetFavouriteCountOk
 
-`func (o *VintedBrand) GetFavouriteCountOk() (*int32, bool)`
+`func (o *VintedBrand) GetFavouriteCountOk() (*int64, bool)`
 
 GetFavouriteCountOk returns a tuple with the FavouriteCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetFavouriteCount
 
-`func (o *VintedBrand) SetFavouriteCount(v int32)`
+`func (o *VintedBrand) SetFavouriteCount(v int64)`
 
 SetFavouriteCount sets FavouriteCount field to given value.
 

@@ -19,26 +19,33 @@ var _ MappedNullable = &VintedImageSearchRequest{}
 
 // VintedImageSearchRequest Search by exactly one public image URL or base64-encoded image.
 type VintedImageSearchRequest struct {
+	// Public HTTP(S) image URL. Supply exactly one of image_url or image_base64.
 	ImageUrl NullableString `json:"image_url,omitempty"`
+	// JPEG, PNG or WebP, at most 5 MiB decoded. Bare base64 or a data:image/...;base64 URL.
 	ImageBase64 NullableString `json:"image_base64,omitempty"`
 	// Vinted market code; uk aliases gb
 	Market *string `json:"market,omitempty"`
-	Page *int32 `json:"page,omitempty"`
-	PerPage *int32 `json:"per_page,omitempty"`
-	PriceFrom NullableFloat32 `json:"price_from,omitempty"`
-	PriceTo NullableFloat32 `json:"price_to,omitempty"`
+	Page *int64 `json:"page,omitempty"`
+	PerPage *int64 `json:"per_page,omitempty"`
+	PriceFrom NullableFloat64 `json:"price_from,omitempty"`
+	PriceTo NullableFloat64 `json:"price_to,omitempty"`
+	// Comma-separated brand IDs
 	BrandIds NullableString `json:"brand_ids,omitempty" validate:"regexp=^[1-9][0-9]*(,[1-9][0-9]*)*$"`
+	// Comma-separated category IDs
 	CatalogIds NullableString `json:"catalog_ids,omitempty" validate:"regexp=^[1-9][0-9]*(,[1-9][0-9]*)*$"`
+	// Comma-separated color IDs
 	ColorIds NullableString `json:"color_ids,omitempty" validate:"regexp=^[1-9][0-9]*(,[1-9][0-9]*)*$"`
+	// Comma-separated size IDs
 	SizeIds NullableString `json:"size_ids,omitempty" validate:"regexp=^[1-9][0-9]*(,[1-9][0-9]*)*$"`
+	// Comma-separated material IDs
 	MaterialIds NullableString `json:"material_ids,omitempty" validate:"regexp=^[1-9][0-9]*(,[1-9][0-9]*)*$"`
+	// Comma-separated condition IDs
 	StatusIds NullableString `json:"status_ids,omitempty" validate:"regexp=^[1-9][0-9]*(,[1-9][0-9]*)*$"`
-	Time NullableInt32 `json:"time,omitempty"`
+	// Pagination time from the preceding page
+	Time NullableInt64 `json:"time,omitempty"`
+	// Reuse across pages of one search
 	SearchSessionId NullableString `json:"search_session_id,omitempty"`
-	AdditionalProperties map[string]interface{}
 }
-
-type _VintedImageSearchRequest VintedImageSearchRequest
 
 // NewVintedImageSearchRequest instantiates a new VintedImageSearchRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -48,9 +55,9 @@ func NewVintedImageSearchRequest() *VintedImageSearchRequest {
 	this := VintedImageSearchRequest{}
 	var market string = "fr"
 	this.Market = &market
-	var page int32 = 1
+	var page int64 = 1
 	this.Page = &page
-	var perPage int32 = 20
+	var perPage int64 = 20
 	this.PerPage = &perPage
 	return &this
 }
@@ -62,9 +69,9 @@ func NewVintedImageSearchRequestWithDefaults() *VintedImageSearchRequest {
 	this := VintedImageSearchRequest{}
 	var market string = "fr"
 	this.Market = &market
-	var page int32 = 1
+	var page int64 = 1
 	this.Page = &page
-	var perPage int32 = 20
+	var perPage int64 = 20
 	this.PerPage = &perPage
 	return &this
 }
@@ -186,9 +193,9 @@ func (o *VintedImageSearchRequest) SetMarket(v string) {
 }
 
 // GetPage returns the Page field value if set, zero value otherwise.
-func (o *VintedImageSearchRequest) GetPage() int32 {
+func (o *VintedImageSearchRequest) GetPage() int64 {
 	if o == nil || IsNil(o.Page) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.Page
@@ -196,7 +203,7 @@ func (o *VintedImageSearchRequest) GetPage() int32 {
 
 // GetPageOk returns a tuple with the Page field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *VintedImageSearchRequest) GetPageOk() (*int32, bool) {
+func (o *VintedImageSearchRequest) GetPageOk() (*int64, bool) {
 	if o == nil || IsNil(o.Page) {
 		return nil, false
 	}
@@ -212,15 +219,15 @@ func (o *VintedImageSearchRequest) HasPage() bool {
 	return false
 }
 
-// SetPage gets a reference to the given int32 and assigns it to the Page field.
-func (o *VintedImageSearchRequest) SetPage(v int32) {
+// SetPage gets a reference to the given int64 and assigns it to the Page field.
+func (o *VintedImageSearchRequest) SetPage(v int64) {
 	o.Page = &v
 }
 
 // GetPerPage returns the PerPage field value if set, zero value otherwise.
-func (o *VintedImageSearchRequest) GetPerPage() int32 {
+func (o *VintedImageSearchRequest) GetPerPage() int64 {
 	if o == nil || IsNil(o.PerPage) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.PerPage
@@ -228,7 +235,7 @@ func (o *VintedImageSearchRequest) GetPerPage() int32 {
 
 // GetPerPageOk returns a tuple with the PerPage field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *VintedImageSearchRequest) GetPerPageOk() (*int32, bool) {
+func (o *VintedImageSearchRequest) GetPerPageOk() (*int64, bool) {
 	if o == nil || IsNil(o.PerPage) {
 		return nil, false
 	}
@@ -244,15 +251,15 @@ func (o *VintedImageSearchRequest) HasPerPage() bool {
 	return false
 }
 
-// SetPerPage gets a reference to the given int32 and assigns it to the PerPage field.
-func (o *VintedImageSearchRequest) SetPerPage(v int32) {
+// SetPerPage gets a reference to the given int64 and assigns it to the PerPage field.
+func (o *VintedImageSearchRequest) SetPerPage(v int64) {
 	o.PerPage = &v
 }
 
 // GetPriceFrom returns the PriceFrom field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *VintedImageSearchRequest) GetPriceFrom() float32 {
+func (o *VintedImageSearchRequest) GetPriceFrom() float64 {
 	if o == nil || IsNil(o.PriceFrom.Get()) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.PriceFrom.Get()
@@ -261,7 +268,7 @@ func (o *VintedImageSearchRequest) GetPriceFrom() float32 {
 // GetPriceFromOk returns a tuple with the PriceFrom field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *VintedImageSearchRequest) GetPriceFromOk() (*float32, bool) {
+func (o *VintedImageSearchRequest) GetPriceFromOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -277,8 +284,8 @@ func (o *VintedImageSearchRequest) HasPriceFrom() bool {
 	return false
 }
 
-// SetPriceFrom gets a reference to the given NullableFloat32 and assigns it to the PriceFrom field.
-func (o *VintedImageSearchRequest) SetPriceFrom(v float32) {
+// SetPriceFrom gets a reference to the given NullableFloat64 and assigns it to the PriceFrom field.
+func (o *VintedImageSearchRequest) SetPriceFrom(v float64) {
 	o.PriceFrom.Set(&v)
 }
 // SetPriceFromNil sets the value for PriceFrom to be an explicit nil
@@ -292,9 +299,9 @@ func (o *VintedImageSearchRequest) UnsetPriceFrom() {
 }
 
 // GetPriceTo returns the PriceTo field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *VintedImageSearchRequest) GetPriceTo() float32 {
+func (o *VintedImageSearchRequest) GetPriceTo() float64 {
 	if o == nil || IsNil(o.PriceTo.Get()) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.PriceTo.Get()
@@ -303,7 +310,7 @@ func (o *VintedImageSearchRequest) GetPriceTo() float32 {
 // GetPriceToOk returns a tuple with the PriceTo field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *VintedImageSearchRequest) GetPriceToOk() (*float32, bool) {
+func (o *VintedImageSearchRequest) GetPriceToOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -319,8 +326,8 @@ func (o *VintedImageSearchRequest) HasPriceTo() bool {
 	return false
 }
 
-// SetPriceTo gets a reference to the given NullableFloat32 and assigns it to the PriceTo field.
-func (o *VintedImageSearchRequest) SetPriceTo(v float32) {
+// SetPriceTo gets a reference to the given NullableFloat64 and assigns it to the PriceTo field.
+func (o *VintedImageSearchRequest) SetPriceTo(v float64) {
 	o.PriceTo.Set(&v)
 }
 // SetPriceToNil sets the value for PriceTo to be an explicit nil
@@ -586,9 +593,9 @@ func (o *VintedImageSearchRequest) UnsetStatusIds() {
 }
 
 // GetTime returns the Time field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *VintedImageSearchRequest) GetTime() int32 {
+func (o *VintedImageSearchRequest) GetTime() int64 {
 	if o == nil || IsNil(o.Time.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.Time.Get()
@@ -597,7 +604,7 @@ func (o *VintedImageSearchRequest) GetTime() int32 {
 // GetTimeOk returns a tuple with the Time field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *VintedImageSearchRequest) GetTimeOk() (*int32, bool) {
+func (o *VintedImageSearchRequest) GetTimeOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -613,8 +620,8 @@ func (o *VintedImageSearchRequest) HasTime() bool {
 	return false
 }
 
-// SetTime gets a reference to the given NullableInt32 and assigns it to the Time field.
-func (o *VintedImageSearchRequest) SetTime(v int32) {
+// SetTime gets a reference to the given NullableInt64 and assigns it to the Time field.
+func (o *VintedImageSearchRequest) SetTime(v int64) {
 	o.Time.Set(&v)
 }
 // SetTimeNil sets the value for Time to be an explicit nil
@@ -724,47 +731,7 @@ func (o VintedImageSearchRequest) ToMap() (map[string]interface{}, error) {
 	if o.SearchSessionId.IsSet() {
 		toSerialize["search_session_id"] = o.SearchSessionId.Get()
 	}
-
-	for key, value := range o.AdditionalProperties {
-		toSerialize[key] = value
-	}
-
 	return toSerialize, nil
-}
-
-func (o *VintedImageSearchRequest) UnmarshalJSON(data []byte) (err error) {
-	varVintedImageSearchRequest := _VintedImageSearchRequest{}
-
-	err = json.Unmarshal(data, &varVintedImageSearchRequest)
-
-	if err != nil {
-		return err
-	}
-
-	*o = VintedImageSearchRequest(varVintedImageSearchRequest)
-
-	additionalProperties := make(map[string]interface{})
-
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
-		delete(additionalProperties, "image_url")
-		delete(additionalProperties, "image_base64")
-		delete(additionalProperties, "market")
-		delete(additionalProperties, "page")
-		delete(additionalProperties, "per_page")
-		delete(additionalProperties, "price_from")
-		delete(additionalProperties, "price_to")
-		delete(additionalProperties, "brand_ids")
-		delete(additionalProperties, "catalog_ids")
-		delete(additionalProperties, "color_ids")
-		delete(additionalProperties, "size_ids")
-		delete(additionalProperties, "material_ids")
-		delete(additionalProperties, "status_ids")
-		delete(additionalProperties, "time")
-		delete(additionalProperties, "search_session_id")
-		o.AdditionalProperties = additionalProperties
-	}
-
-	return err
 }
 
 type NullableVintedImageSearchRequest struct {

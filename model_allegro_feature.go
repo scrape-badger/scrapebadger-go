@@ -24,10 +24,10 @@ type AllegroFeature struct {
 	Id string `json:"id"`
 	Label string `json:"label"`
 	Sentiment string `json:"sentiment"`
-	Mentions int32 `json:"mentions"`
-	Positive int32 `json:"positive"`
-	Negative int32 `json:"negative"`
-	Neutral int32 `json:"neutral"`
+	Mentions int64 `json:"mentions"`
+	Positive int64 `json:"positive"`
+	Negative int64 `json:"negative"`
+	Neutral int64 `json:"neutral"`
 }
 
 type _AllegroFeature AllegroFeature
@@ -36,7 +36,7 @@ type _AllegroFeature AllegroFeature
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAllegroFeature(id string, label string, sentiment string, mentions int32, positive int32, negative int32, neutral int32) *AllegroFeature {
+func NewAllegroFeature(id string, label string, sentiment string, mentions int64, positive int64, negative int64, neutral int64) *AllegroFeature {
 	this := AllegroFeature{}
 	this.Id = id
 	this.Label = label
@@ -129,9 +129,9 @@ func (o *AllegroFeature) SetSentiment(v string) {
 }
 
 // GetMentions returns the Mentions field value
-func (o *AllegroFeature) GetMentions() int32 {
+func (o *AllegroFeature) GetMentions() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -140,7 +140,7 @@ func (o *AllegroFeature) GetMentions() int32 {
 
 // GetMentionsOk returns a tuple with the Mentions field value
 // and a boolean to check if the value has been set.
-func (o *AllegroFeature) GetMentionsOk() (*int32, bool) {
+func (o *AllegroFeature) GetMentionsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -148,14 +148,14 @@ func (o *AllegroFeature) GetMentionsOk() (*int32, bool) {
 }
 
 // SetMentions sets field value
-func (o *AllegroFeature) SetMentions(v int32) {
+func (o *AllegroFeature) SetMentions(v int64) {
 	o.Mentions = v
 }
 
 // GetPositive returns the Positive field value
-func (o *AllegroFeature) GetPositive() int32 {
+func (o *AllegroFeature) GetPositive() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -164,7 +164,7 @@ func (o *AllegroFeature) GetPositive() int32 {
 
 // GetPositiveOk returns a tuple with the Positive field value
 // and a boolean to check if the value has been set.
-func (o *AllegroFeature) GetPositiveOk() (*int32, bool) {
+func (o *AllegroFeature) GetPositiveOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -172,14 +172,14 @@ func (o *AllegroFeature) GetPositiveOk() (*int32, bool) {
 }
 
 // SetPositive sets field value
-func (o *AllegroFeature) SetPositive(v int32) {
+func (o *AllegroFeature) SetPositive(v int64) {
 	o.Positive = v
 }
 
 // GetNegative returns the Negative field value
-func (o *AllegroFeature) GetNegative() int32 {
+func (o *AllegroFeature) GetNegative() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -188,7 +188,7 @@ func (o *AllegroFeature) GetNegative() int32 {
 
 // GetNegativeOk returns a tuple with the Negative field value
 // and a boolean to check if the value has been set.
-func (o *AllegroFeature) GetNegativeOk() (*int32, bool) {
+func (o *AllegroFeature) GetNegativeOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -196,14 +196,14 @@ func (o *AllegroFeature) GetNegativeOk() (*int32, bool) {
 }
 
 // SetNegative sets field value
-func (o *AllegroFeature) SetNegative(v int32) {
+func (o *AllegroFeature) SetNegative(v int64) {
 	o.Negative = v
 }
 
 // GetNeutral returns the Neutral field value
-func (o *AllegroFeature) GetNeutral() int32 {
+func (o *AllegroFeature) GetNeutral() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -212,7 +212,7 @@ func (o *AllegroFeature) GetNeutral() int32 {
 
 // GetNeutralOk returns a tuple with the Neutral field value
 // and a boolean to check if the value has been set.
-func (o *AllegroFeature) GetNeutralOk() (*int32, bool) {
+func (o *AllegroFeature) GetNeutralOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -220,7 +220,7 @@ func (o *AllegroFeature) GetNeutralOk() (*int32, bool) {
 }
 
 // SetNeutral sets field value
-func (o *AllegroFeature) SetNeutral(v int32) {
+func (o *AllegroFeature) SetNeutral(v int64) {
 	o.Neutral = v
 }
 

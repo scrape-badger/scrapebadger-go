@@ -6,17 +6,17 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Business** | [**BusinessRef**](BusinessRef.md) |  | 
 **Reviews** | [**[]Review**](Review.md) |  | 
-**Page** | **int32** |  | 
-**TotalPages** | **int32** | Pages reachable, at most 10. | 
-**TotalReviews** | **int32** | Reviews matching the filters. | 
+**Page** | **int64** |  | 
+**TotalPages** | **int64** | Pages reachable, at most 10. | 
+**TotalReviews** | **int64** | Reviews matching the filters. | 
 **HasMore** | **bool** |  | 
-**Filters** | [**AppliedFilters**](AppliedFilters.md) | The filters Trustpilot applied. | 
+**Filters** | [**AppliedFilters**](AppliedFilters.md) |  | 
 
 ## Methods
 
 ### NewReviewsResponse
 
-`func NewReviewsResponse(business BusinessRef, reviews []Review, page int32, totalPages int32, totalReviews int32, hasMore bool, filters AppliedFilters, ) *ReviewsResponse`
+`func NewReviewsResponse(business BusinessRef, reviews []Review, page int64, totalPages int64, totalReviews int64, hasMore bool, filters AppliedFilters, ) *ReviewsResponse`
 
 NewReviewsResponse instantiates a new ReviewsResponse object
 This constructor will assign default values to properties that have it defined,
@@ -73,60 +73,60 @@ SetReviews sets Reviews field to given value.
 
 ### GetPage
 
-`func (o *ReviewsResponse) GetPage() int32`
+`func (o *ReviewsResponse) GetPage() int64`
 
 GetPage returns the Page field if non-nil, zero value otherwise.
 
 ### GetPageOk
 
-`func (o *ReviewsResponse) GetPageOk() (*int32, bool)`
+`func (o *ReviewsResponse) GetPageOk() (*int64, bool)`
 
 GetPageOk returns a tuple with the Page field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPage
 
-`func (o *ReviewsResponse) SetPage(v int32)`
+`func (o *ReviewsResponse) SetPage(v int64)`
 
 SetPage sets Page field to given value.
 
 
 ### GetTotalPages
 
-`func (o *ReviewsResponse) GetTotalPages() int32`
+`func (o *ReviewsResponse) GetTotalPages() int64`
 
 GetTotalPages returns the TotalPages field if non-nil, zero value otherwise.
 
 ### GetTotalPagesOk
 
-`func (o *ReviewsResponse) GetTotalPagesOk() (*int32, bool)`
+`func (o *ReviewsResponse) GetTotalPagesOk() (*int64, bool)`
 
 GetTotalPagesOk returns a tuple with the TotalPages field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTotalPages
 
-`func (o *ReviewsResponse) SetTotalPages(v int32)`
+`func (o *ReviewsResponse) SetTotalPages(v int64)`
 
 SetTotalPages sets TotalPages field to given value.
 
 
 ### GetTotalReviews
 
-`func (o *ReviewsResponse) GetTotalReviews() int32`
+`func (o *ReviewsResponse) GetTotalReviews() int64`
 
 GetTotalReviews returns the TotalReviews field if non-nil, zero value otherwise.
 
 ### GetTotalReviewsOk
 
-`func (o *ReviewsResponse) GetTotalReviewsOk() (*int32, bool)`
+`func (o *ReviewsResponse) GetTotalReviewsOk() (*int64, bool)`
 
 GetTotalReviewsOk returns a tuple with the TotalReviews field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTotalReviews
 
-`func (o *ReviewsResponse) SetTotalReviews(v int32)`
+`func (o *ReviewsResponse) SetTotalReviews(v int64)`
 
 SetTotalReviews sets TotalReviews field to given value.
 

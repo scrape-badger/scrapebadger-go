@@ -23,17 +23,17 @@ var _ MappedNullable = &AutoScout24SearchResponse{}
 type AutoScout24SearchResponse struct {
 	Market string `json:"market"`
 	SourceUrl string `json:"source_url"`
-	TotalResults int32 `json:"total_results"`
-	TotalPages int32 `json:"total_pages"`
-	Page int32 `json:"page"`
-	PageSize *int32 `json:"page_size,omitempty"`
-	HasNextPage bool `json:"has_next_page"`
-	NextPage NullableInt32 `json:"next_page"`
-	PaginationCap *int32 `json:"pagination_cap,omitempty"`
+	TotalResults int64 `json:"total_results"`
+	TotalPages int64 `json:"total_pages"`
+	Page int64 `json:"page"`
+	PageSize *int64 `json:"page_size,omitempty"`
+	NextPageAvailable bool `json:"has_next_page"`
+	NextPage NullableInt64 `json:"next_page"`
+	PaginationCap *int64 `json:"pagination_cap,omitempty"`
 	Results []AutoScout24Listing `json:"results"`
 	Filters map[string]interface{} `json:"filters"`
 	AppliedFilters map[string]interface{} `json:"applied_filters"`
-	LatencyMs int32 `json:"latency_ms"`
+	LatencyMs int64 `json:"latency_ms"`
 }
 
 type _AutoScout24SearchResponse AutoScout24SearchResponse
@@ -42,18 +42,18 @@ type _AutoScout24SearchResponse AutoScout24SearchResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAutoScout24SearchResponse(market string, sourceUrl string, totalResults int32, totalPages int32, page int32, hasNextPage bool, nextPage NullableInt32, results []AutoScout24Listing, filters map[string]interface{}, appliedFilters map[string]interface{}, latencyMs int32) *AutoScout24SearchResponse {
+func NewAutoScout24SearchResponse(market string, sourceUrl string, totalResults int64, totalPages int64, page int64, nextPageAvailable bool, nextPage NullableInt64, results []AutoScout24Listing, filters map[string]interface{}, appliedFilters map[string]interface{}, latencyMs int64) *AutoScout24SearchResponse {
 	this := AutoScout24SearchResponse{}
 	this.Market = market
 	this.SourceUrl = sourceUrl
 	this.TotalResults = totalResults
 	this.TotalPages = totalPages
 	this.Page = page
-	var pageSize int32 = 20
+	var pageSize int64 = 20
 	this.PageSize = &pageSize
-	this.HasNextPage = hasNextPage
+	this.NextPageAvailable = nextPageAvailable
 	this.NextPage = nextPage
-	var paginationCap int32 = 200
+	var paginationCap int64 = 200
 	this.PaginationCap = &paginationCap
 	this.Results = results
 	this.Filters = filters
@@ -67,9 +67,9 @@ func NewAutoScout24SearchResponse(market string, sourceUrl string, totalResults 
 // but it doesn't guarantee that properties required by API are set
 func NewAutoScout24SearchResponseWithDefaults() *AutoScout24SearchResponse {
 	this := AutoScout24SearchResponse{}
-	var pageSize int32 = 20
+	var pageSize int64 = 20
 	this.PageSize = &pageSize
-	var paginationCap int32 = 200
+	var paginationCap int64 = 200
 	this.PaginationCap = &paginationCap
 	return &this
 }
@@ -123,9 +123,9 @@ func (o *AutoScout24SearchResponse) SetSourceUrl(v string) {
 }
 
 // GetTotalResults returns the TotalResults field value
-func (o *AutoScout24SearchResponse) GetTotalResults() int32 {
+func (o *AutoScout24SearchResponse) GetTotalResults() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -134,7 +134,7 @@ func (o *AutoScout24SearchResponse) GetTotalResults() int32 {
 
 // GetTotalResultsOk returns a tuple with the TotalResults field value
 // and a boolean to check if the value has been set.
-func (o *AutoScout24SearchResponse) GetTotalResultsOk() (*int32, bool) {
+func (o *AutoScout24SearchResponse) GetTotalResultsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -142,14 +142,14 @@ func (o *AutoScout24SearchResponse) GetTotalResultsOk() (*int32, bool) {
 }
 
 // SetTotalResults sets field value
-func (o *AutoScout24SearchResponse) SetTotalResults(v int32) {
+func (o *AutoScout24SearchResponse) SetTotalResults(v int64) {
 	o.TotalResults = v
 }
 
 // GetTotalPages returns the TotalPages field value
-func (o *AutoScout24SearchResponse) GetTotalPages() int32 {
+func (o *AutoScout24SearchResponse) GetTotalPages() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -158,7 +158,7 @@ func (o *AutoScout24SearchResponse) GetTotalPages() int32 {
 
 // GetTotalPagesOk returns a tuple with the TotalPages field value
 // and a boolean to check if the value has been set.
-func (o *AutoScout24SearchResponse) GetTotalPagesOk() (*int32, bool) {
+func (o *AutoScout24SearchResponse) GetTotalPagesOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -166,14 +166,14 @@ func (o *AutoScout24SearchResponse) GetTotalPagesOk() (*int32, bool) {
 }
 
 // SetTotalPages sets field value
-func (o *AutoScout24SearchResponse) SetTotalPages(v int32) {
+func (o *AutoScout24SearchResponse) SetTotalPages(v int64) {
 	o.TotalPages = v
 }
 
 // GetPage returns the Page field value
-func (o *AutoScout24SearchResponse) GetPage() int32 {
+func (o *AutoScout24SearchResponse) GetPage() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -182,7 +182,7 @@ func (o *AutoScout24SearchResponse) GetPage() int32 {
 
 // GetPageOk returns a tuple with the Page field value
 // and a boolean to check if the value has been set.
-func (o *AutoScout24SearchResponse) GetPageOk() (*int32, bool) {
+func (o *AutoScout24SearchResponse) GetPageOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -190,14 +190,14 @@ func (o *AutoScout24SearchResponse) GetPageOk() (*int32, bool) {
 }
 
 // SetPage sets field value
-func (o *AutoScout24SearchResponse) SetPage(v int32) {
+func (o *AutoScout24SearchResponse) SetPage(v int64) {
 	o.Page = v
 }
 
 // GetPageSize returns the PageSize field value if set, zero value otherwise.
-func (o *AutoScout24SearchResponse) GetPageSize() int32 {
+func (o *AutoScout24SearchResponse) GetPageSize() int64 {
 	if o == nil || IsNil(o.PageSize) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.PageSize
@@ -205,7 +205,7 @@ func (o *AutoScout24SearchResponse) GetPageSize() int32 {
 
 // GetPageSizeOk returns a tuple with the PageSize field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *AutoScout24SearchResponse) GetPageSizeOk() (*int32, bool) {
+func (o *AutoScout24SearchResponse) GetPageSizeOk() (*int64, bool) {
 	if o == nil || IsNil(o.PageSize) {
 		return nil, false
 	}
@@ -221,40 +221,40 @@ func (o *AutoScout24SearchResponse) HasPageSize() bool {
 	return false
 }
 
-// SetPageSize gets a reference to the given int32 and assigns it to the PageSize field.
-func (o *AutoScout24SearchResponse) SetPageSize(v int32) {
+// SetPageSize gets a reference to the given int64 and assigns it to the PageSize field.
+func (o *AutoScout24SearchResponse) SetPageSize(v int64) {
 	o.PageSize = &v
 }
 
-// GetHasNextPage returns the HasNextPage field value
-func (o *AutoScout24SearchResponse) GetHasNextPage() bool {
+// GetNextPageAvailable returns the NextPageAvailable field value
+func (o *AutoScout24SearchResponse) GetNextPageAvailable() bool {
 	if o == nil {
 		var ret bool
 		return ret
 	}
 
-	return o.HasNextPage
+	return o.NextPageAvailable
 }
 
-// GetHasNextPageOk returns a tuple with the HasNextPage field value
+// GetNextPageAvailableOk returns a tuple with the NextPageAvailable field value
 // and a boolean to check if the value has been set.
-func (o *AutoScout24SearchResponse) GetHasNextPageOk() (*bool, bool) {
+func (o *AutoScout24SearchResponse) GetNextPageAvailableOk() (*bool, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.HasNextPage, true
+	return &o.NextPageAvailable, true
 }
 
-// SetHasNextPage sets field value
-func (o *AutoScout24SearchResponse) SetHasNextPage(v bool) {
-	o.HasNextPage = v
+// SetNextPageAvailable sets field value
+func (o *AutoScout24SearchResponse) SetNextPageAvailable(v bool) {
+	o.NextPageAvailable = v
 }
 
 // GetNextPage returns the NextPage field value
-// If the value is explicit nil, the zero value for int32 will be returned
-func (o *AutoScout24SearchResponse) GetNextPage() int32 {
+// If the value is explicit nil, the zero value for int64 will be returned
+func (o *AutoScout24SearchResponse) GetNextPage() int64 {
 	if o == nil || o.NextPage.Get() == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -264,7 +264,7 @@ func (o *AutoScout24SearchResponse) GetNextPage() int32 {
 // GetNextPageOk returns a tuple with the NextPage field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AutoScout24SearchResponse) GetNextPageOk() (*int32, bool) {
+func (o *AutoScout24SearchResponse) GetNextPageOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -272,14 +272,14 @@ func (o *AutoScout24SearchResponse) GetNextPageOk() (*int32, bool) {
 }
 
 // SetNextPage sets field value
-func (o *AutoScout24SearchResponse) SetNextPage(v int32) {
+func (o *AutoScout24SearchResponse) SetNextPage(v int64) {
 	o.NextPage.Set(&v)
 }
 
 // GetPaginationCap returns the PaginationCap field value if set, zero value otherwise.
-func (o *AutoScout24SearchResponse) GetPaginationCap() int32 {
+func (o *AutoScout24SearchResponse) GetPaginationCap() int64 {
 	if o == nil || IsNil(o.PaginationCap) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.PaginationCap
@@ -287,7 +287,7 @@ func (o *AutoScout24SearchResponse) GetPaginationCap() int32 {
 
 // GetPaginationCapOk returns a tuple with the PaginationCap field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *AutoScout24SearchResponse) GetPaginationCapOk() (*int32, bool) {
+func (o *AutoScout24SearchResponse) GetPaginationCapOk() (*int64, bool) {
 	if o == nil || IsNil(o.PaginationCap) {
 		return nil, false
 	}
@@ -303,8 +303,8 @@ func (o *AutoScout24SearchResponse) HasPaginationCap() bool {
 	return false
 }
 
-// SetPaginationCap gets a reference to the given int32 and assigns it to the PaginationCap field.
-func (o *AutoScout24SearchResponse) SetPaginationCap(v int32) {
+// SetPaginationCap gets a reference to the given int64 and assigns it to the PaginationCap field.
+func (o *AutoScout24SearchResponse) SetPaginationCap(v int64) {
 	o.PaginationCap = &v
 }
 
@@ -381,9 +381,9 @@ func (o *AutoScout24SearchResponse) SetAppliedFilters(v map[string]interface{}) 
 }
 
 // GetLatencyMs returns the LatencyMs field value
-func (o *AutoScout24SearchResponse) GetLatencyMs() int32 {
+func (o *AutoScout24SearchResponse) GetLatencyMs() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -392,7 +392,7 @@ func (o *AutoScout24SearchResponse) GetLatencyMs() int32 {
 
 // GetLatencyMsOk returns a tuple with the LatencyMs field value
 // and a boolean to check if the value has been set.
-func (o *AutoScout24SearchResponse) GetLatencyMsOk() (*int32, bool) {
+func (o *AutoScout24SearchResponse) GetLatencyMsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -400,7 +400,7 @@ func (o *AutoScout24SearchResponse) GetLatencyMsOk() (*int32, bool) {
 }
 
 // SetLatencyMs sets field value
-func (o *AutoScout24SearchResponse) SetLatencyMs(v int32) {
+func (o *AutoScout24SearchResponse) SetLatencyMs(v int64) {
 	o.LatencyMs = v
 }
 
@@ -422,7 +422,7 @@ func (o AutoScout24SearchResponse) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.PageSize) {
 		toSerialize["page_size"] = o.PageSize
 	}
-	toSerialize["has_next_page"] = o.HasNextPage
+	toSerialize["has_next_page"] = o.NextPageAvailable
 	toSerialize["next_page"] = o.NextPage.Get()
 	if !IsNil(o.PaginationCap) {
 		toSerialize["pagination_cap"] = o.PaginationCap

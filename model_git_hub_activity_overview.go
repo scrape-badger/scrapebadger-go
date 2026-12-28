@@ -22,10 +22,10 @@ type GitHubActivityOverview struct {
 	Summary NullableString `json:"summary,omitempty"`
 	Description NullableString `json:"description,omitempty"`
 	Repositories []GitHubNamedLink `json:"repositories,omitempty"`
-	CommitsPercentage NullableInt32 `json:"commits_percentage,omitempty"`
-	CodeReviewPercentage NullableInt32 `json:"code_review_percentage,omitempty"`
-	PullRequestsPercentage NullableInt32 `json:"pull_requests_percentage,omitempty"`
-	IssuesPercentage NullableInt32 `json:"issues_percentage,omitempty"`
+	CommitsPercentage NullableInt64 `json:"commits_percentage,omitempty"`
+	CodeReviewPercentage NullableInt64 `json:"code_review_percentage,omitempty"`
+	PullRequestsPercentage NullableInt64 `json:"pull_requests_percentage,omitempty"`
+	IssuesPercentage NullableInt64 `json:"issues_percentage,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -166,9 +166,9 @@ func (o *GitHubActivityOverview) SetRepositories(v []GitHubNamedLink) {
 }
 
 // GetCommitsPercentage returns the CommitsPercentage field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubActivityOverview) GetCommitsPercentage() int32 {
+func (o *GitHubActivityOverview) GetCommitsPercentage() int64 {
 	if o == nil || IsNil(o.CommitsPercentage.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.CommitsPercentage.Get()
@@ -177,7 +177,7 @@ func (o *GitHubActivityOverview) GetCommitsPercentage() int32 {
 // GetCommitsPercentageOk returns a tuple with the CommitsPercentage field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubActivityOverview) GetCommitsPercentageOk() (*int32, bool) {
+func (o *GitHubActivityOverview) GetCommitsPercentageOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -193,8 +193,8 @@ func (o *GitHubActivityOverview) HasCommitsPercentage() bool {
 	return false
 }
 
-// SetCommitsPercentage gets a reference to the given NullableInt32 and assigns it to the CommitsPercentage field.
-func (o *GitHubActivityOverview) SetCommitsPercentage(v int32) {
+// SetCommitsPercentage gets a reference to the given NullableInt64 and assigns it to the CommitsPercentage field.
+func (o *GitHubActivityOverview) SetCommitsPercentage(v int64) {
 	o.CommitsPercentage.Set(&v)
 }
 // SetCommitsPercentageNil sets the value for CommitsPercentage to be an explicit nil
@@ -208,9 +208,9 @@ func (o *GitHubActivityOverview) UnsetCommitsPercentage() {
 }
 
 // GetCodeReviewPercentage returns the CodeReviewPercentage field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubActivityOverview) GetCodeReviewPercentage() int32 {
+func (o *GitHubActivityOverview) GetCodeReviewPercentage() int64 {
 	if o == nil || IsNil(o.CodeReviewPercentage.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.CodeReviewPercentage.Get()
@@ -219,7 +219,7 @@ func (o *GitHubActivityOverview) GetCodeReviewPercentage() int32 {
 // GetCodeReviewPercentageOk returns a tuple with the CodeReviewPercentage field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubActivityOverview) GetCodeReviewPercentageOk() (*int32, bool) {
+func (o *GitHubActivityOverview) GetCodeReviewPercentageOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -235,8 +235,8 @@ func (o *GitHubActivityOverview) HasCodeReviewPercentage() bool {
 	return false
 }
 
-// SetCodeReviewPercentage gets a reference to the given NullableInt32 and assigns it to the CodeReviewPercentage field.
-func (o *GitHubActivityOverview) SetCodeReviewPercentage(v int32) {
+// SetCodeReviewPercentage gets a reference to the given NullableInt64 and assigns it to the CodeReviewPercentage field.
+func (o *GitHubActivityOverview) SetCodeReviewPercentage(v int64) {
 	o.CodeReviewPercentage.Set(&v)
 }
 // SetCodeReviewPercentageNil sets the value for CodeReviewPercentage to be an explicit nil
@@ -250,9 +250,9 @@ func (o *GitHubActivityOverview) UnsetCodeReviewPercentage() {
 }
 
 // GetPullRequestsPercentage returns the PullRequestsPercentage field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubActivityOverview) GetPullRequestsPercentage() int32 {
+func (o *GitHubActivityOverview) GetPullRequestsPercentage() int64 {
 	if o == nil || IsNil(o.PullRequestsPercentage.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.PullRequestsPercentage.Get()
@@ -261,7 +261,7 @@ func (o *GitHubActivityOverview) GetPullRequestsPercentage() int32 {
 // GetPullRequestsPercentageOk returns a tuple with the PullRequestsPercentage field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubActivityOverview) GetPullRequestsPercentageOk() (*int32, bool) {
+func (o *GitHubActivityOverview) GetPullRequestsPercentageOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -277,8 +277,8 @@ func (o *GitHubActivityOverview) HasPullRequestsPercentage() bool {
 	return false
 }
 
-// SetPullRequestsPercentage gets a reference to the given NullableInt32 and assigns it to the PullRequestsPercentage field.
-func (o *GitHubActivityOverview) SetPullRequestsPercentage(v int32) {
+// SetPullRequestsPercentage gets a reference to the given NullableInt64 and assigns it to the PullRequestsPercentage field.
+func (o *GitHubActivityOverview) SetPullRequestsPercentage(v int64) {
 	o.PullRequestsPercentage.Set(&v)
 }
 // SetPullRequestsPercentageNil sets the value for PullRequestsPercentage to be an explicit nil
@@ -292,9 +292,9 @@ func (o *GitHubActivityOverview) UnsetPullRequestsPercentage() {
 }
 
 // GetIssuesPercentage returns the IssuesPercentage field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubActivityOverview) GetIssuesPercentage() int32 {
+func (o *GitHubActivityOverview) GetIssuesPercentage() int64 {
 	if o == nil || IsNil(o.IssuesPercentage.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.IssuesPercentage.Get()
@@ -303,7 +303,7 @@ func (o *GitHubActivityOverview) GetIssuesPercentage() int32 {
 // GetIssuesPercentageOk returns a tuple with the IssuesPercentage field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubActivityOverview) GetIssuesPercentageOk() (*int32, bool) {
+func (o *GitHubActivityOverview) GetIssuesPercentageOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -319,8 +319,8 @@ func (o *GitHubActivityOverview) HasIssuesPercentage() bool {
 	return false
 }
 
-// SetIssuesPercentage gets a reference to the given NullableInt32 and assigns it to the IssuesPercentage field.
-func (o *GitHubActivityOverview) SetIssuesPercentage(v int32) {
+// SetIssuesPercentage gets a reference to the given NullableInt64 and assigns it to the IssuesPercentage field.
+func (o *GitHubActivityOverview) SetIssuesPercentage(v int64) {
 	o.IssuesPercentage.Set(&v)
 }
 // SetIssuesPercentageNil sets the value for IssuesPercentage to be an explicit nil

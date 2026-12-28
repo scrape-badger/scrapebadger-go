@@ -20,8 +20,8 @@ var _ MappedNullable = &GitHubForkComparison{}
 
 // GitHubForkComparison struct for GitHubForkComparison
 type GitHubForkComparison struct {
-	Ahead int32 `json:"ahead"`
-	Behind int32 `json:"behind"`
+	Ahead int64 `json:"ahead"`
+	Behind int64 `json:"behind"`
 	BaseBranch string `json:"base_branch"`
 	CurrentRef string `json:"current_ref"`
 	IsTrackingBranch NullableBool `json:"is_tracking_branch,omitempty"`
@@ -34,7 +34,7 @@ type _GitHubForkComparison GitHubForkComparison
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGitHubForkComparison(ahead int32, behind int32, baseBranch string, currentRef string) *GitHubForkComparison {
+func NewGitHubForkComparison(ahead int64, behind int64, baseBranch string, currentRef string) *GitHubForkComparison {
 	this := GitHubForkComparison{}
 	this.Ahead = ahead
 	this.Behind = behind
@@ -52,9 +52,9 @@ func NewGitHubForkComparisonWithDefaults() *GitHubForkComparison {
 }
 
 // GetAhead returns the Ahead field value
-func (o *GitHubForkComparison) GetAhead() int32 {
+func (o *GitHubForkComparison) GetAhead() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -63,7 +63,7 @@ func (o *GitHubForkComparison) GetAhead() int32 {
 
 // GetAheadOk returns a tuple with the Ahead field value
 // and a boolean to check if the value has been set.
-func (o *GitHubForkComparison) GetAheadOk() (*int32, bool) {
+func (o *GitHubForkComparison) GetAheadOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -71,14 +71,14 @@ func (o *GitHubForkComparison) GetAheadOk() (*int32, bool) {
 }
 
 // SetAhead sets field value
-func (o *GitHubForkComparison) SetAhead(v int32) {
+func (o *GitHubForkComparison) SetAhead(v int64) {
 	o.Ahead = v
 }
 
 // GetBehind returns the Behind field value
-func (o *GitHubForkComparison) GetBehind() int32 {
+func (o *GitHubForkComparison) GetBehind() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -87,7 +87,7 @@ func (o *GitHubForkComparison) GetBehind() int32 {
 
 // GetBehindOk returns a tuple with the Behind field value
 // and a boolean to check if the value has been set.
-func (o *GitHubForkComparison) GetBehindOk() (*int32, bool) {
+func (o *GitHubForkComparison) GetBehindOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -95,7 +95,7 @@ func (o *GitHubForkComparison) GetBehindOk() (*int32, bool) {
 }
 
 // SetBehind sets field value
-func (o *GitHubForkComparison) SetBehind(v int32) {
+func (o *GitHubForkComparison) SetBehind(v int64) {
 	o.Behind = v
 }
 

@@ -11,11 +11,11 @@ Name | Type | Description | Notes
 **Organizations** | Pointer to [**[]GitHubAccountPreview**](GitHubAccountPreview.md) |  | [optional] 
 **Sponsors** | Pointer to [**[]GitHubAccountPreview**](GitHubAccountPreview.md) |  | [optional] 
 **Sponsoring** | Pointer to [**[]GitHubAccountPreview**](GitHubAccountPreview.md) |  | [optional] 
-**AdditionalSponsorsCount** | Pointer to **NullableInt32** |  | [optional] 
-**AdditionalSponsoringCount** | Pointer to **NullableInt32** |  | [optional] 
+**AdditionalSponsorsCount** | Pointer to **NullableInt64** |  | [optional] 
+**AdditionalSponsoringCount** | Pointer to **NullableInt64** |  | [optional] 
 **Achievements** | Pointer to [**[]GitHubAchievement**](GitHubAchievement.md) |  | [optional] 
 **Highlights** | Pointer to [**[]GitHubTextLink**](GitHubTextLink.md) |  | [optional] 
-**Contributions** | Pointer to [**NullableGitHubContributions**](GitHubContributions.md) |  | [optional] 
+**Contributions** | Pointer to [**NullableGitHubContributions**](GitHubContributions.md) | Public user overview only; omitted for organizations and other tabs. | [optional] 
 **Repositories** | Pointer to [**[]GitHubRepository**](GitHubRepository.md) |  | [optional] 
 **StarredRepositories** | Pointer to [**[]GitHubRepository**](GitHubRepository.md) |  | [optional] 
 **StarLists** | Pointer to [**[]GitHubNamedLink**](GitHubNamedLink.md) |  | [optional] 
@@ -276,20 +276,20 @@ HasSponsoring returns a boolean if a field has been set.
 UnsetSponsoring ensures that no value is present for Sponsoring, not even an explicit nil
 ### GetAdditionalSponsorsCount
 
-`func (o *GitHubProfileResponse) GetAdditionalSponsorsCount() int32`
+`func (o *GitHubProfileResponse) GetAdditionalSponsorsCount() int64`
 
 GetAdditionalSponsorsCount returns the AdditionalSponsorsCount field if non-nil, zero value otherwise.
 
 ### GetAdditionalSponsorsCountOk
 
-`func (o *GitHubProfileResponse) GetAdditionalSponsorsCountOk() (*int32, bool)`
+`func (o *GitHubProfileResponse) GetAdditionalSponsorsCountOk() (*int64, bool)`
 
 GetAdditionalSponsorsCountOk returns a tuple with the AdditionalSponsorsCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAdditionalSponsorsCount
 
-`func (o *GitHubProfileResponse) SetAdditionalSponsorsCount(v int32)`
+`func (o *GitHubProfileResponse) SetAdditionalSponsorsCount(v int64)`
 
 SetAdditionalSponsorsCount sets AdditionalSponsorsCount field to given value.
 
@@ -311,20 +311,20 @@ HasAdditionalSponsorsCount returns a boolean if a field has been set.
 UnsetAdditionalSponsorsCount ensures that no value is present for AdditionalSponsorsCount, not even an explicit nil
 ### GetAdditionalSponsoringCount
 
-`func (o *GitHubProfileResponse) GetAdditionalSponsoringCount() int32`
+`func (o *GitHubProfileResponse) GetAdditionalSponsoringCount() int64`
 
 GetAdditionalSponsoringCount returns the AdditionalSponsoringCount field if non-nil, zero value otherwise.
 
 ### GetAdditionalSponsoringCountOk
 
-`func (o *GitHubProfileResponse) GetAdditionalSponsoringCountOk() (*int32, bool)`
+`func (o *GitHubProfileResponse) GetAdditionalSponsoringCountOk() (*int64, bool)`
 
 GetAdditionalSponsoringCountOk returns a tuple with the AdditionalSponsoringCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAdditionalSponsoringCount
 
-`func (o *GitHubProfileResponse) SetAdditionalSponsoringCount(v int32)`
+`func (o *GitHubProfileResponse) SetAdditionalSponsoringCount(v int64)`
 
 SetAdditionalSponsoringCount sets AdditionalSponsoringCount field to given value.
 

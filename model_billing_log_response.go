@@ -26,10 +26,10 @@ type BillingLogResponse struct {
 	MonitorId string `json:"monitor_id"`
 	MonitorName string `json:"monitor_name"`
 	BilledAt time.Time `json:"billed_at"`
-	NumAccounts int32 `json:"num_accounts"`
-	CreditsDeducted float32 `json:"credits_deducted"`
+	NumAccounts int64 `json:"num_accounts"`
+	CreditsDeducted float64 `json:"credits_deducted"`
 	TierLabel string `json:"tier_label"`
-	RateApplied float32 `json:"rate_applied"`
+	RateApplied float64 `json:"rate_applied"`
 }
 
 type _BillingLogResponse BillingLogResponse
@@ -38,7 +38,7 @@ type _BillingLogResponse BillingLogResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewBillingLogResponse(id string, monitorId string, monitorName string, billedAt time.Time, numAccounts int32, creditsDeducted float32, tierLabel string, rateApplied float32) *BillingLogResponse {
+func NewBillingLogResponse(id string, monitorId string, monitorName string, billedAt time.Time, numAccounts int64, creditsDeducted float64, tierLabel string, rateApplied float64) *BillingLogResponse {
 	this := BillingLogResponse{}
 	this.Id = id
 	this.MonitorId = monitorId
@@ -156,9 +156,9 @@ func (o *BillingLogResponse) SetBilledAt(v time.Time) {
 }
 
 // GetNumAccounts returns the NumAccounts field value
-func (o *BillingLogResponse) GetNumAccounts() int32 {
+func (o *BillingLogResponse) GetNumAccounts() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -167,7 +167,7 @@ func (o *BillingLogResponse) GetNumAccounts() int32 {
 
 // GetNumAccountsOk returns a tuple with the NumAccounts field value
 // and a boolean to check if the value has been set.
-func (o *BillingLogResponse) GetNumAccountsOk() (*int32, bool) {
+func (o *BillingLogResponse) GetNumAccountsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -175,14 +175,14 @@ func (o *BillingLogResponse) GetNumAccountsOk() (*int32, bool) {
 }
 
 // SetNumAccounts sets field value
-func (o *BillingLogResponse) SetNumAccounts(v int32) {
+func (o *BillingLogResponse) SetNumAccounts(v int64) {
 	o.NumAccounts = v
 }
 
 // GetCreditsDeducted returns the CreditsDeducted field value
-func (o *BillingLogResponse) GetCreditsDeducted() float32 {
+func (o *BillingLogResponse) GetCreditsDeducted() float64 {
 	if o == nil {
-		var ret float32
+		var ret float64
 		return ret
 	}
 
@@ -191,7 +191,7 @@ func (o *BillingLogResponse) GetCreditsDeducted() float32 {
 
 // GetCreditsDeductedOk returns a tuple with the CreditsDeducted field value
 // and a boolean to check if the value has been set.
-func (o *BillingLogResponse) GetCreditsDeductedOk() (*float32, bool) {
+func (o *BillingLogResponse) GetCreditsDeductedOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -199,7 +199,7 @@ func (o *BillingLogResponse) GetCreditsDeductedOk() (*float32, bool) {
 }
 
 // SetCreditsDeducted sets field value
-func (o *BillingLogResponse) SetCreditsDeducted(v float32) {
+func (o *BillingLogResponse) SetCreditsDeducted(v float64) {
 	o.CreditsDeducted = v
 }
 
@@ -228,9 +228,9 @@ func (o *BillingLogResponse) SetTierLabel(v string) {
 }
 
 // GetRateApplied returns the RateApplied field value
-func (o *BillingLogResponse) GetRateApplied() float32 {
+func (o *BillingLogResponse) GetRateApplied() float64 {
 	if o == nil {
-		var ret float32
+		var ret float64
 		return ret
 	}
 
@@ -239,7 +239,7 @@ func (o *BillingLogResponse) GetRateApplied() float32 {
 
 // GetRateAppliedOk returns a tuple with the RateApplied field value
 // and a boolean to check if the value has been set.
-func (o *BillingLogResponse) GetRateAppliedOk() (*float32, bool) {
+func (o *BillingLogResponse) GetRateAppliedOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -247,7 +247,7 @@ func (o *BillingLogResponse) GetRateAppliedOk() (*float32, bool) {
 }
 
 // SetRateApplied sets field value
-func (o *BillingLogResponse) SetRateApplied(v float32) {
+func (o *BillingLogResponse) SetRateApplied(v float64) {
 	o.RateApplied = v
 }
 

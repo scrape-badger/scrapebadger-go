@@ -12,6 +12,7 @@ package scrapebadger
 
 import (
 	"encoding/json"
+	"time"
 	"fmt"
 )
 
@@ -21,14 +22,14 @@ var _ MappedNullable = &GitHubActivityRow{}
 // GitHubActivityRow struct for GitHubActivityRow
 type GitHubActivityRow struct {
 	Text string `json:"text"`
-	Count NullableInt32 `json:"count,omitempty"`
+	Count NullableInt64 `json:"count,omitempty"`
 	Title NullableString `json:"title,omitempty"`
 	Link NullableString `json:"link,omitempty"`
 	Repository NullableString `json:"repository,omitempty"`
 	RepositoryLink NullableString `json:"repository_link,omitempty"`
 	Links []GitHubTextLink `json:"links,omitempty"`
-	CreatedAt NullableString `json:"created_at,omitempty"`
-	CreatedUtc NullableFloat32 `json:"created_utc,omitempty"`
+	CreatedAt NullableTime `json:"created_at,omitempty"`
+	CreatedUtc NullableFloat64 `json:"created_utc,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -77,9 +78,9 @@ func (o *GitHubActivityRow) SetText(v string) {
 }
 
 // GetCount returns the Count field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubActivityRow) GetCount() int32 {
+func (o *GitHubActivityRow) GetCount() int64 {
 	if o == nil || IsNil(o.Count.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.Count.Get()
@@ -88,7 +89,7 @@ func (o *GitHubActivityRow) GetCount() int32 {
 // GetCountOk returns a tuple with the Count field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubActivityRow) GetCountOk() (*int32, bool) {
+func (o *GitHubActivityRow) GetCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -104,8 +105,8 @@ func (o *GitHubActivityRow) HasCount() bool {
 	return false
 }
 
-// SetCount gets a reference to the given NullableInt32 and assigns it to the Count field.
-func (o *GitHubActivityRow) SetCount(v int32) {
+// SetCount gets a reference to the given NullableInt64 and assigns it to the Count field.
+func (o *GitHubActivityRow) SetCount(v int64) {
 	o.Count.Set(&v)
 }
 // SetCountNil sets the value for Count to be an explicit nil
@@ -320,9 +321,9 @@ func (o *GitHubActivityRow) SetLinks(v []GitHubTextLink) {
 }
 
 // GetCreatedAt returns the CreatedAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubActivityRow) GetCreatedAt() string {
+func (o *GitHubActivityRow) GetCreatedAt() time.Time {
 	if o == nil || IsNil(o.CreatedAt.Get()) {
-		var ret string
+		var ret time.Time
 		return ret
 	}
 	return *o.CreatedAt.Get()
@@ -331,7 +332,7 @@ func (o *GitHubActivityRow) GetCreatedAt() string {
 // GetCreatedAtOk returns a tuple with the CreatedAt field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubActivityRow) GetCreatedAtOk() (*string, bool) {
+func (o *GitHubActivityRow) GetCreatedAtOk() (*time.Time, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -347,8 +348,8 @@ func (o *GitHubActivityRow) HasCreatedAt() bool {
 	return false
 }
 
-// SetCreatedAt gets a reference to the given NullableString and assigns it to the CreatedAt field.
-func (o *GitHubActivityRow) SetCreatedAt(v string) {
+// SetCreatedAt gets a reference to the given NullableTime and assigns it to the CreatedAt field.
+func (o *GitHubActivityRow) SetCreatedAt(v time.Time) {
 	o.CreatedAt.Set(&v)
 }
 // SetCreatedAtNil sets the value for CreatedAt to be an explicit nil
@@ -362,9 +363,9 @@ func (o *GitHubActivityRow) UnsetCreatedAt() {
 }
 
 // GetCreatedUtc returns the CreatedUtc field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubActivityRow) GetCreatedUtc() float32 {
+func (o *GitHubActivityRow) GetCreatedUtc() float64 {
 	if o == nil || IsNil(o.CreatedUtc.Get()) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.CreatedUtc.Get()
@@ -373,7 +374,7 @@ func (o *GitHubActivityRow) GetCreatedUtc() float32 {
 // GetCreatedUtcOk returns a tuple with the CreatedUtc field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubActivityRow) GetCreatedUtcOk() (*float32, bool) {
+func (o *GitHubActivityRow) GetCreatedUtcOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -389,8 +390,8 @@ func (o *GitHubActivityRow) HasCreatedUtc() bool {
 	return false
 }
 
-// SetCreatedUtc gets a reference to the given NullableFloat32 and assigns it to the CreatedUtc field.
-func (o *GitHubActivityRow) SetCreatedUtc(v float32) {
+// SetCreatedUtc gets a reference to the given NullableFloat64 and assigns it to the CreatedUtc field.
+func (o *GitHubActivityRow) SetCreatedUtc(v float64) {
 	o.CreatedUtc.Set(&v)
 }
 // SetCreatedUtcNil sets the value for CreatedUtc to be an explicit nil

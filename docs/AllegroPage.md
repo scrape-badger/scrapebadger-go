@@ -7,23 +7,23 @@ Name | Type | Description | Notes
 **SuggestedCategoryPath** | Pointer to [**[]AllegroCategoryNode**](AllegroCategoryNode.md) | Localized suggested category hierarchy, from root to leaf. | [optional] 
 **SearchPhrase** | **string** |  | 
 **Order** | **string** |  | 
-**AvailableCount** | **NullableInt32** |  | 
-**ProductsCount** | **NullableInt32** |  | 
-**AppliedFiltersCount** | **NullableInt32** |  | 
+**AvailableCount** | **NullableInt64** |  | 
+**ProductsCount** | **NullableInt64** |  | 
+**AppliedFiltersCount** | **NullableInt64** |  | 
 **ProductsListing** | **NullableBool** |  | 
 **ResultSetTooLarge** | **NullableBool** |  | 
 **Market** | **string** |  | 
-**Page** | **int32** |  | 
-**TotalResults** | **int32** |  | 
-**TotalPages** | **int32** |  | 
-**NextPage** | **NullableInt32** |  | 
+**Page** | **int64** |  | 
+**TotalResults** | **int64** |  | 
+**TotalPages** | **int64** |  | 
+**NextPage** | **NullableInt64** |  | 
 **Items** | [**[]AllegroItem**](AllegroItem.md) |  | 
 
 ## Methods
 
 ### NewAllegroPage
 
-`func NewAllegroPage(searchPhrase string, order string, availableCount NullableInt32, productsCount NullableInt32, appliedFiltersCount NullableInt32, productsListing NullableBool, resultSetTooLarge NullableBool, market string, page int32, totalResults int32, totalPages int32, nextPage NullableInt32, items []AllegroItem, ) *AllegroPage`
+`func NewAllegroPage(searchPhrase string, order string, availableCount NullableInt64, productsCount NullableInt64, appliedFiltersCount NullableInt64, productsListing NullableBool, resultSetTooLarge NullableBool, market string, page int64, totalResults int64, totalPages int64, nextPage NullableInt64, items []AllegroItem, ) *AllegroPage`
 
 NewAllegroPage instantiates a new AllegroPage object
 This constructor will assign default values to properties that have it defined,
@@ -105,20 +105,20 @@ SetOrder sets Order field to given value.
 
 ### GetAvailableCount
 
-`func (o *AllegroPage) GetAvailableCount() int32`
+`func (o *AllegroPage) GetAvailableCount() int64`
 
 GetAvailableCount returns the AvailableCount field if non-nil, zero value otherwise.
 
 ### GetAvailableCountOk
 
-`func (o *AllegroPage) GetAvailableCountOk() (*int32, bool)`
+`func (o *AllegroPage) GetAvailableCountOk() (*int64, bool)`
 
 GetAvailableCountOk returns a tuple with the AvailableCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAvailableCount
 
-`func (o *AllegroPage) SetAvailableCount(v int32)`
+`func (o *AllegroPage) SetAvailableCount(v int64)`
 
 SetAvailableCount sets AvailableCount field to given value.
 
@@ -135,20 +135,20 @@ SetAvailableCount sets AvailableCount field to given value.
 UnsetAvailableCount ensures that no value is present for AvailableCount, not even an explicit nil
 ### GetProductsCount
 
-`func (o *AllegroPage) GetProductsCount() int32`
+`func (o *AllegroPage) GetProductsCount() int64`
 
 GetProductsCount returns the ProductsCount field if non-nil, zero value otherwise.
 
 ### GetProductsCountOk
 
-`func (o *AllegroPage) GetProductsCountOk() (*int32, bool)`
+`func (o *AllegroPage) GetProductsCountOk() (*int64, bool)`
 
 GetProductsCountOk returns a tuple with the ProductsCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetProductsCount
 
-`func (o *AllegroPage) SetProductsCount(v int32)`
+`func (o *AllegroPage) SetProductsCount(v int64)`
 
 SetProductsCount sets ProductsCount field to given value.
 
@@ -165,20 +165,20 @@ SetProductsCount sets ProductsCount field to given value.
 UnsetProductsCount ensures that no value is present for ProductsCount, not even an explicit nil
 ### GetAppliedFiltersCount
 
-`func (o *AllegroPage) GetAppliedFiltersCount() int32`
+`func (o *AllegroPage) GetAppliedFiltersCount() int64`
 
 GetAppliedFiltersCount returns the AppliedFiltersCount field if non-nil, zero value otherwise.
 
 ### GetAppliedFiltersCountOk
 
-`func (o *AllegroPage) GetAppliedFiltersCountOk() (*int32, bool)`
+`func (o *AllegroPage) GetAppliedFiltersCountOk() (*int64, bool)`
 
 GetAppliedFiltersCountOk returns a tuple with the AppliedFiltersCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAppliedFiltersCount
 
-`func (o *AllegroPage) SetAppliedFiltersCount(v int32)`
+`func (o *AllegroPage) SetAppliedFiltersCount(v int64)`
 
 SetAppliedFiltersCount sets AppliedFiltersCount field to given value.
 
@@ -275,80 +275,80 @@ SetMarket sets Market field to given value.
 
 ### GetPage
 
-`func (o *AllegroPage) GetPage() int32`
+`func (o *AllegroPage) GetPage() int64`
 
 GetPage returns the Page field if non-nil, zero value otherwise.
 
 ### GetPageOk
 
-`func (o *AllegroPage) GetPageOk() (*int32, bool)`
+`func (o *AllegroPage) GetPageOk() (*int64, bool)`
 
 GetPageOk returns a tuple with the Page field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPage
 
-`func (o *AllegroPage) SetPage(v int32)`
+`func (o *AllegroPage) SetPage(v int64)`
 
 SetPage sets Page field to given value.
 
 
 ### GetTotalResults
 
-`func (o *AllegroPage) GetTotalResults() int32`
+`func (o *AllegroPage) GetTotalResults() int64`
 
 GetTotalResults returns the TotalResults field if non-nil, zero value otherwise.
 
 ### GetTotalResultsOk
 
-`func (o *AllegroPage) GetTotalResultsOk() (*int32, bool)`
+`func (o *AllegroPage) GetTotalResultsOk() (*int64, bool)`
 
 GetTotalResultsOk returns a tuple with the TotalResults field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTotalResults
 
-`func (o *AllegroPage) SetTotalResults(v int32)`
+`func (o *AllegroPage) SetTotalResults(v int64)`
 
 SetTotalResults sets TotalResults field to given value.
 
 
 ### GetTotalPages
 
-`func (o *AllegroPage) GetTotalPages() int32`
+`func (o *AllegroPage) GetTotalPages() int64`
 
 GetTotalPages returns the TotalPages field if non-nil, zero value otherwise.
 
 ### GetTotalPagesOk
 
-`func (o *AllegroPage) GetTotalPagesOk() (*int32, bool)`
+`func (o *AllegroPage) GetTotalPagesOk() (*int64, bool)`
 
 GetTotalPagesOk returns a tuple with the TotalPages field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTotalPages
 
-`func (o *AllegroPage) SetTotalPages(v int32)`
+`func (o *AllegroPage) SetTotalPages(v int64)`
 
 SetTotalPages sets TotalPages field to given value.
 
 
 ### GetNextPage
 
-`func (o *AllegroPage) GetNextPage() int32`
+`func (o *AllegroPage) GetNextPage() int64`
 
 GetNextPage returns the NextPage field if non-nil, zero value otherwise.
 
 ### GetNextPageOk
 
-`func (o *AllegroPage) GetNextPageOk() (*int32, bool)`
+`func (o *AllegroPage) GetNextPageOk() (*int64, bool)`
 
 GetNextPageOk returns a tuple with the NextPage field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetNextPage
 
-`func (o *AllegroPage) SetNextPage(v int32)`
+`func (o *AllegroPage) SetNextPage(v int64)`
 
 SetNextPage sets NextPage field to given value.
 

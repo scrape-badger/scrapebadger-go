@@ -21,7 +21,7 @@ var _ MappedNullable = &VintedItemSummary{}
 
 // VintedItemSummary An item as search, image search and wardrobe listings return it.
 type VintedItemSummary struct {
-	Id int32 `json:"id"`
+	Id int64 `json:"id"`
 	Title string `json:"title"`
 	Price VintedPrice `json:"price"`
 	BrandTitle NullableString `json:"brand_title,omitempty"`
@@ -33,13 +33,15 @@ type VintedItemSummary struct {
 	Path NullableString `json:"path,omitempty"`
 	IsVisible *bool `json:"is_visible,omitempty"`
 	Promoted *bool `json:"promoted,omitempty"`
-	FavouriteCount *int32 `json:"favourite_count,omitempty"`
-	ViewCount *int32 `json:"view_count,omitempty"`
+	FavouriteCount *int64 `json:"favourite_count,omitempty"`
+	ViewCount *int64 `json:"view_count,omitempty"`
 	ServiceFee NullableString `json:"service_fee,omitempty"`
 	TotalItemPrice NullableString `json:"total_item_price,omitempty"`
 	ContentSource NullableString `json:"content_source,omitempty"`
+	// Physical country of the seller, ISO-2 upper-case. Populated only when a search requests seller-country enrichment via the seller_country filter.
 	SellerCountryCode NullableString `json:"seller_country_code,omitempty"`
-	SimilarityScore NullableFloat32 `json:"similarity_score,omitempty"`
+	// Visual similarity to the query image, on Vinted's own scale, which has no fixed range and can change without notice. Use it only to rank items within the same response, never against a fixed threshold or across responses. Set only by search_by_image, and only when Vinted ranks the call; null otherwise, which says nothing about the item.
+	SimilarityScore NullableFloat64 `json:"similarity_score,omitempty"`
 	User NullableVintedUserSummary `json:"user,omitempty"`
 	Photo NullableVintedPhoto `json:"photo,omitempty"`
 	Photos []VintedPhoto `json:"photos,omitempty"`
@@ -51,7 +53,7 @@ type _VintedItemSummary VintedItemSummary
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewVintedItemSummary(id int32, title string, price VintedPrice, url string) *VintedItemSummary {
+func NewVintedItemSummary(id int64, title string, price VintedPrice, url string) *VintedItemSummary {
 	this := VintedItemSummary{}
 	this.Id = id
 	this.Title = title
@@ -61,9 +63,9 @@ func NewVintedItemSummary(id int32, title string, price VintedPrice, url string)
 	this.IsVisible = &isVisible
 	var promoted bool = false
 	this.Promoted = &promoted
-	var favouriteCount int32 = 0
+	var favouriteCount int64 = 0
 	this.FavouriteCount = &favouriteCount
-	var viewCount int32 = 0
+	var viewCount int64 = 0
 	this.ViewCount = &viewCount
 	return &this
 }
@@ -77,17 +79,17 @@ func NewVintedItemSummaryWithDefaults() *VintedItemSummary {
 	this.IsVisible = &isVisible
 	var promoted bool = false
 	this.Promoted = &promoted
-	var favouriteCount int32 = 0
+	var favouriteCount int64 = 0
 	this.FavouriteCount = &favouriteCount
-	var viewCount int32 = 0
+	var viewCount int64 = 0
 	this.ViewCount = &viewCount
 	return &this
 }
 
 // GetId returns the Id field value
-func (o *VintedItemSummary) GetId() int32 {
+func (o *VintedItemSummary) GetId() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -96,7 +98,7 @@ func (o *VintedItemSummary) GetId() int32 {
 
 // GetIdOk returns a tuple with the Id field value
 // and a boolean to check if the value has been set.
-func (o *VintedItemSummary) GetIdOk() (*int32, bool) {
+func (o *VintedItemSummary) GetIdOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -104,7 +106,7 @@ func (o *VintedItemSummary) GetIdOk() (*int32, bool) {
 }
 
 // SetId sets field value
-func (o *VintedItemSummary) SetId(v int32) {
+func (o *VintedItemSummary) SetId(v int64) {
 	o.Id = v
 }
 
@@ -497,9 +499,9 @@ func (o *VintedItemSummary) SetPromoted(v bool) {
 }
 
 // GetFavouriteCount returns the FavouriteCount field value if set, zero value otherwise.
-func (o *VintedItemSummary) GetFavouriteCount() int32 {
+func (o *VintedItemSummary) GetFavouriteCount() int64 {
 	if o == nil || IsNil(o.FavouriteCount) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.FavouriteCount
@@ -507,7 +509,7 @@ func (o *VintedItemSummary) GetFavouriteCount() int32 {
 
 // GetFavouriteCountOk returns a tuple with the FavouriteCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *VintedItemSummary) GetFavouriteCountOk() (*int32, bool) {
+func (o *VintedItemSummary) GetFavouriteCountOk() (*int64, bool) {
 	if o == nil || IsNil(o.FavouriteCount) {
 		return nil, false
 	}
@@ -523,15 +525,15 @@ func (o *VintedItemSummary) HasFavouriteCount() bool {
 	return false
 }
 
-// SetFavouriteCount gets a reference to the given int32 and assigns it to the FavouriteCount field.
-func (o *VintedItemSummary) SetFavouriteCount(v int32) {
+// SetFavouriteCount gets a reference to the given int64 and assigns it to the FavouriteCount field.
+func (o *VintedItemSummary) SetFavouriteCount(v int64) {
 	o.FavouriteCount = &v
 }
 
 // GetViewCount returns the ViewCount field value if set, zero value otherwise.
-func (o *VintedItemSummary) GetViewCount() int32 {
+func (o *VintedItemSummary) GetViewCount() int64 {
 	if o == nil || IsNil(o.ViewCount) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.ViewCount
@@ -539,7 +541,7 @@ func (o *VintedItemSummary) GetViewCount() int32 {
 
 // GetViewCountOk returns a tuple with the ViewCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *VintedItemSummary) GetViewCountOk() (*int32, bool) {
+func (o *VintedItemSummary) GetViewCountOk() (*int64, bool) {
 	if o == nil || IsNil(o.ViewCount) {
 		return nil, false
 	}
@@ -555,8 +557,8 @@ func (o *VintedItemSummary) HasViewCount() bool {
 	return false
 }
 
-// SetViewCount gets a reference to the given int32 and assigns it to the ViewCount field.
-func (o *VintedItemSummary) SetViewCount(v int32) {
+// SetViewCount gets a reference to the given int64 and assigns it to the ViewCount field.
+func (o *VintedItemSummary) SetViewCount(v int64) {
 	o.ViewCount = &v
 }
 
@@ -729,9 +731,9 @@ func (o *VintedItemSummary) UnsetSellerCountryCode() {
 }
 
 // GetSimilarityScore returns the SimilarityScore field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *VintedItemSummary) GetSimilarityScore() float32 {
+func (o *VintedItemSummary) GetSimilarityScore() float64 {
 	if o == nil || IsNil(o.SimilarityScore.Get()) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.SimilarityScore.Get()
@@ -740,7 +742,7 @@ func (o *VintedItemSummary) GetSimilarityScore() float32 {
 // GetSimilarityScoreOk returns a tuple with the SimilarityScore field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *VintedItemSummary) GetSimilarityScoreOk() (*float32, bool) {
+func (o *VintedItemSummary) GetSimilarityScoreOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -756,8 +758,8 @@ func (o *VintedItemSummary) HasSimilarityScore() bool {
 	return false
 }
 
-// SetSimilarityScore gets a reference to the given NullableFloat32 and assigns it to the SimilarityScore field.
-func (o *VintedItemSummary) SetSimilarityScore(v float32) {
+// SetSimilarityScore gets a reference to the given NullableFloat64 and assigns it to the SimilarityScore field.
+func (o *VintedItemSummary) SetSimilarityScore(v float64) {
 	o.SimilarityScore.Set(&v)
 }
 // SetSimilarityScoreNil sets the value for SimilarityScore to be an explicit nil

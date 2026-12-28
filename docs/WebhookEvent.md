@@ -5,23 +5,23 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Event** | **string** |  | 
-**RequestId** | **NullableString** |  | 
-**BatchId** | **NullableString** |  | 
-**Status** | **int32** | The call&#39;s own HTTP status. | 
+**RequestId** | **string** |  | 
+**BatchId** | **NullableString** | Set for an item of &#x60;POST /v1/batch&#x60;. | 
+**Status** | **int64** | The call&#39;s own HTTP status. | 
 **Headers** | **map[string]string** | The call&#39;s kept response headers, lower-case (content-type, x-credits-used, x-request-duration-ms). | 
-**ResultUrl** | **NullableString** |  | 
-**ResultExpiresAt** | **int32** | Unix time. | 
-**BodySize** | **NullableInt32** |  | 
-**Body** | **interface{}** |  | 
+**ResultUrl** | **string** |  | 
+**ResultExpiresAt** | **int64** | Unix time. | 
+**BodySize** | **int64** |  | 
+**Body** | **interface{}** | The call&#39;s body: parsed JSON for a JSON response, else text; null when omitted. | 
 **BodyOmitted** | Pointer to **bool** | Present (true) when the body was over 1 MB: fetch &#x60;result_url&#x60;. | [optional] 
-**Attempt** | **NullableInt32** |  | 
-**SentAt** | **int32** | Unix time of this attempt. | 
+**Attempt** | **int64** |  | 
+**SentAt** | **int64** | Unix time of this attempt. | 
 
 ## Methods
 
 ### NewWebhookEvent
 
-`func NewWebhookEvent(event string, requestId NullableString, batchId NullableString, status int32, headers map[string]string, resultUrl NullableString, resultExpiresAt int32, bodySize NullableInt32, body interface{}, attempt NullableInt32, sentAt int32, ) *WebhookEvent`
+`func NewWebhookEvent(event string, requestId string, batchId NullableString, status int64, headers map[string]string, resultUrl string, resultExpiresAt int64, bodySize int64, body interface{}, attempt int64, sentAt int64, ) *WebhookEvent`
 
 NewWebhookEvent instantiates a new WebhookEvent object
 This constructor will assign default values to properties that have it defined,
@@ -76,16 +76,6 @@ and a boolean to check if the value has been set.
 SetRequestId sets RequestId field to given value.
 
 
-### SetRequestIdNil
-
-`func (o *WebhookEvent) SetRequestIdNil(b bool)`
-
- SetRequestIdNil sets the value for RequestId to be an explicit nil
-
-### UnsetRequestId
-`func (o *WebhookEvent) UnsetRequestId()`
-
-UnsetRequestId ensures that no value is present for RequestId, not even an explicit nil
 ### GetBatchId
 
 `func (o *WebhookEvent) GetBatchId() string`
@@ -118,20 +108,20 @@ SetBatchId sets BatchId field to given value.
 UnsetBatchId ensures that no value is present for BatchId, not even an explicit nil
 ### GetStatus
 
-`func (o *WebhookEvent) GetStatus() int32`
+`func (o *WebhookEvent) GetStatus() int64`
 
 GetStatus returns the Status field if non-nil, zero value otherwise.
 
 ### GetStatusOk
 
-`func (o *WebhookEvent) GetStatusOk() (*int32, bool)`
+`func (o *WebhookEvent) GetStatusOk() (*int64, bool)`
 
 GetStatusOk returns a tuple with the Status field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetStatus
 
-`func (o *WebhookEvent) SetStatus(v int32)`
+`func (o *WebhookEvent) SetStatus(v int64)`
 
 SetStatus sets Status field to given value.
 
@@ -176,66 +166,46 @@ and a boolean to check if the value has been set.
 SetResultUrl sets ResultUrl field to given value.
 
 
-### SetResultUrlNil
-
-`func (o *WebhookEvent) SetResultUrlNil(b bool)`
-
- SetResultUrlNil sets the value for ResultUrl to be an explicit nil
-
-### UnsetResultUrl
-`func (o *WebhookEvent) UnsetResultUrl()`
-
-UnsetResultUrl ensures that no value is present for ResultUrl, not even an explicit nil
 ### GetResultExpiresAt
 
-`func (o *WebhookEvent) GetResultExpiresAt() int32`
+`func (o *WebhookEvent) GetResultExpiresAt() int64`
 
 GetResultExpiresAt returns the ResultExpiresAt field if non-nil, zero value otherwise.
 
 ### GetResultExpiresAtOk
 
-`func (o *WebhookEvent) GetResultExpiresAtOk() (*int32, bool)`
+`func (o *WebhookEvent) GetResultExpiresAtOk() (*int64, bool)`
 
 GetResultExpiresAtOk returns a tuple with the ResultExpiresAt field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetResultExpiresAt
 
-`func (o *WebhookEvent) SetResultExpiresAt(v int32)`
+`func (o *WebhookEvent) SetResultExpiresAt(v int64)`
 
 SetResultExpiresAt sets ResultExpiresAt field to given value.
 
 
 ### GetBodySize
 
-`func (o *WebhookEvent) GetBodySize() int32`
+`func (o *WebhookEvent) GetBodySize() int64`
 
 GetBodySize returns the BodySize field if non-nil, zero value otherwise.
 
 ### GetBodySizeOk
 
-`func (o *WebhookEvent) GetBodySizeOk() (*int32, bool)`
+`func (o *WebhookEvent) GetBodySizeOk() (*int64, bool)`
 
 GetBodySizeOk returns a tuple with the BodySize field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetBodySize
 
-`func (o *WebhookEvent) SetBodySize(v int32)`
+`func (o *WebhookEvent) SetBodySize(v int64)`
 
 SetBodySize sets BodySize field to given value.
 
 
-### SetBodySizeNil
-
-`func (o *WebhookEvent) SetBodySizeNil(b bool)`
-
- SetBodySizeNil sets the value for BodySize to be an explicit nil
-
-### UnsetBodySize
-`func (o *WebhookEvent) UnsetBodySize()`
-
-UnsetBodySize ensures that no value is present for BodySize, not even an explicit nil
 ### GetBody
 
 `func (o *WebhookEvent) GetBody() interface{}`
@@ -293,50 +263,40 @@ HasBodyOmitted returns a boolean if a field has been set.
 
 ### GetAttempt
 
-`func (o *WebhookEvent) GetAttempt() int32`
+`func (o *WebhookEvent) GetAttempt() int64`
 
 GetAttempt returns the Attempt field if non-nil, zero value otherwise.
 
 ### GetAttemptOk
 
-`func (o *WebhookEvent) GetAttemptOk() (*int32, bool)`
+`func (o *WebhookEvent) GetAttemptOk() (*int64, bool)`
 
 GetAttemptOk returns a tuple with the Attempt field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAttempt
 
-`func (o *WebhookEvent) SetAttempt(v int32)`
+`func (o *WebhookEvent) SetAttempt(v int64)`
 
 SetAttempt sets Attempt field to given value.
 
 
-### SetAttemptNil
-
-`func (o *WebhookEvent) SetAttemptNil(b bool)`
-
- SetAttemptNil sets the value for Attempt to be an explicit nil
-
-### UnsetAttempt
-`func (o *WebhookEvent) UnsetAttempt()`
-
-UnsetAttempt ensures that no value is present for Attempt, not even an explicit nil
 ### GetSentAt
 
-`func (o *WebhookEvent) GetSentAt() int32`
+`func (o *WebhookEvent) GetSentAt() int64`
 
 GetSentAt returns the SentAt field if non-nil, zero value otherwise.
 
 ### GetSentAtOk
 
-`func (o *WebhookEvent) GetSentAtOk() (*int32, bool)`
+`func (o *WebhookEvent) GetSentAtOk() (*int64, bool)`
 
 GetSentAtOk returns a tuple with the SentAt field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSentAt
 
-`func (o *WebhookEvent) SetSentAt(v int32)`
+`func (o *WebhookEvent) SetSentAt(v int64)`
 
 SetSentAt sets SentAt field to given value.
 

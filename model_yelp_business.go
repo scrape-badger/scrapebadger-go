@@ -21,7 +21,7 @@ var _ MappedNullable = &YelpBusiness{}
 // YelpBusiness A business card as ranked on the search page; nullable fields are absent from some cards.
 type YelpBusiness struct {
 	// 1-based place in Yelp's organic order across pages (page 2 starts at 11): Yelp's own number where it numbers the results; services searches are unnumbered and keep Yelp's order. For ads, the slot order.
-	Position int32 `json:"position"`
+	Position int64 `json:"position"`
 	IsAd bool `json:"is_ad"`
 	// Yelp encrypted business ID.
 	Id string `json:"id"`
@@ -29,17 +29,21 @@ type YelpBusiness struct {
 	Alias string `json:"alias"`
 	Name string `json:"name"`
 	Url string `json:"url"`
-	Rating NullableFloat32 `json:"rating,omitempty"`
-	ReviewCount NullableInt32 `json:"review_count,omitempty"`
+	Rating NullableFloat64 `json:"rating,omitempty"`
+	ReviewCount NullableInt64 `json:"review_count,omitempty"`
+	// Price symbols as shown, e.g. $$.
 	Price NullableString `json:"price,omitempty"`
-	PriceLevel NullableInt32 `json:"price_level,omitempty"`
+	PriceLevel NullableInt64 `json:"price_level,omitempty"`
 	Categories []YelpCategory `json:"categories,omitempty"`
 	Neighborhoods []string `json:"neighborhoods,omitempty"`
+	// Street line as shown on the card.
 	Address NullableString `json:"address,omitempty"`
 	City NullableString `json:"city,omitempty"`
+	// Shown on sponsored cards only.
 	Phone NullableString `json:"phone,omitempty"`
 	Timezone NullableString `json:"timezone,omitempty"`
 	OpeningHours []YelpHours `json:"opening_hours,omitempty"`
+	// Short excerpt, not a full review.
 	Snippet NullableString `json:"snippet,omitempty"`
 	SnippetType NullableString `json:"snippet_type,omitempty"`
 	Highlights []string `json:"highlights,omitempty"`
@@ -49,6 +53,7 @@ type YelpBusiness struct {
 	IsServiceAreaBusiness NullableBool `json:"is_service_area_business,omitempty"`
 	IsYelpGuaranteed NullableBool `json:"is_yelp_guaranteed,omitempty"`
 	HasVerifiedLicense NullableBool `json:"has_verified_license,omitempty"`
+	// Ads only: Yelp's ad slot.
 	AdPlacement NullableString `json:"ad_placement,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
@@ -59,7 +64,7 @@ type _YelpBusiness YelpBusiness
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewYelpBusiness(position int32, isAd bool, id string, alias string, name string, url string) *YelpBusiness {
+func NewYelpBusiness(position int64, isAd bool, id string, alias string, name string, url string) *YelpBusiness {
 	this := YelpBusiness{}
 	this.Position = position
 	this.IsAd = isAd
@@ -79,9 +84,9 @@ func NewYelpBusinessWithDefaults() *YelpBusiness {
 }
 
 // GetPosition returns the Position field value
-func (o *YelpBusiness) GetPosition() int32 {
+func (o *YelpBusiness) GetPosition() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -90,7 +95,7 @@ func (o *YelpBusiness) GetPosition() int32 {
 
 // GetPositionOk returns a tuple with the Position field value
 // and a boolean to check if the value has been set.
-func (o *YelpBusiness) GetPositionOk() (*int32, bool) {
+func (o *YelpBusiness) GetPositionOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -98,7 +103,7 @@ func (o *YelpBusiness) GetPositionOk() (*int32, bool) {
 }
 
 // SetPosition sets field value
-func (o *YelpBusiness) SetPosition(v int32) {
+func (o *YelpBusiness) SetPosition(v int64) {
 	o.Position = v
 }
 
@@ -223,9 +228,9 @@ func (o *YelpBusiness) SetUrl(v string) {
 }
 
 // GetRating returns the Rating field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *YelpBusiness) GetRating() float32 {
+func (o *YelpBusiness) GetRating() float64 {
 	if o == nil || IsNil(o.Rating.Get()) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.Rating.Get()
@@ -234,7 +239,7 @@ func (o *YelpBusiness) GetRating() float32 {
 // GetRatingOk returns a tuple with the Rating field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *YelpBusiness) GetRatingOk() (*float32, bool) {
+func (o *YelpBusiness) GetRatingOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -250,8 +255,8 @@ func (o *YelpBusiness) HasRating() bool {
 	return false
 }
 
-// SetRating gets a reference to the given NullableFloat32 and assigns it to the Rating field.
-func (o *YelpBusiness) SetRating(v float32) {
+// SetRating gets a reference to the given NullableFloat64 and assigns it to the Rating field.
+func (o *YelpBusiness) SetRating(v float64) {
 	o.Rating.Set(&v)
 }
 // SetRatingNil sets the value for Rating to be an explicit nil
@@ -265,9 +270,9 @@ func (o *YelpBusiness) UnsetRating() {
 }
 
 // GetReviewCount returns the ReviewCount field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *YelpBusiness) GetReviewCount() int32 {
+func (o *YelpBusiness) GetReviewCount() int64 {
 	if o == nil || IsNil(o.ReviewCount.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.ReviewCount.Get()
@@ -276,7 +281,7 @@ func (o *YelpBusiness) GetReviewCount() int32 {
 // GetReviewCountOk returns a tuple with the ReviewCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *YelpBusiness) GetReviewCountOk() (*int32, bool) {
+func (o *YelpBusiness) GetReviewCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -292,8 +297,8 @@ func (o *YelpBusiness) HasReviewCount() bool {
 	return false
 }
 
-// SetReviewCount gets a reference to the given NullableInt32 and assigns it to the ReviewCount field.
-func (o *YelpBusiness) SetReviewCount(v int32) {
+// SetReviewCount gets a reference to the given NullableInt64 and assigns it to the ReviewCount field.
+func (o *YelpBusiness) SetReviewCount(v int64) {
 	o.ReviewCount.Set(&v)
 }
 // SetReviewCountNil sets the value for ReviewCount to be an explicit nil
@@ -349,9 +354,9 @@ func (o *YelpBusiness) UnsetPrice() {
 }
 
 // GetPriceLevel returns the PriceLevel field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *YelpBusiness) GetPriceLevel() int32 {
+func (o *YelpBusiness) GetPriceLevel() int64 {
 	if o == nil || IsNil(o.PriceLevel.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.PriceLevel.Get()
@@ -360,7 +365,7 @@ func (o *YelpBusiness) GetPriceLevel() int32 {
 // GetPriceLevelOk returns a tuple with the PriceLevel field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *YelpBusiness) GetPriceLevelOk() (*int32, bool) {
+func (o *YelpBusiness) GetPriceLevelOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -376,8 +381,8 @@ func (o *YelpBusiness) HasPriceLevel() bool {
 	return false
 }
 
-// SetPriceLevel gets a reference to the given NullableInt32 and assigns it to the PriceLevel field.
-func (o *YelpBusiness) SetPriceLevel(v int32) {
+// SetPriceLevel gets a reference to the given NullableInt64 and assigns it to the PriceLevel field.
+func (o *YelpBusiness) SetPriceLevel(v int64) {
 	o.PriceLevel.Set(&v)
 }
 // SetPriceLevelNil sets the value for PriceLevel to be an explicit nil

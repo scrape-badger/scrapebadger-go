@@ -23,7 +23,7 @@ type GitHubRepositoryReference struct {
 	Name string `json:"name"`
 	FullName string `json:"full_name"`
 	Link string `json:"link"`
-	Id NullableInt32 `json:"id,omitempty"`
+	Id NullableInt64 `json:"id,omitempty"`
 	Owner NullableGitHubRepositoryAccount `json:"owner,omitempty"`
 	Description NullableString `json:"description,omitempty"`
 	DefaultBranch NullableString `json:"default_branch,omitempty"`
@@ -126,9 +126,9 @@ func (o *GitHubRepositoryReference) SetLink(v string) {
 }
 
 // GetId returns the Id field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubRepositoryReference) GetId() int32 {
+func (o *GitHubRepositoryReference) GetId() int64 {
 	if o == nil || IsNil(o.Id.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.Id.Get()
@@ -137,7 +137,7 @@ func (o *GitHubRepositoryReference) GetId() int32 {
 // GetIdOk returns a tuple with the Id field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubRepositoryReference) GetIdOk() (*int32, bool) {
+func (o *GitHubRepositoryReference) GetIdOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -153,8 +153,8 @@ func (o *GitHubRepositoryReference) HasId() bool {
 	return false
 }
 
-// SetId gets a reference to the given NullableInt32 and assigns it to the Id field.
-func (o *GitHubRepositoryReference) SetId(v int32) {
+// SetId gets a reference to the given NullableInt64 and assigns it to the Id field.
+func (o *GitHubRepositoryReference) SetId(v int64) {
 	o.Id.Set(&v)
 }
 // SetIdNil sets the value for Id to be an explicit nil

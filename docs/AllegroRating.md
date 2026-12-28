@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **TranslationLanguage** | Pointer to **string** |  | [optional] [default to ""]
 **SellerReply** | Pointer to [**NullableAllegroSellerReply**](AllegroSellerReply.md) |  | [optional] 
 **EditedAt** | Pointer to **NullableString** |  | [optional] 
-**EditedUtc** | Pointer to **NullableFloat32** |  | [optional] 
+**EditedUtc** | Pointer to **NullableFloat64** |  | [optional] 
 **ExclusionCode** | Pointer to **string** |  | [optional] [default to ""]
 **ExclusionDescription** | Pointer to **string** |  | [optional] [default to ""]
 **Id** | **string** |  | 
@@ -20,15 +20,15 @@ Name | Type | Description | Notes
 **Reasons** | **[]string** |  | 
 **Offers** | [**[]AllegroRatedOffer**](AllegroRatedOffer.md) |  | 
 **CreatedAt** | **string** |  | 
-**CreatedUtc** | **float32** |  | 
+**CreatedUtc** | **float64** |  | 
 **UpdatedAt** | **NullableString** |  | 
-**UpdatedUtc** | **NullableFloat32** |  | 
+**UpdatedUtc** | **NullableFloat64** |  | 
 
 ## Methods
 
 ### NewAllegroRating
 
-`func NewAllegroRating(id string, recommended bool, comment string, language string, ratedAgain bool, excluded bool, reasons []string, offers []AllegroRatedOffer, createdAt string, createdUtc float32, updatedAt NullableString, updatedUtc NullableFloat32, ) *AllegroRating`
+`func NewAllegroRating(id string, recommended bool, comment string, language string, ratedAgain bool, excluded bool, reasons []string, offers []AllegroRatedOffer, createdAt string, createdUtc float64, updatedAt NullableString, updatedUtc NullableFloat64, ) *AllegroRating`
 
 NewAllegroRating instantiates a new AllegroRating object
 This constructor will assign default values to properties that have it defined,
@@ -165,20 +165,20 @@ HasEditedAt returns a boolean if a field has been set.
 UnsetEditedAt ensures that no value is present for EditedAt, not even an explicit nil
 ### GetEditedUtc
 
-`func (o *AllegroRating) GetEditedUtc() float32`
+`func (o *AllegroRating) GetEditedUtc() float64`
 
 GetEditedUtc returns the EditedUtc field if non-nil, zero value otherwise.
 
 ### GetEditedUtcOk
 
-`func (o *AllegroRating) GetEditedUtcOk() (*float32, bool)`
+`func (o *AllegroRating) GetEditedUtcOk() (*float64, bool)`
 
 GetEditedUtcOk returns a tuple with the EditedUtc field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetEditedUtc
 
-`func (o *AllegroRating) SetEditedUtc(v float32)`
+`func (o *AllegroRating) SetEditedUtc(v float64)`
 
 SetEditedUtc sets EditedUtc field to given value.
 
@@ -450,20 +450,20 @@ SetCreatedAt sets CreatedAt field to given value.
 
 ### GetCreatedUtc
 
-`func (o *AllegroRating) GetCreatedUtc() float32`
+`func (o *AllegroRating) GetCreatedUtc() float64`
 
 GetCreatedUtc returns the CreatedUtc field if non-nil, zero value otherwise.
 
 ### GetCreatedUtcOk
 
-`func (o *AllegroRating) GetCreatedUtcOk() (*float32, bool)`
+`func (o *AllegroRating) GetCreatedUtcOk() (*float64, bool)`
 
 GetCreatedUtcOk returns a tuple with the CreatedUtc field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCreatedUtc
 
-`func (o *AllegroRating) SetCreatedUtc(v float32)`
+`func (o *AllegroRating) SetCreatedUtc(v float64)`
 
 SetCreatedUtc sets CreatedUtc field to given value.
 
@@ -500,20 +500,20 @@ SetUpdatedAt sets UpdatedAt field to given value.
 UnsetUpdatedAt ensures that no value is present for UpdatedAt, not even an explicit nil
 ### GetUpdatedUtc
 
-`func (o *AllegroRating) GetUpdatedUtc() float32`
+`func (o *AllegroRating) GetUpdatedUtc() float64`
 
 GetUpdatedUtc returns the UpdatedUtc field if non-nil, zero value otherwise.
 
 ### GetUpdatedUtcOk
 
-`func (o *AllegroRating) GetUpdatedUtcOk() (*float32, bool)`
+`func (o *AllegroRating) GetUpdatedUtcOk() (*float64, bool)`
 
 GetUpdatedUtcOk returns a tuple with the UpdatedUtc field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetUpdatedUtc
 
-`func (o *AllegroRating) SetUpdatedUtc(v float32)`
+`func (o *AllegroRating) SetUpdatedUtc(v float64)`
 
 SetUpdatedUtc sets UpdatedUtc field to given value.
 

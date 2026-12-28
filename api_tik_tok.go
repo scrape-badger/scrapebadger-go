@@ -29,13 +29,13 @@ type ApiTiktokBestSellingTiktokShopProductsRequest struct {
 	ApiService *TikTokAPIService
 	region *string
 	categoryId *string
-	pages *int32
-	limit *int32
+	pages *int64
+	limit *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -51,12 +51,12 @@ func (r ApiTiktokBestSellingTiktokShopProductsRequest) CategoryId(categoryId str
 	return r
 }
 
-func (r ApiTiktokBestSellingTiktokShopProductsRequest) Pages(pages int32) ApiTiktokBestSellingTiktokShopProductsRequest {
+func (r ApiTiktokBestSellingTiktokShopProductsRequest) Pages(pages int64) ApiTiktokBestSellingTiktokShopProductsRequest {
 	r.pages = &pages
 	return r
 }
 
-func (r ApiTiktokBestSellingTiktokShopProductsRequest) Limit(limit int32) ApiTiktokBestSellingTiktokShopProductsRequest {
+func (r ApiTiktokBestSellingTiktokShopProductsRequest) Limit(limit int64) ApiTiktokBestSellingTiktokShopProductsRequest {
 	r.limit = &limit
 	return r
 }
@@ -86,7 +86,7 @@ func (r ApiTiktokBestSellingTiktokShopProductsRequest) Async(async bool) ApiTikt
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTiktokBestSellingTiktokShopProductsRequest) AsyncWait(asyncWait int32) ApiTiktokBestSellingTiktokShopProductsRequest {
+func (r ApiTiktokBestSellingTiktokShopProductsRequest) AsyncWait(asyncWait int64) ApiTiktokBestSellingTiktokShopProductsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -158,13 +158,13 @@ func (a *TikTokAPIService) TiktokBestSellingTiktokShopProductsExecute(r ApiTikto
 	if r.pages != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "pages", r.pages, "form", "")
 	} else {
-		var defaultValue int32 = 2
+		var defaultValue int64 = 2
 		r.pages = &defaultValue
 	}
 	if r.limit != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
 	} else {
-		var defaultValue int32 = 20
+		var defaultValue int64 = 20
 		r.limit = &defaultValue
 	}
 	if r.async != nil {
@@ -272,13 +272,13 @@ type ApiTiktokGeneralSearchRequest struct {
 	ApiService *TikTokAPIService
 	query *string
 	region *string
-	count *int32
+	count *int64
 	cursor *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -294,7 +294,7 @@ func (r ApiTiktokGeneralSearchRequest) Region(region string) ApiTiktokGeneralSea
 	return r
 }
 
-func (r ApiTiktokGeneralSearchRequest) Count(count int32) ApiTiktokGeneralSearchRequest {
+func (r ApiTiktokGeneralSearchRequest) Count(count int64) ApiTiktokGeneralSearchRequest {
 	r.count = &count
 	return r
 }
@@ -330,7 +330,7 @@ func (r ApiTiktokGeneralSearchRequest) Async(async bool) ApiTiktokGeneralSearchR
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTiktokGeneralSearchRequest) AsyncWait(asyncWait int32) ApiTiktokGeneralSearchRequest {
+func (r ApiTiktokGeneralSearchRequest) AsyncWait(asyncWait int64) ApiTiktokGeneralSearchRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -400,7 +400,7 @@ func (a *TikTokAPIService) TiktokGeneralSearchExecute(r ApiTiktokGeneralSearchRe
 	if r.count != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "count", r.count, "form", "")
 	} else {
-		var defaultValue int32 = 20
+		var defaultValue int64 = 20
 		r.count = &defaultValue
 	}
 	if r.cursor != nil {
@@ -512,13 +512,13 @@ type ApiTiktokGetCommentRepliesRequest struct {
 	commentId string
 	videoId *string
 	region *string
-	count *int32
+	count *int64
 	cursor *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -534,7 +534,7 @@ func (r ApiTiktokGetCommentRepliesRequest) Region(region string) ApiTiktokGetCom
 	return r
 }
 
-func (r ApiTiktokGetCommentRepliesRequest) Count(count int32) ApiTiktokGetCommentRepliesRequest {
+func (r ApiTiktokGetCommentRepliesRequest) Count(count int64) ApiTiktokGetCommentRepliesRequest {
 	r.count = &count
 	return r
 }
@@ -570,7 +570,7 @@ func (r ApiTiktokGetCommentRepliesRequest) Async(async bool) ApiTiktokGetComment
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTiktokGetCommentRepliesRequest) AsyncWait(asyncWait int32) ApiTiktokGetCommentRepliesRequest {
+func (r ApiTiktokGetCommentRepliesRequest) AsyncWait(asyncWait int64) ApiTiktokGetCommentRepliesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -643,7 +643,7 @@ func (a *TikTokAPIService) TiktokGetCommentRepliesExecute(r ApiTiktokGetCommentR
 	if r.count != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "count", r.count, "form", "")
 	} else {
-		var defaultValue int32 = 20
+		var defaultValue int64 = 20
 		r.count = &defaultValue
 	}
 	if r.cursor != nil {
@@ -754,13 +754,13 @@ type ApiTiktokGetCommentsRequest struct {
 	ApiService *TikTokAPIService
 	videoId string
 	region *string
-	count *int32
+	count *int64
 	cursor *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -770,7 +770,7 @@ func (r ApiTiktokGetCommentsRequest) Region(region string) ApiTiktokGetCommentsR
 	return r
 }
 
-func (r ApiTiktokGetCommentsRequest) Count(count int32) ApiTiktokGetCommentsRequest {
+func (r ApiTiktokGetCommentsRequest) Count(count int64) ApiTiktokGetCommentsRequest {
 	r.count = &count
 	return r
 }
@@ -806,7 +806,7 @@ func (r ApiTiktokGetCommentsRequest) Async(async bool) ApiTiktokGetCommentsReque
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTiktokGetCommentsRequest) AsyncWait(asyncWait int32) ApiTiktokGetCommentsRequest {
+func (r ApiTiktokGetCommentsRequest) AsyncWait(asyncWait int64) ApiTiktokGetCommentsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -875,7 +875,7 @@ func (a *TikTokAPIService) TiktokGetCommentsExecute(r ApiTiktokGetCommentsReques
 	if r.count != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "count", r.count, "form", "")
 	} else {
-		var defaultValue int32 = 20
+		var defaultValue int64 = 20
 		r.count = &defaultValue
 	}
 	if r.cursor != nil {
@@ -986,13 +986,13 @@ type ApiTiktokGetFollowersRequest struct {
 	ApiService *TikTokAPIService
 	username string
 	region *string
-	count *int32
+	count *int64
 	cursor *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1002,7 +1002,7 @@ func (r ApiTiktokGetFollowersRequest) Region(region string) ApiTiktokGetFollower
 	return r
 }
 
-func (r ApiTiktokGetFollowersRequest) Count(count int32) ApiTiktokGetFollowersRequest {
+func (r ApiTiktokGetFollowersRequest) Count(count int64) ApiTiktokGetFollowersRequest {
 	r.count = &count
 	return r
 }
@@ -1038,7 +1038,7 @@ func (r ApiTiktokGetFollowersRequest) Async(async bool) ApiTiktokGetFollowersReq
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTiktokGetFollowersRequest) AsyncWait(asyncWait int32) ApiTiktokGetFollowersRequest {
+func (r ApiTiktokGetFollowersRequest) AsyncWait(asyncWait int64) ApiTiktokGetFollowersRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1107,7 +1107,7 @@ func (a *TikTokAPIService) TiktokGetFollowersExecute(r ApiTiktokGetFollowersRequ
 	if r.count != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "count", r.count, "form", "")
 	} else {
-		var defaultValue int32 = 30
+		var defaultValue int64 = 30
 		r.count = &defaultValue
 	}
 	if r.cursor != nil {
@@ -1218,13 +1218,13 @@ type ApiTiktokGetFollowingRequest struct {
 	ApiService *TikTokAPIService
 	username string
 	region *string
-	count *int32
+	count *int64
 	cursor *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1234,7 +1234,7 @@ func (r ApiTiktokGetFollowingRequest) Region(region string) ApiTiktokGetFollowin
 	return r
 }
 
-func (r ApiTiktokGetFollowingRequest) Count(count int32) ApiTiktokGetFollowingRequest {
+func (r ApiTiktokGetFollowingRequest) Count(count int64) ApiTiktokGetFollowingRequest {
 	r.count = &count
 	return r
 }
@@ -1270,7 +1270,7 @@ func (r ApiTiktokGetFollowingRequest) Async(async bool) ApiTiktokGetFollowingReq
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTiktokGetFollowingRequest) AsyncWait(asyncWait int32) ApiTiktokGetFollowingRequest {
+func (r ApiTiktokGetFollowingRequest) AsyncWait(asyncWait int64) ApiTiktokGetFollowingRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1339,7 +1339,7 @@ func (a *TikTokAPIService) TiktokGetFollowingExecute(r ApiTiktokGetFollowingRequ
 	if r.count != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "count", r.count, "form", "")
 	} else {
-		var defaultValue int32 = 30
+		var defaultValue int64 = 30
 		r.count = &defaultValue
 	}
 	if r.cursor != nil {
@@ -1454,7 +1454,7 @@ type ApiTiktokGetHashtagDetailRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1489,7 +1489,7 @@ func (r ApiTiktokGetHashtagDetailRequest) Async(async bool) ApiTiktokGetHashtagD
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTiktokGetHashtagDetailRequest) AsyncWait(asyncWait int32) ApiTiktokGetHashtagDetailRequest {
+func (r ApiTiktokGetHashtagDetailRequest) AsyncWait(asyncWait int64) ApiTiktokGetHashtagDetailRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1660,14 +1660,14 @@ type ApiTiktokGetHashtagVideosRequest struct {
 	ApiService *TikTokAPIService
 	name string
 	region *string
-	count *int32
+	count *int64
 	cursor *string
 	source *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1677,7 +1677,7 @@ func (r ApiTiktokGetHashtagVideosRequest) Region(region string) ApiTiktokGetHash
 	return r
 }
 
-func (r ApiTiktokGetHashtagVideosRequest) Count(count int32) ApiTiktokGetHashtagVideosRequest {
+func (r ApiTiktokGetHashtagVideosRequest) Count(count int64) ApiTiktokGetHashtagVideosRequest {
 	r.count = &count
 	return r
 }
@@ -1719,7 +1719,7 @@ func (r ApiTiktokGetHashtagVideosRequest) Async(async bool) ApiTiktokGetHashtagV
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTiktokGetHashtagVideosRequest) AsyncWait(asyncWait int32) ApiTiktokGetHashtagVideosRequest {
+func (r ApiTiktokGetHashtagVideosRequest) AsyncWait(asyncWait int64) ApiTiktokGetHashtagVideosRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1788,7 +1788,7 @@ func (a *TikTokAPIService) TiktokGetHashtagVideosExecute(r ApiTiktokGetHashtagVi
 	if r.count != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "count", r.count, "form", "")
 	} else {
-		var defaultValue int32 = 30
+		var defaultValue int64 = 30
 		r.count = &defaultValue
 	}
 	if r.cursor != nil {
@@ -1905,13 +1905,13 @@ type ApiTiktokGetLikedVideosRequest struct {
 	ApiService *TikTokAPIService
 	username string
 	region *string
-	count *int32
+	count *int64
 	cursor *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1921,7 +1921,7 @@ func (r ApiTiktokGetLikedVideosRequest) Region(region string) ApiTiktokGetLikedV
 	return r
 }
 
-func (r ApiTiktokGetLikedVideosRequest) Count(count int32) ApiTiktokGetLikedVideosRequest {
+func (r ApiTiktokGetLikedVideosRequest) Count(count int64) ApiTiktokGetLikedVideosRequest {
 	r.count = &count
 	return r
 }
@@ -1957,7 +1957,7 @@ func (r ApiTiktokGetLikedVideosRequest) Async(async bool) ApiTiktokGetLikedVideo
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTiktokGetLikedVideosRequest) AsyncWait(asyncWait int32) ApiTiktokGetLikedVideosRequest {
+func (r ApiTiktokGetLikedVideosRequest) AsyncWait(asyncWait int64) ApiTiktokGetLikedVideosRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2026,7 +2026,7 @@ func (a *TikTokAPIService) TiktokGetLikedVideosExecute(r ApiTiktokGetLikedVideos
 	if r.count != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "count", r.count, "form", "")
 	} else {
-		var defaultValue int32 = 30
+		var defaultValue int64 = 30
 		r.count = &defaultValue
 	}
 	if r.cursor != nil {
@@ -2141,7 +2141,7 @@ type ApiTiktokGetMusicSoundDetailRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2176,7 +2176,7 @@ func (r ApiTiktokGetMusicSoundDetailRequest) Async(async bool) ApiTiktokGetMusic
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTiktokGetMusicSoundDetailRequest) AsyncWait(asyncWait int32) ApiTiktokGetMusicSoundDetailRequest {
+func (r ApiTiktokGetMusicSoundDetailRequest) AsyncWait(asyncWait int64) ApiTiktokGetMusicSoundDetailRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2347,14 +2347,14 @@ type ApiTiktokGetMusicVideosRequest struct {
 	ApiService *TikTokAPIService
 	musicId string
 	region *string
-	count *int32
+	count *int64
 	cursor *string
 	source *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2364,7 +2364,7 @@ func (r ApiTiktokGetMusicVideosRequest) Region(region string) ApiTiktokGetMusicV
 	return r
 }
 
-func (r ApiTiktokGetMusicVideosRequest) Count(count int32) ApiTiktokGetMusicVideosRequest {
+func (r ApiTiktokGetMusicVideosRequest) Count(count int64) ApiTiktokGetMusicVideosRequest {
 	r.count = &count
 	return r
 }
@@ -2406,7 +2406,7 @@ func (r ApiTiktokGetMusicVideosRequest) Async(async bool) ApiTiktokGetMusicVideo
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTiktokGetMusicVideosRequest) AsyncWait(asyncWait int32) ApiTiktokGetMusicVideosRequest {
+func (r ApiTiktokGetMusicVideosRequest) AsyncWait(asyncWait int64) ApiTiktokGetMusicVideosRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2475,7 +2475,7 @@ func (a *TikTokAPIService) TiktokGetMusicVideosExecute(r ApiTiktokGetMusicVideos
 	if r.count != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "count", r.count, "form", "")
 	} else {
-		var defaultValue int32 = 30
+		var defaultValue int64 = 30
 		r.count = &defaultValue
 	}
 	if r.cursor != nil {
@@ -2592,13 +2592,13 @@ type ApiTiktokGetNewHashtagVideosRequest struct {
 	ApiService *TikTokAPIService
 	name string
 	region *string
-	withinHours *int32
+	withinHours *int64
 	cursor *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2609,7 +2609,7 @@ func (r ApiTiktokGetNewHashtagVideosRequest) Region(region string) ApiTiktokGetN
 }
 
 // How far back a video counts as new on the first poll, in hours. With a cursor, how far before that poll a video that TikTok shows late still counts.
-func (r ApiTiktokGetNewHashtagVideosRequest) WithinHours(withinHours int32) ApiTiktokGetNewHashtagVideosRequest {
+func (r ApiTiktokGetNewHashtagVideosRequest) WithinHours(withinHours int64) ApiTiktokGetNewHashtagVideosRequest {
 	r.withinHours = &withinHours
 	return r
 }
@@ -2645,7 +2645,7 @@ func (r ApiTiktokGetNewHashtagVideosRequest) Async(async bool) ApiTiktokGetNewHa
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTiktokGetNewHashtagVideosRequest) AsyncWait(asyncWait int32) ApiTiktokGetNewHashtagVideosRequest {
+func (r ApiTiktokGetNewHashtagVideosRequest) AsyncWait(asyncWait int64) ApiTiktokGetNewHashtagVideosRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2714,7 +2714,7 @@ func (a *TikTokAPIService) TiktokGetNewHashtagVideosExecute(r ApiTiktokGetNewHas
 	if r.withinHours != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "within_hours", r.withinHours, "form", "")
 	} else {
-		var defaultValue int32 = 48
+		var defaultValue int64 = 48
 		r.withinHours = &defaultValue
 	}
 	if r.cursor != nil {
@@ -2829,7 +2829,7 @@ type ApiTiktokGetOembedMetadataRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2870,7 +2870,7 @@ func (r ApiTiktokGetOembedMetadataRequest) Async(async bool) ApiTiktokGetOembedM
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTiktokGetOembedMetadataRequest) AsyncWait(asyncWait int32) ApiTiktokGetOembedMetadataRequest {
+func (r ApiTiktokGetOembedMetadataRequest) AsyncWait(asyncWait int64) ApiTiktokGetOembedMetadataRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -3042,13 +3042,13 @@ type ApiTiktokGetRelatedVideosRequest struct {
 	ApiService *TikTokAPIService
 	videoId string
 	region *string
-	count *int32
+	count *int64
 	cursor *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -3058,7 +3058,7 @@ func (r ApiTiktokGetRelatedVideosRequest) Region(region string) ApiTiktokGetRela
 	return r
 }
 
-func (r ApiTiktokGetRelatedVideosRequest) Count(count int32) ApiTiktokGetRelatedVideosRequest {
+func (r ApiTiktokGetRelatedVideosRequest) Count(count int64) ApiTiktokGetRelatedVideosRequest {
 	r.count = &count
 	return r
 }
@@ -3094,7 +3094,7 @@ func (r ApiTiktokGetRelatedVideosRequest) Async(async bool) ApiTiktokGetRelatedV
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTiktokGetRelatedVideosRequest) AsyncWait(asyncWait int32) ApiTiktokGetRelatedVideosRequest {
+func (r ApiTiktokGetRelatedVideosRequest) AsyncWait(asyncWait int64) ApiTiktokGetRelatedVideosRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -3163,7 +3163,7 @@ func (a *TikTokAPIService) TiktokGetRelatedVideosExecute(r ApiTiktokGetRelatedVi
 	if r.count != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "count", r.count, "form", "")
 	} else {
-		var defaultValue int32 = 16
+		var defaultValue int64 = 16
 		r.count = &defaultValue
 	}
 	if r.cursor != nil {
@@ -3274,13 +3274,13 @@ type ApiTiktokGetRepostsRequest struct {
 	ApiService *TikTokAPIService
 	username string
 	region *string
-	count *int32
+	count *int64
 	cursor *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -3290,7 +3290,7 @@ func (r ApiTiktokGetRepostsRequest) Region(region string) ApiTiktokGetRepostsReq
 	return r
 }
 
-func (r ApiTiktokGetRepostsRequest) Count(count int32) ApiTiktokGetRepostsRequest {
+func (r ApiTiktokGetRepostsRequest) Count(count int64) ApiTiktokGetRepostsRequest {
 	r.count = &count
 	return r
 }
@@ -3326,7 +3326,7 @@ func (r ApiTiktokGetRepostsRequest) Async(async bool) ApiTiktokGetRepostsRequest
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTiktokGetRepostsRequest) AsyncWait(asyncWait int32) ApiTiktokGetRepostsRequest {
+func (r ApiTiktokGetRepostsRequest) AsyncWait(asyncWait int64) ApiTiktokGetRepostsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -3395,7 +3395,7 @@ func (a *TikTokAPIService) TiktokGetRepostsExecute(r ApiTiktokGetRepostsRequest)
 	if r.count != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "count", r.count, "form", "")
 	} else {
-		var defaultValue int32 = 30
+		var defaultValue int64 = 30
 		r.count = &defaultValue
 	}
 	if r.cursor != nil {
@@ -3510,7 +3510,7 @@ type ApiTiktokGetTiktokAdDetailRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -3546,7 +3546,7 @@ func (r ApiTiktokGetTiktokAdDetailRequest) Async(async bool) ApiTiktokGetTiktokA
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTiktokGetTiktokAdDetailRequest) AsyncWait(asyncWait int32) ApiTiktokGetTiktokAdDetailRequest {
+func (r ApiTiktokGetTiktokAdDetailRequest) AsyncWait(asyncWait int64) ApiTiktokGetTiktokAdDetailRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -3721,7 +3721,7 @@ type ApiTiktokGetTranscriptRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -3756,7 +3756,7 @@ func (r ApiTiktokGetTranscriptRequest) Async(async bool) ApiTiktokGetTranscriptR
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTiktokGetTranscriptRequest) AsyncWait(asyncWait int32) ApiTiktokGetTranscriptRequest {
+func (r ApiTiktokGetTranscriptRequest) AsyncWait(asyncWait int64) ApiTiktokGetTranscriptRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -3931,7 +3931,7 @@ type ApiTiktokGetUserProfileRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -3967,7 +3967,7 @@ func (r ApiTiktokGetUserProfileRequest) Async(async bool) ApiTiktokGetUserProfil
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTiktokGetUserProfileRequest) AsyncWait(asyncWait int32) ApiTiktokGetUserProfileRequest {
+func (r ApiTiktokGetUserProfileRequest) AsyncWait(asyncWait int64) ApiTiktokGetUserProfileRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -4138,13 +4138,13 @@ type ApiTiktokGetUserVideosRequest struct {
 	ApiService *TikTokAPIService
 	username string
 	region *string
-	count *int32
+	count *int64
 	cursor *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -4154,7 +4154,7 @@ func (r ApiTiktokGetUserVideosRequest) Region(region string) ApiTiktokGetUserVid
 	return r
 }
 
-func (r ApiTiktokGetUserVideosRequest) Count(count int32) ApiTiktokGetUserVideosRequest {
+func (r ApiTiktokGetUserVideosRequest) Count(count int64) ApiTiktokGetUserVideosRequest {
 	r.count = &count
 	return r
 }
@@ -4190,7 +4190,7 @@ func (r ApiTiktokGetUserVideosRequest) Async(async bool) ApiTiktokGetUserVideosR
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTiktokGetUserVideosRequest) AsyncWait(asyncWait int32) ApiTiktokGetUserVideosRequest {
+func (r ApiTiktokGetUserVideosRequest) AsyncWait(asyncWait int64) ApiTiktokGetUserVideosRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -4259,7 +4259,7 @@ func (a *TikTokAPIService) TiktokGetUserVideosExecute(r ApiTiktokGetUserVideosRe
 	if r.count != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "count", r.count, "form", "")
 	} else {
-		var defaultValue int32 = 30
+		var defaultValue int64 = 30
 		r.count = &defaultValue
 	}
 	if r.cursor != nil {
@@ -4374,7 +4374,7 @@ type ApiTiktokGetVideoByUrlRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -4415,7 +4415,7 @@ func (r ApiTiktokGetVideoByUrlRequest) Async(async bool) ApiTiktokGetVideoByUrlR
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTiktokGetVideoByUrlRequest) AsyncWait(asyncWait int32) ApiTiktokGetVideoByUrlRequest {
+func (r ApiTiktokGetVideoByUrlRequest) AsyncWait(asyncWait int64) ApiTiktokGetVideoByUrlRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -4592,7 +4592,7 @@ type ApiTiktokGetVideoDetailRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -4633,7 +4633,7 @@ func (r ApiTiktokGetVideoDetailRequest) Async(async bool) ApiTiktokGetVideoDetai
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTiktokGetVideoDetailRequest) AsyncWait(asyncWait int32) ApiTiktokGetVideoDetailRequest {
+func (r ApiTiktokGetVideoDetailRequest) AsyncWait(asyncWait int64) ApiTiktokGetVideoDetailRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -5035,7 +5035,7 @@ type ApiTiktokListRegionsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -5065,7 +5065,7 @@ func (r ApiTiktokListRegionsRequest) Async(async bool) ApiTiktokListRegionsReque
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTiktokListRegionsRequest) AsyncWait(asyncWait int32) ApiTiktokListRegionsRequest {
+func (r ApiTiktokListRegionsRequest) AsyncWait(asyncWait int64) ApiTiktokListRegionsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -5216,13 +5216,13 @@ type ApiTiktokSearchHashtagsRequest struct {
 	ApiService *TikTokAPIService
 	query *string
 	region *string
-	count *int32
+	count *int64
 	cursor *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -5238,7 +5238,7 @@ func (r ApiTiktokSearchHashtagsRequest) Region(region string) ApiTiktokSearchHas
 	return r
 }
 
-func (r ApiTiktokSearchHashtagsRequest) Count(count int32) ApiTiktokSearchHashtagsRequest {
+func (r ApiTiktokSearchHashtagsRequest) Count(count int64) ApiTiktokSearchHashtagsRequest {
 	r.count = &count
 	return r
 }
@@ -5274,7 +5274,7 @@ func (r ApiTiktokSearchHashtagsRequest) Async(async bool) ApiTiktokSearchHashtag
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTiktokSearchHashtagsRequest) AsyncWait(asyncWait int32) ApiTiktokSearchHashtagsRequest {
+func (r ApiTiktokSearchHashtagsRequest) AsyncWait(asyncWait int64) ApiTiktokSearchHashtagsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -5344,7 +5344,7 @@ func (a *TikTokAPIService) TiktokSearchHashtagsExecute(r ApiTiktokSearchHashtags
 	if r.count != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "count", r.count, "form", "")
 	} else {
-		var defaultValue int32 = 20
+		var defaultValue int64 = 20
 		r.count = &defaultValue
 	}
 	if r.cursor != nil {
@@ -5456,16 +5456,16 @@ type ApiTiktokSearchTheTiktokAdLibraryRequest struct {
 	query *string
 	advertiserId *string
 	region *string
-	days *int32
+	days *int64
 	sort *string
-	offset *int32
+	offset *int64
 	searchId *string
-	count *int32
+	count *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -5488,7 +5488,7 @@ func (r ApiTiktokSearchTheTiktokAdLibraryRequest) Region(region string) ApiTikto
 	return r
 }
 
-func (r ApiTiktokSearchTheTiktokAdLibraryRequest) Days(days int32) ApiTiktokSearchTheTiktokAdLibraryRequest {
+func (r ApiTiktokSearchTheTiktokAdLibraryRequest) Days(days int64) ApiTiktokSearchTheTiktokAdLibraryRequest {
 	r.days = &days
 	return r
 }
@@ -5498,7 +5498,7 @@ func (r ApiTiktokSearchTheTiktokAdLibraryRequest) Sort(sort string) ApiTiktokSea
 	return r
 }
 
-func (r ApiTiktokSearchTheTiktokAdLibraryRequest) Offset(offset int32) ApiTiktokSearchTheTiktokAdLibraryRequest {
+func (r ApiTiktokSearchTheTiktokAdLibraryRequest) Offset(offset int64) ApiTiktokSearchTheTiktokAdLibraryRequest {
 	r.offset = &offset
 	return r
 }
@@ -5508,7 +5508,7 @@ func (r ApiTiktokSearchTheTiktokAdLibraryRequest) SearchId(searchId string) ApiT
 	return r
 }
 
-func (r ApiTiktokSearchTheTiktokAdLibraryRequest) Count(count int32) ApiTiktokSearchTheTiktokAdLibraryRequest {
+func (r ApiTiktokSearchTheTiktokAdLibraryRequest) Count(count int64) ApiTiktokSearchTheTiktokAdLibraryRequest {
 	r.count = &count
 	return r
 }
@@ -5538,7 +5538,7 @@ func (r ApiTiktokSearchTheTiktokAdLibraryRequest) Async(async bool) ApiTiktokSea
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTiktokSearchTheTiktokAdLibraryRequest) AsyncWait(asyncWait int32) ApiTiktokSearchTheTiktokAdLibraryRequest {
+func (r ApiTiktokSearchTheTiktokAdLibraryRequest) AsyncWait(asyncWait int64) ApiTiktokSearchTheTiktokAdLibraryRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -5616,7 +5616,7 @@ func (a *TikTokAPIService) TiktokSearchTheTiktokAdLibraryExecute(r ApiTiktokSear
 	if r.days != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "days", r.days, "form", "")
 	} else {
-		var defaultValue int32 = 30
+		var defaultValue int64 = 30
 		r.days = &defaultValue
 	}
 	if r.sort != nil {
@@ -5628,7 +5628,7 @@ func (a *TikTokAPIService) TiktokSearchTheTiktokAdLibraryExecute(r ApiTiktokSear
 	if r.offset != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "offset", r.offset, "form", "")
 	} else {
-		var defaultValue int32 = 0
+		var defaultValue int64 = 0
 		r.offset = &defaultValue
 	}
 	if r.searchId != nil {
@@ -5640,7 +5640,7 @@ func (a *TikTokAPIService) TiktokSearchTheTiktokAdLibraryExecute(r ApiTiktokSear
 	if r.count != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "count", r.count, "form", "")
 	} else {
-		var defaultValue int32 = 20
+		var defaultValue int64 = 20
 		r.count = &defaultValue
 	}
 	if r.async != nil {
@@ -5748,12 +5748,12 @@ type ApiTiktokSearchTiktokAdvertisersRequest struct {
 	ApiService *TikTokAPIService
 	query *string
 	region *string
-	count *int32
+	count *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -5770,7 +5770,7 @@ func (r ApiTiktokSearchTiktokAdvertisersRequest) Region(region string) ApiTiktok
 	return r
 }
 
-func (r ApiTiktokSearchTiktokAdvertisersRequest) Count(count int32) ApiTiktokSearchTiktokAdvertisersRequest {
+func (r ApiTiktokSearchTiktokAdvertisersRequest) Count(count int64) ApiTiktokSearchTiktokAdvertisersRequest {
 	r.count = &count
 	return r
 }
@@ -5800,7 +5800,7 @@ func (r ApiTiktokSearchTiktokAdvertisersRequest) Async(async bool) ApiTiktokSear
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTiktokSearchTiktokAdvertisersRequest) AsyncWait(asyncWait int32) ApiTiktokSearchTiktokAdvertisersRequest {
+func (r ApiTiktokSearchTiktokAdvertisersRequest) AsyncWait(asyncWait int64) ApiTiktokSearchTiktokAdvertisersRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -5873,7 +5873,7 @@ func (a *TikTokAPIService) TiktokSearchTiktokAdvertisersExecute(r ApiTiktokSearc
 	if r.count != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "count", r.count, "form", "")
 	} else {
-		var defaultValue int32 = 10
+		var defaultValue int64 = 10
 		r.count = &defaultValue
 	}
 	if r.async != nil {
@@ -5982,12 +5982,12 @@ type ApiTiktokSearchTiktokShopProductsRequest struct {
 	q *string
 	region *string
 	pageToken *string
-	offset *int32
+	offset *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -6010,7 +6010,7 @@ func (r ApiTiktokSearchTiktokShopProductsRequest) PageToken(pageToken string) Ap
 }
 
 // Pass back next_offset for the next page (US)
-func (r ApiTiktokSearchTiktokShopProductsRequest) Offset(offset int32) ApiTiktokSearchTiktokShopProductsRequest {
+func (r ApiTiktokSearchTiktokShopProductsRequest) Offset(offset int64) ApiTiktokSearchTiktokShopProductsRequest {
 	r.offset = &offset
 	return r
 }
@@ -6040,7 +6040,7 @@ func (r ApiTiktokSearchTiktokShopProductsRequest) Async(async bool) ApiTiktokSea
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTiktokSearchTiktokShopProductsRequest) AsyncWait(asyncWait int32) ApiTiktokSearchTiktokShopProductsRequest {
+func (r ApiTiktokSearchTiktokShopProductsRequest) AsyncWait(asyncWait int64) ApiTiktokSearchTiktokShopProductsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -6116,7 +6116,7 @@ func (a *TikTokAPIService) TiktokSearchTiktokShopProductsExecute(r ApiTiktokSear
 	if r.offset != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "offset", r.offset, "form", "")
 	} else {
-		var defaultValue int32 = 0
+		var defaultValue int64 = 0
 		r.offset = &defaultValue
 	}
 	if r.async != nil {
@@ -6224,13 +6224,13 @@ type ApiTiktokSearchUsersRequest struct {
 	ApiService *TikTokAPIService
 	query *string
 	region *string
-	count *int32
+	count *int64
 	cursor *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -6246,7 +6246,7 @@ func (r ApiTiktokSearchUsersRequest) Region(region string) ApiTiktokSearchUsersR
 	return r
 }
 
-func (r ApiTiktokSearchUsersRequest) Count(count int32) ApiTiktokSearchUsersRequest {
+func (r ApiTiktokSearchUsersRequest) Count(count int64) ApiTiktokSearchUsersRequest {
 	r.count = &count
 	return r
 }
@@ -6282,7 +6282,7 @@ func (r ApiTiktokSearchUsersRequest) Async(async bool) ApiTiktokSearchUsersReque
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTiktokSearchUsersRequest) AsyncWait(asyncWait int32) ApiTiktokSearchUsersRequest {
+func (r ApiTiktokSearchUsersRequest) AsyncWait(asyncWait int64) ApiTiktokSearchUsersRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -6352,7 +6352,7 @@ func (a *TikTokAPIService) TiktokSearchUsersExecute(r ApiTiktokSearchUsersReques
 	if r.count != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "count", r.count, "form", "")
 	} else {
-		var defaultValue int32 = 20
+		var defaultValue int64 = 20
 		r.count = &defaultValue
 	}
 	if r.cursor != nil {
@@ -6463,13 +6463,13 @@ type ApiTiktokSearchVideosRequest struct {
 	ApiService *TikTokAPIService
 	query *string
 	region *string
-	count *int32
+	count *int64
 	cursor *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -6485,7 +6485,7 @@ func (r ApiTiktokSearchVideosRequest) Region(region string) ApiTiktokSearchVideo
 	return r
 }
 
-func (r ApiTiktokSearchVideosRequest) Count(count int32) ApiTiktokSearchVideosRequest {
+func (r ApiTiktokSearchVideosRequest) Count(count int64) ApiTiktokSearchVideosRequest {
 	r.count = &count
 	return r
 }
@@ -6521,7 +6521,7 @@ func (r ApiTiktokSearchVideosRequest) Async(async bool) ApiTiktokSearchVideosReq
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTiktokSearchVideosRequest) AsyncWait(asyncWait int32) ApiTiktokSearchVideosRequest {
+func (r ApiTiktokSearchVideosRequest) AsyncWait(asyncWait int64) ApiTiktokSearchVideosRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -6591,7 +6591,7 @@ func (a *TikTokAPIService) TiktokSearchVideosExecute(r ApiTiktokSearchVideosRequ
 	if r.count != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "count", r.count, "form", "")
 	} else {
-		var defaultValue int32 = 20
+		var defaultValue int64 = 20
 		r.count = &defaultValue
 	}
 	if r.cursor != nil {
@@ -6702,13 +6702,13 @@ type ApiTiktokTiktokShopCategoryProductsRequest struct {
 	ApiService *TikTokAPIService
 	categoryId string
 	region *string
-	count *int32
-	excludeProductIds *[]*string
+	count *int64
+	excludeProductIds *[]string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -6719,13 +6719,13 @@ func (r ApiTiktokTiktokShopCategoryProductsRequest) Region(region string) ApiTik
 	return r
 }
 
-func (r ApiTiktokTiktokShopCategoryProductsRequest) Count(count int32) ApiTiktokTiktokShopCategoryProductsRequest {
+func (r ApiTiktokTiktokShopCategoryProductsRequest) Count(count int64) ApiTiktokTiktokShopCategoryProductsRequest {
 	r.count = &count
 	return r
 }
 
 // Repeat for every next_exclude_product_ids value
-func (r ApiTiktokTiktokShopCategoryProductsRequest) ExcludeProductIds(excludeProductIds []*string) ApiTiktokTiktokShopCategoryProductsRequest {
+func (r ApiTiktokTiktokShopCategoryProductsRequest) ExcludeProductIds(excludeProductIds []string) ApiTiktokTiktokShopCategoryProductsRequest {
 	r.excludeProductIds = &excludeProductIds
 	return r
 }
@@ -6755,7 +6755,7 @@ func (r ApiTiktokTiktokShopCategoryProductsRequest) Async(async bool) ApiTiktokT
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTiktokTiktokShopCategoryProductsRequest) AsyncWait(asyncWait int32) ApiTiktokTiktokShopCategoryProductsRequest {
+func (r ApiTiktokTiktokShopCategoryProductsRequest) AsyncWait(asyncWait int64) ApiTiktokTiktokShopCategoryProductsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -6824,7 +6824,7 @@ func (a *TikTokAPIService) TiktokTiktokShopCategoryProductsExecute(r ApiTiktokTi
 	if r.count != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "count", r.count, "form", "")
 	} else {
-		var defaultValue int32 = 20
+		var defaultValue int64 = 20
 		r.count = &defaultValue
 	}
 	if r.excludeProductIds != nil {
@@ -6837,9 +6837,6 @@ func (a *TikTokAPIService) TiktokTiktokShopCategoryProductsExecute(r ApiTiktokTi
 		} else {
 			parameterAddToHeaderOrQuery(localVarQueryParams, "exclude_product_ids", t, "form", "multi")
 		}
-	} else {
-		var defaultValue []*string = []
-		r.excludeProductIds = &defaultValue
 	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
@@ -6950,7 +6947,7 @@ type ApiTiktokTiktokShopCategorySubcategoriesTopProductsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -6986,7 +6983,7 @@ func (r ApiTiktokTiktokShopCategorySubcategoriesTopProductsRequest) Async(async 
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTiktokTiktokShopCategorySubcategoriesTopProductsRequest) AsyncWait(asyncWait int32) ApiTiktokTiktokShopCategorySubcategoriesTopProductsRequest {
+func (r ApiTiktokTiktokShopCategorySubcategoriesTopProductsRequest) AsyncWait(asyncWait int64) ApiTiktokTiktokShopCategorySubcategoriesTopProductsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -7161,7 +7158,7 @@ type ApiTiktokTiktokShopProductDetailRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -7197,7 +7194,7 @@ func (r ApiTiktokTiktokShopProductDetailRequest) Async(async bool) ApiTiktokTikt
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTiktokTiktokShopProductDetailRequest) AsyncWait(asyncWait int32) ApiTiktokTiktokShopProductDetailRequest {
+func (r ApiTiktokTiktokShopProductDetailRequest) AsyncWait(asyncWait int64) ApiTiktokTiktokShopProductDetailRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -7369,17 +7366,17 @@ type ApiTiktokTiktokShopProductReviewsRequest struct {
 	ApiService *TikTokAPIService
 	productId string
 	region *string
-	page *int32
-	count *int32
+	page *int64
+	count *int64
 	sort *string
-	rating *int32
+	rating *int64
 	withMedia *bool
 	verified *bool
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -7390,12 +7387,12 @@ func (r ApiTiktokTiktokShopProductReviewsRequest) Region(region string) ApiTikto
 	return r
 }
 
-func (r ApiTiktokTiktokShopProductReviewsRequest) Page(page int32) ApiTiktokTiktokShopProductReviewsRequest {
+func (r ApiTiktokTiktokShopProductReviewsRequest) Page(page int64) ApiTiktokTiktokShopProductReviewsRequest {
 	r.page = &page
 	return r
 }
 
-func (r ApiTiktokTiktokShopProductReviewsRequest) Count(count int32) ApiTiktokTiktokShopProductReviewsRequest {
+func (r ApiTiktokTiktokShopProductReviewsRequest) Count(count int64) ApiTiktokTiktokShopProductReviewsRequest {
 	r.count = &count
 	return r
 }
@@ -7407,7 +7404,7 @@ func (r ApiTiktokTiktokShopProductReviewsRequest) Sort(sort string) ApiTiktokTik
 }
 
 // Only this star rating
-func (r ApiTiktokTiktokShopProductReviewsRequest) Rating(rating int32) ApiTiktokTiktokShopProductReviewsRequest {
+func (r ApiTiktokTiktokShopProductReviewsRequest) Rating(rating int64) ApiTiktokTiktokShopProductReviewsRequest {
 	r.rating = &rating
 	return r
 }
@@ -7449,7 +7446,7 @@ func (r ApiTiktokTiktokShopProductReviewsRequest) Async(async bool) ApiTiktokTik
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTiktokTiktokShopProductReviewsRequest) AsyncWait(asyncWait int32) ApiTiktokTiktokShopProductReviewsRequest {
+func (r ApiTiktokTiktokShopProductReviewsRequest) AsyncWait(asyncWait int64) ApiTiktokTiktokShopProductReviewsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -7518,13 +7515,13 @@ func (a *TikTokAPIService) TiktokTiktokShopProductReviewsExecute(r ApiTiktokTikt
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.count != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "count", r.count, "form", "")
 	} else {
-		var defaultValue int32 = 20
+		var defaultValue int64 = 20
 		r.count = &defaultValue
 	}
 	if r.sort != nil {
@@ -7652,13 +7649,13 @@ type ApiTiktokTiktokShopRegionalMallFeedRequest struct {
 	ctx context.Context
 	ApiService *TikTokAPIService
 	region *string
-	tabId *int32
+	tabId *int64
 	pageToken *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -7669,7 +7666,7 @@ func (r ApiTiktokTiktokShopRegionalMallFeedRequest) Region(region string) ApiTik
 	return r
 }
 
-func (r ApiTiktokTiktokShopRegionalMallFeedRequest) TabId(tabId int32) ApiTiktokTiktokShopRegionalMallFeedRequest {
+func (r ApiTiktokTiktokShopRegionalMallFeedRequest) TabId(tabId int64) ApiTiktokTiktokShopRegionalMallFeedRequest {
 	r.tabId = &tabId
 	return r
 }
@@ -7704,7 +7701,7 @@ func (r ApiTiktokTiktokShopRegionalMallFeedRequest) Async(async bool) ApiTiktokT
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTiktokTiktokShopRegionalMallFeedRequest) AsyncWait(asyncWait int32) ApiTiktokTiktokShopRegionalMallFeedRequest {
+func (r ApiTiktokTiktokShopRegionalMallFeedRequest) AsyncWait(asyncWait int64) ApiTiktokTiktokShopRegionalMallFeedRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -7773,7 +7770,7 @@ func (a *TikTokAPIService) TiktokTiktokShopRegionalMallFeedExecute(r ApiTiktokTi
 	if r.tabId != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "tab_id", r.tabId, "form", "")
 	} else {
-		var defaultValue int32 = 0
+		var defaultValue int64 = 0
 		r.tabId = &defaultValue
 	}
 	if r.pageToken != nil {
@@ -7887,7 +7884,7 @@ type ApiTiktokTiktokShopRootCategoriesRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -7923,7 +7920,7 @@ func (r ApiTiktokTiktokShopRootCategoriesRequest) Async(async bool) ApiTiktokTik
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTiktokTiktokShopRootCategoriesRequest) AsyncWait(asyncWait int32) ApiTiktokTiktokShopRootCategoriesRequest {
+func (r ApiTiktokTiktokShopRootCategoriesRequest) AsyncWait(asyncWait int64) ApiTiktokTiktokShopRootCategoriesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -8092,12 +8089,12 @@ type ApiTiktokTiktokShopStoreProductsRequest struct {
 	sellerId string
 	region *string
 	cursor *string
-	count *int32
+	count *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -8114,7 +8111,7 @@ func (r ApiTiktokTiktokShopStoreProductsRequest) Cursor(cursor string) ApiTiktok
 	return r
 }
 
-func (r ApiTiktokTiktokShopStoreProductsRequest) Count(count int32) ApiTiktokTiktokShopStoreProductsRequest {
+func (r ApiTiktokTiktokShopStoreProductsRequest) Count(count int64) ApiTiktokTiktokShopStoreProductsRequest {
 	r.count = &count
 	return r
 }
@@ -8144,7 +8141,7 @@ func (r ApiTiktokTiktokShopStoreProductsRequest) Async(async bool) ApiTiktokTikt
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTiktokTiktokShopStoreProductsRequest) AsyncWait(asyncWait int32) ApiTiktokTiktokShopStoreProductsRequest {
+func (r ApiTiktokTiktokShopStoreProductsRequest) AsyncWait(asyncWait int64) ApiTiktokTiktokShopStoreProductsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -8219,7 +8216,7 @@ func (a *TikTokAPIService) TiktokTiktokShopStoreProductsExecute(r ApiTiktokTikto
 	if r.count != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "count", r.count, "form", "")
 	} else {
-		var defaultValue int32 = 20
+		var defaultValue int64 = 20
 		r.count = &defaultValue
 	}
 	if r.async != nil {
@@ -8327,14 +8324,14 @@ type ApiTiktokTiktokShopThemeRankingRequest struct {
 	ApiService *TikTokAPIService
 	rankId string
 	region *string
-	rankType *int32
-	cursor *int32
-	count *int32
+	rankType *int64
+	cursor *int64
+	count *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -8345,17 +8342,17 @@ func (r ApiTiktokTiktokShopThemeRankingRequest) Region(region string) ApiTiktokT
 	return r
 }
 
-func (r ApiTiktokTiktokShopThemeRankingRequest) RankType(rankType int32) ApiTiktokTiktokShopThemeRankingRequest {
+func (r ApiTiktokTiktokShopThemeRankingRequest) RankType(rankType int64) ApiTiktokTiktokShopThemeRankingRequest {
 	r.rankType = &rankType
 	return r
 }
 
-func (r ApiTiktokTiktokShopThemeRankingRequest) Cursor(cursor int32) ApiTiktokTiktokShopThemeRankingRequest {
+func (r ApiTiktokTiktokShopThemeRankingRequest) Cursor(cursor int64) ApiTiktokTiktokShopThemeRankingRequest {
 	r.cursor = &cursor
 	return r
 }
 
-func (r ApiTiktokTiktokShopThemeRankingRequest) Count(count int32) ApiTiktokTiktokShopThemeRankingRequest {
+func (r ApiTiktokTiktokShopThemeRankingRequest) Count(count int64) ApiTiktokTiktokShopThemeRankingRequest {
 	r.count = &count
 	return r
 }
@@ -8385,7 +8382,7 @@ func (r ApiTiktokTiktokShopThemeRankingRequest) Async(async bool) ApiTiktokTikto
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTiktokTiktokShopThemeRankingRequest) AsyncWait(asyncWait int32) ApiTiktokTiktokShopThemeRankingRequest {
+func (r ApiTiktokTiktokShopThemeRankingRequest) AsyncWait(asyncWait int64) ApiTiktokTiktokShopThemeRankingRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -8457,19 +8454,19 @@ func (a *TikTokAPIService) TiktokTiktokShopThemeRankingExecute(r ApiTiktokTiktok
 	if r.rankType != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "rank_type", r.rankType, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.rankType = &defaultValue
 	}
 	if r.cursor != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "cursor", r.cursor, "form", "")
 	} else {
-		var defaultValue int32 = 0
+		var defaultValue int64 = 0
 		r.cursor = &defaultValue
 	}
 	if r.count != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "count", r.count, "form", "")
 	} else {
-		var defaultValue int32 = 20
+		var defaultValue int64 = 20
 		r.count = &defaultValue
 	}
 	if r.async != nil {
@@ -8576,13 +8573,13 @@ type ApiTiktokTrendingHashtagsRequest struct {
 	ctx context.Context
 	ApiService *TikTokAPIService
 	region *string
-	period *int32
-	count *int32
+	period *int64
+	count *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -8593,12 +8590,12 @@ func (r ApiTiktokTrendingHashtagsRequest) Region(region string) ApiTiktokTrendin
 }
 
 // Historical windows are unavailable; omit period
-func (r ApiTiktokTrendingHashtagsRequest) Period(period int32) ApiTiktokTrendingHashtagsRequest {
+func (r ApiTiktokTrendingHashtagsRequest) Period(period int64) ApiTiktokTrendingHashtagsRequest {
 	r.period = &period
 	return r
 }
 
-func (r ApiTiktokTrendingHashtagsRequest) Count(count int32) ApiTiktokTrendingHashtagsRequest {
+func (r ApiTiktokTrendingHashtagsRequest) Count(count int64) ApiTiktokTrendingHashtagsRequest {
 	r.count = &count
 	return r
 }
@@ -8628,7 +8625,7 @@ func (r ApiTiktokTrendingHashtagsRequest) Async(async bool) ApiTiktokTrendingHas
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTiktokTrendingHashtagsRequest) AsyncWait(asyncWait int32) ApiTiktokTrendingHashtagsRequest {
+func (r ApiTiktokTrendingHashtagsRequest) AsyncWait(asyncWait int64) ApiTiktokTrendingHashtagsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -8697,7 +8694,7 @@ func (a *TikTokAPIService) TiktokTrendingHashtagsExecute(r ApiTiktokTrendingHash
 	if r.count != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "count", r.count, "form", "")
 	} else {
-		var defaultValue int32 = 20
+		var defaultValue int64 = 20
 		r.count = &defaultValue
 	}
 	if r.async != nil {
@@ -8804,13 +8801,13 @@ type ApiTiktokTrendingSongsRequest struct {
 	ctx context.Context
 	ApiService *TikTokAPIService
 	region *string
-	period *int32
-	count *int32
+	period *int64
+	count *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -8821,12 +8818,12 @@ func (r ApiTiktokTrendingSongsRequest) Region(region string) ApiTiktokTrendingSo
 }
 
 // Historical windows are unavailable; omit period
-func (r ApiTiktokTrendingSongsRequest) Period(period int32) ApiTiktokTrendingSongsRequest {
+func (r ApiTiktokTrendingSongsRequest) Period(period int64) ApiTiktokTrendingSongsRequest {
 	r.period = &period
 	return r
 }
 
-func (r ApiTiktokTrendingSongsRequest) Count(count int32) ApiTiktokTrendingSongsRequest {
+func (r ApiTiktokTrendingSongsRequest) Count(count int64) ApiTiktokTrendingSongsRequest {
 	r.count = &count
 	return r
 }
@@ -8856,7 +8853,7 @@ func (r ApiTiktokTrendingSongsRequest) Async(async bool) ApiTiktokTrendingSongsR
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTiktokTrendingSongsRequest) AsyncWait(asyncWait int32) ApiTiktokTrendingSongsRequest {
+func (r ApiTiktokTrendingSongsRequest) AsyncWait(asyncWait int64) ApiTiktokTrendingSongsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -8925,7 +8922,7 @@ func (a *TikTokAPIService) TiktokTrendingSongsExecute(r ApiTiktokTrendingSongsRe
 	if r.count != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "count", r.count, "form", "")
 	} else {
-		var defaultValue int32 = 20
+		var defaultValue int64 = 20
 		r.count = &defaultValue
 	}
 	if r.async != nil {
@@ -9032,12 +9029,12 @@ type ApiTiktokTrendingVideosRequest struct {
 	ctx context.Context
 	ApiService *TikTokAPIService
 	region *string
-	count *int32
+	count *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -9047,7 +9044,7 @@ func (r ApiTiktokTrendingVideosRequest) Region(region string) ApiTiktokTrendingV
 	return r
 }
 
-func (r ApiTiktokTrendingVideosRequest) Count(count int32) ApiTiktokTrendingVideosRequest {
+func (r ApiTiktokTrendingVideosRequest) Count(count int64) ApiTiktokTrendingVideosRequest {
 	r.count = &count
 	return r
 }
@@ -9077,7 +9074,7 @@ func (r ApiTiktokTrendingVideosRequest) Async(async bool) ApiTiktokTrendingVideo
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTiktokTrendingVideosRequest) AsyncWait(asyncWait int32) ApiTiktokTrendingVideosRequest {
+func (r ApiTiktokTrendingVideosRequest) AsyncWait(asyncWait int64) ApiTiktokTrendingVideosRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -9143,7 +9140,7 @@ func (a *TikTokAPIService) TiktokTrendingVideosExecute(r ApiTiktokTrendingVideos
 	if r.count != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "count", r.count, "form", "")
 	} else {
-		var defaultValue int32 = 20
+		var defaultValue int64 = 20
 		r.count = &defaultValue
 	}
 	if r.async != nil {

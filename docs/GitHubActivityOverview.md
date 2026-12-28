@@ -7,10 +7,10 @@ Name | Type | Description | Notes
 **Summary** | Pointer to **NullableString** |  | [optional] 
 **Description** | Pointer to **NullableString** |  | [optional] 
 **Repositories** | Pointer to [**[]GitHubNamedLink**](GitHubNamedLink.md) |  | [optional] 
-**CommitsPercentage** | Pointer to **NullableInt32** |  | [optional] 
-**CodeReviewPercentage** | Pointer to **NullableInt32** |  | [optional] 
-**PullRequestsPercentage** | Pointer to **NullableInt32** |  | [optional] 
-**IssuesPercentage** | Pointer to **NullableInt32** |  | [optional] 
+**CommitsPercentage** | Pointer to **NullableInt64** |  | [optional] 
+**CodeReviewPercentage** | Pointer to **NullableInt64** |  | [optional] 
+**PullRequestsPercentage** | Pointer to **NullableInt64** |  | [optional] 
+**IssuesPercentage** | Pointer to **NullableInt64** |  | [optional] 
 
 ## Methods
 
@@ -138,20 +138,20 @@ HasRepositories returns a boolean if a field has been set.
 UnsetRepositories ensures that no value is present for Repositories, not even an explicit nil
 ### GetCommitsPercentage
 
-`func (o *GitHubActivityOverview) GetCommitsPercentage() int32`
+`func (o *GitHubActivityOverview) GetCommitsPercentage() int64`
 
 GetCommitsPercentage returns the CommitsPercentage field if non-nil, zero value otherwise.
 
 ### GetCommitsPercentageOk
 
-`func (o *GitHubActivityOverview) GetCommitsPercentageOk() (*int32, bool)`
+`func (o *GitHubActivityOverview) GetCommitsPercentageOk() (*int64, bool)`
 
 GetCommitsPercentageOk returns a tuple with the CommitsPercentage field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCommitsPercentage
 
-`func (o *GitHubActivityOverview) SetCommitsPercentage(v int32)`
+`func (o *GitHubActivityOverview) SetCommitsPercentage(v int64)`
 
 SetCommitsPercentage sets CommitsPercentage field to given value.
 
@@ -173,20 +173,20 @@ HasCommitsPercentage returns a boolean if a field has been set.
 UnsetCommitsPercentage ensures that no value is present for CommitsPercentage, not even an explicit nil
 ### GetCodeReviewPercentage
 
-`func (o *GitHubActivityOverview) GetCodeReviewPercentage() int32`
+`func (o *GitHubActivityOverview) GetCodeReviewPercentage() int64`
 
 GetCodeReviewPercentage returns the CodeReviewPercentage field if non-nil, zero value otherwise.
 
 ### GetCodeReviewPercentageOk
 
-`func (o *GitHubActivityOverview) GetCodeReviewPercentageOk() (*int32, bool)`
+`func (o *GitHubActivityOverview) GetCodeReviewPercentageOk() (*int64, bool)`
 
 GetCodeReviewPercentageOk returns a tuple with the CodeReviewPercentage field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCodeReviewPercentage
 
-`func (o *GitHubActivityOverview) SetCodeReviewPercentage(v int32)`
+`func (o *GitHubActivityOverview) SetCodeReviewPercentage(v int64)`
 
 SetCodeReviewPercentage sets CodeReviewPercentage field to given value.
 
@@ -208,20 +208,20 @@ HasCodeReviewPercentage returns a boolean if a field has been set.
 UnsetCodeReviewPercentage ensures that no value is present for CodeReviewPercentage, not even an explicit nil
 ### GetPullRequestsPercentage
 
-`func (o *GitHubActivityOverview) GetPullRequestsPercentage() int32`
+`func (o *GitHubActivityOverview) GetPullRequestsPercentage() int64`
 
 GetPullRequestsPercentage returns the PullRequestsPercentage field if non-nil, zero value otherwise.
 
 ### GetPullRequestsPercentageOk
 
-`func (o *GitHubActivityOverview) GetPullRequestsPercentageOk() (*int32, bool)`
+`func (o *GitHubActivityOverview) GetPullRequestsPercentageOk() (*int64, bool)`
 
 GetPullRequestsPercentageOk returns a tuple with the PullRequestsPercentage field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPullRequestsPercentage
 
-`func (o *GitHubActivityOverview) SetPullRequestsPercentage(v int32)`
+`func (o *GitHubActivityOverview) SetPullRequestsPercentage(v int64)`
 
 SetPullRequestsPercentage sets PullRequestsPercentage field to given value.
 
@@ -243,20 +243,20 @@ HasPullRequestsPercentage returns a boolean if a field has been set.
 UnsetPullRequestsPercentage ensures that no value is present for PullRequestsPercentage, not even an explicit nil
 ### GetIssuesPercentage
 
-`func (o *GitHubActivityOverview) GetIssuesPercentage() int32`
+`func (o *GitHubActivityOverview) GetIssuesPercentage() int64`
 
 GetIssuesPercentage returns the IssuesPercentage field if non-nil, zero value otherwise.
 
 ### GetIssuesPercentageOk
 
-`func (o *GitHubActivityOverview) GetIssuesPercentageOk() (*int32, bool)`
+`func (o *GitHubActivityOverview) GetIssuesPercentageOk() (*int64, bool)`
 
 GetIssuesPercentageOk returns a tuple with the IssuesPercentage field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetIssuesPercentage
 
-`func (o *GitHubActivityOverview) SetIssuesPercentage(v int32)`
+`func (o *GitHubActivityOverview) SetIssuesPercentage(v int64)`
 
 SetIssuesPercentage sets IssuesPercentage field to given value.
 

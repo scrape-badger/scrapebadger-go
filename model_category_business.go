@@ -26,9 +26,9 @@ type CategoryBusiness struct {
 	TrustpilotUrl string `json:"trustpilot_url"`
 	WebsiteUrl NullableString `json:"website_url,omitempty"`
 	LogoUrl NullableString `json:"logo_url,omitempty"`
-	TrustScore NullableFloat32 `json:"trust_score,omitempty"`
-	Stars NullableFloat32 `json:"stars,omitempty"`
-	ReviewCount int32 `json:"review_count"`
+	TrustScore NullableFloat64 `json:"trust_score,omitempty"`
+	Stars NullableFloat64 `json:"stars,omitempty"`
+	ReviewCount int64 `json:"review_count"`
 	Location Location `json:"location"`
 	Phone NullableString `json:"phone,omitempty"`
 	Email NullableString `json:"email,omitempty"`
@@ -43,7 +43,7 @@ type _CategoryBusiness CategoryBusiness
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCategoryBusiness(id string, name string, domain string, trustpilotUrl string, reviewCount int32, location Location, categories []Category, recentReviews []RecentReview) *CategoryBusiness {
+func NewCategoryBusiness(id string, name string, domain string, trustpilotUrl string, reviewCount int64, location Location, categories []Category, recentReviews []RecentReview) *CategoryBusiness {
 	this := CategoryBusiness{}
 	this.Id = id
 	this.Name = name
@@ -245,9 +245,9 @@ func (o *CategoryBusiness) UnsetLogoUrl() {
 }
 
 // GetTrustScore returns the TrustScore field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CategoryBusiness) GetTrustScore() float32 {
+func (o *CategoryBusiness) GetTrustScore() float64 {
 	if o == nil || IsNil(o.TrustScore.Get()) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.TrustScore.Get()
@@ -256,7 +256,7 @@ func (o *CategoryBusiness) GetTrustScore() float32 {
 // GetTrustScoreOk returns a tuple with the TrustScore field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CategoryBusiness) GetTrustScoreOk() (*float32, bool) {
+func (o *CategoryBusiness) GetTrustScoreOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -272,8 +272,8 @@ func (o *CategoryBusiness) HasTrustScore() bool {
 	return false
 }
 
-// SetTrustScore gets a reference to the given NullableFloat32 and assigns it to the TrustScore field.
-func (o *CategoryBusiness) SetTrustScore(v float32) {
+// SetTrustScore gets a reference to the given NullableFloat64 and assigns it to the TrustScore field.
+func (o *CategoryBusiness) SetTrustScore(v float64) {
 	o.TrustScore.Set(&v)
 }
 // SetTrustScoreNil sets the value for TrustScore to be an explicit nil
@@ -287,9 +287,9 @@ func (o *CategoryBusiness) UnsetTrustScore() {
 }
 
 // GetStars returns the Stars field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CategoryBusiness) GetStars() float32 {
+func (o *CategoryBusiness) GetStars() float64 {
 	if o == nil || IsNil(o.Stars.Get()) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.Stars.Get()
@@ -298,7 +298,7 @@ func (o *CategoryBusiness) GetStars() float32 {
 // GetStarsOk returns a tuple with the Stars field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CategoryBusiness) GetStarsOk() (*float32, bool) {
+func (o *CategoryBusiness) GetStarsOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -314,8 +314,8 @@ func (o *CategoryBusiness) HasStars() bool {
 	return false
 }
 
-// SetStars gets a reference to the given NullableFloat32 and assigns it to the Stars field.
-func (o *CategoryBusiness) SetStars(v float32) {
+// SetStars gets a reference to the given NullableFloat64 and assigns it to the Stars field.
+func (o *CategoryBusiness) SetStars(v float64) {
 	o.Stars.Set(&v)
 }
 // SetStarsNil sets the value for Stars to be an explicit nil
@@ -329,9 +329,9 @@ func (o *CategoryBusiness) UnsetStars() {
 }
 
 // GetReviewCount returns the ReviewCount field value
-func (o *CategoryBusiness) GetReviewCount() int32 {
+func (o *CategoryBusiness) GetReviewCount() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -340,7 +340,7 @@ func (o *CategoryBusiness) GetReviewCount() int32 {
 
 // GetReviewCountOk returns a tuple with the ReviewCount field value
 // and a boolean to check if the value has been set.
-func (o *CategoryBusiness) GetReviewCountOk() (*int32, bool) {
+func (o *CategoryBusiness) GetReviewCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -348,7 +348,7 @@ func (o *CategoryBusiness) GetReviewCountOk() (*int32, bool) {
 }
 
 // SetReviewCount sets field value
-func (o *CategoryBusiness) SetReviewCount(v int32) {
+func (o *CategoryBusiness) SetReviewCount(v int64) {
 	o.ReviewCount = v
 }
 

@@ -22,22 +22,24 @@ var _ MappedNullable = &WebhookEvent{}
 // WebhookEvent The `request.completed` webhook. Signed: `X-ScrapeBadger-Signature` is `sha256=` + hex HMAC-SHA256 of the raw body with the account's webhook secret (`GET /v1/account/webhook-secret`). Deliveries can repeat: deduplicate on `request_id`.
 type WebhookEvent struct {
 	Event string `json:"event"`
-	RequestId NullableString `json:"request_id"`
+	RequestId string `json:"request_id"`
+	// Set for an item of `POST /v1/batch`.
 	BatchId NullableString `json:"batch_id"`
 	// The call's own HTTP status.
-	Status int32 `json:"status"`
+	Status int64 `json:"status"`
 	// The call's kept response headers, lower-case (content-type, x-credits-used, x-request-duration-ms).
 	Headers map[string]string `json:"headers"`
-	ResultUrl NullableString `json:"result_url"`
+	ResultUrl string `json:"result_url"`
 	// Unix time.
-	ResultExpiresAt int32 `json:"result_expires_at"`
-	BodySize NullableInt32 `json:"body_size"`
+	ResultExpiresAt int64 `json:"result_expires_at"`
+	BodySize int64 `json:"body_size"`
+	// The call's body: parsed JSON for a JSON response, else text; null when omitted.
 	Body interface{} `json:"body"`
 	// Present (true) when the body was over 1 MB: fetch `result_url`.
 	BodyOmitted *bool `json:"body_omitted,omitempty"`
-	Attempt NullableInt32 `json:"attempt"`
+	Attempt int64 `json:"attempt"`
 	// Unix time of this attempt.
-	SentAt int32 `json:"sent_at"`
+	SentAt int64 `json:"sent_at"`
 }
 
 type _WebhookEvent WebhookEvent
@@ -46,7 +48,7 @@ type _WebhookEvent WebhookEvent
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewWebhookEvent(event string, requestId NullableString, batchId NullableString, status int32, headers map[string]string, resultUrl NullableString, resultExpiresAt int32, bodySize NullableInt32, body interface{}, attempt NullableInt32, sentAt int32) *WebhookEvent {
+func NewWebhookEvent(event string, requestId string, batchId NullableString, status int64, headers map[string]string, resultUrl string, resultExpiresAt int64, bodySize int64, body interface{}, attempt int64, sentAt int64) *WebhookEvent {
 	this := WebhookEvent{}
 	this.Event = event
 	this.RequestId = requestId
@@ -95,29 +97,27 @@ func (o *WebhookEvent) SetEvent(v string) {
 }
 
 // GetRequestId returns the RequestId field value
-// If the value is explicit nil, the zero value for string will be returned
 func (o *WebhookEvent) GetRequestId() string {
-	if o == nil || o.RequestId.Get() == nil {
+	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return *o.RequestId.Get()
+	return o.RequestId
 }
 
 // GetRequestIdOk returns a tuple with the RequestId field value
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *WebhookEvent) GetRequestIdOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.RequestId.Get(), o.RequestId.IsSet()
+	return &o.RequestId, true
 }
 
 // SetRequestId sets field value
 func (o *WebhookEvent) SetRequestId(v string) {
-	o.RequestId.Set(&v)
+	o.RequestId = v
 }
 
 // GetBatchId returns the BatchId field value
@@ -147,9 +147,9 @@ func (o *WebhookEvent) SetBatchId(v string) {
 }
 
 // GetStatus returns the Status field value
-func (o *WebhookEvent) GetStatus() int32 {
+func (o *WebhookEvent) GetStatus() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -158,7 +158,7 @@ func (o *WebhookEvent) GetStatus() int32 {
 
 // GetStatusOk returns a tuple with the Status field value
 // and a boolean to check if the value has been set.
-func (o *WebhookEvent) GetStatusOk() (*int32, bool) {
+func (o *WebhookEvent) GetStatusOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -166,7 +166,7 @@ func (o *WebhookEvent) GetStatusOk() (*int32, bool) {
 }
 
 // SetStatus sets field value
-func (o *WebhookEvent) SetStatus(v int32) {
+func (o *WebhookEvent) SetStatus(v int64) {
 	o.Status = v
 }
 
@@ -182,11 +182,11 @@ func (o *WebhookEvent) GetHeaders() map[string]string {
 
 // GetHeadersOk returns a tuple with the Headers field value
 // and a boolean to check if the value has been set.
-func (o *WebhookEvent) GetHeadersOk() (map[string]string, bool) {
+func (o *WebhookEvent) GetHeadersOk() (*map[string]string, bool) {
 	if o == nil {
-		return map[string]string{}, false
+		return nil, false
 	}
-	return o.Headers, true
+	return &o.Headers, true
 }
 
 // SetHeaders sets field value
@@ -195,35 +195,33 @@ func (o *WebhookEvent) SetHeaders(v map[string]string) {
 }
 
 // GetResultUrl returns the ResultUrl field value
-// If the value is explicit nil, the zero value for string will be returned
 func (o *WebhookEvent) GetResultUrl() string {
-	if o == nil || o.ResultUrl.Get() == nil {
+	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return *o.ResultUrl.Get()
+	return o.ResultUrl
 }
 
 // GetResultUrlOk returns a tuple with the ResultUrl field value
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *WebhookEvent) GetResultUrlOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.ResultUrl.Get(), o.ResultUrl.IsSet()
+	return &o.ResultUrl, true
 }
 
 // SetResultUrl sets field value
 func (o *WebhookEvent) SetResultUrl(v string) {
-	o.ResultUrl.Set(&v)
+	o.ResultUrl = v
 }
 
 // GetResultExpiresAt returns the ResultExpiresAt field value
-func (o *WebhookEvent) GetResultExpiresAt() int32 {
+func (o *WebhookEvent) GetResultExpiresAt() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -232,7 +230,7 @@ func (o *WebhookEvent) GetResultExpiresAt() int32 {
 
 // GetResultExpiresAtOk returns a tuple with the ResultExpiresAt field value
 // and a boolean to check if the value has been set.
-func (o *WebhookEvent) GetResultExpiresAtOk() (*int32, bool) {
+func (o *WebhookEvent) GetResultExpiresAtOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -240,34 +238,32 @@ func (o *WebhookEvent) GetResultExpiresAtOk() (*int32, bool) {
 }
 
 // SetResultExpiresAt sets field value
-func (o *WebhookEvent) SetResultExpiresAt(v int32) {
+func (o *WebhookEvent) SetResultExpiresAt(v int64) {
 	o.ResultExpiresAt = v
 }
 
 // GetBodySize returns the BodySize field value
-// If the value is explicit nil, the zero value for int32 will be returned
-func (o *WebhookEvent) GetBodySize() int32 {
-	if o == nil || o.BodySize.Get() == nil {
-		var ret int32
+func (o *WebhookEvent) GetBodySize() int64 {
+	if o == nil {
+		var ret int64
 		return ret
 	}
 
-	return *o.BodySize.Get()
+	return o.BodySize
 }
 
 // GetBodySizeOk returns a tuple with the BodySize field value
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WebhookEvent) GetBodySizeOk() (*int32, bool) {
+func (o *WebhookEvent) GetBodySizeOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.BodySize.Get(), o.BodySize.IsSet()
+	return &o.BodySize, true
 }
 
 // SetBodySize sets field value
-func (o *WebhookEvent) SetBodySize(v int32) {
-	o.BodySize.Set(&v)
+func (o *WebhookEvent) SetBodySize(v int64) {
+	o.BodySize = v
 }
 
 // GetBody returns the Body field value
@@ -329,35 +325,33 @@ func (o *WebhookEvent) SetBodyOmitted(v bool) {
 }
 
 // GetAttempt returns the Attempt field value
-// If the value is explicit nil, the zero value for int32 will be returned
-func (o *WebhookEvent) GetAttempt() int32 {
-	if o == nil || o.Attempt.Get() == nil {
-		var ret int32
+func (o *WebhookEvent) GetAttempt() int64 {
+	if o == nil {
+		var ret int64
 		return ret
 	}
 
-	return *o.Attempt.Get()
+	return o.Attempt
 }
 
 // GetAttemptOk returns a tuple with the Attempt field value
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WebhookEvent) GetAttemptOk() (*int32, bool) {
+func (o *WebhookEvent) GetAttemptOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.Attempt.Get(), o.Attempt.IsSet()
+	return &o.Attempt, true
 }
 
 // SetAttempt sets field value
-func (o *WebhookEvent) SetAttempt(v int32) {
-	o.Attempt.Set(&v)
+func (o *WebhookEvent) SetAttempt(v int64) {
+	o.Attempt = v
 }
 
 // GetSentAt returns the SentAt field value
-func (o *WebhookEvent) GetSentAt() int32 {
+func (o *WebhookEvent) GetSentAt() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -366,7 +360,7 @@ func (o *WebhookEvent) GetSentAt() int32 {
 
 // GetSentAtOk returns a tuple with the SentAt field value
 // and a boolean to check if the value has been set.
-func (o *WebhookEvent) GetSentAtOk() (*int32, bool) {
+func (o *WebhookEvent) GetSentAtOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -374,7 +368,7 @@ func (o *WebhookEvent) GetSentAtOk() (*int32, bool) {
 }
 
 // SetSentAt sets field value
-func (o *WebhookEvent) SetSentAt(v int32) {
+func (o *WebhookEvent) SetSentAt(v int64) {
 	o.SentAt = v
 }
 
@@ -389,20 +383,20 @@ func (o WebhookEvent) MarshalJSON() ([]byte, error) {
 func (o WebhookEvent) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["event"] = o.Event
-	toSerialize["request_id"] = o.RequestId.Get()
+	toSerialize["request_id"] = o.RequestId
 	toSerialize["batch_id"] = o.BatchId.Get()
 	toSerialize["status"] = o.Status
 	toSerialize["headers"] = o.Headers
-	toSerialize["result_url"] = o.ResultUrl.Get()
+	toSerialize["result_url"] = o.ResultUrl
 	toSerialize["result_expires_at"] = o.ResultExpiresAt
-	toSerialize["body_size"] = o.BodySize.Get()
+	toSerialize["body_size"] = o.BodySize
 	if o.Body != nil {
 		toSerialize["body"] = o.Body
 	}
 	if !IsNil(o.BodyOmitted) {
 		toSerialize["body_omitted"] = o.BodyOmitted
 	}
-	toSerialize["attempt"] = o.Attempt.Get()
+	toSerialize["attempt"] = o.Attempt
 	toSerialize["sent_at"] = o.SentAt
 	return toSerialize, nil
 }

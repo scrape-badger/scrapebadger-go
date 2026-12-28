@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | **string** |  | 
-**Rating** | **int32** |  | 
+**Rating** | **int64** |  | 
 **Text** | **string** |  | 
 **PublishedAt** | Pointer to **NullableString** |  | [optional] 
 **ConsumerName** | **string** |  | 
@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 
 ### NewRecentReview
 
-`func NewRecentReview(id string, rating int32, text string, consumerName string, ) *RecentReview`
+`func NewRecentReview(id string, rating int64, text string, consumerName string, ) *RecentReview`
 
 NewRecentReview instantiates a new RecentReview object
 This constructor will assign default values to properties that have it defined,
@@ -51,20 +51,20 @@ SetId sets Id field to given value.
 
 ### GetRating
 
-`func (o *RecentReview) GetRating() int32`
+`func (o *RecentReview) GetRating() int64`
 
 GetRating returns the Rating field if non-nil, zero value otherwise.
 
 ### GetRatingOk
 
-`func (o *RecentReview) GetRatingOk() (*int32, bool)`
+`func (o *RecentReview) GetRatingOk() (*int64, bool)`
 
 GetRatingOk returns a tuple with the Rating field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRating
 
-`func (o *RecentReview) SetRating(v int32)`
+`func (o *RecentReview) SetRating(v int64)`
 
 SetRating sets Rating field to given value.
 

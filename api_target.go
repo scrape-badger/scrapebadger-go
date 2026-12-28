@@ -27,15 +27,15 @@ type ApiTargetBrowseACategoryRequest struct {
 	ctx context.Context
 	ApiService *TargetAPIService
 	categoryId *string
-	page *int32
-	pageSize *int32
+	page *int64
+	pageSize *int64
 	storeId *string
 	zipCode *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -45,12 +45,12 @@ func (r ApiTargetBrowseACategoryRequest) CategoryId(categoryId string) ApiTarget
 	return r
 }
 
-func (r ApiTargetBrowseACategoryRequest) Page(page int32) ApiTargetBrowseACategoryRequest {
+func (r ApiTargetBrowseACategoryRequest) Page(page int64) ApiTargetBrowseACategoryRequest {
 	r.page = &page
 	return r
 }
 
-func (r ApiTargetBrowseACategoryRequest) PageSize(pageSize int32) ApiTargetBrowseACategoryRequest {
+func (r ApiTargetBrowseACategoryRequest) PageSize(pageSize int64) ApiTargetBrowseACategoryRequest {
 	r.pageSize = &pageSize
 	return r
 }
@@ -90,7 +90,7 @@ func (r ApiTargetBrowseACategoryRequest) Async(async bool) ApiTargetBrowseACateg
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTargetBrowseACategoryRequest) AsyncWait(asyncWait int32) ApiTargetBrowseACategoryRequest {
+func (r ApiTargetBrowseACategoryRequest) AsyncWait(asyncWait int64) ApiTargetBrowseACategoryRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -152,13 +152,13 @@ func (a *TargetAPIService) TargetBrowseACategoryExecute(r ApiTargetBrowseACatego
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.pageSize != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page_size", r.pageSize, "form", "")
 	} else {
-		var defaultValue int32 = 24
+		var defaultValue int64 = 24
 		r.pageSize = &defaultValue
 	}
 	if r.storeId != nil {
@@ -277,12 +277,12 @@ type ApiTargetFindNearbyStoresRequest struct {
 	ctx context.Context
 	ApiService *TargetAPIService
 	zipCode *string
-	limit *int32
+	limit *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -292,7 +292,7 @@ func (r ApiTargetFindNearbyStoresRequest) ZipCode(zipCode string) ApiTargetFindN
 	return r
 }
 
-func (r ApiTargetFindNearbyStoresRequest) Limit(limit int32) ApiTargetFindNearbyStoresRequest {
+func (r ApiTargetFindNearbyStoresRequest) Limit(limit int64) ApiTargetFindNearbyStoresRequest {
 	r.limit = &limit
 	return r
 }
@@ -322,7 +322,7 @@ func (r ApiTargetFindNearbyStoresRequest) Async(async bool) ApiTargetFindNearbyS
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTargetFindNearbyStoresRequest) AsyncWait(asyncWait int32) ApiTargetFindNearbyStoresRequest {
+func (r ApiTargetFindNearbyStoresRequest) AsyncWait(asyncWait int64) ApiTargetFindNearbyStoresRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -384,7 +384,7 @@ func (a *TargetAPIService) TargetFindNearbyStoresExecute(r ApiTargetFindNearbySt
 	if r.limit != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
 	} else {
-		var defaultValue int32 = 10
+		var defaultValue int64 = 10
 		r.limit = &defaultValue
 	}
 	if r.async != nil {
@@ -495,7 +495,7 @@ type ApiTargetGetCategoriesRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -530,7 +530,7 @@ func (r ApiTargetGetCategoriesRequest) Async(async bool) ApiTargetGetCategoriesR
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTargetGetCategoriesRequest) AsyncWait(asyncWait int32) ApiTargetGetCategoriesRequest {
+func (r ApiTargetGetCategoriesRequest) AsyncWait(asyncWait int64) ApiTargetGetCategoriesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -696,12 +696,12 @@ type ApiTargetGetProductAvailabilityRequest struct {
 	ApiService *TargetAPIService
 	tcin string
 	zipCode *string
-	limit *int32
+	limit *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -711,7 +711,7 @@ func (r ApiTargetGetProductAvailabilityRequest) ZipCode(zipCode string) ApiTarge
 	return r
 }
 
-func (r ApiTargetGetProductAvailabilityRequest) Limit(limit int32) ApiTargetGetProductAvailabilityRequest {
+func (r ApiTargetGetProductAvailabilityRequest) Limit(limit int64) ApiTargetGetProductAvailabilityRequest {
 	r.limit = &limit
 	return r
 }
@@ -741,7 +741,7 @@ func (r ApiTargetGetProductAvailabilityRequest) Async(async bool) ApiTargetGetPr
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTargetGetProductAvailabilityRequest) AsyncWait(asyncWait int32) ApiTargetGetProductAvailabilityRequest {
+func (r ApiTargetGetProductAvailabilityRequest) AsyncWait(asyncWait int64) ApiTargetGetProductAvailabilityRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -806,7 +806,7 @@ func (a *TargetAPIService) TargetGetProductAvailabilityExecute(r ApiTargetGetPro
 	if r.limit != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
 	} else {
-		var defaultValue int32 = 10
+		var defaultValue int64 = 10
 		r.limit = &defaultValue
 	}
 	if r.async != nil {
@@ -919,7 +919,7 @@ type ApiTargetGetProductDetailRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -959,7 +959,7 @@ func (r ApiTargetGetProductDetailRequest) Async(async bool) ApiTargetGetProductD
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTargetGetProductDetailRequest) AsyncWait(asyncWait int32) ApiTargetGetProductDetailRequest {
+func (r ApiTargetGetProductDetailRequest) AsyncWait(asyncWait int64) ApiTargetGetProductDetailRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1133,23 +1133,23 @@ type ApiTargetGetProductQuestionsRequest struct {
 	ctx context.Context
 	ApiService *TargetAPIService
 	tcin string
-	page *int32
-	pageSize *int32
+	page *int64
+	pageSize *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
 
-func (r ApiTargetGetProductQuestionsRequest) Page(page int32) ApiTargetGetProductQuestionsRequest {
+func (r ApiTargetGetProductQuestionsRequest) Page(page int64) ApiTargetGetProductQuestionsRequest {
 	r.page = &page
 	return r
 }
 
-func (r ApiTargetGetProductQuestionsRequest) PageSize(pageSize int32) ApiTargetGetProductQuestionsRequest {
+func (r ApiTargetGetProductQuestionsRequest) PageSize(pageSize int64) ApiTargetGetProductQuestionsRequest {
 	r.pageSize = &pageSize
 	return r
 }
@@ -1179,7 +1179,7 @@ func (r ApiTargetGetProductQuestionsRequest) Async(async bool) ApiTargetGetProdu
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTargetGetProductQuestionsRequest) AsyncWait(asyncWait int32) ApiTargetGetProductQuestionsRequest {
+func (r ApiTargetGetProductQuestionsRequest) AsyncWait(asyncWait int64) ApiTargetGetProductQuestionsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1240,13 +1240,13 @@ func (a *TargetAPIService) TargetGetProductQuestionsExecute(r ApiTargetGetProduc
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.pageSize != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page_size", r.pageSize, "form", "")
 	} else {
-		var defaultValue int32 = 10
+		var defaultValue int64 = 10
 		r.pageSize = &defaultValue
 	}
 	if r.async != nil {
@@ -1353,24 +1353,24 @@ type ApiTargetGetProductReviewsRequest struct {
 	ctx context.Context
 	ApiService *TargetAPIService
 	tcin string
-	page *int32
-	pageSize *int32
+	page *int64
+	pageSize *int64
 	sort *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
 
-func (r ApiTargetGetProductReviewsRequest) Page(page int32) ApiTargetGetProductReviewsRequest {
+func (r ApiTargetGetProductReviewsRequest) Page(page int64) ApiTargetGetProductReviewsRequest {
 	r.page = &page
 	return r
 }
 
-func (r ApiTargetGetProductReviewsRequest) PageSize(pageSize int32) ApiTargetGetProductReviewsRequest {
+func (r ApiTargetGetProductReviewsRequest) PageSize(pageSize int64) ApiTargetGetProductReviewsRequest {
 	r.pageSize = &pageSize
 	return r
 }
@@ -1405,7 +1405,7 @@ func (r ApiTargetGetProductReviewsRequest) Async(async bool) ApiTargetGetProduct
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTargetGetProductReviewsRequest) AsyncWait(asyncWait int32) ApiTargetGetProductReviewsRequest {
+func (r ApiTargetGetProductReviewsRequest) AsyncWait(asyncWait int64) ApiTargetGetProductReviewsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1466,13 +1466,13 @@ func (a *TargetAPIService) TargetGetProductReviewsExecute(r ApiTargetGetProductR
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.pageSize != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page_size", r.pageSize, "form", "")
 	} else {
-		var defaultValue int32 = 10
+		var defaultValue int64 = 10
 		r.pageSize = &defaultValue
 	}
 	if r.sort != nil {
@@ -1589,7 +1589,7 @@ type ApiTargetGetSearchSuggestionsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1624,7 +1624,7 @@ func (r ApiTargetGetSearchSuggestionsRequest) Async(async bool) ApiTargetGetSear
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTargetGetSearchSuggestionsRequest) AsyncWait(asyncWait int32) ApiTargetGetSearchSuggestionsRequest {
+func (r ApiTargetGetSearchSuggestionsRequest) AsyncWait(asyncWait int64) ApiTargetGetSearchSuggestionsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1794,7 +1794,7 @@ type ApiTargetGetStoreDetailRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1824,7 +1824,7 @@ func (r ApiTargetGetStoreDetailRequest) Async(async bool) ApiTargetGetStoreDetai
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTargetGetStoreDetailRequest) AsyncWait(asyncWait int32) ApiTargetGetStoreDetailRequest {
+func (r ApiTargetGetStoreDetailRequest) AsyncWait(asyncWait int64) ApiTargetGetStoreDetailRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1989,7 +1989,7 @@ type ApiTargetListSupportedMarketsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2019,7 +2019,7 @@ func (r ApiTargetListSupportedMarketsRequest) Async(async bool) ApiTargetListSup
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTargetListSupportedMarketsRequest) AsyncWait(asyncWait int32) ApiTargetListSupportedMarketsRequest {
+func (r ApiTargetListSupportedMarketsRequest) AsyncWait(asyncWait int64) ApiTargetListSupportedMarketsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2167,8 +2167,8 @@ type ApiTargetSearchProductsRequest struct {
 	ctx context.Context
 	ApiService *TargetAPIService
 	query *string
-	page *int32
-	pageSize *int32
+	page *int64
+	pageSize *int64
 	storeId *string
 	zipCode *string
 	sort *string
@@ -2176,7 +2176,7 @@ type ApiTargetSearchProductsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2186,12 +2186,12 @@ func (r ApiTargetSearchProductsRequest) Query(query string) ApiTargetSearchProdu
 	return r
 }
 
-func (r ApiTargetSearchProductsRequest) Page(page int32) ApiTargetSearchProductsRequest {
+func (r ApiTargetSearchProductsRequest) Page(page int64) ApiTargetSearchProductsRequest {
 	r.page = &page
 	return r
 }
 
-func (r ApiTargetSearchProductsRequest) PageSize(pageSize int32) ApiTargetSearchProductsRequest {
+func (r ApiTargetSearchProductsRequest) PageSize(pageSize int64) ApiTargetSearchProductsRequest {
 	r.pageSize = &pageSize
 	return r
 }
@@ -2236,7 +2236,7 @@ func (r ApiTargetSearchProductsRequest) Async(async bool) ApiTargetSearchProduct
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTargetSearchProductsRequest) AsyncWait(asyncWait int32) ApiTargetSearchProductsRequest {
+func (r ApiTargetSearchProductsRequest) AsyncWait(asyncWait int64) ApiTargetSearchProductsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2301,13 +2301,13 @@ func (a *TargetAPIService) TargetSearchProductsExecute(r ApiTargetSearchProducts
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.pageSize != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page_size", r.pageSize, "form", "")
 	} else {
-		var defaultValue int32 = 24
+		var defaultValue int64 = 24
 		r.pageSize = &defaultValue
 	}
 	if r.storeId != nil {

@@ -4,13 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int32** |  | 
+**Id** | **int64** |  | 
 **Login** | Pointer to **string** |  | [optional] [default to ""]
 **PhotoUrl** | Pointer to **NullableString** |  | [optional] 
 **Business** | Pointer to **bool** |  | [optional] [default to false]
-**FeedbackCount** | Pointer to **int32** |  | [optional] [default to 0]
-**FeedbackReputation** | Pointer to **float32** |  | [optional] [default to 0.0]
-**ItemCount** | Pointer to **int32** |  | [optional] [default to 0]
+**FeedbackCount** | Pointer to **int64** |  | [optional] [default to 0]
+**FeedbackReputation** | Pointer to **float64** |  | [optional] [default to 0.0]
+**ItemCount** | Pointer to **int64** |  | [optional] [default to 0]
 **Location** | Pointer to **NullableString** |  | [optional] 
 **LastSeen** | Pointer to **NullableString** |  | [optional] 
 **Badges** | Pointer to **[]string** |  | [optional] 
@@ -19,7 +19,7 @@ Name | Type | Description | Notes
 
 ### NewVintedSellerSummary
 
-`func NewVintedSellerSummary(id int32, ) *VintedSellerSummary`
+`func NewVintedSellerSummary(id int64, ) *VintedSellerSummary`
 
 NewVintedSellerSummary instantiates a new VintedSellerSummary object
 This constructor will assign default values to properties that have it defined,
@@ -36,20 +36,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *VintedSellerSummary) GetId() int32`
+`func (o *VintedSellerSummary) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *VintedSellerSummary) GetIdOk() (*int32, bool)`
+`func (o *VintedSellerSummary) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *VintedSellerSummary) SetId(v int32)`
+`func (o *VintedSellerSummary) SetId(v int64)`
 
 SetId sets Id field to given value.
 
@@ -141,20 +141,20 @@ HasBusiness returns a boolean if a field has been set.
 
 ### GetFeedbackCount
 
-`func (o *VintedSellerSummary) GetFeedbackCount() int32`
+`func (o *VintedSellerSummary) GetFeedbackCount() int64`
 
 GetFeedbackCount returns the FeedbackCount field if non-nil, zero value otherwise.
 
 ### GetFeedbackCountOk
 
-`func (o *VintedSellerSummary) GetFeedbackCountOk() (*int32, bool)`
+`func (o *VintedSellerSummary) GetFeedbackCountOk() (*int64, bool)`
 
 GetFeedbackCountOk returns a tuple with the FeedbackCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetFeedbackCount
 
-`func (o *VintedSellerSummary) SetFeedbackCount(v int32)`
+`func (o *VintedSellerSummary) SetFeedbackCount(v int64)`
 
 SetFeedbackCount sets FeedbackCount field to given value.
 
@@ -166,20 +166,20 @@ HasFeedbackCount returns a boolean if a field has been set.
 
 ### GetFeedbackReputation
 
-`func (o *VintedSellerSummary) GetFeedbackReputation() float32`
+`func (o *VintedSellerSummary) GetFeedbackReputation() float64`
 
 GetFeedbackReputation returns the FeedbackReputation field if non-nil, zero value otherwise.
 
 ### GetFeedbackReputationOk
 
-`func (o *VintedSellerSummary) GetFeedbackReputationOk() (*float32, bool)`
+`func (o *VintedSellerSummary) GetFeedbackReputationOk() (*float64, bool)`
 
 GetFeedbackReputationOk returns a tuple with the FeedbackReputation field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetFeedbackReputation
 
-`func (o *VintedSellerSummary) SetFeedbackReputation(v float32)`
+`func (o *VintedSellerSummary) SetFeedbackReputation(v float64)`
 
 SetFeedbackReputation sets FeedbackReputation field to given value.
 
@@ -191,20 +191,20 @@ HasFeedbackReputation returns a boolean if a field has been set.
 
 ### GetItemCount
 
-`func (o *VintedSellerSummary) GetItemCount() int32`
+`func (o *VintedSellerSummary) GetItemCount() int64`
 
 GetItemCount returns the ItemCount field if non-nil, zero value otherwise.
 
 ### GetItemCountOk
 
-`func (o *VintedSellerSummary) GetItemCountOk() (*int32, bool)`
+`func (o *VintedSellerSummary) GetItemCountOk() (*int64, bool)`
 
 GetItemCountOk returns a tuple with the ItemCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetItemCount
 
-`func (o *VintedSellerSummary) SetItemCount(v int32)`
+`func (o *VintedSellerSummary) SetItemCount(v int64)`
 
 SetItemCount sets ItemCount field to given value.
 

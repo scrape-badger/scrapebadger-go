@@ -215,7 +215,7 @@ import (
 )
 
 func main() {
-	limit := int32(56) // int32 | How many deliveries to return (1-200). (optional) (default to 50)
+	limit := int64(789) // int64 | How many deliveries to return (1-200). (optional) (default to 50)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -240,7 +240,7 @@ Other parameters are passed through a pointer to a apiAccountWebhookDeliveriesRe
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **limit** | **int32** | How many deliveries to return (1-200). | [default to 50]
+ **limit** | **int64** | How many deliveries to return (1-200). | [default to 50]
 
 ### Return type
 

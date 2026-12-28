@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | **string** |  | 
 **Summary** | **string** |  | 
-**Count** | Pointer to **NullableInt32** |  | [optional] 
+**Count** | Pointer to **NullableInt64** |  | [optional] 
 **Rows** | [**[]GitHubActivityRow**](GitHubActivityRow.md) |  | 
 
 ## Methods
@@ -70,20 +70,20 @@ SetSummary sets Summary field to given value.
 
 ### GetCount
 
-`func (o *GitHubActivityBlock) GetCount() int32`
+`func (o *GitHubActivityBlock) GetCount() int64`
 
 GetCount returns the Count field if non-nil, zero value otherwise.
 
 ### GetCountOk
 
-`func (o *GitHubActivityBlock) GetCountOk() (*int32, bool)`
+`func (o *GitHubActivityBlock) GetCountOk() (*int64, bool)`
 
 GetCountOk returns a tuple with the Count field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCount
 
-`func (o *GitHubActivityBlock) SetCount(v int32)`
+`func (o *GitHubActivityBlock) SetCount(v int64)`
 
 SetCount sets Count field to given value.
 

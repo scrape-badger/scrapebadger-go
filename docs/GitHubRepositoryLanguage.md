@@ -5,9 +5,9 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Name** | **string** |  | 
-**Percentage** | Pointer to **NullableFloat32** |  | [optional] 
+**Percentage** | Pointer to **NullableFloat64** |  | [optional] 
 **Color** | Pointer to **NullableString** |  | [optional] 
-**Bytes** | Pointer to **NullableInt32** |  | [optional] 
+**Bytes** | Pointer to **NullableInt64** |  | [optional] 
 
 ## Methods
 
@@ -50,20 +50,20 @@ SetName sets Name field to given value.
 
 ### GetPercentage
 
-`func (o *GitHubRepositoryLanguage) GetPercentage() float32`
+`func (o *GitHubRepositoryLanguage) GetPercentage() float64`
 
 GetPercentage returns the Percentage field if non-nil, zero value otherwise.
 
 ### GetPercentageOk
 
-`func (o *GitHubRepositoryLanguage) GetPercentageOk() (*float32, bool)`
+`func (o *GitHubRepositoryLanguage) GetPercentageOk() (*float64, bool)`
 
 GetPercentageOk returns a tuple with the Percentage field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPercentage
 
-`func (o *GitHubRepositoryLanguage) SetPercentage(v float32)`
+`func (o *GitHubRepositoryLanguage) SetPercentage(v float64)`
 
 SetPercentage sets Percentage field to given value.
 
@@ -120,20 +120,20 @@ HasColor returns a boolean if a field has been set.
 UnsetColor ensures that no value is present for Color, not even an explicit nil
 ### GetBytes
 
-`func (o *GitHubRepositoryLanguage) GetBytes() int32`
+`func (o *GitHubRepositoryLanguage) GetBytes() int64`
 
 GetBytes returns the Bytes field if non-nil, zero value otherwise.
 
 ### GetBytesOk
 
-`func (o *GitHubRepositoryLanguage) GetBytesOk() (*int32, bool)`
+`func (o *GitHubRepositoryLanguage) GetBytesOk() (*int64, bool)`
 
 GetBytesOk returns a tuple with the Bytes field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetBytes
 
-`func (o *GitHubRepositoryLanguage) SetBytes(v int32)`
+`func (o *GitHubRepositoryLanguage) SetBytes(v int64)`
 
 SetBytes sets Bytes field to given value.
 

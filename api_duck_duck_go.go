@@ -254,7 +254,7 @@ type ApiDuckduckgoImageSearchRequest struct {
 	query *string
 	region *string
 	safesearch *string
-	page *int32
+	page *int64
 	size *string
 	color *string
 	imageType *string
@@ -264,7 +264,7 @@ type ApiDuckduckgoImageSearchRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -288,7 +288,7 @@ func (r ApiDuckduckgoImageSearchRequest) Safesearch(safesearch string) ApiDuckdu
 }
 
 // 100 results per page
-func (r ApiDuckduckgoImageSearchRequest) Page(page int32) ApiDuckduckgoImageSearchRequest {
+func (r ApiDuckduckgoImageSearchRequest) Page(page int64) ApiDuckduckgoImageSearchRequest {
 	r.page = &page
 	return r
 }
@@ -348,7 +348,7 @@ func (r ApiDuckduckgoImageSearchRequest) Async(async bool) ApiDuckduckgoImageSea
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiDuckduckgoImageSearchRequest) AsyncWait(asyncWait int32) ApiDuckduckgoImageSearchRequest {
+func (r ApiDuckduckgoImageSearchRequest) AsyncWait(asyncWait int64) ApiDuckduckgoImageSearchRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -424,7 +424,7 @@ func (a *DuckDuckGoAPIService) DuckduckgoImageSearchExecute(r ApiDuckduckgoImage
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.size != nil {
@@ -565,7 +565,7 @@ type ApiDuckduckgoInstantAnswerRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -601,7 +601,7 @@ func (r ApiDuckduckgoInstantAnswerRequest) Async(async bool) ApiDuckduckgoInstan
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiDuckduckgoInstantAnswerRequest) AsyncWait(asyncWait int32) ApiDuckduckgoInstantAnswerRequest {
+func (r ApiDuckduckgoInstantAnswerRequest) AsyncWait(asyncWait int64) ApiDuckduckgoInstantAnswerRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -769,7 +769,7 @@ type ApiDuckduckgoListSupportedRegionsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -799,7 +799,7 @@ func (r ApiDuckduckgoListSupportedRegionsRequest) Async(async bool) ApiDuckduckg
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiDuckduckgoListSupportedRegionsRequest) AsyncWait(asyncWait int32) ApiDuckduckgoListSupportedRegionsRequest {
+func (r ApiDuckduckgoListSupportedRegionsRequest) AsyncWait(asyncWait int64) ApiDuckduckgoListSupportedRegionsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -952,12 +952,12 @@ type ApiDuckduckgoNewsSearchRequest struct {
 	region *string
 	safesearch *string
 	timelimit *string
-	page *int32
+	page *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -987,7 +987,7 @@ func (r ApiDuckduckgoNewsSearchRequest) Timelimit(timelimit string) ApiDuckduckg
 }
 
 // 30 results per page
-func (r ApiDuckduckgoNewsSearchRequest) Page(page int32) ApiDuckduckgoNewsSearchRequest {
+func (r ApiDuckduckgoNewsSearchRequest) Page(page int64) ApiDuckduckgoNewsSearchRequest {
 	r.page = &page
 	return r
 }
@@ -1017,7 +1017,7 @@ func (r ApiDuckduckgoNewsSearchRequest) Async(async bool) ApiDuckduckgoNewsSearc
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiDuckduckgoNewsSearchRequest) AsyncWait(asyncWait int32) ApiDuckduckgoNewsSearchRequest {
+func (r ApiDuckduckgoNewsSearchRequest) AsyncWait(asyncWait int64) ApiDuckduckgoNewsSearchRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1099,7 +1099,7 @@ func (a *DuckDuckGoAPIService) DuckduckgoNewsSearchExecute(r ApiDuckduckgoNewsSe
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.async != nil {
@@ -1211,7 +1211,7 @@ type ApiDuckduckgoSearchSuggestionsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1253,7 +1253,7 @@ func (r ApiDuckduckgoSearchSuggestionsRequest) Async(async bool) ApiDuckduckgoSe
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiDuckduckgoSearchSuggestionsRequest) AsyncWait(asyncWait int32) ApiDuckduckgoSearchSuggestionsRequest {
+func (r ApiDuckduckgoSearchSuggestionsRequest) AsyncWait(asyncWait int64) ApiDuckduckgoSearchSuggestionsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1426,14 +1426,14 @@ type ApiDuckduckgoVideoSearchRequest struct {
 	query *string
 	region *string
 	safesearch *string
-	page *int32
+	page *int64
 	duration *string
 	resolution *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1457,7 +1457,7 @@ func (r ApiDuckduckgoVideoSearchRequest) Safesearch(safesearch string) ApiDuckdu
 }
 
 // 60 results per page
-func (r ApiDuckduckgoVideoSearchRequest) Page(page int32) ApiDuckduckgoVideoSearchRequest {
+func (r ApiDuckduckgoVideoSearchRequest) Page(page int64) ApiDuckduckgoVideoSearchRequest {
 	r.page = &page
 	return r
 }
@@ -1499,7 +1499,7 @@ func (r ApiDuckduckgoVideoSearchRequest) Async(async bool) ApiDuckduckgoVideoSea
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiDuckduckgoVideoSearchRequest) AsyncWait(asyncWait int32) ApiDuckduckgoVideoSearchRequest {
+func (r ApiDuckduckgoVideoSearchRequest) AsyncWait(asyncWait int64) ApiDuckduckgoVideoSearchRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1575,7 +1575,7 @@ func (a *DuckDuckGoAPIService) DuckduckgoVideoSearchExecute(r ApiDuckduckgoVideo
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.duration != nil {
@@ -1697,12 +1697,12 @@ type ApiDuckduckgoWebSearchRequest struct {
 	region *string
 	safesearch *string
 	timelimit *string
-	page *int32
+	page *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1731,7 +1731,7 @@ func (r ApiDuckduckgoWebSearchRequest) Timelimit(timelimit string) ApiDuckduckgo
 	return r
 }
 
-func (r ApiDuckduckgoWebSearchRequest) Page(page int32) ApiDuckduckgoWebSearchRequest {
+func (r ApiDuckduckgoWebSearchRequest) Page(page int64) ApiDuckduckgoWebSearchRequest {
 	r.page = &page
 	return r
 }
@@ -1761,7 +1761,7 @@ func (r ApiDuckduckgoWebSearchRequest) Async(async bool) ApiDuckduckgoWebSearchR
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiDuckduckgoWebSearchRequest) AsyncWait(asyncWait int32) ApiDuckduckgoWebSearchRequest {
+func (r ApiDuckduckgoWebSearchRequest) AsyncWait(asyncWait int64) ApiDuckduckgoWebSearchRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1843,7 +1843,7 @@ func (a *DuckDuckGoAPIService) DuckduckgoWebSearchExecute(r ApiDuckduckgoWebSear
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.async != nil {

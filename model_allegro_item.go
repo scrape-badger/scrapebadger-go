@@ -30,8 +30,8 @@ type AllegroItem struct {
 	Seller string `json:"seller"`
 	SellerId string `json:"seller_id"`
 	SuperSeller NullableBool `json:"super_seller"`
-	Rating NullableFloat32 `json:"rating"`
-	RatingCount NullableInt32 `json:"rating_count"`
+	Rating NullableFloat64 `json:"rating"`
+	RatingCount NullableInt64 `json:"rating_count"`
 	Parameters map[string][]string `json:"parameters"`
 	LargeImage *string `json:"large_image,omitempty"`
 	BundleLabel *string `json:"bundle_label,omitempty"`
@@ -51,11 +51,11 @@ type AllegroItem struct {
 	UnitPrices []string `json:"unit_prices"`
 	Badges map[string][]string `json:"badges"`
 	PopularityTooltip string `json:"popularity_tooltip"`
-	Position int32 `json:"position"`
+	Position int64 `json:"position"`
 	Images []string `json:"images"`
 	Company NullableBool `json:"company"`
 	SellerUrl string `json:"seller_url"`
-	PositiveFeedbackPercent NullableFloat32 `json:"positive_feedback_percent"`
+	PositiveFeedbackPercent NullableFloat64 `json:"positive_feedback_percent"`
 	CategoryId string `json:"category_id"`
 	CategoryPath []string `json:"category_path"`
 	NavigationCategoryId string `json:"navigation_category_id"`
@@ -68,7 +68,7 @@ type AllegroItem struct {
 	PriceWithDelivery NullableString `json:"price_with_delivery"`
 	Delivery string `json:"delivery"`
 	Popularity string `json:"popularity"`
-	OfferCount NullableInt32 `json:"offer_count"`
+	OfferCount NullableInt64 `json:"offer_count"`
 	Sponsored bool `json:"sponsored"`
 	Promoted bool `json:"promoted"`
 }
@@ -79,7 +79,7 @@ type _AllegroItem AllegroItem
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAllegroItem(offerId string, productId string, title string, url string, price string, currency string, seller string, sellerId string, superSeller NullableBool, rating NullableFloat32, ratingCount NullableInt32, parameters map[string][]string, productName string, representativeOfferId string, productUrl string, productSlug string, sellerTitle string, sellerBrand string, sellerLogo string, navigationTree string, unitPrices []string, badges map[string][]string, popularityTooltip string, position int32, images []string, company NullableBool, sellerUrl string, positiveFeedbackPercent NullableFloat32, categoryId string, categoryPath []string, navigationCategoryId string, freeDelivery NullableBool, freeReturn NullableBool, bestPriceGuarantee NullableBool, featured NullableBool, image string, shipping NullableString, priceWithDelivery NullableString, delivery string, popularity string, offerCount NullableInt32, sponsored bool, promoted bool) *AllegroItem {
+func NewAllegroItem(offerId string, productId string, title string, url string, price string, currency string, seller string, sellerId string, superSeller NullableBool, rating NullableFloat64, ratingCount NullableInt64, parameters map[string][]string, productName string, representativeOfferId string, productUrl string, productSlug string, sellerTitle string, sellerBrand string, sellerLogo string, navigationTree string, unitPrices []string, badges map[string][]string, popularityTooltip string, position int64, images []string, company NullableBool, sellerUrl string, positiveFeedbackPercent NullableFloat64, categoryId string, categoryPath []string, navigationCategoryId string, freeDelivery NullableBool, freeReturn NullableBool, bestPriceGuarantee NullableBool, featured NullableBool, image string, shipping NullableString, priceWithDelivery NullableString, delivery string, popularity string, offerCount NullableInt64, sponsored bool, promoted bool) *AllegroItem {
 	this := AllegroItem{}
 	this.OfferId = offerId
 	this.ProductId = productId
@@ -370,10 +370,10 @@ func (o *AllegroItem) SetSuperSeller(v bool) {
 }
 
 // GetRating returns the Rating field value
-// If the value is explicit nil, the zero value for float32 will be returned
-func (o *AllegroItem) GetRating() float32 {
+// If the value is explicit nil, the zero value for float64 will be returned
+func (o *AllegroItem) GetRating() float64 {
 	if o == nil || o.Rating.Get() == nil {
-		var ret float32
+		var ret float64
 		return ret
 	}
 
@@ -383,7 +383,7 @@ func (o *AllegroItem) GetRating() float32 {
 // GetRatingOk returns a tuple with the Rating field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AllegroItem) GetRatingOk() (*float32, bool) {
+func (o *AllegroItem) GetRatingOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -391,15 +391,15 @@ func (o *AllegroItem) GetRatingOk() (*float32, bool) {
 }
 
 // SetRating sets field value
-func (o *AllegroItem) SetRating(v float32) {
+func (o *AllegroItem) SetRating(v float64) {
 	o.Rating.Set(&v)
 }
 
 // GetRatingCount returns the RatingCount field value
-// If the value is explicit nil, the zero value for int32 will be returned
-func (o *AllegroItem) GetRatingCount() int32 {
+// If the value is explicit nil, the zero value for int64 will be returned
+func (o *AllegroItem) GetRatingCount() int64 {
 	if o == nil || o.RatingCount.Get() == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -409,7 +409,7 @@ func (o *AllegroItem) GetRatingCount() int32 {
 // GetRatingCountOk returns a tuple with the RatingCount field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AllegroItem) GetRatingCountOk() (*int32, bool) {
+func (o *AllegroItem) GetRatingCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -417,7 +417,7 @@ func (o *AllegroItem) GetRatingCountOk() (*int32, bool) {
 }
 
 // SetRatingCount sets field value
-func (o *AllegroItem) SetRatingCount(v int32) {
+func (o *AllegroItem) SetRatingCount(v int64) {
 	o.RatingCount.Set(&v)
 }
 
@@ -433,11 +433,11 @@ func (o *AllegroItem) GetParameters() map[string][]string {
 
 // GetParametersOk returns a tuple with the Parameters field value
 // and a boolean to check if the value has been set.
-func (o *AllegroItem) GetParametersOk() (map[string][]string, bool) {
+func (o *AllegroItem) GetParametersOk() (*map[string][]string, bool) {
 	if o == nil {
-		return map[string][]string{}, false
+		return nil, false
 	}
-	return o.Parameters, true
+	return &o.Parameters, true
 }
 
 // SetParameters sets field value
@@ -907,11 +907,11 @@ func (o *AllegroItem) GetBadges() map[string][]string {
 
 // GetBadgesOk returns a tuple with the Badges field value
 // and a boolean to check if the value has been set.
-func (o *AllegroItem) GetBadgesOk() (map[string][]string, bool) {
+func (o *AllegroItem) GetBadgesOk() (*map[string][]string, bool) {
 	if o == nil {
-		return map[string][]string{}, false
+		return nil, false
 	}
-	return o.Badges, true
+	return &o.Badges, true
 }
 
 // SetBadges sets field value
@@ -944,9 +944,9 @@ func (o *AllegroItem) SetPopularityTooltip(v string) {
 }
 
 // GetPosition returns the Position field value
-func (o *AllegroItem) GetPosition() int32 {
+func (o *AllegroItem) GetPosition() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -955,7 +955,7 @@ func (o *AllegroItem) GetPosition() int32 {
 
 // GetPositionOk returns a tuple with the Position field value
 // and a boolean to check if the value has been set.
-func (o *AllegroItem) GetPositionOk() (*int32, bool) {
+func (o *AllegroItem) GetPositionOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -963,7 +963,7 @@ func (o *AllegroItem) GetPositionOk() (*int32, bool) {
 }
 
 // SetPosition sets field value
-func (o *AllegroItem) SetPosition(v int32) {
+func (o *AllegroItem) SetPosition(v int64) {
 	o.Position = v
 }
 
@@ -1042,10 +1042,10 @@ func (o *AllegroItem) SetSellerUrl(v string) {
 }
 
 // GetPositiveFeedbackPercent returns the PositiveFeedbackPercent field value
-// If the value is explicit nil, the zero value for float32 will be returned
-func (o *AllegroItem) GetPositiveFeedbackPercent() float32 {
+// If the value is explicit nil, the zero value for float64 will be returned
+func (o *AllegroItem) GetPositiveFeedbackPercent() float64 {
 	if o == nil || o.PositiveFeedbackPercent.Get() == nil {
-		var ret float32
+		var ret float64
 		return ret
 	}
 
@@ -1055,7 +1055,7 @@ func (o *AllegroItem) GetPositiveFeedbackPercent() float32 {
 // GetPositiveFeedbackPercentOk returns a tuple with the PositiveFeedbackPercent field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AllegroItem) GetPositiveFeedbackPercentOk() (*float32, bool) {
+func (o *AllegroItem) GetPositiveFeedbackPercentOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1063,7 +1063,7 @@ func (o *AllegroItem) GetPositiveFeedbackPercentOk() (*float32, bool) {
 }
 
 // SetPositiveFeedbackPercent sets field value
-func (o *AllegroItem) SetPositiveFeedbackPercent(v float32) {
+func (o *AllegroItem) SetPositiveFeedbackPercent(v float64) {
 	o.PositiveFeedbackPercent.Set(&v)
 }
 
@@ -1368,10 +1368,10 @@ func (o *AllegroItem) SetPopularity(v string) {
 }
 
 // GetOfferCount returns the OfferCount field value
-// If the value is explicit nil, the zero value for int32 will be returned
-func (o *AllegroItem) GetOfferCount() int32 {
+// If the value is explicit nil, the zero value for int64 will be returned
+func (o *AllegroItem) GetOfferCount() int64 {
 	if o == nil || o.OfferCount.Get() == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -1381,7 +1381,7 @@ func (o *AllegroItem) GetOfferCount() int32 {
 // GetOfferCountOk returns a tuple with the OfferCount field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AllegroItem) GetOfferCountOk() (*int32, bool) {
+func (o *AllegroItem) GetOfferCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1389,7 +1389,7 @@ func (o *AllegroItem) GetOfferCountOk() (*int32, bool) {
 }
 
 // SetOfferCount sets field value
-func (o *AllegroItem) SetOfferCount(v int32) {
+func (o *AllegroItem) SetOfferCount(v int64) {
 	o.OfferCount.Set(&v)
 }
 

@@ -5,11 +5,11 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **HasNext** | **bool** |  | 
-**Page** | Pointer to **NullableInt32** |  | [optional] 
-**NextPage** | Pointer to **NullableInt32** |  | [optional] 
-**NextPageToken** | Pointer to **NullableString** |  | [optional] 
-**Total** | Pointer to **NullableInt32** |  | [optional] 
-**PageCount** | Pointer to **NullableInt32** |  | [optional] 
+**Page** | Pointer to **NullableInt64** |  | [optional] 
+**NextPage** | Pointer to **NullableInt64** |  | [optional] 
+**NextPageToken** | Pointer to **NullableString** | Opaque cursor for the stars tab only. | [optional] 
+**Total** | Pointer to **NullableInt64** |  | [optional] 
+**PageCount** | Pointer to **NullableInt64** |  | [optional] 
 
 ## Methods
 
@@ -52,20 +52,20 @@ SetHasNext sets HasNext field to given value.
 
 ### GetPage
 
-`func (o *GitHubPagination) GetPage() int32`
+`func (o *GitHubPagination) GetPage() int64`
 
 GetPage returns the Page field if non-nil, zero value otherwise.
 
 ### GetPageOk
 
-`func (o *GitHubPagination) GetPageOk() (*int32, bool)`
+`func (o *GitHubPagination) GetPageOk() (*int64, bool)`
 
 GetPageOk returns a tuple with the Page field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPage
 
-`func (o *GitHubPagination) SetPage(v int32)`
+`func (o *GitHubPagination) SetPage(v int64)`
 
 SetPage sets Page field to given value.
 
@@ -87,20 +87,20 @@ HasPage returns a boolean if a field has been set.
 UnsetPage ensures that no value is present for Page, not even an explicit nil
 ### GetNextPage
 
-`func (o *GitHubPagination) GetNextPage() int32`
+`func (o *GitHubPagination) GetNextPage() int64`
 
 GetNextPage returns the NextPage field if non-nil, zero value otherwise.
 
 ### GetNextPageOk
 
-`func (o *GitHubPagination) GetNextPageOk() (*int32, bool)`
+`func (o *GitHubPagination) GetNextPageOk() (*int64, bool)`
 
 GetNextPageOk returns a tuple with the NextPage field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetNextPage
 
-`func (o *GitHubPagination) SetNextPage(v int32)`
+`func (o *GitHubPagination) SetNextPage(v int64)`
 
 SetNextPage sets NextPage field to given value.
 
@@ -157,20 +157,20 @@ HasNextPageToken returns a boolean if a field has been set.
 UnsetNextPageToken ensures that no value is present for NextPageToken, not even an explicit nil
 ### GetTotal
 
-`func (o *GitHubPagination) GetTotal() int32`
+`func (o *GitHubPagination) GetTotal() int64`
 
 GetTotal returns the Total field if non-nil, zero value otherwise.
 
 ### GetTotalOk
 
-`func (o *GitHubPagination) GetTotalOk() (*int32, bool)`
+`func (o *GitHubPagination) GetTotalOk() (*int64, bool)`
 
 GetTotalOk returns a tuple with the Total field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTotal
 
-`func (o *GitHubPagination) SetTotal(v int32)`
+`func (o *GitHubPagination) SetTotal(v int64)`
 
 SetTotal sets Total field to given value.
 
@@ -192,20 +192,20 @@ HasTotal returns a boolean if a field has been set.
 UnsetTotal ensures that no value is present for Total, not even an explicit nil
 ### GetPageCount
 
-`func (o *GitHubPagination) GetPageCount() int32`
+`func (o *GitHubPagination) GetPageCount() int64`
 
 GetPageCount returns the PageCount field if non-nil, zero value otherwise.
 
 ### GetPageCountOk
 
-`func (o *GitHubPagination) GetPageCountOk() (*int32, bool)`
+`func (o *GitHubPagination) GetPageCountOk() (*int64, bool)`
 
 GetPageCountOk returns a tuple with the PageCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPageCount
 
-`func (o *GitHubPagination) SetPageCount(v int32)`
+`func (o *GitHubPagination) SetPageCount(v int64)`
 
 SetPageCount sets PageCount field to given value.
 

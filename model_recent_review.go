@@ -21,7 +21,7 @@ var _ MappedNullable = &RecentReview{}
 // RecentReview struct for RecentReview
 type RecentReview struct {
 	Id string `json:"id"`
-	Rating int32 `json:"rating"`
+	Rating int64 `json:"rating"`
 	Text string `json:"text"`
 	PublishedAt NullableString `json:"published_at,omitempty"`
 	ConsumerName string `json:"consumer_name"`
@@ -34,7 +34,7 @@ type _RecentReview RecentReview
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewRecentReview(id string, rating int32, text string, consumerName string) *RecentReview {
+func NewRecentReview(id string, rating int64, text string, consumerName string) *RecentReview {
 	this := RecentReview{}
 	this.Id = id
 	this.Rating = rating
@@ -76,9 +76,9 @@ func (o *RecentReview) SetId(v string) {
 }
 
 // GetRating returns the Rating field value
-func (o *RecentReview) GetRating() int32 {
+func (o *RecentReview) GetRating() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -87,7 +87,7 @@ func (o *RecentReview) GetRating() int32 {
 
 // GetRatingOk returns a tuple with the Rating field value
 // and a boolean to check if the value has been set.
-func (o *RecentReview) GetRatingOk() (*int32, bool) {
+func (o *RecentReview) GetRatingOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -95,7 +95,7 @@ func (o *RecentReview) GetRatingOk() (*int32, bool) {
 }
 
 // SetRating sets field value
-func (o *RecentReview) SetRating(v int32) {
+func (o *RecentReview) SetRating(v int64) {
 	o.Rating = v
 }
 

@@ -258,7 +258,7 @@ type ApiApartmentsGetPropertyDetailBySlugIdRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -288,7 +288,7 @@ func (r ApiApartmentsGetPropertyDetailBySlugIdRequest) Async(async bool) ApiApar
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiApartmentsGetPropertyDetailBySlugIdRequest) AsyncWait(asyncWait int32) ApiApartmentsGetPropertyDetailBySlugIdRequest {
+func (r ApiApartmentsGetPropertyDetailBySlugIdRequest) AsyncWait(asyncWait int64) ApiApartmentsGetPropertyDetailBySlugIdRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -459,7 +459,7 @@ type ApiApartmentsGetPropertyDetailByUrlRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -495,7 +495,7 @@ func (r ApiApartmentsGetPropertyDetailByUrlRequest) Async(async bool) ApiApartme
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiApartmentsGetPropertyDetailByUrlRequest) AsyncWait(asyncWait int32) ApiApartmentsGetPropertyDetailByUrlRequest {
+func (r ApiApartmentsGetPropertyDetailByUrlRequest) AsyncWait(asyncWait int64) ApiApartmentsGetPropertyDetailByUrlRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -660,15 +660,15 @@ type ApiApartmentsSearchRentalListingsRequest struct {
 	ctx context.Context
 	ApiService *ApartmentsAPIService
 	location *string
-	page *int32
-	beds *int32
-	minPrice *int32
-	maxPrice *int32
+	page *int64
+	beds *int64
+	minPrice *int64
+	maxPrice *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -679,23 +679,23 @@ func (r ApiApartmentsSearchRentalListingsRequest) Location(location string) ApiA
 	return r
 }
 
-func (r ApiApartmentsSearchRentalListingsRequest) Page(page int32) ApiApartmentsSearchRentalListingsRequest {
+func (r ApiApartmentsSearchRentalListingsRequest) Page(page int64) ApiApartmentsSearchRentalListingsRequest {
 	r.page = &page
 	return r
 }
 
 // 0&#x3D;studio, 1-4 bedrooms
-func (r ApiApartmentsSearchRentalListingsRequest) Beds(beds int32) ApiApartmentsSearchRentalListingsRequest {
+func (r ApiApartmentsSearchRentalListingsRequest) Beds(beds int64) ApiApartmentsSearchRentalListingsRequest {
 	r.beds = &beds
 	return r
 }
 
-func (r ApiApartmentsSearchRentalListingsRequest) MinPrice(minPrice int32) ApiApartmentsSearchRentalListingsRequest {
+func (r ApiApartmentsSearchRentalListingsRequest) MinPrice(minPrice int64) ApiApartmentsSearchRentalListingsRequest {
 	r.minPrice = &minPrice
 	return r
 }
 
-func (r ApiApartmentsSearchRentalListingsRequest) MaxPrice(maxPrice int32) ApiApartmentsSearchRentalListingsRequest {
+func (r ApiApartmentsSearchRentalListingsRequest) MaxPrice(maxPrice int64) ApiApartmentsSearchRentalListingsRequest {
 	r.maxPrice = &maxPrice
 	return r
 }
@@ -725,7 +725,7 @@ func (r ApiApartmentsSearchRentalListingsRequest) Async(async bool) ApiApartment
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiApartmentsSearchRentalListingsRequest) AsyncWait(asyncWait int32) ApiApartmentsSearchRentalListingsRequest {
+func (r ApiApartmentsSearchRentalListingsRequest) AsyncWait(asyncWait int64) ApiApartmentsSearchRentalListingsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -789,7 +789,7 @@ func (a *ApartmentsAPIService) ApartmentsSearchRentalListingsExecute(r ApiApartm
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.beds != nil {

@@ -26,7 +26,7 @@ type AllegroSellerReply struct {
 	TranslatedText string `json:"translated_text"`
 	TranslationLanguage string `json:"translation_language"`
 	CreatedAt NullableString `json:"created_at"`
-	CreatedUtc NullableFloat32 `json:"created_utc"`
+	CreatedUtc NullableFloat64 `json:"created_utc"`
 }
 
 type _AllegroSellerReply AllegroSellerReply
@@ -35,7 +35,7 @@ type _AllegroSellerReply AllegroSellerReply
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAllegroSellerReply(text string, language string, translatedText string, translationLanguage string, createdAt NullableString, createdUtc NullableFloat32) *AllegroSellerReply {
+func NewAllegroSellerReply(text string, language string, translatedText string, translationLanguage string, createdAt NullableString, createdUtc NullableFloat64) *AllegroSellerReply {
 	this := AllegroSellerReply{}
 	this.Text = text
 	this.Language = language
@@ -177,10 +177,10 @@ func (o *AllegroSellerReply) SetCreatedAt(v string) {
 }
 
 // GetCreatedUtc returns the CreatedUtc field value
-// If the value is explicit nil, the zero value for float32 will be returned
-func (o *AllegroSellerReply) GetCreatedUtc() float32 {
+// If the value is explicit nil, the zero value for float64 will be returned
+func (o *AllegroSellerReply) GetCreatedUtc() float64 {
 	if o == nil || o.CreatedUtc.Get() == nil {
-		var ret float32
+		var ret float64
 		return ret
 	}
 
@@ -190,7 +190,7 @@ func (o *AllegroSellerReply) GetCreatedUtc() float32 {
 // GetCreatedUtcOk returns a tuple with the CreatedUtc field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AllegroSellerReply) GetCreatedUtcOk() (*float32, bool) {
+func (o *AllegroSellerReply) GetCreatedUtcOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -198,7 +198,7 @@ func (o *AllegroSellerReply) GetCreatedUtcOk() (*float32, bool) {
 }
 
 // SetCreatedUtc sets field value
-func (o *AllegroSellerReply) SetCreatedUtc(v float32) {
+func (o *AllegroSellerReply) SetCreatedUtc(v float64) {
 	o.CreatedUtc.Set(&v)
 }
 

@@ -23,7 +23,7 @@ var _ MappedNullable = &AsyncAccepted{}
 type AsyncAccepted struct {
 	RequestId string `json:"request_id"`
 	Status string `json:"status"`
-	RetryAfterSeconds int32 `json:"retry_after_seconds"`
+	RetryAfterSeconds int64 `json:"retry_after_seconds"`
 	NextAction AsyncAcceptedNextAction `json:"next_action"`
 	Detail *string `json:"detail,omitempty"`
 	// Only on a poll of a call submitted with a callback: the delivery state so far (`status`, `attempts`, `last_error`).
@@ -36,7 +36,7 @@ type _AsyncAccepted AsyncAccepted
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAsyncAccepted(requestId string, status string, retryAfterSeconds int32, nextAction AsyncAcceptedNextAction) *AsyncAccepted {
+func NewAsyncAccepted(requestId string, status string, retryAfterSeconds int64, nextAction AsyncAcceptedNextAction) *AsyncAccepted {
 	this := AsyncAccepted{}
 	this.RequestId = requestId
 	this.Status = status
@@ -102,9 +102,9 @@ func (o *AsyncAccepted) SetStatus(v string) {
 }
 
 // GetRetryAfterSeconds returns the RetryAfterSeconds field value
-func (o *AsyncAccepted) GetRetryAfterSeconds() int32 {
+func (o *AsyncAccepted) GetRetryAfterSeconds() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -113,7 +113,7 @@ func (o *AsyncAccepted) GetRetryAfterSeconds() int32 {
 
 // GetRetryAfterSecondsOk returns a tuple with the RetryAfterSeconds field value
 // and a boolean to check if the value has been set.
-func (o *AsyncAccepted) GetRetryAfterSecondsOk() (*int32, bool) {
+func (o *AsyncAccepted) GetRetryAfterSecondsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -121,7 +121,7 @@ func (o *AsyncAccepted) GetRetryAfterSecondsOk() (*int32, bool) {
 }
 
 // SetRetryAfterSeconds sets field value
-func (o *AsyncAccepted) SetRetryAfterSeconds(v int32) {
+func (o *AsyncAccepted) SetRetryAfterSeconds(v int64) {
 	o.RetryAfterSeconds = v
 }
 

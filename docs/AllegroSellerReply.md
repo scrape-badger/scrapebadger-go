@@ -9,13 +9,13 @@ Name | Type | Description | Notes
 **TranslatedText** | **string** |  | 
 **TranslationLanguage** | **string** |  | 
 **CreatedAt** | **NullableString** |  | 
-**CreatedUtc** | **NullableFloat32** |  | 
+**CreatedUtc** | **NullableFloat64** |  | 
 
 ## Methods
 
 ### NewAllegroSellerReply
 
-`func NewAllegroSellerReply(text string, language string, translatedText string, translationLanguage string, createdAt NullableString, createdUtc NullableFloat32, ) *AllegroSellerReply`
+`func NewAllegroSellerReply(text string, language string, translatedText string, translationLanguage string, createdAt NullableString, createdUtc NullableFloat64, ) *AllegroSellerReply`
 
 NewAllegroSellerReply instantiates a new AllegroSellerReply object
 This constructor will assign default values to properties that have it defined,
@@ -142,20 +142,20 @@ SetCreatedAt sets CreatedAt field to given value.
 UnsetCreatedAt ensures that no value is present for CreatedAt, not even an explicit nil
 ### GetCreatedUtc
 
-`func (o *AllegroSellerReply) GetCreatedUtc() float32`
+`func (o *AllegroSellerReply) GetCreatedUtc() float64`
 
 GetCreatedUtc returns the CreatedUtc field if non-nil, zero value otherwise.
 
 ### GetCreatedUtcOk
 
-`func (o *AllegroSellerReply) GetCreatedUtcOk() (*float32, bool)`
+`func (o *AllegroSellerReply) GetCreatedUtcOk() (*float64, bool)`
 
 GetCreatedUtcOk returns a tuple with the CreatedUtc field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCreatedUtc
 
-`func (o *AllegroSellerReply) SetCreatedUtc(v float32)`
+`func (o *AllegroSellerReply) SetCreatedUtc(v float64)`
 
 SetCreatedUtc sets CreatedUtc field to given value.
 

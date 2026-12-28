@@ -19,9 +19,13 @@ var _ MappedNullable = &GoogleResolveRow{}
 
 // GoogleResolveRow One row of the answer: resolved, not ready or failed. Fields sent on the row are returned too.
 type GoogleResolveRow struct {
+	// On a resolved row: the result's own URL. On any other row: the `link` that was sent, if any.
 	Link NullableString `json:"link,omitempty"`
+	// Absent on a resolved row. On a row that is not ready: the token to send next time. It can differ from the one sent, so keep the latest. On a failed row: the token that was sent.
 	LinkToken NullableString `json:"link_token,omitempty"`
-	RetryAfterSeconds NullableInt32 `json:"retry_after_seconds,omitempty"`
+	// Set on a row that is not ready: how many seconds to wait before sending its `link_token` again. At least 1.
+	RetryAfterSeconds NullableInt64 `json:"retry_after_seconds,omitempty"`
+	// Set on a failed row: why the link will not resolve. Do not send this `link_token` again.
 	Error NullableString `json:"error,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
@@ -130,9 +134,9 @@ func (o *GoogleResolveRow) UnsetLinkToken() {
 }
 
 // GetRetryAfterSeconds returns the RetryAfterSeconds field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GoogleResolveRow) GetRetryAfterSeconds() int32 {
+func (o *GoogleResolveRow) GetRetryAfterSeconds() int64 {
 	if o == nil || IsNil(o.RetryAfterSeconds.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.RetryAfterSeconds.Get()
@@ -141,7 +145,7 @@ func (o *GoogleResolveRow) GetRetryAfterSeconds() int32 {
 // GetRetryAfterSecondsOk returns a tuple with the RetryAfterSeconds field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GoogleResolveRow) GetRetryAfterSecondsOk() (*int32, bool) {
+func (o *GoogleResolveRow) GetRetryAfterSecondsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -157,8 +161,8 @@ func (o *GoogleResolveRow) HasRetryAfterSeconds() bool {
 	return false
 }
 
-// SetRetryAfterSeconds gets a reference to the given NullableInt32 and assigns it to the RetryAfterSeconds field.
-func (o *GoogleResolveRow) SetRetryAfterSeconds(v int32) {
+// SetRetryAfterSeconds gets a reference to the given NullableInt64 and assigns it to the RetryAfterSeconds field.
+func (o *GoogleResolveRow) SetRetryAfterSeconds(v int64) {
 	o.RetryAfterSeconds.Set(&v)
 }
 // SetRetryAfterSecondsNil sets the value for RetryAfterSeconds to be an explicit nil

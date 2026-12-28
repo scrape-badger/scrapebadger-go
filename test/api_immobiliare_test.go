@@ -26,7 +26,7 @@ func Test_scrapebadger_ImmobiliareAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var agencyId int32
+		var agencyId int64
 
 		resp, httpRes, err := apiClient.ImmobiliareAPI.ImmobiliareGetAgencyProfile(context.Background(), agencyId).Execute()
 
@@ -40,7 +40,7 @@ func Test_scrapebadger_ImmobiliareAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var agencyId int32
+		var agencyId int64
 
 		resp, httpRes, err := apiClient.ImmobiliareAPI.ImmobiliareGetAnAgencySListings(context.Background(), agencyId).Execute()
 
@@ -54,7 +54,7 @@ func Test_scrapebadger_ImmobiliareAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var listingId int32
+		var listingId int64
 
 		resp, httpRes, err := apiClient.ImmobiliareAPI.ImmobiliareGetListingDetail(context.Background(), listingId).Execute()
 

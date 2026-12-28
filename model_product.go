@@ -20,26 +20,26 @@ var _ MappedNullable = &Product{}
 
 // Product struct for Product
 type Product struct {
-	Id int32 `json:"id"`
+	Id int64 `json:"id"`
 	Name string `json:"name"`
-	ProductCode *Productcode `json:"productCode,omitempty"`
-	BrandName *Brandname `json:"brandName,omitempty"`
-	BrandId *Brandid `json:"brandId,omitempty"`
-	Colour *Colour `json:"colour,omitempty"`
-	ColourWayId *Colourwayid `json:"colourWayId,omitempty"`
-	Price *ProductPrice `json:"price,omitempty"`
-	Url NullableUrl `json:"url,omitempty"`
-	ImageUrl *Imageurl `json:"imageUrl,omitempty"`
+	ProductCode interface{} `json:"productCode,omitempty"`
+	BrandName NullableString `json:"brandName,omitempty"`
+	BrandId NullableInt64 `json:"brandId,omitempty"`
+	Colour NullableString `json:"colour,omitempty"`
+	ColourWayId NullableInt64 `json:"colourWayId,omitempty"`
+	Price NullablePrice `json:"price,omitempty"`
+	Url NullableString `json:"url,omitempty"`
+	ImageUrl NullableString `json:"imageUrl,omitempty"`
 	AdditionalImageUrls []string `json:"additionalImageUrls,omitempty"`
-	Images []*map[string]interface{} `json:"images,omitempty"`
+	Images []map[string]interface{} `json:"images,omitempty"`
 	Variants []Variant `json:"variants,omitempty"`
-	IsSellingFast *Issellingfast `json:"isSellingFast,omitempty"`
-	IsRestockingSoon *Isrestockingsoon `json:"isRestockingSoon,omitempty"`
-	IsInStock *Isinstock `json:"isInStock,omitempty"`
-	Gender *Gender `json:"gender,omitempty"`
-	Description *Description1 `json:"description,omitempty"`
-	Ratings *Ratings `json:"ratings,omitempty"`
-	Breadcrumbs []*map[string]interface{} `json:"breadcrumbs,omitempty"`
+	IsSellingFast NullableBool `json:"isSellingFast,omitempty"`
+	IsRestockingSoon NullableBool `json:"isRestockingSoon,omitempty"`
+	IsInStock NullableBool `json:"isInStock,omitempty"`
+	Gender NullableString `json:"gender,omitempty"`
+	Description map[string]interface{} `json:"description,omitempty"`
+	Ratings map[string]interface{} `json:"ratings,omitempty"`
+	Breadcrumbs []map[string]interface{} `json:"breadcrumbs,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -49,7 +49,7 @@ type _Product Product
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewProduct(id int32, name string) *Product {
+func NewProduct(id int64, name string) *Product {
 	this := Product{}
 	this.Id = id
 	this.Name = name
@@ -65,9 +65,9 @@ func NewProductWithDefaults() *Product {
 }
 
 // GetId returns the Id field value
-func (o *Product) GetId() int32 {
+func (o *Product) GetId() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -76,7 +76,7 @@ func (o *Product) GetId() int32 {
 
 // GetIdOk returns a tuple with the Id field value
 // and a boolean to check if the value has been set.
-func (o *Product) GetIdOk() (*int32, bool) {
+func (o *Product) GetIdOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -84,7 +84,7 @@ func (o *Product) GetIdOk() (*int32, bool) {
 }
 
 // SetId sets field value
-func (o *Product) SetId(v int32) {
+func (o *Product) SetId(v int64) {
 	o.Id = v
 }
 
@@ -112,22 +112,23 @@ func (o *Product) SetName(v string) {
 	o.Name = v
 }
 
-// GetProductCode returns the ProductCode field value if set, zero value otherwise.
-func (o *Product) GetProductCode() Productcode {
-	if o == nil || IsNil(o.ProductCode) {
-		var ret Productcode
+// GetProductCode returns the ProductCode field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Product) GetProductCode() interface{} {
+	if o == nil {
+		var ret interface{}
 		return ret
 	}
-	return *o.ProductCode
+	return o.ProductCode
 }
 
 // GetProductCodeOk returns a tuple with the ProductCode field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *Product) GetProductCodeOk() (*Productcode, bool) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Product) GetProductCodeOk() (*interface{}, bool) {
 	if o == nil || IsNil(o.ProductCode) {
 		return nil, false
 	}
-	return o.ProductCode, true
+	return &o.ProductCode, true
 }
 
 // HasProductCode returns a boolean if a field has been set.
@@ -139,175 +140,225 @@ func (o *Product) HasProductCode() bool {
 	return false
 }
 
-// SetProductCode gets a reference to the given Productcode and assigns it to the ProductCode field.
-func (o *Product) SetProductCode(v Productcode) {
-	o.ProductCode = &v
+// SetProductCode gets a reference to the given interface{} and assigns it to the ProductCode field.
+func (o *Product) SetProductCode(v interface{}) {
+	o.ProductCode = v
 }
 
-// GetBrandName returns the BrandName field value if set, zero value otherwise.
-func (o *Product) GetBrandName() Brandname {
-	if o == nil || IsNil(o.BrandName) {
-		var ret Brandname
+// GetBrandName returns the BrandName field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Product) GetBrandName() string {
+	if o == nil || IsNil(o.BrandName.Get()) {
+		var ret string
 		return ret
 	}
-	return *o.BrandName
+	return *o.BrandName.Get()
 }
 
 // GetBrandNameOk returns a tuple with the BrandName field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *Product) GetBrandNameOk() (*Brandname, bool) {
-	if o == nil || IsNil(o.BrandName) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Product) GetBrandNameOk() (*string, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.BrandName, true
+	return o.BrandName.Get(), o.BrandName.IsSet()
 }
 
 // HasBrandName returns a boolean if a field has been set.
 func (o *Product) HasBrandName() bool {
-	if o != nil && !IsNil(o.BrandName) {
+	if o != nil && o.BrandName.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetBrandName gets a reference to the given Brandname and assigns it to the BrandName field.
-func (o *Product) SetBrandName(v Brandname) {
-	o.BrandName = &v
+// SetBrandName gets a reference to the given NullableString and assigns it to the BrandName field.
+func (o *Product) SetBrandName(v string) {
+	o.BrandName.Set(&v)
+}
+// SetBrandNameNil sets the value for BrandName to be an explicit nil
+func (o *Product) SetBrandNameNil() {
+	o.BrandName.Set(nil)
 }
 
-// GetBrandId returns the BrandId field value if set, zero value otherwise.
-func (o *Product) GetBrandId() Brandid {
-	if o == nil || IsNil(o.BrandId) {
-		var ret Brandid
+// UnsetBrandName ensures that no value is present for BrandName, not even an explicit nil
+func (o *Product) UnsetBrandName() {
+	o.BrandName.Unset()
+}
+
+// GetBrandId returns the BrandId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Product) GetBrandId() int64 {
+	if o == nil || IsNil(o.BrandId.Get()) {
+		var ret int64
 		return ret
 	}
-	return *o.BrandId
+	return *o.BrandId.Get()
 }
 
 // GetBrandIdOk returns a tuple with the BrandId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *Product) GetBrandIdOk() (*Brandid, bool) {
-	if o == nil || IsNil(o.BrandId) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Product) GetBrandIdOk() (*int64, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.BrandId, true
+	return o.BrandId.Get(), o.BrandId.IsSet()
 }
 
 // HasBrandId returns a boolean if a field has been set.
 func (o *Product) HasBrandId() bool {
-	if o != nil && !IsNil(o.BrandId) {
+	if o != nil && o.BrandId.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetBrandId gets a reference to the given Brandid and assigns it to the BrandId field.
-func (o *Product) SetBrandId(v Brandid) {
-	o.BrandId = &v
+// SetBrandId gets a reference to the given NullableInt64 and assigns it to the BrandId field.
+func (o *Product) SetBrandId(v int64) {
+	o.BrandId.Set(&v)
+}
+// SetBrandIdNil sets the value for BrandId to be an explicit nil
+func (o *Product) SetBrandIdNil() {
+	o.BrandId.Set(nil)
 }
 
-// GetColour returns the Colour field value if set, zero value otherwise.
-func (o *Product) GetColour() Colour {
-	if o == nil || IsNil(o.Colour) {
-		var ret Colour
+// UnsetBrandId ensures that no value is present for BrandId, not even an explicit nil
+func (o *Product) UnsetBrandId() {
+	o.BrandId.Unset()
+}
+
+// GetColour returns the Colour field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Product) GetColour() string {
+	if o == nil || IsNil(o.Colour.Get()) {
+		var ret string
 		return ret
 	}
-	return *o.Colour
+	return *o.Colour.Get()
 }
 
 // GetColourOk returns a tuple with the Colour field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *Product) GetColourOk() (*Colour, bool) {
-	if o == nil || IsNil(o.Colour) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Product) GetColourOk() (*string, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Colour, true
+	return o.Colour.Get(), o.Colour.IsSet()
 }
 
 // HasColour returns a boolean if a field has been set.
 func (o *Product) HasColour() bool {
-	if o != nil && !IsNil(o.Colour) {
+	if o != nil && o.Colour.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetColour gets a reference to the given Colour and assigns it to the Colour field.
-func (o *Product) SetColour(v Colour) {
-	o.Colour = &v
+// SetColour gets a reference to the given NullableString and assigns it to the Colour field.
+func (o *Product) SetColour(v string) {
+	o.Colour.Set(&v)
+}
+// SetColourNil sets the value for Colour to be an explicit nil
+func (o *Product) SetColourNil() {
+	o.Colour.Set(nil)
 }
 
-// GetColourWayId returns the ColourWayId field value if set, zero value otherwise.
-func (o *Product) GetColourWayId() Colourwayid {
-	if o == nil || IsNil(o.ColourWayId) {
-		var ret Colourwayid
+// UnsetColour ensures that no value is present for Colour, not even an explicit nil
+func (o *Product) UnsetColour() {
+	o.Colour.Unset()
+}
+
+// GetColourWayId returns the ColourWayId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Product) GetColourWayId() int64 {
+	if o == nil || IsNil(o.ColourWayId.Get()) {
+		var ret int64
 		return ret
 	}
-	return *o.ColourWayId
+	return *o.ColourWayId.Get()
 }
 
 // GetColourWayIdOk returns a tuple with the ColourWayId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *Product) GetColourWayIdOk() (*Colourwayid, bool) {
-	if o == nil || IsNil(o.ColourWayId) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Product) GetColourWayIdOk() (*int64, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.ColourWayId, true
+	return o.ColourWayId.Get(), o.ColourWayId.IsSet()
 }
 
 // HasColourWayId returns a boolean if a field has been set.
 func (o *Product) HasColourWayId() bool {
-	if o != nil && !IsNil(o.ColourWayId) {
+	if o != nil && o.ColourWayId.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetColourWayId gets a reference to the given Colourwayid and assigns it to the ColourWayId field.
-func (o *Product) SetColourWayId(v Colourwayid) {
-	o.ColourWayId = &v
+// SetColourWayId gets a reference to the given NullableInt64 and assigns it to the ColourWayId field.
+func (o *Product) SetColourWayId(v int64) {
+	o.ColourWayId.Set(&v)
+}
+// SetColourWayIdNil sets the value for ColourWayId to be an explicit nil
+func (o *Product) SetColourWayIdNil() {
+	o.ColourWayId.Set(nil)
 }
 
-// GetPrice returns the Price field value if set, zero value otherwise.
-func (o *Product) GetPrice() ProductPrice {
-	if o == nil || IsNil(o.Price) {
-		var ret ProductPrice
+// UnsetColourWayId ensures that no value is present for ColourWayId, not even an explicit nil
+func (o *Product) UnsetColourWayId() {
+	o.ColourWayId.Unset()
+}
+
+// GetPrice returns the Price field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Product) GetPrice() Price {
+	if o == nil || IsNil(o.Price.Get()) {
+		var ret Price
 		return ret
 	}
-	return *o.Price
+	return *o.Price.Get()
 }
 
 // GetPriceOk returns a tuple with the Price field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *Product) GetPriceOk() (*ProductPrice, bool) {
-	if o == nil || IsNil(o.Price) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Product) GetPriceOk() (*Price, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Price, true
+	return o.Price.Get(), o.Price.IsSet()
 }
 
 // HasPrice returns a boolean if a field has been set.
 func (o *Product) HasPrice() bool {
-	if o != nil && !IsNil(o.Price) {
+	if o != nil && o.Price.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetPrice gets a reference to the given ProductPrice and assigns it to the Price field.
-func (o *Product) SetPrice(v ProductPrice) {
-	o.Price = &v
+// SetPrice gets a reference to the given NullablePrice and assigns it to the Price field.
+func (o *Product) SetPrice(v Price) {
+	o.Price.Set(&v)
+}
+// SetPriceNil sets the value for Price to be an explicit nil
+func (o *Product) SetPriceNil() {
+	o.Price.Set(nil)
+}
+
+// UnsetPrice ensures that no value is present for Price, not even an explicit nil
+func (o *Product) UnsetPrice() {
+	o.Price.Unset()
 }
 
 // GetUrl returns the Url field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *Product) GetUrl() Url {
+func (o *Product) GetUrl() string {
 	if o == nil || IsNil(o.Url.Get()) {
-		var ret Url
+		var ret string
 		return ret
 	}
 	return *o.Url.Get()
@@ -316,7 +367,7 @@ func (o *Product) GetUrl() Url {
 // GetUrlOk returns a tuple with the Url field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *Product) GetUrlOk() (*Url, bool) {
+func (o *Product) GetUrlOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -332,8 +383,8 @@ func (o *Product) HasUrl() bool {
 	return false
 }
 
-// SetUrl gets a reference to the given NullableUrl and assigns it to the Url field.
-func (o *Product) SetUrl(v Url) {
+// SetUrl gets a reference to the given NullableString and assigns it to the Url field.
+func (o *Product) SetUrl(v string) {
 	o.Url.Set(&v)
 }
 // SetUrlNil sets the value for Url to be an explicit nil
@@ -346,36 +397,46 @@ func (o *Product) UnsetUrl() {
 	o.Url.Unset()
 }
 
-// GetImageUrl returns the ImageUrl field value if set, zero value otherwise.
-func (o *Product) GetImageUrl() Imageurl {
-	if o == nil || IsNil(o.ImageUrl) {
-		var ret Imageurl
+// GetImageUrl returns the ImageUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Product) GetImageUrl() string {
+	if o == nil || IsNil(o.ImageUrl.Get()) {
+		var ret string
 		return ret
 	}
-	return *o.ImageUrl
+	return *o.ImageUrl.Get()
 }
 
 // GetImageUrlOk returns a tuple with the ImageUrl field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *Product) GetImageUrlOk() (*Imageurl, bool) {
-	if o == nil || IsNil(o.ImageUrl) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Product) GetImageUrlOk() (*string, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.ImageUrl, true
+	return o.ImageUrl.Get(), o.ImageUrl.IsSet()
 }
 
 // HasImageUrl returns a boolean if a field has been set.
 func (o *Product) HasImageUrl() bool {
-	if o != nil && !IsNil(o.ImageUrl) {
+	if o != nil && o.ImageUrl.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetImageUrl gets a reference to the given Imageurl and assigns it to the ImageUrl field.
-func (o *Product) SetImageUrl(v Imageurl) {
-	o.ImageUrl = &v
+// SetImageUrl gets a reference to the given NullableString and assigns it to the ImageUrl field.
+func (o *Product) SetImageUrl(v string) {
+	o.ImageUrl.Set(&v)
+}
+// SetImageUrlNil sets the value for ImageUrl to be an explicit nil
+func (o *Product) SetImageUrlNil() {
+	o.ImageUrl.Set(nil)
+}
+
+// UnsetImageUrl ensures that no value is present for ImageUrl, not even an explicit nil
+func (o *Product) UnsetImageUrl() {
+	o.ImageUrl.Unset()
 }
 
 // GetAdditionalImageUrls returns the AdditionalImageUrls field value if set, zero value otherwise.
@@ -411,9 +472,9 @@ func (o *Product) SetAdditionalImageUrls(v []string) {
 }
 
 // GetImages returns the Images field value if set, zero value otherwise.
-func (o *Product) GetImages() []*map[string]interface{} {
+func (o *Product) GetImages() []map[string]interface{} {
 	if o == nil || IsNil(o.Images) {
-		var ret []*map[string]interface{}
+		var ret []map[string]interface{}
 		return ret
 	}
 	return o.Images
@@ -421,7 +482,7 @@ func (o *Product) GetImages() []*map[string]interface{} {
 
 // GetImagesOk returns a tuple with the Images field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *Product) GetImagesOk() ([]*map[string]interface{}, bool) {
+func (o *Product) GetImagesOk() ([]map[string]interface{}, bool) {
 	if o == nil || IsNil(o.Images) {
 		return nil, false
 	}
@@ -437,8 +498,8 @@ func (o *Product) HasImages() bool {
 	return false
 }
 
-// SetImages gets a reference to the given []*map[string]interface{} and assigns it to the Images field.
-func (o *Product) SetImages(v []*map[string]interface{}) {
+// SetImages gets a reference to the given []map[string]interface{} and assigns it to the Images field.
+func (o *Product) SetImages(v []map[string]interface{}) {
 	o.Images = v
 }
 
@@ -474,148 +535,189 @@ func (o *Product) SetVariants(v []Variant) {
 	o.Variants = v
 }
 
-// GetIsSellingFast returns the IsSellingFast field value if set, zero value otherwise.
-func (o *Product) GetIsSellingFast() Issellingfast {
-	if o == nil || IsNil(o.IsSellingFast) {
-		var ret Issellingfast
+// GetIsSellingFast returns the IsSellingFast field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Product) GetIsSellingFast() bool {
+	if o == nil || IsNil(o.IsSellingFast.Get()) {
+		var ret bool
 		return ret
 	}
-	return *o.IsSellingFast
+	return *o.IsSellingFast.Get()
 }
 
 // GetIsSellingFastOk returns a tuple with the IsSellingFast field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *Product) GetIsSellingFastOk() (*Issellingfast, bool) {
-	if o == nil || IsNil(o.IsSellingFast) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Product) GetIsSellingFastOk() (*bool, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.IsSellingFast, true
+	return o.IsSellingFast.Get(), o.IsSellingFast.IsSet()
 }
 
 // HasIsSellingFast returns a boolean if a field has been set.
 func (o *Product) HasIsSellingFast() bool {
-	if o != nil && !IsNil(o.IsSellingFast) {
+	if o != nil && o.IsSellingFast.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetIsSellingFast gets a reference to the given Issellingfast and assigns it to the IsSellingFast field.
-func (o *Product) SetIsSellingFast(v Issellingfast) {
-	o.IsSellingFast = &v
+// SetIsSellingFast gets a reference to the given NullableBool and assigns it to the IsSellingFast field.
+func (o *Product) SetIsSellingFast(v bool) {
+	o.IsSellingFast.Set(&v)
+}
+// SetIsSellingFastNil sets the value for IsSellingFast to be an explicit nil
+func (o *Product) SetIsSellingFastNil() {
+	o.IsSellingFast.Set(nil)
 }
 
-// GetIsRestockingSoon returns the IsRestockingSoon field value if set, zero value otherwise.
-func (o *Product) GetIsRestockingSoon() Isrestockingsoon {
-	if o == nil || IsNil(o.IsRestockingSoon) {
-		var ret Isrestockingsoon
+// UnsetIsSellingFast ensures that no value is present for IsSellingFast, not even an explicit nil
+func (o *Product) UnsetIsSellingFast() {
+	o.IsSellingFast.Unset()
+}
+
+// GetIsRestockingSoon returns the IsRestockingSoon field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Product) GetIsRestockingSoon() bool {
+	if o == nil || IsNil(o.IsRestockingSoon.Get()) {
+		var ret bool
 		return ret
 	}
-	return *o.IsRestockingSoon
+	return *o.IsRestockingSoon.Get()
 }
 
 // GetIsRestockingSoonOk returns a tuple with the IsRestockingSoon field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *Product) GetIsRestockingSoonOk() (*Isrestockingsoon, bool) {
-	if o == nil || IsNil(o.IsRestockingSoon) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Product) GetIsRestockingSoonOk() (*bool, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.IsRestockingSoon, true
+	return o.IsRestockingSoon.Get(), o.IsRestockingSoon.IsSet()
 }
 
 // HasIsRestockingSoon returns a boolean if a field has been set.
 func (o *Product) HasIsRestockingSoon() bool {
-	if o != nil && !IsNil(o.IsRestockingSoon) {
+	if o != nil && o.IsRestockingSoon.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetIsRestockingSoon gets a reference to the given Isrestockingsoon and assigns it to the IsRestockingSoon field.
-func (o *Product) SetIsRestockingSoon(v Isrestockingsoon) {
-	o.IsRestockingSoon = &v
+// SetIsRestockingSoon gets a reference to the given NullableBool and assigns it to the IsRestockingSoon field.
+func (o *Product) SetIsRestockingSoon(v bool) {
+	o.IsRestockingSoon.Set(&v)
+}
+// SetIsRestockingSoonNil sets the value for IsRestockingSoon to be an explicit nil
+func (o *Product) SetIsRestockingSoonNil() {
+	o.IsRestockingSoon.Set(nil)
 }
 
-// GetIsInStock returns the IsInStock field value if set, zero value otherwise.
-func (o *Product) GetIsInStock() Isinstock {
-	if o == nil || IsNil(o.IsInStock) {
-		var ret Isinstock
+// UnsetIsRestockingSoon ensures that no value is present for IsRestockingSoon, not even an explicit nil
+func (o *Product) UnsetIsRestockingSoon() {
+	o.IsRestockingSoon.Unset()
+}
+
+// GetIsInStock returns the IsInStock field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Product) GetIsInStock() bool {
+	if o == nil || IsNil(o.IsInStock.Get()) {
+		var ret bool
 		return ret
 	}
-	return *o.IsInStock
+	return *o.IsInStock.Get()
 }
 
 // GetIsInStockOk returns a tuple with the IsInStock field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *Product) GetIsInStockOk() (*Isinstock, bool) {
-	if o == nil || IsNil(o.IsInStock) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Product) GetIsInStockOk() (*bool, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.IsInStock, true
+	return o.IsInStock.Get(), o.IsInStock.IsSet()
 }
 
 // HasIsInStock returns a boolean if a field has been set.
 func (o *Product) HasIsInStock() bool {
-	if o != nil && !IsNil(o.IsInStock) {
+	if o != nil && o.IsInStock.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetIsInStock gets a reference to the given Isinstock and assigns it to the IsInStock field.
-func (o *Product) SetIsInStock(v Isinstock) {
-	o.IsInStock = &v
+// SetIsInStock gets a reference to the given NullableBool and assigns it to the IsInStock field.
+func (o *Product) SetIsInStock(v bool) {
+	o.IsInStock.Set(&v)
+}
+// SetIsInStockNil sets the value for IsInStock to be an explicit nil
+func (o *Product) SetIsInStockNil() {
+	o.IsInStock.Set(nil)
 }
 
-// GetGender returns the Gender field value if set, zero value otherwise.
-func (o *Product) GetGender() Gender {
-	if o == nil || IsNil(o.Gender) {
-		var ret Gender
+// UnsetIsInStock ensures that no value is present for IsInStock, not even an explicit nil
+func (o *Product) UnsetIsInStock() {
+	o.IsInStock.Unset()
+}
+
+// GetGender returns the Gender field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Product) GetGender() string {
+	if o == nil || IsNil(o.Gender.Get()) {
+		var ret string
 		return ret
 	}
-	return *o.Gender
+	return *o.Gender.Get()
 }
 
 // GetGenderOk returns a tuple with the Gender field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *Product) GetGenderOk() (*Gender, bool) {
-	if o == nil || IsNil(o.Gender) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Product) GetGenderOk() (*string, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Gender, true
+	return o.Gender.Get(), o.Gender.IsSet()
 }
 
 // HasGender returns a boolean if a field has been set.
 func (o *Product) HasGender() bool {
-	if o != nil && !IsNil(o.Gender) {
+	if o != nil && o.Gender.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetGender gets a reference to the given Gender and assigns it to the Gender field.
-func (o *Product) SetGender(v Gender) {
-	o.Gender = &v
+// SetGender gets a reference to the given NullableString and assigns it to the Gender field.
+func (o *Product) SetGender(v string) {
+	o.Gender.Set(&v)
+}
+// SetGenderNil sets the value for Gender to be an explicit nil
+func (o *Product) SetGenderNil() {
+	o.Gender.Set(nil)
 }
 
-// GetDescription returns the Description field value if set, zero value otherwise.
-func (o *Product) GetDescription() Description1 {
-	if o == nil || IsNil(o.Description) {
-		var ret Description1
+// UnsetGender ensures that no value is present for Gender, not even an explicit nil
+func (o *Product) UnsetGender() {
+	o.Gender.Unset()
+}
+
+// GetDescription returns the Description field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Product) GetDescription() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
 		return ret
 	}
-	return *o.Description
+	return o.Description
 }
 
 // GetDescriptionOk returns a tuple with the Description field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *Product) GetDescriptionOk() (*Description1, bool) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Product) GetDescriptionOk() (map[string]interface{}, bool) {
 	if o == nil || IsNil(o.Description) {
-		return nil, false
+		return map[string]interface{}{}, false
 	}
 	return o.Description, true
 }
@@ -629,25 +731,26 @@ func (o *Product) HasDescription() bool {
 	return false
 }
 
-// SetDescription gets a reference to the given Description1 and assigns it to the Description field.
-func (o *Product) SetDescription(v Description1) {
-	o.Description = &v
+// SetDescription gets a reference to the given map[string]interface{} and assigns it to the Description field.
+func (o *Product) SetDescription(v map[string]interface{}) {
+	o.Description = v
 }
 
-// GetRatings returns the Ratings field value if set, zero value otherwise.
-func (o *Product) GetRatings() Ratings {
-	if o == nil || IsNil(o.Ratings) {
-		var ret Ratings
+// GetRatings returns the Ratings field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Product) GetRatings() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
 		return ret
 	}
-	return *o.Ratings
+	return o.Ratings
 }
 
 // GetRatingsOk returns a tuple with the Ratings field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *Product) GetRatingsOk() (*Ratings, bool) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Product) GetRatingsOk() (map[string]interface{}, bool) {
 	if o == nil || IsNil(o.Ratings) {
-		return nil, false
+		return map[string]interface{}{}, false
 	}
 	return o.Ratings, true
 }
@@ -661,15 +764,15 @@ func (o *Product) HasRatings() bool {
 	return false
 }
 
-// SetRatings gets a reference to the given Ratings and assigns it to the Ratings field.
-func (o *Product) SetRatings(v Ratings) {
-	o.Ratings = &v
+// SetRatings gets a reference to the given map[string]interface{} and assigns it to the Ratings field.
+func (o *Product) SetRatings(v map[string]interface{}) {
+	o.Ratings = v
 }
 
 // GetBreadcrumbs returns the Breadcrumbs field value if set, zero value otherwise.
-func (o *Product) GetBreadcrumbs() []*map[string]interface{} {
+func (o *Product) GetBreadcrumbs() []map[string]interface{} {
 	if o == nil || IsNil(o.Breadcrumbs) {
-		var ret []*map[string]interface{}
+		var ret []map[string]interface{}
 		return ret
 	}
 	return o.Breadcrumbs
@@ -677,7 +780,7 @@ func (o *Product) GetBreadcrumbs() []*map[string]interface{} {
 
 // GetBreadcrumbsOk returns a tuple with the Breadcrumbs field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *Product) GetBreadcrumbsOk() ([]*map[string]interface{}, bool) {
+func (o *Product) GetBreadcrumbsOk() ([]map[string]interface{}, bool) {
 	if o == nil || IsNil(o.Breadcrumbs) {
 		return nil, false
 	}
@@ -693,8 +796,8 @@ func (o *Product) HasBreadcrumbs() bool {
 	return false
 }
 
-// SetBreadcrumbs gets a reference to the given []*map[string]interface{} and assigns it to the Breadcrumbs field.
-func (o *Product) SetBreadcrumbs(v []*map[string]interface{}) {
+// SetBreadcrumbs gets a reference to the given []map[string]interface{} and assigns it to the Breadcrumbs field.
+func (o *Product) SetBreadcrumbs(v []map[string]interface{}) {
 	o.Breadcrumbs = v
 }
 
@@ -710,29 +813,29 @@ func (o Product) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["id"] = o.Id
 	toSerialize["name"] = o.Name
-	if !IsNil(o.ProductCode) {
+	if o.ProductCode != nil {
 		toSerialize["productCode"] = o.ProductCode
 	}
-	if !IsNil(o.BrandName) {
-		toSerialize["brandName"] = o.BrandName
+	if o.BrandName.IsSet() {
+		toSerialize["brandName"] = o.BrandName.Get()
 	}
-	if !IsNil(o.BrandId) {
-		toSerialize["brandId"] = o.BrandId
+	if o.BrandId.IsSet() {
+		toSerialize["brandId"] = o.BrandId.Get()
 	}
-	if !IsNil(o.Colour) {
-		toSerialize["colour"] = o.Colour
+	if o.Colour.IsSet() {
+		toSerialize["colour"] = o.Colour.Get()
 	}
-	if !IsNil(o.ColourWayId) {
-		toSerialize["colourWayId"] = o.ColourWayId
+	if o.ColourWayId.IsSet() {
+		toSerialize["colourWayId"] = o.ColourWayId.Get()
 	}
-	if !IsNil(o.Price) {
-		toSerialize["price"] = o.Price
+	if o.Price.IsSet() {
+		toSerialize["price"] = o.Price.Get()
 	}
 	if o.Url.IsSet() {
 		toSerialize["url"] = o.Url.Get()
 	}
-	if !IsNil(o.ImageUrl) {
-		toSerialize["imageUrl"] = o.ImageUrl
+	if o.ImageUrl.IsSet() {
+		toSerialize["imageUrl"] = o.ImageUrl.Get()
 	}
 	if !IsNil(o.AdditionalImageUrls) {
 		toSerialize["additionalImageUrls"] = o.AdditionalImageUrls
@@ -743,22 +846,22 @@ func (o Product) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Variants) {
 		toSerialize["variants"] = o.Variants
 	}
-	if !IsNil(o.IsSellingFast) {
-		toSerialize["isSellingFast"] = o.IsSellingFast
+	if o.IsSellingFast.IsSet() {
+		toSerialize["isSellingFast"] = o.IsSellingFast.Get()
 	}
-	if !IsNil(o.IsRestockingSoon) {
-		toSerialize["isRestockingSoon"] = o.IsRestockingSoon
+	if o.IsRestockingSoon.IsSet() {
+		toSerialize["isRestockingSoon"] = o.IsRestockingSoon.Get()
 	}
-	if !IsNil(o.IsInStock) {
-		toSerialize["isInStock"] = o.IsInStock
+	if o.IsInStock.IsSet() {
+		toSerialize["isInStock"] = o.IsInStock.Get()
 	}
-	if !IsNil(o.Gender) {
-		toSerialize["gender"] = o.Gender
+	if o.Gender.IsSet() {
+		toSerialize["gender"] = o.Gender.Get()
 	}
-	if !IsNil(o.Description) {
+	if o.Description != nil {
 		toSerialize["description"] = o.Description
 	}
-	if !IsNil(o.Ratings) {
+	if o.Ratings != nil {
 		toSerialize["ratings"] = o.Ratings
 	}
 	if !IsNil(o.Breadcrumbs) {

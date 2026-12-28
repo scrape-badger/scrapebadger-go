@@ -8,24 +8,24 @@ Name | Type | Description | Notes
 **Url** | **string** |  | 
 **Title** | Pointer to **NullableString** |  | [optional] 
 **Text** | **string** |  | 
-**Rating** | **int32** |  | 
+**Rating** | **int64** |  | 
 **Language** | Pointer to **NullableString** |  | [optional] 
 **PublishedAt** | Pointer to **NullableString** |  | [optional] 
-**ExperiencedAt** | Pointer to **NullableString** |  | [optional] 
+**ExperiencedAt** | Pointer to **NullableString** | Date of the experience. | [optional] 
 **UpdatedAt** | Pointer to **NullableString** |  | [optional] 
-**Likes** | **int32** |  | 
-**Source** | Pointer to **NullableString** |  | [optional] 
+**Likes** | **int64** |  | 
+**Source** | Pointer to **NullableString** | How the review was collected, e.g. Organic, Invitation. | [optional] 
 **IsVerified** | **bool** |  | 
 **VerificationLevel** | Pointer to **NullableString** |  | [optional] 
 **VerificationSource** | Pointer to **NullableString** |  | [optional] 
 **Consumer** | [**Consumer**](Consumer.md) |  | 
-**Reply** | Pointer to [**NullableReply**](Reply.md) |  | [optional] 
+**Reply** | Pointer to [**NullableReply**](Reply.md) | The business&#39;s public reply. | [optional] 
 
 ## Methods
 
 ### NewReview
 
-`func NewReview(id string, url string, text string, rating int32, likes int32, isVerified bool, consumer Consumer, ) *Review`
+`func NewReview(id string, url string, text string, rating int64, likes int64, isVerified bool, consumer Consumer, ) *Review`
 
 NewReview instantiates a new Review object
 This constructor will assign default values to properties that have it defined,
@@ -137,20 +137,20 @@ SetText sets Text field to given value.
 
 ### GetRating
 
-`func (o *Review) GetRating() int32`
+`func (o *Review) GetRating() int64`
 
 GetRating returns the Rating field if non-nil, zero value otherwise.
 
 ### GetRatingOk
 
-`func (o *Review) GetRatingOk() (*int32, bool)`
+`func (o *Review) GetRatingOk() (*int64, bool)`
 
 GetRatingOk returns a tuple with the Rating field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRating
 
-`func (o *Review) SetRating(v int32)`
+`func (o *Review) SetRating(v int64)`
 
 SetRating sets Rating field to given value.
 
@@ -297,20 +297,20 @@ HasUpdatedAt returns a boolean if a field has been set.
 UnsetUpdatedAt ensures that no value is present for UpdatedAt, not even an explicit nil
 ### GetLikes
 
-`func (o *Review) GetLikes() int32`
+`func (o *Review) GetLikes() int64`
 
 GetLikes returns the Likes field if non-nil, zero value otherwise.
 
 ### GetLikesOk
 
-`func (o *Review) GetLikesOk() (*int32, bool)`
+`func (o *Review) GetLikesOk() (*int64, bool)`
 
 GetLikesOk returns a tuple with the Likes field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLikes
 
-`func (o *Review) SetLikes(v int32)`
+`func (o *Review) SetLikes(v int64)`
 
 SetLikes sets Likes field to given value.
 

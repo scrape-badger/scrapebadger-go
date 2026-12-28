@@ -22,7 +22,7 @@ var _ MappedNullable = &StockResponse{}
 type StockResponse struct {
 	Market string `json:"market"`
 	Products []StockProduct `json:"products"`
-	MissingProductIds []int32 `json:"missing_product_ids,omitempty"`
+	MissingProductIds []int64 `json:"missing_product_ids,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -96,9 +96,9 @@ func (o *StockResponse) SetProducts(v []StockProduct) {
 }
 
 // GetMissingProductIds returns the MissingProductIds field value if set, zero value otherwise.
-func (o *StockResponse) GetMissingProductIds() []int32 {
+func (o *StockResponse) GetMissingProductIds() []int64 {
 	if o == nil || IsNil(o.MissingProductIds) {
-		var ret []int32
+		var ret []int64
 		return ret
 	}
 	return o.MissingProductIds
@@ -106,7 +106,7 @@ func (o *StockResponse) GetMissingProductIds() []int32 {
 
 // GetMissingProductIdsOk returns a tuple with the MissingProductIds field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *StockResponse) GetMissingProductIdsOk() ([]int32, bool) {
+func (o *StockResponse) GetMissingProductIdsOk() ([]int64, bool) {
 	if o == nil || IsNil(o.MissingProductIds) {
 		return nil, false
 	}
@@ -122,8 +122,8 @@ func (o *StockResponse) HasMissingProductIds() bool {
 	return false
 }
 
-// SetMissingProductIds gets a reference to the given []int32 and assigns it to the MissingProductIds field.
-func (o *StockResponse) SetMissingProductIds(v []int32) {
+// SetMissingProductIds gets a reference to the given []int64 and assigns it to the MissingProductIds field.
+func (o *StockResponse) SetMissingProductIds(v []int64) {
 	o.MissingProductIds = v
 }
 

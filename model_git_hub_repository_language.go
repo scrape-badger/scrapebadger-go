@@ -21,9 +21,9 @@ var _ MappedNullable = &GitHubRepositoryLanguage{}
 // GitHubRepositoryLanguage struct for GitHubRepositoryLanguage
 type GitHubRepositoryLanguage struct {
 	Name string `json:"name"`
-	Percentage NullableFloat32 `json:"percentage,omitempty"`
+	Percentage NullableFloat64 `json:"percentage,omitempty"`
 	Color NullableString `json:"color,omitempty"`
-	Bytes NullableInt32 `json:"bytes,omitempty"`
+	Bytes NullableInt64 `json:"bytes,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -72,9 +72,9 @@ func (o *GitHubRepositoryLanguage) SetName(v string) {
 }
 
 // GetPercentage returns the Percentage field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubRepositoryLanguage) GetPercentage() float32 {
+func (o *GitHubRepositoryLanguage) GetPercentage() float64 {
 	if o == nil || IsNil(o.Percentage.Get()) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.Percentage.Get()
@@ -83,7 +83,7 @@ func (o *GitHubRepositoryLanguage) GetPercentage() float32 {
 // GetPercentageOk returns a tuple with the Percentage field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubRepositoryLanguage) GetPercentageOk() (*float32, bool) {
+func (o *GitHubRepositoryLanguage) GetPercentageOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -99,8 +99,8 @@ func (o *GitHubRepositoryLanguage) HasPercentage() bool {
 	return false
 }
 
-// SetPercentage gets a reference to the given NullableFloat32 and assigns it to the Percentage field.
-func (o *GitHubRepositoryLanguage) SetPercentage(v float32) {
+// SetPercentage gets a reference to the given NullableFloat64 and assigns it to the Percentage field.
+func (o *GitHubRepositoryLanguage) SetPercentage(v float64) {
 	o.Percentage.Set(&v)
 }
 // SetPercentageNil sets the value for Percentage to be an explicit nil
@@ -156,9 +156,9 @@ func (o *GitHubRepositoryLanguage) UnsetColor() {
 }
 
 // GetBytes returns the Bytes field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubRepositoryLanguage) GetBytes() int32 {
+func (o *GitHubRepositoryLanguage) GetBytes() int64 {
 	if o == nil || IsNil(o.Bytes.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.Bytes.Get()
@@ -167,7 +167,7 @@ func (o *GitHubRepositoryLanguage) GetBytes() int32 {
 // GetBytesOk returns a tuple with the Bytes field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubRepositoryLanguage) GetBytesOk() (*int32, bool) {
+func (o *GitHubRepositoryLanguage) GetBytesOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -183,8 +183,8 @@ func (o *GitHubRepositoryLanguage) HasBytes() bool {
 	return false
 }
 
-// SetBytes gets a reference to the given NullableInt32 and assigns it to the Bytes field.
-func (o *GitHubRepositoryLanguage) SetBytes(v int32) {
+// SetBytes gets a reference to the given NullableInt64 and assigns it to the Bytes field.
+func (o *GitHubRepositoryLanguage) SetBytes(v int64) {
 	o.Bytes.Set(&v)
 }
 // SetBytesNil sets the value for Bytes to be an explicit nil

@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Link** | Pointer to **NullableString** |  | [optional] 
-**LinkToken** | Pointer to **NullableString** |  | [optional] 
-**RetryAfterSeconds** | Pointer to **NullableInt32** |  | [optional] 
-**Error** | Pointer to **NullableString** |  | [optional] 
+**Link** | Pointer to **NullableString** | On a resolved row: the result&#39;s own URL. On any other row: the &#x60;link&#x60; that was sent, if any. | [optional] 
+**LinkToken** | Pointer to **NullableString** | Absent on a resolved row. On a row that is not ready: the token to send next time. It can differ from the one sent, so keep the latest. On a failed row: the token that was sent. | [optional] 
+**RetryAfterSeconds** | Pointer to **NullableInt64** | Set on a row that is not ready: how many seconds to wait before sending its &#x60;link_token&#x60; again. At least 1. | [optional] 
+**Error** | Pointer to **NullableString** | Set on a failed row: why the link will not resolve. Do not send this &#x60;link_token&#x60; again. | [optional] 
 
 ## Methods
 
@@ -100,20 +100,20 @@ HasLinkToken returns a boolean if a field has been set.
 UnsetLinkToken ensures that no value is present for LinkToken, not even an explicit nil
 ### GetRetryAfterSeconds
 
-`func (o *GoogleResolveRow) GetRetryAfterSeconds() int32`
+`func (o *GoogleResolveRow) GetRetryAfterSeconds() int64`
 
 GetRetryAfterSeconds returns the RetryAfterSeconds field if non-nil, zero value otherwise.
 
 ### GetRetryAfterSecondsOk
 
-`func (o *GoogleResolveRow) GetRetryAfterSecondsOk() (*int32, bool)`
+`func (o *GoogleResolveRow) GetRetryAfterSecondsOk() (*int64, bool)`
 
 GetRetryAfterSecondsOk returns a tuple with the RetryAfterSeconds field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRetryAfterSeconds
 
-`func (o *GoogleResolveRow) SetRetryAfterSeconds(v int32)`
+`func (o *GoogleResolveRow) SetRetryAfterSeconds(v int64)`
 
 SetRetryAfterSeconds sets RetryAfterSeconds field to given value.
 

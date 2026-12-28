@@ -12,6 +12,7 @@ package scrapebadger
 
 import (
 	"encoding/json"
+	"time"
 	"fmt"
 )
 
@@ -20,19 +21,19 @@ var _ MappedNullable = &GitHubRepository{}
 
 // GitHubRepository struct for GitHubRepository
 type GitHubRepository struct {
-	Position int32 `json:"position"`
+	Position int64 `json:"position"`
 	Name string `json:"name"`
 	FullName string `json:"full_name"`
 	Owner GitHubAccountPreview `json:"owner"`
 	Link string `json:"link"`
-	Id NullableInt32 `json:"id,omitempty"`
+	Id NullableInt64 `json:"id,omitempty"`
 	Description NullableString `json:"description,omitempty"`
 	Language NullableString `json:"language,omitempty"`
 	LanguageColor NullableString `json:"language_color,omitempty"`
-	Stars NullableInt32 `json:"stars,omitempty"`
-	Forks NullableInt32 `json:"forks,omitempty"`
-	Issues NullableInt32 `json:"issues,omitempty"`
-	PullRequests NullableInt32 `json:"pull_requests,omitempty"`
+	Stars NullableInt64 `json:"stars,omitempty"`
+	Forks NullableInt64 `json:"forks,omitempty"`
+	Issues NullableInt64 `json:"issues,omitempty"`
+	PullRequests NullableInt64 `json:"pull_requests,omitempty"`
 	StarsApproximate NullableBool `json:"stars_approximate,omitempty"`
 	ForksApproximate NullableBool `json:"forks_approximate,omitempty"`
 	IssuesApproximate NullableBool `json:"issues_approximate,omitempty"`
@@ -41,9 +42,9 @@ type GitHubRepository struct {
 	IsFork NullableBool `json:"is_fork,omitempty"`
 	License NullableString `json:"license,omitempty"`
 	Topics []string `json:"topics,omitempty"`
-	Participation []int32 `json:"participation,omitempty"`
-	UpdatedAt NullableString `json:"updated_at,omitempty"`
-	UpdatedUtc NullableFloat32 `json:"updated_utc,omitempty"`
+	Participation []int64 `json:"participation,omitempty"`
+	UpdatedAt NullableTime `json:"updated_at,omitempty"`
+	UpdatedUtc NullableFloat64 `json:"updated_utc,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -53,7 +54,7 @@ type _GitHubRepository GitHubRepository
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGitHubRepository(position int32, name string, fullName string, owner GitHubAccountPreview, link string) *GitHubRepository {
+func NewGitHubRepository(position int64, name string, fullName string, owner GitHubAccountPreview, link string) *GitHubRepository {
 	this := GitHubRepository{}
 	this.Position = position
 	this.Name = name
@@ -72,9 +73,9 @@ func NewGitHubRepositoryWithDefaults() *GitHubRepository {
 }
 
 // GetPosition returns the Position field value
-func (o *GitHubRepository) GetPosition() int32 {
+func (o *GitHubRepository) GetPosition() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -83,7 +84,7 @@ func (o *GitHubRepository) GetPosition() int32 {
 
 // GetPositionOk returns a tuple with the Position field value
 // and a boolean to check if the value has been set.
-func (o *GitHubRepository) GetPositionOk() (*int32, bool) {
+func (o *GitHubRepository) GetPositionOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -91,7 +92,7 @@ func (o *GitHubRepository) GetPositionOk() (*int32, bool) {
 }
 
 // SetPosition sets field value
-func (o *GitHubRepository) SetPosition(v int32) {
+func (o *GitHubRepository) SetPosition(v int64) {
 	o.Position = v
 }
 
@@ -192,9 +193,9 @@ func (o *GitHubRepository) SetLink(v string) {
 }
 
 // GetId returns the Id field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubRepository) GetId() int32 {
+func (o *GitHubRepository) GetId() int64 {
 	if o == nil || IsNil(o.Id.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.Id.Get()
@@ -203,7 +204,7 @@ func (o *GitHubRepository) GetId() int32 {
 // GetIdOk returns a tuple with the Id field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubRepository) GetIdOk() (*int32, bool) {
+func (o *GitHubRepository) GetIdOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -219,8 +220,8 @@ func (o *GitHubRepository) HasId() bool {
 	return false
 }
 
-// SetId gets a reference to the given NullableInt32 and assigns it to the Id field.
-func (o *GitHubRepository) SetId(v int32) {
+// SetId gets a reference to the given NullableInt64 and assigns it to the Id field.
+func (o *GitHubRepository) SetId(v int64) {
 	o.Id.Set(&v)
 }
 // SetIdNil sets the value for Id to be an explicit nil
@@ -360,9 +361,9 @@ func (o *GitHubRepository) UnsetLanguageColor() {
 }
 
 // GetStars returns the Stars field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubRepository) GetStars() int32 {
+func (o *GitHubRepository) GetStars() int64 {
 	if o == nil || IsNil(o.Stars.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.Stars.Get()
@@ -371,7 +372,7 @@ func (o *GitHubRepository) GetStars() int32 {
 // GetStarsOk returns a tuple with the Stars field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubRepository) GetStarsOk() (*int32, bool) {
+func (o *GitHubRepository) GetStarsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -387,8 +388,8 @@ func (o *GitHubRepository) HasStars() bool {
 	return false
 }
 
-// SetStars gets a reference to the given NullableInt32 and assigns it to the Stars field.
-func (o *GitHubRepository) SetStars(v int32) {
+// SetStars gets a reference to the given NullableInt64 and assigns it to the Stars field.
+func (o *GitHubRepository) SetStars(v int64) {
 	o.Stars.Set(&v)
 }
 // SetStarsNil sets the value for Stars to be an explicit nil
@@ -402,9 +403,9 @@ func (o *GitHubRepository) UnsetStars() {
 }
 
 // GetForks returns the Forks field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubRepository) GetForks() int32 {
+func (o *GitHubRepository) GetForks() int64 {
 	if o == nil || IsNil(o.Forks.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.Forks.Get()
@@ -413,7 +414,7 @@ func (o *GitHubRepository) GetForks() int32 {
 // GetForksOk returns a tuple with the Forks field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubRepository) GetForksOk() (*int32, bool) {
+func (o *GitHubRepository) GetForksOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -429,8 +430,8 @@ func (o *GitHubRepository) HasForks() bool {
 	return false
 }
 
-// SetForks gets a reference to the given NullableInt32 and assigns it to the Forks field.
-func (o *GitHubRepository) SetForks(v int32) {
+// SetForks gets a reference to the given NullableInt64 and assigns it to the Forks field.
+func (o *GitHubRepository) SetForks(v int64) {
 	o.Forks.Set(&v)
 }
 // SetForksNil sets the value for Forks to be an explicit nil
@@ -444,9 +445,9 @@ func (o *GitHubRepository) UnsetForks() {
 }
 
 // GetIssues returns the Issues field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubRepository) GetIssues() int32 {
+func (o *GitHubRepository) GetIssues() int64 {
 	if o == nil || IsNil(o.Issues.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.Issues.Get()
@@ -455,7 +456,7 @@ func (o *GitHubRepository) GetIssues() int32 {
 // GetIssuesOk returns a tuple with the Issues field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubRepository) GetIssuesOk() (*int32, bool) {
+func (o *GitHubRepository) GetIssuesOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -471,8 +472,8 @@ func (o *GitHubRepository) HasIssues() bool {
 	return false
 }
 
-// SetIssues gets a reference to the given NullableInt32 and assigns it to the Issues field.
-func (o *GitHubRepository) SetIssues(v int32) {
+// SetIssues gets a reference to the given NullableInt64 and assigns it to the Issues field.
+func (o *GitHubRepository) SetIssues(v int64) {
 	o.Issues.Set(&v)
 }
 // SetIssuesNil sets the value for Issues to be an explicit nil
@@ -486,9 +487,9 @@ func (o *GitHubRepository) UnsetIssues() {
 }
 
 // GetPullRequests returns the PullRequests field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubRepository) GetPullRequests() int32 {
+func (o *GitHubRepository) GetPullRequests() int64 {
 	if o == nil || IsNil(o.PullRequests.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.PullRequests.Get()
@@ -497,7 +498,7 @@ func (o *GitHubRepository) GetPullRequests() int32 {
 // GetPullRequestsOk returns a tuple with the PullRequests field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubRepository) GetPullRequestsOk() (*int32, bool) {
+func (o *GitHubRepository) GetPullRequestsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -513,8 +514,8 @@ func (o *GitHubRepository) HasPullRequests() bool {
 	return false
 }
 
-// SetPullRequests gets a reference to the given NullableInt32 and assigns it to the PullRequests field.
-func (o *GitHubRepository) SetPullRequests(v int32) {
+// SetPullRequests gets a reference to the given NullableInt64 and assigns it to the PullRequests field.
+func (o *GitHubRepository) SetPullRequests(v int64) {
 	o.PullRequests.Set(&v)
 }
 // SetPullRequestsNil sets the value for PullRequests to be an explicit nil
@@ -855,9 +856,9 @@ func (o *GitHubRepository) SetTopics(v []string) {
 }
 
 // GetParticipation returns the Participation field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubRepository) GetParticipation() []int32 {
+func (o *GitHubRepository) GetParticipation() []int64 {
 	if o == nil {
-		var ret []int32
+		var ret []int64
 		return ret
 	}
 	return o.Participation
@@ -866,7 +867,7 @@ func (o *GitHubRepository) GetParticipation() []int32 {
 // GetParticipationOk returns a tuple with the Participation field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubRepository) GetParticipationOk() ([]int32, bool) {
+func (o *GitHubRepository) GetParticipationOk() ([]int64, bool) {
 	if o == nil || IsNil(o.Participation) {
 		return nil, false
 	}
@@ -882,15 +883,15 @@ func (o *GitHubRepository) HasParticipation() bool {
 	return false
 }
 
-// SetParticipation gets a reference to the given []int32 and assigns it to the Participation field.
-func (o *GitHubRepository) SetParticipation(v []int32) {
+// SetParticipation gets a reference to the given []int64 and assigns it to the Participation field.
+func (o *GitHubRepository) SetParticipation(v []int64) {
 	o.Participation = v
 }
 
 // GetUpdatedAt returns the UpdatedAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubRepository) GetUpdatedAt() string {
+func (o *GitHubRepository) GetUpdatedAt() time.Time {
 	if o == nil || IsNil(o.UpdatedAt.Get()) {
-		var ret string
+		var ret time.Time
 		return ret
 	}
 	return *o.UpdatedAt.Get()
@@ -899,7 +900,7 @@ func (o *GitHubRepository) GetUpdatedAt() string {
 // GetUpdatedAtOk returns a tuple with the UpdatedAt field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubRepository) GetUpdatedAtOk() (*string, bool) {
+func (o *GitHubRepository) GetUpdatedAtOk() (*time.Time, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -915,8 +916,8 @@ func (o *GitHubRepository) HasUpdatedAt() bool {
 	return false
 }
 
-// SetUpdatedAt gets a reference to the given NullableString and assigns it to the UpdatedAt field.
-func (o *GitHubRepository) SetUpdatedAt(v string) {
+// SetUpdatedAt gets a reference to the given NullableTime and assigns it to the UpdatedAt field.
+func (o *GitHubRepository) SetUpdatedAt(v time.Time) {
 	o.UpdatedAt.Set(&v)
 }
 // SetUpdatedAtNil sets the value for UpdatedAt to be an explicit nil
@@ -930,9 +931,9 @@ func (o *GitHubRepository) UnsetUpdatedAt() {
 }
 
 // GetUpdatedUtc returns the UpdatedUtc field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubRepository) GetUpdatedUtc() float32 {
+func (o *GitHubRepository) GetUpdatedUtc() float64 {
 	if o == nil || IsNil(o.UpdatedUtc.Get()) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.UpdatedUtc.Get()
@@ -941,7 +942,7 @@ func (o *GitHubRepository) GetUpdatedUtc() float32 {
 // GetUpdatedUtcOk returns a tuple with the UpdatedUtc field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubRepository) GetUpdatedUtcOk() (*float32, bool) {
+func (o *GitHubRepository) GetUpdatedUtcOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -957,8 +958,8 @@ func (o *GitHubRepository) HasUpdatedUtc() bool {
 	return false
 }
 
-// SetUpdatedUtc gets a reference to the given NullableFloat32 and assigns it to the UpdatedUtc field.
-func (o *GitHubRepository) SetUpdatedUtc(v float32) {
+// SetUpdatedUtc gets a reference to the given NullableFloat64 and assigns it to the UpdatedUtc field.
+func (o *GitHubRepository) SetUpdatedUtc(v float64) {
 	o.UpdatedUtc.Set(&v)
 }
 // SetUpdatedUtcNil sets the value for UpdatedUtc to be an explicit nil

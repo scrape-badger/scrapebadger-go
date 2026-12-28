@@ -28,13 +28,13 @@ type ApiTwitterAdvancedTweetSearchRequest struct {
 	ApiService *TwitterAPIService
 	query *string
 	queryType *string
-	count *int32
+	count *int64
 	cursor *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -49,7 +49,7 @@ func (r ApiTwitterAdvancedTweetSearchRequest) QueryType(queryType string) ApiTwi
 	return r
 }
 
-func (r ApiTwitterAdvancedTweetSearchRequest) Count(count int32) ApiTwitterAdvancedTweetSearchRequest {
+func (r ApiTwitterAdvancedTweetSearchRequest) Count(count int64) ApiTwitterAdvancedTweetSearchRequest {
 	r.count = &count
 	return r
 }
@@ -84,7 +84,7 @@ func (r ApiTwitterAdvancedTweetSearchRequest) Async(async bool) ApiTwitterAdvanc
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTwitterAdvancedTweetSearchRequest) AsyncWait(asyncWait int32) ApiTwitterAdvancedTweetSearchRequest {
+func (r ApiTwitterAdvancedTweetSearchRequest) AsyncWait(asyncWait int64) ApiTwitterAdvancedTweetSearchRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -262,7 +262,7 @@ type ApiTwitterBatchGetUsersByIdsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -297,7 +297,7 @@ func (r ApiTwitterBatchGetUsersByIdsRequest) Async(async bool) ApiTwitterBatchGe
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTwitterBatchGetUsersByIdsRequest) AsyncWait(asyncWait int32) ApiTwitterBatchGetUsersByIdsRequest {
+func (r ApiTwitterBatchGetUsersByIdsRequest) AsyncWait(asyncWait int64) ApiTwitterBatchGetUsersByIdsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -466,7 +466,7 @@ type ApiTwitterBatchGetUsersByUsernamesRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -501,7 +501,7 @@ func (r ApiTwitterBatchGetUsersByUsernamesRequest) Async(async bool) ApiTwitterB
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTwitterBatchGetUsersByUsernamesRequest) AsyncWait(asyncWait int32) ApiTwitterBatchGetUsersByUsernamesRequest {
+func (r ApiTwitterBatchGetUsersByUsernamesRequest) AsyncWait(asyncWait int64) ApiTwitterBatchGetUsersByUsernamesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1310,7 +1310,7 @@ type ApiTwitterGetArticleByIdRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1340,7 +1340,7 @@ func (r ApiTwitterGetArticleByIdRequest) Async(async bool) ApiTwitterGetArticleB
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTwitterGetArticleByIdRequest) AsyncWait(asyncWait int32) ApiTwitterGetArticleByIdRequest {
+func (r ApiTwitterGetArticleByIdRequest) AsyncWait(asyncWait int64) ApiTwitterGetArticleByIdRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1508,7 +1508,7 @@ type ApiTwitterGetBroadcastDetailsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1538,7 +1538,7 @@ func (r ApiTwitterGetBroadcastDetailsRequest) Async(async bool) ApiTwitterGetBro
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTwitterGetBroadcastDetailsRequest) AsyncWait(asyncWait int32) ApiTwitterGetBroadcastDetailsRequest {
+func (r ApiTwitterGetBroadcastDetailsRequest) AsyncWait(asyncWait int64) ApiTwitterGetBroadcastDetailsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1706,7 +1706,7 @@ type ApiTwitterGetCommunityDetailsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1736,7 +1736,7 @@ func (r ApiTwitterGetCommunityDetailsRequest) Async(async bool) ApiTwitterGetCom
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTwitterGetCommunityDetailsRequest) AsyncWait(asyncWait int32) ApiTwitterGetCommunityDetailsRequest {
+func (r ApiTwitterGetCommunityDetailsRequest) AsyncWait(asyncWait int64) ApiTwitterGetCommunityDetailsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1904,7 +1904,7 @@ type ApiTwitterGetCommunityNotesRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1934,7 +1934,7 @@ func (r ApiTwitterGetCommunityNotesRequest) Async(async bool) ApiTwitterGetCommu
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTwitterGetCommunityNotesRequest) AsyncWait(asyncWait int32) ApiTwitterGetCommunityNotesRequest {
+func (r ApiTwitterGetCommunityNotesRequest) AsyncWait(asyncWait int64) ApiTwitterGetCommunityNotesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2104,7 +2104,7 @@ type ApiTwitterGetCommunityTweetsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2144,7 +2144,7 @@ func (r ApiTwitterGetCommunityTweetsRequest) Async(async bool) ApiTwitterGetComm
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTwitterGetCommunityTweetsRequest) AsyncWait(asyncWait int32) ApiTwitterGetCommunityTweetsRequest {
+func (r ApiTwitterGetCommunityTweetsRequest) AsyncWait(asyncWait int64) ApiTwitterGetCommunityTweetsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2558,7 +2558,7 @@ type ApiTwitterGetListDetailsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2588,7 +2588,7 @@ func (r ApiTwitterGetListDetailsRequest) Async(async bool) ApiTwitterGetListDeta
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTwitterGetListDetailsRequest) AsyncWait(asyncWait int32) ApiTwitterGetListDetailsRequest {
+func (r ApiTwitterGetListDetailsRequest) AsyncWait(asyncWait int64) ApiTwitterGetListDetailsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2757,7 +2757,7 @@ type ApiTwitterGetListTweetsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2792,7 +2792,7 @@ func (r ApiTwitterGetListTweetsRequest) Async(async bool) ApiTwitterGetListTweet
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTwitterGetListTweetsRequest) AsyncWait(asyncWait int32) ApiTwitterGetListTweetsRequest {
+func (r ApiTwitterGetListTweetsRequest) AsyncWait(asyncWait int64) ApiTwitterGetListTweetsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2963,7 +2963,7 @@ type ApiTwitterGetPlaceDetailsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2993,7 +2993,7 @@ func (r ApiTwitterGetPlaceDetailsRequest) Async(async bool) ApiTwitterGetPlaceDe
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTwitterGetPlaceDetailsRequest) AsyncWait(asyncWait int32) ApiTwitterGetPlaceDetailsRequest {
+func (r ApiTwitterGetPlaceDetailsRequest) AsyncWait(asyncWait int64) ApiTwitterGetPlaceDetailsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -3161,7 +3161,7 @@ type ApiTwitterGetSimilarTweetsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -3191,7 +3191,7 @@ func (r ApiTwitterGetSimilarTweetsRequest) Async(async bool) ApiTwitterGetSimila
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTwitterGetSimilarTweetsRequest) AsyncWait(asyncWait int32) ApiTwitterGetSimilarTweetsRequest {
+func (r ApiTwitterGetSimilarTweetsRequest) AsyncWait(asyncWait int64) ApiTwitterGetSimilarTweetsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -3359,7 +3359,7 @@ type ApiTwitterGetSpaceDetailsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -3389,7 +3389,7 @@ func (r ApiTwitterGetSpaceDetailsRequest) Async(async bool) ApiTwitterGetSpaceDe
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTwitterGetSpaceDetailsRequest) AsyncWait(asyncWait int32) ApiTwitterGetSpaceDetailsRequest {
+func (r ApiTwitterGetSpaceDetailsRequest) AsyncWait(asyncWait int64) ApiTwitterGetSpaceDetailsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -3680,12 +3680,12 @@ type ApiTwitterGetTrendingTopicsRequest struct {
 	ctx context.Context
 	ApiService *TwitterAPIService
 	category *string
-	count *int32
+	count *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -3695,7 +3695,7 @@ func (r ApiTwitterGetTrendingTopicsRequest) Category(category string) ApiTwitter
 	return r
 }
 
-func (r ApiTwitterGetTrendingTopicsRequest) Count(count int32) ApiTwitterGetTrendingTopicsRequest {
+func (r ApiTwitterGetTrendingTopicsRequest) Count(count int64) ApiTwitterGetTrendingTopicsRequest {
 	r.count = &count
 	return r
 }
@@ -3725,7 +3725,7 @@ func (r ApiTwitterGetTrendingTopicsRequest) Async(async bool) ApiTwitterGetTrend
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTwitterGetTrendingTopicsRequest) AsyncWait(asyncWait int32) ApiTwitterGetTrendingTopicsRequest {
+func (r ApiTwitterGetTrendingTopicsRequest) AsyncWait(asyncWait int64) ApiTwitterGetTrendingTopicsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -3896,7 +3896,7 @@ type ApiTwitterGetTrendsByLocationRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -3926,7 +3926,7 @@ func (r ApiTwitterGetTrendsByLocationRequest) Async(async bool) ApiTwitterGetTre
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTwitterGetTrendsByLocationRequest) AsyncWait(asyncWait int32) ApiTwitterGetTrendsByLocationRequest {
+func (r ApiTwitterGetTrendsByLocationRequest) AsyncWait(asyncWait int64) ApiTwitterGetTrendsByLocationRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -4095,7 +4095,7 @@ type ApiTwitterGetTweetDetailsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -4130,7 +4130,7 @@ func (r ApiTwitterGetTweetDetailsRequest) Async(async bool) ApiTwitterGetTweetDe
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTwitterGetTweetDetailsRequest) AsyncWait(asyncWait int32) ApiTwitterGetTweetDetailsRequest {
+func (r ApiTwitterGetTweetDetailsRequest) AsyncWait(asyncWait int64) ApiTwitterGetTweetDetailsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -4301,7 +4301,7 @@ type ApiTwitterGetTweetEditHistoryRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -4331,7 +4331,7 @@ func (r ApiTwitterGetTweetEditHistoryRequest) Async(async bool) ApiTwitterGetTwe
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTwitterGetTweetEditHistoryRequest) AsyncWait(asyncWait int32) ApiTwitterGetTweetEditHistoryRequest {
+func (r ApiTwitterGetTweetEditHistoryRequest) AsyncWait(asyncWait int64) ApiTwitterGetTweetEditHistoryRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -4500,7 +4500,7 @@ type ApiTwitterGetTweetFavoritersRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -4535,7 +4535,7 @@ func (r ApiTwitterGetTweetFavoritersRequest) Async(async bool) ApiTwitterGetTwee
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTwitterGetTweetFavoritersRequest) AsyncWait(asyncWait int32) ApiTwitterGetTweetFavoritersRequest {
+func (r ApiTwitterGetTweetFavoritersRequest) AsyncWait(asyncWait int64) ApiTwitterGetTweetFavoritersRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -4707,7 +4707,7 @@ type ApiTwitterGetTweetQuotesRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -4742,7 +4742,7 @@ func (r ApiTwitterGetTweetQuotesRequest) Async(async bool) ApiTwitterGetTweetQuo
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTwitterGetTweetQuotesRequest) AsyncWait(asyncWait int32) ApiTwitterGetTweetQuotesRequest {
+func (r ApiTwitterGetTweetQuotesRequest) AsyncWait(asyncWait int64) ApiTwitterGetTweetQuotesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -4914,7 +4914,7 @@ type ApiTwitterGetTweetRepliesRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -4949,7 +4949,7 @@ func (r ApiTwitterGetTweetRepliesRequest) Async(async bool) ApiTwitterGetTweetRe
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTwitterGetTweetRepliesRequest) AsyncWait(asyncWait int32) ApiTwitterGetTweetRepliesRequest {
+func (r ApiTwitterGetTweetRepliesRequest) AsyncWait(asyncWait int64) ApiTwitterGetTweetRepliesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -5121,7 +5121,7 @@ type ApiTwitterGetTweetRetweetersRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -5156,7 +5156,7 @@ func (r ApiTwitterGetTweetRetweetersRequest) Async(async bool) ApiTwitterGetTwee
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTwitterGetTweetRetweetersRequest) AsyncWait(asyncWait int32) ApiTwitterGetTweetRetweetersRequest {
+func (r ApiTwitterGetTweetRetweetersRequest) AsyncWait(asyncWait int64) ApiTwitterGetTweetRetweetersRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -5327,7 +5327,7 @@ type ApiTwitterGetTweetsByIdsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -5362,7 +5362,7 @@ func (r ApiTwitterGetTweetsByIdsRequest) Async(async bool) ApiTwitterGetTweetsBy
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTwitterGetTweetsByIdsRequest) AsyncWait(asyncWait int32) ApiTwitterGetTweetsByIdsRequest {
+func (r ApiTwitterGetTweetsByIdsRequest) AsyncWait(asyncWait int64) ApiTwitterGetTweetsByIdsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -5532,7 +5532,7 @@ type ApiTwitterGetUserArticlesRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -5567,7 +5567,7 @@ func (r ApiTwitterGetUserArticlesRequest) Async(async bool) ApiTwitterGetUserArt
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTwitterGetUserArticlesRequest) AsyncWait(asyncWait int32) ApiTwitterGetUserArticlesRequest {
+func (r ApiTwitterGetUserArticlesRequest) AsyncWait(asyncWait int64) ApiTwitterGetUserArticlesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -5738,7 +5738,7 @@ type ApiTwitterGetUserByIdRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -5768,7 +5768,7 @@ func (r ApiTwitterGetUserByIdRequest) Async(async bool) ApiTwitterGetUserByIdReq
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTwitterGetUserByIdRequest) AsyncWait(asyncWait int32) ApiTwitterGetUserByIdRequest {
+func (r ApiTwitterGetUserByIdRequest) AsyncWait(asyncWait int64) ApiTwitterGetUserByIdRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -5936,7 +5936,7 @@ type ApiTwitterGetUserByUsernameRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -5966,7 +5966,7 @@ func (r ApiTwitterGetUserByUsernameRequest) Async(async bool) ApiTwitterGetUserB
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTwitterGetUserByUsernameRequest) AsyncWait(asyncWait int32) ApiTwitterGetUserByUsernameRequest {
+func (r ApiTwitterGetUserByUsernameRequest) AsyncWait(asyncWait int64) ApiTwitterGetUserByUsernameRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -6135,7 +6135,7 @@ type ApiTwitterGetUserFollowersRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -6170,7 +6170,7 @@ func (r ApiTwitterGetUserFollowersRequest) Async(async bool) ApiTwitterGetUserFo
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTwitterGetUserFollowersRequest) AsyncWait(asyncWait int32) ApiTwitterGetUserFollowersRequest {
+func (r ApiTwitterGetUserFollowersRequest) AsyncWait(asyncWait int64) ApiTwitterGetUserFollowersRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -6342,7 +6342,7 @@ type ApiTwitterGetUserFollowingRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -6377,7 +6377,7 @@ func (r ApiTwitterGetUserFollowingRequest) Async(async bool) ApiTwitterGetUserFo
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTwitterGetUserFollowingRequest) AsyncWait(asyncWait int32) ApiTwitterGetUserFollowingRequest {
+func (r ApiTwitterGetUserFollowingRequest) AsyncWait(asyncWait int64) ApiTwitterGetUserFollowingRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -6544,18 +6544,18 @@ type ApiTwitterGetUserMentionsRequest struct {
 	ctx context.Context
 	ApiService *TwitterAPIService
 	username string
-	count *int32
+	count *int64
 	cursor *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
 
-func (r ApiTwitterGetUserMentionsRequest) Count(count int32) ApiTwitterGetUserMentionsRequest {
+func (r ApiTwitterGetUserMentionsRequest) Count(count int64) ApiTwitterGetUserMentionsRequest {
 	r.count = &count
 	return r
 }
@@ -6590,7 +6590,7 @@ func (r ApiTwitterGetUserMentionsRequest) Async(async bool) ApiTwitterGetUserMen
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTwitterGetUserMentionsRequest) AsyncWait(asyncWait int32) ApiTwitterGetUserMentionsRequest {
+func (r ApiTwitterGetUserMentionsRequest) AsyncWait(asyncWait int64) ApiTwitterGetUserMentionsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -6765,7 +6765,7 @@ type ApiTwitterGetUserSubscriptionsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -6800,7 +6800,7 @@ func (r ApiTwitterGetUserSubscriptionsRequest) Async(async bool) ApiTwitterGetUs
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTwitterGetUserSubscriptionsRequest) AsyncWait(asyncWait int32) ApiTwitterGetUserSubscriptionsRequest {
+func (r ApiTwitterGetUserSubscriptionsRequest) AsyncWait(asyncWait int64) ApiTwitterGetUserSubscriptionsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -6972,7 +6972,7 @@ type ApiTwitterGetUserTweetsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -7007,7 +7007,7 @@ func (r ApiTwitterGetUserTweetsRequest) Async(async bool) ApiTwitterGetUserTweet
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTwitterGetUserTweetsRequest) AsyncWait(asyncWait int32) ApiTwitterGetUserTweetsRequest {
+func (r ApiTwitterGetUserTweetsRequest) AsyncWait(asyncWait int64) ApiTwitterGetUserTweetsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -7174,8 +7174,8 @@ type ApiTwitterListBillingLogsRequest struct {
 	ctx context.Context
 	ApiService *TwitterAPIService
 	monitorId *string
-	page *int32
-	pageSize *int32
+	page *int64
+	pageSize *int64
 }
 
 func (r ApiTwitterListBillingLogsRequest) MonitorId(monitorId string) ApiTwitterListBillingLogsRequest {
@@ -7183,12 +7183,12 @@ func (r ApiTwitterListBillingLogsRequest) MonitorId(monitorId string) ApiTwitter
 	return r
 }
 
-func (r ApiTwitterListBillingLogsRequest) Page(page int32) ApiTwitterListBillingLogsRequest {
+func (r ApiTwitterListBillingLogsRequest) Page(page int64) ApiTwitterListBillingLogsRequest {
 	r.page = &page
 	return r
 }
 
-func (r ApiTwitterListBillingLogsRequest) PageSize(pageSize int32) ApiTwitterListBillingLogsRequest {
+func (r ApiTwitterListBillingLogsRequest) PageSize(pageSize int64) ApiTwitterListBillingLogsRequest {
 	r.pageSize = &pageSize
 	return r
 }
@@ -7239,13 +7239,13 @@ func (a *TwitterAPIService) TwitterListBillingLogsExecute(r ApiTwitterListBillin
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.pageSize != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page_size", r.pageSize, "form", "")
 	} else {
-		var defaultValue int32 = 20
+		var defaultValue int64 = 20
 		r.pageSize = &defaultValue
 	}
 	// to determine the Content-Type header
@@ -7462,8 +7462,8 @@ type ApiTwitterListFilterRulesRequest struct {
 	ctx context.Context
 	ApiService *TwitterAPIService
 	status *string
-	page *int32
-	pageSize *int32
+	page *int64
+	pageSize *int64
 }
 
 func (r ApiTwitterListFilterRulesRequest) Status(status string) ApiTwitterListFilterRulesRequest {
@@ -7471,12 +7471,12 @@ func (r ApiTwitterListFilterRulesRequest) Status(status string) ApiTwitterListFi
 	return r
 }
 
-func (r ApiTwitterListFilterRulesRequest) Page(page int32) ApiTwitterListFilterRulesRequest {
+func (r ApiTwitterListFilterRulesRequest) Page(page int64) ApiTwitterListFilterRulesRequest {
 	r.page = &page
 	return r
 }
 
-func (r ApiTwitterListFilterRulesRequest) PageSize(pageSize int32) ApiTwitterListFilterRulesRequest {
+func (r ApiTwitterListFilterRulesRequest) PageSize(pageSize int64) ApiTwitterListFilterRulesRequest {
 	r.pageSize = &pageSize
 	return r
 }
@@ -7527,13 +7527,13 @@ func (a *TwitterAPIService) TwitterListFilterRulesExecute(r ApiTwitterListFilter
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.pageSize != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page_size", r.pageSize, "form", "")
 	} else {
-		var defaultValue int32 = 20
+		var defaultValue int64 = 20
 		r.pageSize = &defaultValue
 	}
 	// to determine the Content-Type header
@@ -7618,8 +7618,8 @@ type ApiTwitterListStreamMonitorsRequest struct {
 	ctx context.Context
 	ApiService *TwitterAPIService
 	status *string
-	page *int32
-	pageSize *int32
+	page *int64
+	pageSize *int64
 }
 
 func (r ApiTwitterListStreamMonitorsRequest) Status(status string) ApiTwitterListStreamMonitorsRequest {
@@ -7627,12 +7627,12 @@ func (r ApiTwitterListStreamMonitorsRequest) Status(status string) ApiTwitterLis
 	return r
 }
 
-func (r ApiTwitterListStreamMonitorsRequest) Page(page int32) ApiTwitterListStreamMonitorsRequest {
+func (r ApiTwitterListStreamMonitorsRequest) Page(page int64) ApiTwitterListStreamMonitorsRequest {
 	r.page = &page
 	return r
 }
 
-func (r ApiTwitterListStreamMonitorsRequest) PageSize(pageSize int32) ApiTwitterListStreamMonitorsRequest {
+func (r ApiTwitterListStreamMonitorsRequest) PageSize(pageSize int64) ApiTwitterListStreamMonitorsRequest {
 	r.pageSize = &pageSize
 	return r
 }
@@ -7683,13 +7683,13 @@ func (a *TwitterAPIService) TwitterListStreamMonitorsExecute(r ApiTwitterListStr
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.pageSize != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page_size", r.pageSize, "form", "")
 	} else {
-		var defaultValue int32 = 20
+		var defaultValue int64 = 20
 		r.pageSize = &defaultValue
 	}
 	// to determine the Content-Type header
@@ -8145,7 +8145,7 @@ type ApiTwitterSearchCommunitiesRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -8185,7 +8185,7 @@ func (r ApiTwitterSearchCommunitiesRequest) Async(async bool) ApiTwitterSearchCo
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTwitterSearchCommunitiesRequest) AsyncWait(asyncWait int32) ApiTwitterSearchCommunitiesRequest {
+func (r ApiTwitterSearchCommunitiesRequest) AsyncWait(asyncWait int64) ApiTwitterSearchCommunitiesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -8359,7 +8359,7 @@ type ApiTwitterSearchListTweetsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -8399,7 +8399,7 @@ func (r ApiTwitterSearchListTweetsRequest) Async(async bool) ApiTwitterSearchLis
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTwitterSearchListTweetsRequest) AsyncWait(asyncWait int32) ApiTwitterSearchListTweetsRequest {
+func (r ApiTwitterSearchListTweetsRequest) AsyncWait(asyncWait int64) ApiTwitterSearchListTweetsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -8570,13 +8570,13 @@ type ApiTwitterSearchPlacesRequest struct {
 	ctx context.Context
 	ApiService *TwitterAPIService
 	query *string
-	lat *float32
-	long *float32
+	lat *float64
+	long *float64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -8586,12 +8586,12 @@ func (r ApiTwitterSearchPlacesRequest) Query(query string) ApiTwitterSearchPlace
 	return r
 }
 
-func (r ApiTwitterSearchPlacesRequest) Lat(lat float32) ApiTwitterSearchPlacesRequest {
+func (r ApiTwitterSearchPlacesRequest) Lat(lat float64) ApiTwitterSearchPlacesRequest {
 	r.lat = &lat
 	return r
 }
 
-func (r ApiTwitterSearchPlacesRequest) Long(long float32) ApiTwitterSearchPlacesRequest {
+func (r ApiTwitterSearchPlacesRequest) Long(long float64) ApiTwitterSearchPlacesRequest {
 	r.long = &long
 	return r
 }
@@ -8621,7 +8621,7 @@ func (r ApiTwitterSearchPlacesRequest) Async(async bool) ApiTwitterSearchPlacesR
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTwitterSearchPlacesRequest) AsyncWait(asyncWait int32) ApiTwitterSearchPlacesRequest {
+func (r ApiTwitterSearchPlacesRequest) AsyncWait(asyncWait int64) ApiTwitterSearchPlacesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -8792,13 +8792,13 @@ type ApiTwitterSearchTweetsAcrossCommunitiesRequest struct {
 	ApiService *TwitterAPIService
 	query *string
 	tweetType *string
-	count *int32
+	count *int64
 	cursor *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -8813,7 +8813,7 @@ func (r ApiTwitterSearchTweetsAcrossCommunitiesRequest) TweetType(tweetType stri
 	return r
 }
 
-func (r ApiTwitterSearchTweetsAcrossCommunitiesRequest) Count(count int32) ApiTwitterSearchTweetsAcrossCommunitiesRequest {
+func (r ApiTwitterSearchTweetsAcrossCommunitiesRequest) Count(count int64) ApiTwitterSearchTweetsAcrossCommunitiesRequest {
 	r.count = &count
 	return r
 }
@@ -8848,7 +8848,7 @@ func (r ApiTwitterSearchTweetsAcrossCommunitiesRequest) Async(async bool) ApiTwi
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTwitterSearchTweetsAcrossCommunitiesRequest) AsyncWait(asyncWait int32) ApiTwitterSearchTweetsAcrossCommunitiesRequest {
+func (r ApiTwitterSearchTweetsAcrossCommunitiesRequest) AsyncWait(asyncWait int64) ApiTwitterSearchTweetsAcrossCommunitiesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -9032,7 +9032,7 @@ type ApiTwitterSearchUsersRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -9072,7 +9072,7 @@ func (r ApiTwitterSearchUsersRequest) Async(async bool) ApiTwitterSearchUsersReq
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTwitterSearchUsersRequest) AsyncWait(asyncWait int32) ApiTwitterSearchUsersRequest {
+func (r ApiTwitterSearchUsersRequest) AsyncWait(asyncWait int64) ApiTwitterSearchUsersRequest {
 	r.asyncWait = &asyncWait
 	return r
 }

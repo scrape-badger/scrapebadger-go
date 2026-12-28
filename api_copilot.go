@@ -33,7 +33,7 @@ type ApiCopilotAskCopilotAQuestionRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -87,7 +87,7 @@ func (r ApiCopilotAskCopilotAQuestionRequest) Async(async bool) ApiCopilotAskCop
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiCopilotAskCopilotAQuestionRequest) AsyncWait(asyncWait int32) ApiCopilotAskCopilotAQuestionRequest {
+func (r ApiCopilotAskCopilotAQuestionRequest) AsyncWait(asyncWait int64) ApiCopilotAskCopilotAQuestionRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -267,7 +267,7 @@ type ApiCopilotAskCopilotAQuestionPostRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -297,7 +297,7 @@ func (r ApiCopilotAskCopilotAQuestionPostRequest) Async(async bool) ApiCopilotAs
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiCopilotAskCopilotAQuestionPostRequest) AsyncWait(asyncWait int32) ApiCopilotAskCopilotAQuestionPostRequest {
+func (r ApiCopilotAskCopilotAQuestionPostRequest) AsyncWait(asyncWait int64) ApiCopilotAskCopilotAQuestionPostRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -676,7 +676,7 @@ type ApiCopilotListCopilotMarketsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -706,7 +706,7 @@ func (r ApiCopilotListCopilotMarketsRequest) Async(async bool) ApiCopilotListCop
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiCopilotListCopilotMarketsRequest) AsyncWait(asyncWait int32) ApiCopilotListCopilotMarketsRequest {
+func (r ApiCopilotListCopilotMarketsRequest) AsyncWait(asyncWait int64) ApiCopilotListCopilotMarketsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -867,7 +867,7 @@ type ApiCopilotMeasureABrandSVisibilityInACopilotAnswerRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -945,7 +945,7 @@ func (r ApiCopilotMeasureABrandSVisibilityInACopilotAnswerRequest) Async(async b
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiCopilotMeasureABrandSVisibilityInACopilotAnswerRequest) AsyncWait(asyncWait int32) ApiCopilotMeasureABrandSVisibilityInACopilotAnswerRequest {
+func (r ApiCopilotMeasureABrandSVisibilityInACopilotAnswerRequest) AsyncWait(asyncWait int64) ApiCopilotMeasureABrandSVisibilityInACopilotAnswerRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1138,7 +1138,7 @@ type ApiCopilotMeasureABrandSVisibilityInACopilotAnswerPostRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1168,7 +1168,7 @@ func (r ApiCopilotMeasureABrandSVisibilityInACopilotAnswerPostRequest) Async(asy
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiCopilotMeasureABrandSVisibilityInACopilotAnswerPostRequest) AsyncWait(asyncWait int32) ApiCopilotMeasureABrandSVisibilityInACopilotAnswerPostRequest {
+func (r ApiCopilotMeasureABrandSVisibilityInACopilotAnswerPostRequest) AsyncWait(asyncWait int64) ApiCopilotMeasureABrandSVisibilityInACopilotAnswerPostRequest {
 	r.asyncWait = &asyncWait
 	return r
 }

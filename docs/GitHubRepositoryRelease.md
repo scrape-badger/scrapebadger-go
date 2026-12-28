@@ -7,8 +7,8 @@ Name | Type | Description | Notes
 **Name** | **string** |  | 
 **Link** | **string** |  | 
 **Tag** | Pointer to **NullableString** |  | [optional] 
-**PublishedAt** | Pointer to **NullableString** |  | [optional] 
-**PublishedUtc** | Pointer to **NullableFloat32** |  | [optional] 
+**PublishedAt** | Pointer to **NullableTime** |  | [optional] 
+**PublishedUtc** | Pointer to **NullableFloat64** |  | [optional] 
 
 ## Methods
 
@@ -106,20 +106,20 @@ HasTag returns a boolean if a field has been set.
 UnsetTag ensures that no value is present for Tag, not even an explicit nil
 ### GetPublishedAt
 
-`func (o *GitHubRepositoryRelease) GetPublishedAt() string`
+`func (o *GitHubRepositoryRelease) GetPublishedAt() time.Time`
 
 GetPublishedAt returns the PublishedAt field if non-nil, zero value otherwise.
 
 ### GetPublishedAtOk
 
-`func (o *GitHubRepositoryRelease) GetPublishedAtOk() (*string, bool)`
+`func (o *GitHubRepositoryRelease) GetPublishedAtOk() (*time.Time, bool)`
 
 GetPublishedAtOk returns a tuple with the PublishedAt field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPublishedAt
 
-`func (o *GitHubRepositoryRelease) SetPublishedAt(v string)`
+`func (o *GitHubRepositoryRelease) SetPublishedAt(v time.Time)`
 
 SetPublishedAt sets PublishedAt field to given value.
 
@@ -141,20 +141,20 @@ HasPublishedAt returns a boolean if a field has been set.
 UnsetPublishedAt ensures that no value is present for PublishedAt, not even an explicit nil
 ### GetPublishedUtc
 
-`func (o *GitHubRepositoryRelease) GetPublishedUtc() float32`
+`func (o *GitHubRepositoryRelease) GetPublishedUtc() float64`
 
 GetPublishedUtc returns the PublishedUtc field if non-nil, zero value otherwise.
 
 ### GetPublishedUtcOk
 
-`func (o *GitHubRepositoryRelease) GetPublishedUtcOk() (*float32, bool)`
+`func (o *GitHubRepositoryRelease) GetPublishedUtcOk() (*float64, bool)`
 
 GetPublishedUtcOk returns a tuple with the PublishedUtc field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPublishedUtc
 
-`func (o *GitHubRepositoryRelease) SetPublishedUtc(v float32)`
+`func (o *GitHubRepositoryRelease) SetPublishedUtc(v float64)`
 
 SetPublishedUtc sets PublishedUtc field to given value.
 

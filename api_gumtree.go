@@ -32,7 +32,7 @@ type ApiGumtreeGetListingRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -68,7 +68,7 @@ func (r ApiGumtreeGetListingRequest) Async(async bool) ApiGumtreeGetListingReque
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGumtreeGetListingRequest) AsyncWait(asyncWait int32) ApiGumtreeGetListingRequest {
+func (r ApiGumtreeGetListingRequest) AsyncWait(asyncWait int64) ApiGumtreeGetListingRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -246,7 +246,7 @@ type ApiGumtreeGetSearchFiltersRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -306,7 +306,7 @@ func (r ApiGumtreeGetSearchFiltersRequest) Async(async bool) ApiGumtreeGetSearch
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGumtreeGetSearchFiltersRequest) AsyncWait(asyncWait int32) ApiGumtreeGetSearchFiltersRequest {
+func (r ApiGumtreeGetSearchFiltersRequest) AsyncWait(asyncWait int64) ApiGumtreeGetSearchFiltersRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -490,18 +490,18 @@ type ApiGumtreeGetSellerListingsRequest struct {
 	ctx context.Context
 	ApiService *GumtreeAPIService
 	listingId string
-	page *int32
+	page *int64
 	market *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
 
-func (r ApiGumtreeGetSellerListingsRequest) Page(page int32) ApiGumtreeGetSellerListingsRequest {
+func (r ApiGumtreeGetSellerListingsRequest) Page(page int64) ApiGumtreeGetSellerListingsRequest {
 	r.page = &page
 	return r
 }
@@ -537,7 +537,7 @@ func (r ApiGumtreeGetSellerListingsRequest) Async(async bool) ApiGumtreeGetSelle
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGumtreeGetSellerListingsRequest) AsyncWait(asyncWait int32) ApiGumtreeGetSellerListingsRequest {
+func (r ApiGumtreeGetSellerListingsRequest) AsyncWait(asyncWait int64) ApiGumtreeGetSellerListingsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -600,7 +600,7 @@ func (a *GumtreeAPIService) GumtreeGetSellerListingsExecute(r ApiGumtreeGetSelle
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.market != nil {
@@ -938,19 +938,19 @@ func (a *GumtreeAPIService) GumtreeGumtreeScraperHealthCheckHeadExecute(r ApiGum
 type ApiGumtreeListCategoriesRequest struct {
 	ctx context.Context
 	ApiService *GumtreeAPIService
-	parentId *int32
+	parentId *int64
 	market *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
 
 // Category id to list the children of (default: all)
-func (r ApiGumtreeListCategoriesRequest) ParentId(parentId int32) ApiGumtreeListCategoriesRequest {
+func (r ApiGumtreeListCategoriesRequest) ParentId(parentId int64) ApiGumtreeListCategoriesRequest {
 	r.parentId = &parentId
 	return r
 }
@@ -986,7 +986,7 @@ func (r ApiGumtreeListCategoriesRequest) Async(async bool) ApiGumtreeListCategor
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGumtreeListCategoriesRequest) AsyncWait(asyncWait int32) ApiGumtreeListCategoriesRequest {
+func (r ApiGumtreeListCategoriesRequest) AsyncWait(asyncWait int64) ApiGumtreeListCategoriesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1157,19 +1157,19 @@ func (a *GumtreeAPIService) GumtreeListCategoriesExecute(r ApiGumtreeListCategor
 type ApiGumtreeListLocationsRequest struct {
 	ctx context.Context
 	ApiService *GumtreeAPIService
-	parentId *int32
+	parentId *int64
 	market *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
 
 // Location id to list the children of (default: the whole country)
-func (r ApiGumtreeListLocationsRequest) ParentId(parentId int32) ApiGumtreeListLocationsRequest {
+func (r ApiGumtreeListLocationsRequest) ParentId(parentId int64) ApiGumtreeListLocationsRequest {
 	r.parentId = &parentId
 	return r
 }
@@ -1205,7 +1205,7 @@ func (r ApiGumtreeListLocationsRequest) Async(async bool) ApiGumtreeListLocation
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGumtreeListLocationsRequest) AsyncWait(asyncWait int32) ApiGumtreeListLocationsRequest {
+func (r ApiGumtreeListLocationsRequest) AsyncWait(asyncWait int64) ApiGumtreeListLocationsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1381,7 +1381,7 @@ type ApiGumtreeListMarketsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1411,7 +1411,7 @@ func (r ApiGumtreeListMarketsRequest) Async(async bool) ApiGumtreeListMarketsReq
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGumtreeListMarketsRequest) AsyncWait(asyncWait int32) ApiGumtreeListMarketsRequest {
+func (r ApiGumtreeListMarketsRequest) AsyncWait(asyncWait int64) ApiGumtreeListMarketsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1566,7 +1566,7 @@ type ApiGumtreeLocationSuggestionsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1608,7 +1608,7 @@ func (r ApiGumtreeLocationSuggestionsRequest) Async(async bool) ApiGumtreeLocati
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGumtreeLocationSuggestionsRequest) AsyncWait(asyncWait int32) ApiGumtreeLocationSuggestionsRequest {
+func (r ApiGumtreeLocationSuggestionsRequest) AsyncWait(asyncWait int64) ApiGumtreeLocationSuggestionsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1786,21 +1786,21 @@ type ApiGumtreeSearchListingsRequest struct {
 	query *string
 	category *string
 	location *string
-	distance *float32
-	minPrice *int32
-	maxPrice *int32
+	distance *float64
+	minPrice *int64
+	maxPrice *int64
 	sort *string
 	sellerType *string
 	urgentOnly *bool
 	withPhotos *bool
 	filters *string
-	page *int32
+	page *int64
 	market *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1824,19 +1824,19 @@ func (r ApiGumtreeSearchListingsRequest) Location(location string) ApiGumtreeSea
 }
 
 // Radius around &#x60;location&#x60;. uk: miles from the location&#39;s centre; listings farther away are left out, and &#x60;total_results&#x60; is null unless &#x60;location&#x60; is a full postcode (which gives a true radius). au: km. Not offered by za.
-func (r ApiGumtreeSearchListingsRequest) Distance(distance float32) ApiGumtreeSearchListingsRequest {
+func (r ApiGumtreeSearchListingsRequest) Distance(distance float64) ApiGumtreeSearchListingsRequest {
 	r.distance = &distance
 	return r
 }
 
 // Minimum price in the market&#39;s currency (uk: needs a category, not &#39;all&#39;)
-func (r ApiGumtreeSearchListingsRequest) MinPrice(minPrice int32) ApiGumtreeSearchListingsRequest {
+func (r ApiGumtreeSearchListingsRequest) MinPrice(minPrice int64) ApiGumtreeSearchListingsRequest {
 	r.minPrice = &minPrice
 	return r
 }
 
 // Maximum price in the market&#39;s currency (uk: needs a category, not &#39;all&#39;)
-func (r ApiGumtreeSearchListingsRequest) MaxPrice(maxPrice int32) ApiGumtreeSearchListingsRequest {
+func (r ApiGumtreeSearchListingsRequest) MaxPrice(maxPrice int64) ApiGumtreeSearchListingsRequest {
 	r.maxPrice = &maxPrice
 	return r
 }
@@ -1871,7 +1871,7 @@ func (r ApiGumtreeSearchListingsRequest) Filters(filters string) ApiGumtreeSearc
 	return r
 }
 
-func (r ApiGumtreeSearchListingsRequest) Page(page int32) ApiGumtreeSearchListingsRequest {
+func (r ApiGumtreeSearchListingsRequest) Page(page int64) ApiGumtreeSearchListingsRequest {
 	r.page = &page
 	return r
 }
@@ -1907,7 +1907,7 @@ func (r ApiGumtreeSearchListingsRequest) Async(async bool) ApiGumtreeSearchListi
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGumtreeSearchListingsRequest) AsyncWait(asyncWait int32) ApiGumtreeSearchListingsRequest {
+func (r ApiGumtreeSearchListingsRequest) AsyncWait(asyncWait int64) ApiGumtreeSearchListingsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2012,7 +2012,7 @@ func (a *GumtreeAPIService) GumtreeSearchListingsExecute(r ApiGumtreeSearchListi
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.market != nil {
@@ -2130,7 +2130,7 @@ type ApiGumtreeSearchSuggestionsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2172,7 +2172,7 @@ func (r ApiGumtreeSearchSuggestionsRequest) Async(async bool) ApiGumtreeSearchSu
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGumtreeSearchSuggestionsRequest) AsyncWait(asyncWait int32) ApiGumtreeSearchSuggestionsRequest {
+func (r ApiGumtreeSearchSuggestionsRequest) AsyncWait(asyncWait int64) ApiGumtreeSearchSuggestionsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }

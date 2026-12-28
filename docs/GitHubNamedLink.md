@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Name** | **string** |  | 
 **Link** | **string** |  | 
-**RepositoryCount** | Pointer to **NullableInt32** |  | [optional] 
+**RepositoryCount** | Pointer to **NullableInt64** | Star lists only: how many repositories the list holds. | [optional] 
 
 ## Methods
 
@@ -69,20 +69,20 @@ SetLink sets Link field to given value.
 
 ### GetRepositoryCount
 
-`func (o *GitHubNamedLink) GetRepositoryCount() int32`
+`func (o *GitHubNamedLink) GetRepositoryCount() int64`
 
 GetRepositoryCount returns the RepositoryCount field if non-nil, zero value otherwise.
 
 ### GetRepositoryCountOk
 
-`func (o *GitHubNamedLink) GetRepositoryCountOk() (*int32, bool)`
+`func (o *GitHubNamedLink) GetRepositoryCountOk() (*int64, bool)`
 
 GetRepositoryCountOk returns a tuple with the RepositoryCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRepositoryCount
 
-`func (o *GitHubNamedLink) SetRepositoryCount(v int32)`
+`func (o *GitHubNamedLink) SetRepositoryCount(v int64)`
 
 SetRepositoryCount sets RepositoryCount field to given value.
 

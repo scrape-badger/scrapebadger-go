@@ -253,13 +253,13 @@ type ApiBingImageSearchRequest struct {
 	ApiService *BingAPIService
 	query *string
 	market *string
-	count *int32
+	count *int64
 	safeSearch *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -277,7 +277,7 @@ func (r ApiBingImageSearchRequest) Market(market string) ApiBingImageSearchReque
 }
 
 // Results to return
-func (r ApiBingImageSearchRequest) Count(count int32) ApiBingImageSearchRequest {
+func (r ApiBingImageSearchRequest) Count(count int64) ApiBingImageSearchRequest {
 	r.count = &count
 	return r
 }
@@ -313,7 +313,7 @@ func (r ApiBingImageSearchRequest) Async(async bool) ApiBingImageSearchRequest {
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiBingImageSearchRequest) AsyncWait(asyncWait int32) ApiBingImageSearchRequest {
+func (r ApiBingImageSearchRequest) AsyncWait(asyncWait int64) ApiBingImageSearchRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -383,7 +383,7 @@ func (a *BingAPIService) BingImageSearchExecute(r ApiBingImageSearchRequest) (in
 	if r.count != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "count", r.count, "form", "")
 	} else {
-		var defaultValue int32 = 35
+		var defaultValue int64 = 35
 		r.count = &defaultValue
 	}
 	if r.safeSearch != nil {
@@ -496,7 +496,7 @@ type ApiBingListSupportedMarketsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -526,7 +526,7 @@ func (r ApiBingListSupportedMarketsRequest) Async(async bool) ApiBingListSupport
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiBingListSupportedMarketsRequest) AsyncWait(asyncWait int32) ApiBingListSupportedMarketsRequest {
+func (r ApiBingListSupportedMarketsRequest) AsyncWait(asyncWait int64) ApiBingListSupportedMarketsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -682,7 +682,7 @@ type ApiBingNewsSearchRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -730,7 +730,7 @@ func (r ApiBingNewsSearchRequest) Async(async bool) ApiBingNewsSearchRequest {
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiBingNewsSearchRequest) AsyncWait(asyncWait int32) ApiBingNewsSearchRequest {
+func (r ApiBingNewsSearchRequest) AsyncWait(asyncWait int64) ApiBingNewsSearchRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -909,7 +909,7 @@ type ApiBingSearchSuggestionsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -951,7 +951,7 @@ func (r ApiBingSearchSuggestionsRequest) Async(async bool) ApiBingSearchSuggesti
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiBingSearchSuggestionsRequest) AsyncWait(asyncWait int32) ApiBingSearchSuggestionsRequest {
+func (r ApiBingSearchSuggestionsRequest) AsyncWait(asyncWait int64) ApiBingSearchSuggestionsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1123,13 +1123,13 @@ type ApiBingVideoSearchRequest struct {
 	ApiService *BingAPIService
 	query *string
 	market *string
-	count *int32
+	count *int64
 	safeSearch *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1147,7 +1147,7 @@ func (r ApiBingVideoSearchRequest) Market(market string) ApiBingVideoSearchReque
 }
 
 // Results to return
-func (r ApiBingVideoSearchRequest) Count(count int32) ApiBingVideoSearchRequest {
+func (r ApiBingVideoSearchRequest) Count(count int64) ApiBingVideoSearchRequest {
 	r.count = &count
 	return r
 }
@@ -1183,7 +1183,7 @@ func (r ApiBingVideoSearchRequest) Async(async bool) ApiBingVideoSearchRequest {
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiBingVideoSearchRequest) AsyncWait(asyncWait int32) ApiBingVideoSearchRequest {
+func (r ApiBingVideoSearchRequest) AsyncWait(asyncWait int64) ApiBingVideoSearchRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1253,7 +1253,7 @@ func (a *BingAPIService) BingVideoSearchExecute(r ApiBingVideoSearchRequest) (in
 	if r.count != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "count", r.count, "form", "")
 	} else {
-		var defaultValue int32 = 35
+		var defaultValue int64 = 35
 		r.count = &defaultValue
 	}
 	if r.safeSearch != nil {
@@ -1364,14 +1364,14 @@ type ApiBingWebSearchRequest struct {
 	ApiService *BingAPIService
 	query *string
 	market *string
-	count *int32
-	offset *int32
+	count *int64
+	offset *int64
 	safeSearch *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1389,13 +1389,13 @@ func (r ApiBingWebSearchRequest) Market(market string) ApiBingWebSearchRequest {
 }
 
 // Organic results to return (1-50), merged from Bing&#39;s following pages when one page is short. May return fewer.
-func (r ApiBingWebSearchRequest) Count(count int32) ApiBingWebSearchRequest {
+func (r ApiBingWebSearchRequest) Count(count int64) ApiBingWebSearchRequest {
 	r.count = &count
 	return r
 }
 
 // Organic results to skip in Bing&#39;s ranking. Paginate with offset +&#x3D; count.
-func (r ApiBingWebSearchRequest) Offset(offset int32) ApiBingWebSearchRequest {
+func (r ApiBingWebSearchRequest) Offset(offset int64) ApiBingWebSearchRequest {
 	r.offset = &offset
 	return r
 }
@@ -1431,7 +1431,7 @@ func (r ApiBingWebSearchRequest) Async(async bool) ApiBingWebSearchRequest {
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiBingWebSearchRequest) AsyncWait(asyncWait int32) ApiBingWebSearchRequest {
+func (r ApiBingWebSearchRequest) AsyncWait(asyncWait int64) ApiBingWebSearchRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1504,13 +1504,13 @@ func (a *BingAPIService) BingWebSearchExecute(r ApiBingWebSearchRequest) (interf
 	if r.count != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "count", r.count, "form", "")
 	} else {
-		var defaultValue int32 = 10
+		var defaultValue int64 = 10
 		r.count = &defaultValue
 	}
 	if r.offset != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "offset", r.offset, "form", "")
 	} else {
-		var defaultValue int32 = 0
+		var defaultValue int64 = 0
 		r.offset = &defaultValue
 	}
 	if r.safeSearch != nil {

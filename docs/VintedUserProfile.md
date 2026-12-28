@@ -4,21 +4,21 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int32** |  | 
+**Id** | **int64** |  | 
 **Login** | **string** |  | 
 **PhotoUrl** | Pointer to **NullableString** |  | [optional] 
 **Business** | Pointer to **bool** |  | [optional] [default to false]
 **CountryCode** | Pointer to **NullableString** |  | [optional] 
 **City** | Pointer to **NullableString** |  | [optional] 
-**FeedbackCount** | Pointer to **int32** |  | [optional] [default to 0]
-**FeedbackReputation** | Pointer to **float32** |  | [optional] [default to 0.0]
-**PositiveFeedbackCount** | Pointer to **int32** |  | [optional] [default to 0]
-**NeutralFeedbackCount** | Pointer to **int32** |  | [optional] [default to 0]
-**NegativeFeedbackCount** | Pointer to **int32** |  | [optional] [default to 0]
-**ItemCount** | Pointer to **int32** |  | [optional] [default to 0]
-**TotalItemsCount** | Pointer to **int32** |  | [optional] [default to 0]
-**FollowersCount** | Pointer to **int32** |  | [optional] [default to 0]
-**FollowingCount** | Pointer to **int32** |  | [optional] [default to 0]
+**FeedbackCount** | Pointer to **int64** |  | [optional] [default to 0]
+**FeedbackReputation** | Pointer to **float64** |  | [optional] [default to 0.0]
+**PositiveFeedbackCount** | Pointer to **int64** |  | [optional] [default to 0]
+**NeutralFeedbackCount** | Pointer to **int64** |  | [optional] [default to 0]
+**NegativeFeedbackCount** | Pointer to **int64** |  | [optional] [default to 0]
+**ItemCount** | Pointer to **int64** |  | [optional] [default to 0]
+**TotalItemsCount** | Pointer to **int64** |  | [optional] [default to 0]
+**FollowersCount** | Pointer to **int64** |  | [optional] [default to 0]
+**FollowingCount** | Pointer to **int64** |  | [optional] [default to 0]
 **IsOnline** | Pointer to **bool** |  | [optional] [default to false]
 **IsOnHoliday** | Pointer to **bool** |  | [optional] [default to false]
 **LastLogedOnTs** | Pointer to **NullableString** |  | [optional] 
@@ -29,7 +29,7 @@ Name | Type | Description | Notes
 
 ### NewVintedUserProfile
 
-`func NewVintedUserProfile(id int32, login string, ) *VintedUserProfile`
+`func NewVintedUserProfile(id int64, login string, ) *VintedUserProfile`
 
 NewVintedUserProfile instantiates a new VintedUserProfile object
 This constructor will assign default values to properties that have it defined,
@@ -46,20 +46,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *VintedUserProfile) GetId() int32`
+`func (o *VintedUserProfile) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *VintedUserProfile) GetIdOk() (*int32, bool)`
+`func (o *VintedUserProfile) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *VintedUserProfile) SetId(v int32)`
+`func (o *VintedUserProfile) SetId(v int64)`
 
 SetId sets Id field to given value.
 
@@ -216,20 +216,20 @@ HasCity returns a boolean if a field has been set.
 UnsetCity ensures that no value is present for City, not even an explicit nil
 ### GetFeedbackCount
 
-`func (o *VintedUserProfile) GetFeedbackCount() int32`
+`func (o *VintedUserProfile) GetFeedbackCount() int64`
 
 GetFeedbackCount returns the FeedbackCount field if non-nil, zero value otherwise.
 
 ### GetFeedbackCountOk
 
-`func (o *VintedUserProfile) GetFeedbackCountOk() (*int32, bool)`
+`func (o *VintedUserProfile) GetFeedbackCountOk() (*int64, bool)`
 
 GetFeedbackCountOk returns a tuple with the FeedbackCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetFeedbackCount
 
-`func (o *VintedUserProfile) SetFeedbackCount(v int32)`
+`func (o *VintedUserProfile) SetFeedbackCount(v int64)`
 
 SetFeedbackCount sets FeedbackCount field to given value.
 
@@ -241,20 +241,20 @@ HasFeedbackCount returns a boolean if a field has been set.
 
 ### GetFeedbackReputation
 
-`func (o *VintedUserProfile) GetFeedbackReputation() float32`
+`func (o *VintedUserProfile) GetFeedbackReputation() float64`
 
 GetFeedbackReputation returns the FeedbackReputation field if non-nil, zero value otherwise.
 
 ### GetFeedbackReputationOk
 
-`func (o *VintedUserProfile) GetFeedbackReputationOk() (*float32, bool)`
+`func (o *VintedUserProfile) GetFeedbackReputationOk() (*float64, bool)`
 
 GetFeedbackReputationOk returns a tuple with the FeedbackReputation field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetFeedbackReputation
 
-`func (o *VintedUserProfile) SetFeedbackReputation(v float32)`
+`func (o *VintedUserProfile) SetFeedbackReputation(v float64)`
 
 SetFeedbackReputation sets FeedbackReputation field to given value.
 
@@ -266,20 +266,20 @@ HasFeedbackReputation returns a boolean if a field has been set.
 
 ### GetPositiveFeedbackCount
 
-`func (o *VintedUserProfile) GetPositiveFeedbackCount() int32`
+`func (o *VintedUserProfile) GetPositiveFeedbackCount() int64`
 
 GetPositiveFeedbackCount returns the PositiveFeedbackCount field if non-nil, zero value otherwise.
 
 ### GetPositiveFeedbackCountOk
 
-`func (o *VintedUserProfile) GetPositiveFeedbackCountOk() (*int32, bool)`
+`func (o *VintedUserProfile) GetPositiveFeedbackCountOk() (*int64, bool)`
 
 GetPositiveFeedbackCountOk returns a tuple with the PositiveFeedbackCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPositiveFeedbackCount
 
-`func (o *VintedUserProfile) SetPositiveFeedbackCount(v int32)`
+`func (o *VintedUserProfile) SetPositiveFeedbackCount(v int64)`
 
 SetPositiveFeedbackCount sets PositiveFeedbackCount field to given value.
 
@@ -291,20 +291,20 @@ HasPositiveFeedbackCount returns a boolean if a field has been set.
 
 ### GetNeutralFeedbackCount
 
-`func (o *VintedUserProfile) GetNeutralFeedbackCount() int32`
+`func (o *VintedUserProfile) GetNeutralFeedbackCount() int64`
 
 GetNeutralFeedbackCount returns the NeutralFeedbackCount field if non-nil, zero value otherwise.
 
 ### GetNeutralFeedbackCountOk
 
-`func (o *VintedUserProfile) GetNeutralFeedbackCountOk() (*int32, bool)`
+`func (o *VintedUserProfile) GetNeutralFeedbackCountOk() (*int64, bool)`
 
 GetNeutralFeedbackCountOk returns a tuple with the NeutralFeedbackCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetNeutralFeedbackCount
 
-`func (o *VintedUserProfile) SetNeutralFeedbackCount(v int32)`
+`func (o *VintedUserProfile) SetNeutralFeedbackCount(v int64)`
 
 SetNeutralFeedbackCount sets NeutralFeedbackCount field to given value.
 
@@ -316,20 +316,20 @@ HasNeutralFeedbackCount returns a boolean if a field has been set.
 
 ### GetNegativeFeedbackCount
 
-`func (o *VintedUserProfile) GetNegativeFeedbackCount() int32`
+`func (o *VintedUserProfile) GetNegativeFeedbackCount() int64`
 
 GetNegativeFeedbackCount returns the NegativeFeedbackCount field if non-nil, zero value otherwise.
 
 ### GetNegativeFeedbackCountOk
 
-`func (o *VintedUserProfile) GetNegativeFeedbackCountOk() (*int32, bool)`
+`func (o *VintedUserProfile) GetNegativeFeedbackCountOk() (*int64, bool)`
 
 GetNegativeFeedbackCountOk returns a tuple with the NegativeFeedbackCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetNegativeFeedbackCount
 
-`func (o *VintedUserProfile) SetNegativeFeedbackCount(v int32)`
+`func (o *VintedUserProfile) SetNegativeFeedbackCount(v int64)`
 
 SetNegativeFeedbackCount sets NegativeFeedbackCount field to given value.
 
@@ -341,20 +341,20 @@ HasNegativeFeedbackCount returns a boolean if a field has been set.
 
 ### GetItemCount
 
-`func (o *VintedUserProfile) GetItemCount() int32`
+`func (o *VintedUserProfile) GetItemCount() int64`
 
 GetItemCount returns the ItemCount field if non-nil, zero value otherwise.
 
 ### GetItemCountOk
 
-`func (o *VintedUserProfile) GetItemCountOk() (*int32, bool)`
+`func (o *VintedUserProfile) GetItemCountOk() (*int64, bool)`
 
 GetItemCountOk returns a tuple with the ItemCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetItemCount
 
-`func (o *VintedUserProfile) SetItemCount(v int32)`
+`func (o *VintedUserProfile) SetItemCount(v int64)`
 
 SetItemCount sets ItemCount field to given value.
 
@@ -366,20 +366,20 @@ HasItemCount returns a boolean if a field has been set.
 
 ### GetTotalItemsCount
 
-`func (o *VintedUserProfile) GetTotalItemsCount() int32`
+`func (o *VintedUserProfile) GetTotalItemsCount() int64`
 
 GetTotalItemsCount returns the TotalItemsCount field if non-nil, zero value otherwise.
 
 ### GetTotalItemsCountOk
 
-`func (o *VintedUserProfile) GetTotalItemsCountOk() (*int32, bool)`
+`func (o *VintedUserProfile) GetTotalItemsCountOk() (*int64, bool)`
 
 GetTotalItemsCountOk returns a tuple with the TotalItemsCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTotalItemsCount
 
-`func (o *VintedUserProfile) SetTotalItemsCount(v int32)`
+`func (o *VintedUserProfile) SetTotalItemsCount(v int64)`
 
 SetTotalItemsCount sets TotalItemsCount field to given value.
 
@@ -391,20 +391,20 @@ HasTotalItemsCount returns a boolean if a field has been set.
 
 ### GetFollowersCount
 
-`func (o *VintedUserProfile) GetFollowersCount() int32`
+`func (o *VintedUserProfile) GetFollowersCount() int64`
 
 GetFollowersCount returns the FollowersCount field if non-nil, zero value otherwise.
 
 ### GetFollowersCountOk
 
-`func (o *VintedUserProfile) GetFollowersCountOk() (*int32, bool)`
+`func (o *VintedUserProfile) GetFollowersCountOk() (*int64, bool)`
 
 GetFollowersCountOk returns a tuple with the FollowersCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetFollowersCount
 
-`func (o *VintedUserProfile) SetFollowersCount(v int32)`
+`func (o *VintedUserProfile) SetFollowersCount(v int64)`
 
 SetFollowersCount sets FollowersCount field to given value.
 
@@ -416,20 +416,20 @@ HasFollowersCount returns a boolean if a field has been set.
 
 ### GetFollowingCount
 
-`func (o *VintedUserProfile) GetFollowingCount() int32`
+`func (o *VintedUserProfile) GetFollowingCount() int64`
 
 GetFollowingCount returns the FollowingCount field if non-nil, zero value otherwise.
 
 ### GetFollowingCountOk
 
-`func (o *VintedUserProfile) GetFollowingCountOk() (*int32, bool)`
+`func (o *VintedUserProfile) GetFollowingCountOk() (*int64, bool)`
 
 GetFollowingCountOk returns a tuple with the FollowingCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetFollowingCount
 
-`func (o *VintedUserProfile) SetFollowingCount(v int32)`
+`func (o *VintedUserProfile) SetFollowingCount(v int64)`
 
 SetFollowingCount sets FollowingCount field to given value.
 

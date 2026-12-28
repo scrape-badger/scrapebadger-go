@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Ahead** | **int32** |  | 
-**Behind** | **int32** |  | 
+**Ahead** | **int64** |  | 
+**Behind** | **int64** |  | 
 **BaseBranch** | **string** |  | 
 **CurrentRef** | **string** |  | 
 **IsTrackingBranch** | Pointer to **NullableBool** |  | [optional] 
@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 
 ### NewGitHubForkComparison
 
-`func NewGitHubForkComparison(ahead int32, behind int32, baseBranch string, currentRef string, ) *GitHubForkComparison`
+`func NewGitHubForkComparison(ahead int64, behind int64, baseBranch string, currentRef string, ) *GitHubForkComparison`
 
 NewGitHubForkComparison instantiates a new GitHubForkComparison object
 This constructor will assign default values to properties that have it defined,
@@ -31,40 +31,40 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetAhead
 
-`func (o *GitHubForkComparison) GetAhead() int32`
+`func (o *GitHubForkComparison) GetAhead() int64`
 
 GetAhead returns the Ahead field if non-nil, zero value otherwise.
 
 ### GetAheadOk
 
-`func (o *GitHubForkComparison) GetAheadOk() (*int32, bool)`
+`func (o *GitHubForkComparison) GetAheadOk() (*int64, bool)`
 
 GetAheadOk returns a tuple with the Ahead field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAhead
 
-`func (o *GitHubForkComparison) SetAhead(v int32)`
+`func (o *GitHubForkComparison) SetAhead(v int64)`
 
 SetAhead sets Ahead field to given value.
 
 
 ### GetBehind
 
-`func (o *GitHubForkComparison) GetBehind() int32`
+`func (o *GitHubForkComparison) GetBehind() int64`
 
 GetBehind returns the Behind field if non-nil, zero value otherwise.
 
 ### GetBehindOk
 
-`func (o *GitHubForkComparison) GetBehindOk() (*int32, bool)`
+`func (o *GitHubForkComparison) GetBehindOk() (*int64, bool)`
 
 GetBehindOk returns a tuple with the Behind field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetBehind
 
-`func (o *GitHubForkComparison) SetBehind(v int32)`
+`func (o *GitHubForkComparison) SetBehind(v int64)`
 
 SetBehind sets Behind field to given value.
 

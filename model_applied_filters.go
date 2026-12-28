@@ -21,7 +21,7 @@ var _ MappedNullable = &AppliedFilters{}
 // AppliedFilters struct for AppliedFilters
 type AppliedFilters struct {
 	Languages string `json:"languages"`
-	Stars []int32 `json:"stars"`
+	Stars []int64 `json:"stars"`
 	Date NullableString `json:"date,omitempty"`
 	Sort string `json:"sort"`
 	Verified bool `json:"verified"`
@@ -37,7 +37,7 @@ type _AppliedFilters AppliedFilters
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAppliedFilters(languages string, stars []int32, sort string, verified bool, replies bool, topics []string) *AppliedFilters {
+func NewAppliedFilters(languages string, stars []int64, sort string, verified bool, replies bool, topics []string) *AppliedFilters {
 	this := AppliedFilters{}
 	this.Languages = languages
 	this.Stars = stars
@@ -81,9 +81,9 @@ func (o *AppliedFilters) SetLanguages(v string) {
 }
 
 // GetStars returns the Stars field value
-func (o *AppliedFilters) GetStars() []int32 {
+func (o *AppliedFilters) GetStars() []int64 {
 	if o == nil {
-		var ret []int32
+		var ret []int64
 		return ret
 	}
 
@@ -92,7 +92,7 @@ func (o *AppliedFilters) GetStars() []int32 {
 
 // GetStarsOk returns a tuple with the Stars field value
 // and a boolean to check if the value has been set.
-func (o *AppliedFilters) GetStarsOk() ([]int32, bool) {
+func (o *AppliedFilters) GetStarsOk() ([]int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -100,7 +100,7 @@ func (o *AppliedFilters) GetStarsOk() ([]int32, bool) {
 }
 
 // SetStars sets field value
-func (o *AppliedFilters) SetStars(v []int32) {
+func (o *AppliedFilters) SetStars(v []int64) {
 	o.Stars = v
 }
 

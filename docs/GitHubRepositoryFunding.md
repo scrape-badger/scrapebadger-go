@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **GithubSponsors** | Pointer to [**[]GitHubRepositoryAccount**](GitHubRepositoryAccount.md) |  | [optional] 
 **Links** | Pointer to [**[]GitHubFundingLink**](GitHubFundingLink.md) |  | [optional] 
-**SponsorableCount** | Pointer to **NullableInt32** |  | [optional] 
+**SponsorableCount** | Pointer to **NullableInt64** |  | [optional] 
 **SponsorsLink** | Pointer to **NullableString** |  | [optional] 
 
 ## Methods
@@ -100,20 +100,20 @@ HasLinks returns a boolean if a field has been set.
 UnsetLinks ensures that no value is present for Links, not even an explicit nil
 ### GetSponsorableCount
 
-`func (o *GitHubRepositoryFunding) GetSponsorableCount() int32`
+`func (o *GitHubRepositoryFunding) GetSponsorableCount() int64`
 
 GetSponsorableCount returns the SponsorableCount field if non-nil, zero value otherwise.
 
 ### GetSponsorableCountOk
 
-`func (o *GitHubRepositoryFunding) GetSponsorableCountOk() (*int32, bool)`
+`func (o *GitHubRepositoryFunding) GetSponsorableCountOk() (*int64, bool)`
 
 GetSponsorableCountOk returns a tuple with the SponsorableCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSponsorableCount
 
-`func (o *GitHubRepositoryFunding) SetSponsorableCount(v int32)`
+`func (o *GitHubRepositoryFunding) SetSponsorableCount(v int64)`
 
 SetSponsorableCount sets SponsorableCount field to given value.
 

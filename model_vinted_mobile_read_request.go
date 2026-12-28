@@ -23,10 +23,7 @@ type VintedMobileReadRequest struct {
 	Market *string `json:"market,omitempty"`
 	// Operation-specific parameters. GET /v1/vinted/mobile/operations lists types, required fields and examples.
 	Parameters map[string]interface{} `json:"parameters,omitempty"`
-	AdditionalProperties map[string]interface{}
 }
-
-type _VintedMobileReadRequest VintedMobileReadRequest
 
 // NewVintedMobileReadRequest instantiates a new VintedMobileReadRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -129,34 +126,7 @@ func (o VintedMobileReadRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Parameters) {
 		toSerialize["parameters"] = o.Parameters
 	}
-
-	for key, value := range o.AdditionalProperties {
-		toSerialize[key] = value
-	}
-
 	return toSerialize, nil
-}
-
-func (o *VintedMobileReadRequest) UnmarshalJSON(data []byte) (err error) {
-	varVintedMobileReadRequest := _VintedMobileReadRequest{}
-
-	err = json.Unmarshal(data, &varVintedMobileReadRequest)
-
-	if err != nil {
-		return err
-	}
-
-	*o = VintedMobileReadRequest(varVintedMobileReadRequest)
-
-	additionalProperties := make(map[string]interface{})
-
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
-		delete(additionalProperties, "market")
-		delete(additionalProperties, "parameters")
-		o.AdditionalProperties = additionalProperties
-	}
-
-	return err
 }
 
 type NullableVintedMobileReadRequest struct {

@@ -26,7 +26,7 @@ type ASOSAPIService service
 type ApiAsosGetProductDetailRequest struct {
 	ctx context.Context
 	ApiService *ASOSAPIService
-	productId int32
+	productId int64
 	market *string
 	store *string
 	country *string
@@ -36,7 +36,7 @@ type ApiAsosGetProductDetailRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -96,7 +96,7 @@ func (r ApiAsosGetProductDetailRequest) Async(async bool) ApiAsosGetProductDetai
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAsosGetProductDetailRequest) AsyncWait(asyncWait int32) ApiAsosGetProductDetailRequest {
+func (r ApiAsosGetProductDetailRequest) AsyncWait(asyncWait int64) ApiAsosGetProductDetailRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -126,7 +126,7 @@ Product, live per-size stock and price, images, descriptions, reviews and breadc
  @param productId
  @return ApiAsosGetProductDetailRequest
 */
-func (a *ASOSAPIService) AsosGetProductDetail(ctx context.Context, productId int32) ApiAsosGetProductDetailRequest {
+func (a *ASOSAPIService) AsosGetProductDetail(ctx context.Context, productId int64) ApiAsosGetProductDetailRequest {
 	return ApiAsosGetProductDetailRequest{
 		ApiService: a,
 		ctx: ctx,
@@ -287,7 +287,7 @@ type ApiAsosGetStockAndPricesRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -353,7 +353,7 @@ func (r ApiAsosGetStockAndPricesRequest) Async(async bool) ApiAsosGetStockAndPri
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAsosGetStockAndPricesRequest) AsyncWait(asyncWait int32) ApiAsosGetStockAndPricesRequest {
+func (r ApiAsosGetStockAndPricesRequest) AsyncWait(asyncWait int64) ApiAsosGetStockAndPricesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -545,7 +545,7 @@ type ApiAsosListCategoriesRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -610,7 +610,7 @@ func (r ApiAsosListCategoriesRequest) Async(async bool) ApiAsosListCategoriesReq
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAsosListCategoriesRequest) AsyncWait(asyncWait int32) ApiAsosListCategoriesRequest {
+func (r ApiAsosListCategoriesRequest) AsyncWait(asyncWait int64) ApiAsosListCategoriesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -798,7 +798,7 @@ type ApiAsosListMarketsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -828,7 +828,7 @@ func (r ApiAsosListMarketsRequest) Async(async bool) ApiAsosListMarketsRequest {
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAsosListMarketsRequest) AsyncWait(asyncWait int32) ApiAsosListMarketsRequest {
+func (r ApiAsosListMarketsRequest) AsyncWait(asyncWait int64) ApiAsosListMarketsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -976,7 +976,7 @@ type ApiAsosListSearchFiltersRequest struct {
 	ctx context.Context
 	ApiService *ASOSAPIService
 	query *string
-	categoryId *int32
+	categoryId *int64
 	market *string
 	store *string
 	country *string
@@ -986,7 +986,7 @@ type ApiAsosListSearchFiltersRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -996,7 +996,7 @@ func (r ApiAsosListSearchFiltersRequest) Query(query string) ApiAsosListSearchFi
 	return r
 }
 
-func (r ApiAsosListSearchFiltersRequest) CategoryId(categoryId int32) ApiAsosListSearchFiltersRequest {
+func (r ApiAsosListSearchFiltersRequest) CategoryId(categoryId int64) ApiAsosListSearchFiltersRequest {
 	r.categoryId = &categoryId
 	return r
 }
@@ -1056,7 +1056,7 @@ func (r ApiAsosListSearchFiltersRequest) Async(async bool) ApiAsosListSearchFilt
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAsosListSearchFiltersRequest) AsyncWait(asyncWait int32) ApiAsosListSearchFiltersRequest {
+func (r ApiAsosListSearchFiltersRequest) AsyncWait(asyncWait int64) ApiAsosListSearchFiltersRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1241,15 +1241,15 @@ type ApiAsosSearchProductsRequest struct {
 	ctx context.Context
 	ApiService *ASOSAPIService
 	query *string
-	categoryId *int32
-	offset *int32
-	limit *int32
+	categoryId *int64
+	offset *int64
+	limit *int64
 	sort *string
 	brand *string
 	colour *string
 	size *string
-	minPrice *float32
-	maxPrice *float32
+	minPrice *float64
+	maxPrice *float64
 	market *string
 	store *string
 	country *string
@@ -1259,7 +1259,7 @@ type ApiAsosSearchProductsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1271,17 +1271,17 @@ func (r ApiAsosSearchProductsRequest) Query(query string) ApiAsosSearchProductsR
 }
 
 // Category id from navigation
-func (r ApiAsosSearchProductsRequest) CategoryId(categoryId int32) ApiAsosSearchProductsRequest {
+func (r ApiAsosSearchProductsRequest) CategoryId(categoryId int64) ApiAsosSearchProductsRequest {
 	r.categoryId = &categoryId
 	return r
 }
 
-func (r ApiAsosSearchProductsRequest) Offset(offset int32) ApiAsosSearchProductsRequest {
+func (r ApiAsosSearchProductsRequest) Offset(offset int64) ApiAsosSearchProductsRequest {
 	r.offset = &offset
 	return r
 }
 
-func (r ApiAsosSearchProductsRequest) Limit(limit int32) ApiAsosSearchProductsRequest {
+func (r ApiAsosSearchProductsRequest) Limit(limit int64) ApiAsosSearchProductsRequest {
 	r.limit = &limit
 	return r
 }
@@ -1309,12 +1309,12 @@ func (r ApiAsosSearchProductsRequest) Size(size string) ApiAsosSearchProductsReq
 	return r
 }
 
-func (r ApiAsosSearchProductsRequest) MinPrice(minPrice float32) ApiAsosSearchProductsRequest {
+func (r ApiAsosSearchProductsRequest) MinPrice(minPrice float64) ApiAsosSearchProductsRequest {
 	r.minPrice = &minPrice
 	return r
 }
 
-func (r ApiAsosSearchProductsRequest) MaxPrice(maxPrice float32) ApiAsosSearchProductsRequest {
+func (r ApiAsosSearchProductsRequest) MaxPrice(maxPrice float64) ApiAsosSearchProductsRequest {
 	r.maxPrice = &maxPrice
 	return r
 }
@@ -1374,7 +1374,7 @@ func (r ApiAsosSearchProductsRequest) Async(async bool) ApiAsosSearchProductsReq
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAsosSearchProductsRequest) AsyncWait(asyncWait int32) ApiAsosSearchProductsRequest {
+func (r ApiAsosSearchProductsRequest) AsyncWait(asyncWait int64) ApiAsosSearchProductsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1440,13 +1440,13 @@ func (a *ASOSAPIService) AsosSearchProductsExecute(r ApiAsosSearchProductsReques
 	if r.offset != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "offset", r.offset, "form", "")
 	} else {
-		var defaultValue int32 = 0
+		var defaultValue int64 = 0
 		r.offset = &defaultValue
 	}
 	if r.limit != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
 	} else {
-		var defaultValue int32 = 48
+		var defaultValue int64 = 48
 		r.limit = &defaultValue
 	}
 	if r.sort != nil {
@@ -1601,7 +1601,7 @@ type ApiAsosSearchSuggestionsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1666,7 +1666,7 @@ func (r ApiAsosSearchSuggestionsRequest) Async(async bool) ApiAsosSearchSuggesti
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAsosSearchSuggestionsRequest) AsyncWait(asyncWait int32) ApiAsosSearchSuggestionsRequest {
+func (r ApiAsosSearchSuggestionsRequest) AsyncWait(asyncWait int64) ApiAsosSearchSuggestionsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }

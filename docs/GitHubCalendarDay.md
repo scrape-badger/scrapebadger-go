@@ -5,14 +5,14 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Date** | **string** |  | 
-**Count** | **int32** |  | 
-**Level** | **int32** |  | 
+**Count** | **int64** |  | 
+**Level** | **int64** |  | 
 
 ## Methods
 
 ### NewGitHubCalendarDay
 
-`func NewGitHubCalendarDay(date string, count int32, level int32, ) *GitHubCalendarDay`
+`func NewGitHubCalendarDay(date string, count int64, level int64, ) *GitHubCalendarDay`
 
 NewGitHubCalendarDay instantiates a new GitHubCalendarDay object
 This constructor will assign default values to properties that have it defined,
@@ -49,40 +49,40 @@ SetDate sets Date field to given value.
 
 ### GetCount
 
-`func (o *GitHubCalendarDay) GetCount() int32`
+`func (o *GitHubCalendarDay) GetCount() int64`
 
 GetCount returns the Count field if non-nil, zero value otherwise.
 
 ### GetCountOk
 
-`func (o *GitHubCalendarDay) GetCountOk() (*int32, bool)`
+`func (o *GitHubCalendarDay) GetCountOk() (*int64, bool)`
 
 GetCountOk returns a tuple with the Count field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCount
 
-`func (o *GitHubCalendarDay) SetCount(v int32)`
+`func (o *GitHubCalendarDay) SetCount(v int64)`
 
 SetCount sets Count field to given value.
 
 
 ### GetLevel
 
-`func (o *GitHubCalendarDay) GetLevel() int32`
+`func (o *GitHubCalendarDay) GetLevel() int64`
 
 GetLevel returns the Level field if non-nil, zero value otherwise.
 
 ### GetLevelOk
 
-`func (o *GitHubCalendarDay) GetLevelOk() (*int32, bool)`
+`func (o *GitHubCalendarDay) GetLevelOk() (*int64, bool)`
 
 GetLevelOk returns a tuple with the Level field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLevel
 
-`func (o *GitHubCalendarDay) SetLevel(v int32)`
+`func (o *GitHubCalendarDay) SetLevel(v int64)`
 
 SetLevel sets Level field to given value.
 

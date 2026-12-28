@@ -33,7 +33,7 @@ type ApiLoopnetGetBrokerProfileRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -69,7 +69,7 @@ func (r ApiLoopnetGetBrokerProfileRequest) Async(async bool) ApiLoopnetGetBroker
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiLoopnetGetBrokerProfileRequest) AsyncWait(asyncWait int32) ApiLoopnetGetBrokerProfileRequest {
+func (r ApiLoopnetGetBrokerProfileRequest) AsyncWait(asyncWait int64) ApiLoopnetGetBrokerProfileRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -247,7 +247,7 @@ type ApiLoopnetGetListingDetailRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -283,7 +283,7 @@ func (r ApiLoopnetGetListingDetailRequest) Async(async bool) ApiLoopnetGetListin
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiLoopnetGetListingDetailRequest) AsyncWait(asyncWait int32) ApiLoopnetGetListingDetailRequest {
+func (r ApiLoopnetGetListingDetailRequest) AsyncWait(asyncWait int64) ApiLoopnetGetListingDetailRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -456,7 +456,7 @@ type ApiLoopnetListCoverageMarketsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -486,7 +486,7 @@ func (r ApiLoopnetListCoverageMarketsRequest) Async(async bool) ApiLoopnetListCo
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiLoopnetListCoverageMarketsRequest) AsyncWait(asyncWait int32) ApiLoopnetListCoverageMarketsRequest {
+func (r ApiLoopnetListCoverageMarketsRequest) AsyncWait(asyncWait int64) ApiLoopnetListCoverageMarketsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -639,7 +639,7 @@ type ApiLoopnetListPropertyTypesRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -669,7 +669,7 @@ func (r ApiLoopnetListPropertyTypesRequest) Async(async bool) ApiLoopnetListProp
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiLoopnetListPropertyTypesRequest) AsyncWait(asyncWait int32) ApiLoopnetListPropertyTypesRequest {
+func (r ApiLoopnetListPropertyTypesRequest) AsyncWait(asyncWait int64) ApiLoopnetListPropertyTypesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1048,17 +1048,17 @@ type ApiLoopnetSearchCommercialRealEstateRequest struct {
 	market *string
 	listingType *string
 	propertyType *string
-	page *int32
-	minPrice *int32
-	maxPrice *int32
+	page *int64
+	minPrice *int64
+	maxPrice *int64
 	priceType *string
-	minSize *int32
-	maxSize *int32
+	minSize *int64
+	maxSize *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1087,17 +1087,17 @@ func (r ApiLoopnetSearchCommercialRealEstateRequest) PropertyType(propertyType s
 	return r
 }
 
-func (r ApiLoopnetSearchCommercialRealEstateRequest) Page(page int32) ApiLoopnetSearchCommercialRealEstateRequest {
+func (r ApiLoopnetSearchCommercialRealEstateRequest) Page(page int64) ApiLoopnetSearchCommercialRealEstateRequest {
 	r.page = &page
 	return r
 }
 
-func (r ApiLoopnetSearchCommercialRealEstateRequest) MinPrice(minPrice int32) ApiLoopnetSearchCommercialRealEstateRequest {
+func (r ApiLoopnetSearchCommercialRealEstateRequest) MinPrice(minPrice int64) ApiLoopnetSearchCommercialRealEstateRequest {
 	r.minPrice = &minPrice
 	return r
 }
 
-func (r ApiLoopnetSearchCommercialRealEstateRequest) MaxPrice(maxPrice int32) ApiLoopnetSearchCommercialRealEstateRequest {
+func (r ApiLoopnetSearchCommercialRealEstateRequest) MaxPrice(maxPrice int64) ApiLoopnetSearchCommercialRealEstateRequest {
 	r.maxPrice = &maxPrice
 	return r
 }
@@ -1108,12 +1108,12 @@ func (r ApiLoopnetSearchCommercialRealEstateRequest) PriceType(priceType string)
 	return r
 }
 
-func (r ApiLoopnetSearchCommercialRealEstateRequest) MinSize(minSize int32) ApiLoopnetSearchCommercialRealEstateRequest {
+func (r ApiLoopnetSearchCommercialRealEstateRequest) MinSize(minSize int64) ApiLoopnetSearchCommercialRealEstateRequest {
 	r.minSize = &minSize
 	return r
 }
 
-func (r ApiLoopnetSearchCommercialRealEstateRequest) MaxSize(maxSize int32) ApiLoopnetSearchCommercialRealEstateRequest {
+func (r ApiLoopnetSearchCommercialRealEstateRequest) MaxSize(maxSize int64) ApiLoopnetSearchCommercialRealEstateRequest {
 	r.maxSize = &maxSize
 	return r
 }
@@ -1143,7 +1143,7 @@ func (r ApiLoopnetSearchCommercialRealEstateRequest) Async(async bool) ApiLoopne
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiLoopnetSearchCommercialRealEstateRequest) AsyncWait(asyncWait int32) ApiLoopnetSearchCommercialRealEstateRequest {
+func (r ApiLoopnetSearchCommercialRealEstateRequest) AsyncWait(asyncWait int64) ApiLoopnetSearchCommercialRealEstateRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1222,7 +1222,7 @@ func (a *LoopNetAPIService) LoopnetSearchCommercialRealEstateExecute(r ApiLoopne
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.minPrice != nil {

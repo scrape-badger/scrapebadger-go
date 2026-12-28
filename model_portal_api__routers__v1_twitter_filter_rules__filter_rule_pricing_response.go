@@ -21,8 +21,8 @@ var _ MappedNullable = &PortalApiRoutersV1TwitterFilterRulesFilterRulePricingRes
 
 // PortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse Per-poll rates for filter rules (no tiers — usage-based).
 type PortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse struct {
-	CreditsPerEmptyCall float32 `json:"credits_per_empty_call"`
-	CreditsPerTweetReturned float32 `json:"credits_per_tweet_returned"`
+	CreditsPerEmptyCall float64 `json:"credits_per_empty_call"`
+	CreditsPerTweetReturned float64 `json:"credits_per_tweet_returned"`
 }
 
 type _PortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse PortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse
@@ -31,7 +31,7 @@ type _PortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse PortalApiRou
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewPortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse(creditsPerEmptyCall float32, creditsPerTweetReturned float32) *PortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse {
+func NewPortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse(creditsPerEmptyCall float64, creditsPerTweetReturned float64) *PortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse {
 	this := PortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse{}
 	this.CreditsPerEmptyCall = creditsPerEmptyCall
 	this.CreditsPerTweetReturned = creditsPerTweetReturned
@@ -47,9 +47,9 @@ func NewPortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponseWithDefault
 }
 
 // GetCreditsPerEmptyCall returns the CreditsPerEmptyCall field value
-func (o *PortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse) GetCreditsPerEmptyCall() float32 {
+func (o *PortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse) GetCreditsPerEmptyCall() float64 {
 	if o == nil {
-		var ret float32
+		var ret float64
 		return ret
 	}
 
@@ -58,7 +58,7 @@ func (o *PortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse) GetCredi
 
 // GetCreditsPerEmptyCallOk returns a tuple with the CreditsPerEmptyCall field value
 // and a boolean to check if the value has been set.
-func (o *PortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse) GetCreditsPerEmptyCallOk() (*float32, bool) {
+func (o *PortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse) GetCreditsPerEmptyCallOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -66,14 +66,14 @@ func (o *PortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse) GetCredi
 }
 
 // SetCreditsPerEmptyCall sets field value
-func (o *PortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse) SetCreditsPerEmptyCall(v float32) {
+func (o *PortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse) SetCreditsPerEmptyCall(v float64) {
 	o.CreditsPerEmptyCall = v
 }
 
 // GetCreditsPerTweetReturned returns the CreditsPerTweetReturned field value
-func (o *PortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse) GetCreditsPerTweetReturned() float32 {
+func (o *PortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse) GetCreditsPerTweetReturned() float64 {
 	if o == nil {
-		var ret float32
+		var ret float64
 		return ret
 	}
 
@@ -82,7 +82,7 @@ func (o *PortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse) GetCredi
 
 // GetCreditsPerTweetReturnedOk returns a tuple with the CreditsPerTweetReturned field value
 // and a boolean to check if the value has been set.
-func (o *PortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse) GetCreditsPerTweetReturnedOk() (*float32, bool) {
+func (o *PortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse) GetCreditsPerTweetReturnedOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -90,7 +90,7 @@ func (o *PortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse) GetCredi
 }
 
 // SetCreditsPerTweetReturned sets field value
-func (o *PortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse) SetCreditsPerTweetReturned(v float32) {
+func (o *PortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse) SetCreditsPerTweetReturned(v float64) {
 	o.CreditsPerTweetReturned = v
 }
 

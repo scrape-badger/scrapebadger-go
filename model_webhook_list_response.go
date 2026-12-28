@@ -22,7 +22,7 @@ var _ MappedNullable = &WebhookListResponse{}
 // WebhookListResponse List of webhooks.
 type WebhookListResponse struct {
 	Webhooks []WebhookListItem `json:"webhooks"`
-	Total int32 `json:"total"`
+	Total int64 `json:"total"`
 }
 
 type _WebhookListResponse WebhookListResponse
@@ -31,7 +31,7 @@ type _WebhookListResponse WebhookListResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewWebhookListResponse(webhooks []WebhookListItem, total int32) *WebhookListResponse {
+func NewWebhookListResponse(webhooks []WebhookListItem, total int64) *WebhookListResponse {
 	this := WebhookListResponse{}
 	this.Webhooks = webhooks
 	this.Total = total
@@ -71,9 +71,9 @@ func (o *WebhookListResponse) SetWebhooks(v []WebhookListItem) {
 }
 
 // GetTotal returns the Total field value
-func (o *WebhookListResponse) GetTotal() int32 {
+func (o *WebhookListResponse) GetTotal() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -82,7 +82,7 @@ func (o *WebhookListResponse) GetTotal() int32 {
 
 // GetTotalOk returns a tuple with the Total field value
 // and a boolean to check if the value has been set.
-func (o *WebhookListResponse) GetTotalOk() (*int32, bool) {
+func (o *WebhookListResponse) GetTotalOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -90,7 +90,7 @@ func (o *WebhookListResponse) GetTotalOk() (*int32, bool) {
 }
 
 // SetTotal sets field value
-func (o *WebhookListResponse) SetTotal(v int32) {
+func (o *WebhookListResponse) SetTotal(v int64) {
 	o.Total = v
 }
 

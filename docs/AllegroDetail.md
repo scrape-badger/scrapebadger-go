@@ -13,14 +13,14 @@ Name | Type | Description | Notes
 **Seller** | **string** |  | 
 **SellerId** | **string** |  | 
 **SuperSeller** | **NullableBool** |  | 
-**Rating** | **NullableFloat32** |  | 
-**RatingCount** | **NullableInt32** |  | 
+**Rating** | **NullableFloat64** |  | 
+**RatingCount** | **NullableInt64** |  | 
 **Parameters** | **map[string][]string** |  | 
 **OfferStatus** | Pointer to **string** |  | [optional] [default to ""]
 **OriginalTitle** | Pointer to **string** |  | [optional] [default to ""]
 **BuyNow** | Pointer to **NullableBool** |  | [optional] 
-**BuyerCount** | Pointer to **NullableInt32** |  | [optional] 
-**OfferCount** | Pointer to **NullableInt32** |  | [optional] 
+**BuyerCount** | Pointer to **NullableInt64** |  | [optional] 
+**OfferCount** | Pointer to **NullableInt64** |  | [optional] 
 **ProductOffersUrl** | Pointer to **string** |  | [optional] [default to ""]
 **DispatchCountry** | Pointer to **string** |  | [optional] [default to ""]
 **DispatchCountryName** | Pointer to **string** |  | [optional] [default to ""]
@@ -35,16 +35,16 @@ Name | Type | Description | Notes
 **WithdrawalPeriodLabel** | Pointer to **string** |  | [optional] [default to ""]
 **ReturnCostLabel** | Pointer to **string** |  | [optional] [default to ""]
 **SellerCompanyVerified** | Pointer to **NullableBool** |  | [optional] 
-**SellerPositiveCountLastYear** | Pointer to **NullableInt32** |  | [optional] 
-**SellerNegativeCountLastYear** | Pointer to **NullableInt32** |  | [optional] 
-**SellerPositivePercentLastYear** | Pointer to **NullableFloat32** |  | [optional] 
-**SellerNegativePercentLastYear** | Pointer to **NullableFloat32** |  | [optional] 
+**SellerPositiveCountLastYear** | Pointer to **NullableInt64** |  | [optional] 
+**SellerNegativeCountLastYear** | Pointer to **NullableInt64** |  | [optional] 
+**SellerPositivePercentLastYear** | Pointer to **NullableFloat64** |  | [optional] 
+**SellerNegativePercentLastYear** | Pointer to **NullableFloat64** |  | [optional] 
 **StartedAt** | Pointer to **NullableString** |  | [optional] 
-**StartedUtc** | Pointer to **NullableFloat32** |  | [optional] 
+**StartedUtc** | Pointer to **NullableFloat64** |  | [optional] 
 **EndingAt** | Pointer to **NullableString** |  | [optional] 
-**EndingUtc** | Pointer to **NullableFloat32** |  | [optional] 
+**EndingUtc** | Pointer to **NullableFloat64** |  | [optional] 
 **EndedAt** | Pointer to **NullableString** |  | [optional] 
-**EndedUtc** | Pointer to **NullableFloat32** |  | [optional] 
+**EndedUtc** | Pointer to **NullableFloat64** |  | [optional] 
 **ProductName** | Pointer to **string** |  | [optional] [default to ""]
 **SellerLogo** | Pointer to **string** |  | [optional] [default to ""]
 **Pharmacy** | Pointer to **NullableBool** |  | [optional] 
@@ -62,11 +62,11 @@ Name | Type | Description | Notes
 **StockLabel** | **string** |  | 
 **StockType** | **string** |  | 
 **StockHidden** | **NullableBool** |  | 
-**PurchaseLimit** | **NullableInt32** |  | 
+**PurchaseLimit** | **NullableInt64** |  | 
 **VerifiedInternationalSeller** | **NullableBool** |  | 
 **RatingLabel** | **string** |  | 
-**ReviewCount** | **NullableInt32** |  | 
-**DeletedRatingCount** | **NullableInt32** |  | 
+**ReviewCount** | **NullableInt64** |  | 
+**DeletedRatingCount** | **NullableInt64** |  | 
 **RatingDistribution** | [**map[string]AllegroRatingBucket**](AllegroRatingBucket.md) |  | 
 **Features** | [**[]AllegroFeature**](AllegroFeature.md) |  | 
 **Breadcrumbs** | [**[]AllegroBreadcrumb**](AllegroBreadcrumb.md) |  | 
@@ -80,8 +80,8 @@ Name | Type | Description | Notes
 **Images** | **[]string** |  | 
 **Condition** | **string** |  | 
 **Availability** | **string** |  | 
-**Stock** | **NullableInt32** |  | 
-**ReturnDays** | **NullableInt32** |  | 
+**Stock** | **NullableInt64** |  | 
+**ReturnDays** | **NullableInt64** |  | 
 **SellerRating** | **string** |  | 
 **Reviews** | [**[]AllegroReview**](AllegroReview.md) |  | 
 
@@ -89,7 +89,7 @@ Name | Type | Description | Notes
 
 ### NewAllegroDetail
 
-`func NewAllegroDetail(offerId string, productId string, title string, url string, price string, currency string, seller string, sellerId string, superSeller NullableBool, rating NullableFloat32, ratingCount NullableInt32, parameters map[string][]string, shippingOptions []AllegroShippingOption, returnPolicyUrl string, returnPolicyCategory string, returnMethods []string, popularity string, popularityTooltip string, stockLabel string, stockType string, stockHidden NullableBool, purchaseLimit NullableInt32, verifiedInternationalSeller NullableBool, ratingLabel string, reviewCount NullableInt32, deletedRatingCount NullableInt32, ratingDistribution map[string]AllegroRatingBucket, features []AllegroFeature, breadcrumbs []AllegroBreadcrumb, deliveryCostLabel string, sellerUrl string, privateSeller NullableBool, market string, gtin string, brand string, description string, images []string, condition string, availability string, stock NullableInt32, returnDays NullableInt32, sellerRating string, reviews []AllegroReview, ) *AllegroDetail`
+`func NewAllegroDetail(offerId string, productId string, title string, url string, price string, currency string, seller string, sellerId string, superSeller NullableBool, rating NullableFloat64, ratingCount NullableInt64, parameters map[string][]string, shippingOptions []AllegroShippingOption, returnPolicyUrl string, returnPolicyCategory string, returnMethods []string, popularity string, popularityTooltip string, stockLabel string, stockType string, stockHidden NullableBool, purchaseLimit NullableInt64, verifiedInternationalSeller NullableBool, ratingLabel string, reviewCount NullableInt64, deletedRatingCount NullableInt64, ratingDistribution map[string]AllegroRatingBucket, features []AllegroFeature, breadcrumbs []AllegroBreadcrumb, deliveryCostLabel string, sellerUrl string, privateSeller NullableBool, market string, gtin string, brand string, description string, images []string, condition string, availability string, stock NullableInt64, returnDays NullableInt64, sellerRating string, reviews []AllegroReview, ) *AllegroDetail`
 
 NewAllegroDetail instantiates a new AllegroDetail object
 This constructor will assign default values to properties that have it defined,
@@ -296,20 +296,20 @@ SetSuperSeller sets SuperSeller field to given value.
 UnsetSuperSeller ensures that no value is present for SuperSeller, not even an explicit nil
 ### GetRating
 
-`func (o *AllegroDetail) GetRating() float32`
+`func (o *AllegroDetail) GetRating() float64`
 
 GetRating returns the Rating field if non-nil, zero value otherwise.
 
 ### GetRatingOk
 
-`func (o *AllegroDetail) GetRatingOk() (*float32, bool)`
+`func (o *AllegroDetail) GetRatingOk() (*float64, bool)`
 
 GetRatingOk returns a tuple with the Rating field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRating
 
-`func (o *AllegroDetail) SetRating(v float32)`
+`func (o *AllegroDetail) SetRating(v float64)`
 
 SetRating sets Rating field to given value.
 
@@ -326,20 +326,20 @@ SetRating sets Rating field to given value.
 UnsetRating ensures that no value is present for Rating, not even an explicit nil
 ### GetRatingCount
 
-`func (o *AllegroDetail) GetRatingCount() int32`
+`func (o *AllegroDetail) GetRatingCount() int64`
 
 GetRatingCount returns the RatingCount field if non-nil, zero value otherwise.
 
 ### GetRatingCountOk
 
-`func (o *AllegroDetail) GetRatingCountOk() (*int32, bool)`
+`func (o *AllegroDetail) GetRatingCountOk() (*int64, bool)`
 
 GetRatingCountOk returns a tuple with the RatingCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRatingCount
 
-`func (o *AllegroDetail) SetRatingCount(v int32)`
+`func (o *AllegroDetail) SetRatingCount(v int64)`
 
 SetRatingCount sets RatingCount field to given value.
 
@@ -461,20 +461,20 @@ HasBuyNow returns a boolean if a field has been set.
 UnsetBuyNow ensures that no value is present for BuyNow, not even an explicit nil
 ### GetBuyerCount
 
-`func (o *AllegroDetail) GetBuyerCount() int32`
+`func (o *AllegroDetail) GetBuyerCount() int64`
 
 GetBuyerCount returns the BuyerCount field if non-nil, zero value otherwise.
 
 ### GetBuyerCountOk
 
-`func (o *AllegroDetail) GetBuyerCountOk() (*int32, bool)`
+`func (o *AllegroDetail) GetBuyerCountOk() (*int64, bool)`
 
 GetBuyerCountOk returns a tuple with the BuyerCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetBuyerCount
 
-`func (o *AllegroDetail) SetBuyerCount(v int32)`
+`func (o *AllegroDetail) SetBuyerCount(v int64)`
 
 SetBuyerCount sets BuyerCount field to given value.
 
@@ -496,20 +496,20 @@ HasBuyerCount returns a boolean if a field has been set.
 UnsetBuyerCount ensures that no value is present for BuyerCount, not even an explicit nil
 ### GetOfferCount
 
-`func (o *AllegroDetail) GetOfferCount() int32`
+`func (o *AllegroDetail) GetOfferCount() int64`
 
 GetOfferCount returns the OfferCount field if non-nil, zero value otherwise.
 
 ### GetOfferCountOk
 
-`func (o *AllegroDetail) GetOfferCountOk() (*int32, bool)`
+`func (o *AllegroDetail) GetOfferCountOk() (*int64, bool)`
 
 GetOfferCountOk returns a tuple with the OfferCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetOfferCount
 
-`func (o *AllegroDetail) SetOfferCount(v int32)`
+`func (o *AllegroDetail) SetOfferCount(v int64)`
 
 SetOfferCount sets OfferCount field to given value.
 
@@ -911,20 +911,20 @@ HasSellerCompanyVerified returns a boolean if a field has been set.
 UnsetSellerCompanyVerified ensures that no value is present for SellerCompanyVerified, not even an explicit nil
 ### GetSellerPositiveCountLastYear
 
-`func (o *AllegroDetail) GetSellerPositiveCountLastYear() int32`
+`func (o *AllegroDetail) GetSellerPositiveCountLastYear() int64`
 
 GetSellerPositiveCountLastYear returns the SellerPositiveCountLastYear field if non-nil, zero value otherwise.
 
 ### GetSellerPositiveCountLastYearOk
 
-`func (o *AllegroDetail) GetSellerPositiveCountLastYearOk() (*int32, bool)`
+`func (o *AllegroDetail) GetSellerPositiveCountLastYearOk() (*int64, bool)`
 
 GetSellerPositiveCountLastYearOk returns a tuple with the SellerPositiveCountLastYear field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSellerPositiveCountLastYear
 
-`func (o *AllegroDetail) SetSellerPositiveCountLastYear(v int32)`
+`func (o *AllegroDetail) SetSellerPositiveCountLastYear(v int64)`
 
 SetSellerPositiveCountLastYear sets SellerPositiveCountLastYear field to given value.
 
@@ -946,20 +946,20 @@ HasSellerPositiveCountLastYear returns a boolean if a field has been set.
 UnsetSellerPositiveCountLastYear ensures that no value is present for SellerPositiveCountLastYear, not even an explicit nil
 ### GetSellerNegativeCountLastYear
 
-`func (o *AllegroDetail) GetSellerNegativeCountLastYear() int32`
+`func (o *AllegroDetail) GetSellerNegativeCountLastYear() int64`
 
 GetSellerNegativeCountLastYear returns the SellerNegativeCountLastYear field if non-nil, zero value otherwise.
 
 ### GetSellerNegativeCountLastYearOk
 
-`func (o *AllegroDetail) GetSellerNegativeCountLastYearOk() (*int32, bool)`
+`func (o *AllegroDetail) GetSellerNegativeCountLastYearOk() (*int64, bool)`
 
 GetSellerNegativeCountLastYearOk returns a tuple with the SellerNegativeCountLastYear field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSellerNegativeCountLastYear
 
-`func (o *AllegroDetail) SetSellerNegativeCountLastYear(v int32)`
+`func (o *AllegroDetail) SetSellerNegativeCountLastYear(v int64)`
 
 SetSellerNegativeCountLastYear sets SellerNegativeCountLastYear field to given value.
 
@@ -981,20 +981,20 @@ HasSellerNegativeCountLastYear returns a boolean if a field has been set.
 UnsetSellerNegativeCountLastYear ensures that no value is present for SellerNegativeCountLastYear, not even an explicit nil
 ### GetSellerPositivePercentLastYear
 
-`func (o *AllegroDetail) GetSellerPositivePercentLastYear() float32`
+`func (o *AllegroDetail) GetSellerPositivePercentLastYear() float64`
 
 GetSellerPositivePercentLastYear returns the SellerPositivePercentLastYear field if non-nil, zero value otherwise.
 
 ### GetSellerPositivePercentLastYearOk
 
-`func (o *AllegroDetail) GetSellerPositivePercentLastYearOk() (*float32, bool)`
+`func (o *AllegroDetail) GetSellerPositivePercentLastYearOk() (*float64, bool)`
 
 GetSellerPositivePercentLastYearOk returns a tuple with the SellerPositivePercentLastYear field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSellerPositivePercentLastYear
 
-`func (o *AllegroDetail) SetSellerPositivePercentLastYear(v float32)`
+`func (o *AllegroDetail) SetSellerPositivePercentLastYear(v float64)`
 
 SetSellerPositivePercentLastYear sets SellerPositivePercentLastYear field to given value.
 
@@ -1016,20 +1016,20 @@ HasSellerPositivePercentLastYear returns a boolean if a field has been set.
 UnsetSellerPositivePercentLastYear ensures that no value is present for SellerPositivePercentLastYear, not even an explicit nil
 ### GetSellerNegativePercentLastYear
 
-`func (o *AllegroDetail) GetSellerNegativePercentLastYear() float32`
+`func (o *AllegroDetail) GetSellerNegativePercentLastYear() float64`
 
 GetSellerNegativePercentLastYear returns the SellerNegativePercentLastYear field if non-nil, zero value otherwise.
 
 ### GetSellerNegativePercentLastYearOk
 
-`func (o *AllegroDetail) GetSellerNegativePercentLastYearOk() (*float32, bool)`
+`func (o *AllegroDetail) GetSellerNegativePercentLastYearOk() (*float64, bool)`
 
 GetSellerNegativePercentLastYearOk returns a tuple with the SellerNegativePercentLastYear field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSellerNegativePercentLastYear
 
-`func (o *AllegroDetail) SetSellerNegativePercentLastYear(v float32)`
+`func (o *AllegroDetail) SetSellerNegativePercentLastYear(v float64)`
 
 SetSellerNegativePercentLastYear sets SellerNegativePercentLastYear field to given value.
 
@@ -1086,20 +1086,20 @@ HasStartedAt returns a boolean if a field has been set.
 UnsetStartedAt ensures that no value is present for StartedAt, not even an explicit nil
 ### GetStartedUtc
 
-`func (o *AllegroDetail) GetStartedUtc() float32`
+`func (o *AllegroDetail) GetStartedUtc() float64`
 
 GetStartedUtc returns the StartedUtc field if non-nil, zero value otherwise.
 
 ### GetStartedUtcOk
 
-`func (o *AllegroDetail) GetStartedUtcOk() (*float32, bool)`
+`func (o *AllegroDetail) GetStartedUtcOk() (*float64, bool)`
 
 GetStartedUtcOk returns a tuple with the StartedUtc field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetStartedUtc
 
-`func (o *AllegroDetail) SetStartedUtc(v float32)`
+`func (o *AllegroDetail) SetStartedUtc(v float64)`
 
 SetStartedUtc sets StartedUtc field to given value.
 
@@ -1156,20 +1156,20 @@ HasEndingAt returns a boolean if a field has been set.
 UnsetEndingAt ensures that no value is present for EndingAt, not even an explicit nil
 ### GetEndingUtc
 
-`func (o *AllegroDetail) GetEndingUtc() float32`
+`func (o *AllegroDetail) GetEndingUtc() float64`
 
 GetEndingUtc returns the EndingUtc field if non-nil, zero value otherwise.
 
 ### GetEndingUtcOk
 
-`func (o *AllegroDetail) GetEndingUtcOk() (*float32, bool)`
+`func (o *AllegroDetail) GetEndingUtcOk() (*float64, bool)`
 
 GetEndingUtcOk returns a tuple with the EndingUtc field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetEndingUtc
 
-`func (o *AllegroDetail) SetEndingUtc(v float32)`
+`func (o *AllegroDetail) SetEndingUtc(v float64)`
 
 SetEndingUtc sets EndingUtc field to given value.
 
@@ -1226,20 +1226,20 @@ HasEndedAt returns a boolean if a field has been set.
 UnsetEndedAt ensures that no value is present for EndedAt, not even an explicit nil
 ### GetEndedUtc
 
-`func (o *AllegroDetail) GetEndedUtc() float32`
+`func (o *AllegroDetail) GetEndedUtc() float64`
 
 GetEndedUtc returns the EndedUtc field if non-nil, zero value otherwise.
 
 ### GetEndedUtcOk
 
-`func (o *AllegroDetail) GetEndedUtcOk() (*float32, bool)`
+`func (o *AllegroDetail) GetEndedUtcOk() (*float64, bool)`
 
 GetEndedUtcOk returns a tuple with the EndedUtc field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetEndedUtc
 
-`func (o *AllegroDetail) SetEndedUtc(v float32)`
+`func (o *AllegroDetail) SetEndedUtc(v float64)`
 
 SetEndedUtc sets EndedUtc field to given value.
 
@@ -1671,20 +1671,20 @@ SetStockHidden sets StockHidden field to given value.
 UnsetStockHidden ensures that no value is present for StockHidden, not even an explicit nil
 ### GetPurchaseLimit
 
-`func (o *AllegroDetail) GetPurchaseLimit() int32`
+`func (o *AllegroDetail) GetPurchaseLimit() int64`
 
 GetPurchaseLimit returns the PurchaseLimit field if non-nil, zero value otherwise.
 
 ### GetPurchaseLimitOk
 
-`func (o *AllegroDetail) GetPurchaseLimitOk() (*int32, bool)`
+`func (o *AllegroDetail) GetPurchaseLimitOk() (*int64, bool)`
 
 GetPurchaseLimitOk returns a tuple with the PurchaseLimit field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPurchaseLimit
 
-`func (o *AllegroDetail) SetPurchaseLimit(v int32)`
+`func (o *AllegroDetail) SetPurchaseLimit(v int64)`
 
 SetPurchaseLimit sets PurchaseLimit field to given value.
 
@@ -1751,20 +1751,20 @@ SetRatingLabel sets RatingLabel field to given value.
 
 ### GetReviewCount
 
-`func (o *AllegroDetail) GetReviewCount() int32`
+`func (o *AllegroDetail) GetReviewCount() int64`
 
 GetReviewCount returns the ReviewCount field if non-nil, zero value otherwise.
 
 ### GetReviewCountOk
 
-`func (o *AllegroDetail) GetReviewCountOk() (*int32, bool)`
+`func (o *AllegroDetail) GetReviewCountOk() (*int64, bool)`
 
 GetReviewCountOk returns a tuple with the ReviewCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetReviewCount
 
-`func (o *AllegroDetail) SetReviewCount(v int32)`
+`func (o *AllegroDetail) SetReviewCount(v int64)`
 
 SetReviewCount sets ReviewCount field to given value.
 
@@ -1781,20 +1781,20 @@ SetReviewCount sets ReviewCount field to given value.
 UnsetReviewCount ensures that no value is present for ReviewCount, not even an explicit nil
 ### GetDeletedRatingCount
 
-`func (o *AllegroDetail) GetDeletedRatingCount() int32`
+`func (o *AllegroDetail) GetDeletedRatingCount() int64`
 
 GetDeletedRatingCount returns the DeletedRatingCount field if non-nil, zero value otherwise.
 
 ### GetDeletedRatingCountOk
 
-`func (o *AllegroDetail) GetDeletedRatingCountOk() (*int32, bool)`
+`func (o *AllegroDetail) GetDeletedRatingCountOk() (*int64, bool)`
 
 GetDeletedRatingCountOk returns a tuple with the DeletedRatingCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDeletedRatingCount
 
-`func (o *AllegroDetail) SetDeletedRatingCount(v int32)`
+`func (o *AllegroDetail) SetDeletedRatingCount(v int64)`
 
 SetDeletedRatingCount sets DeletedRatingCount field to given value.
 
@@ -2081,20 +2081,20 @@ SetAvailability sets Availability field to given value.
 
 ### GetStock
 
-`func (o *AllegroDetail) GetStock() int32`
+`func (o *AllegroDetail) GetStock() int64`
 
 GetStock returns the Stock field if non-nil, zero value otherwise.
 
 ### GetStockOk
 
-`func (o *AllegroDetail) GetStockOk() (*int32, bool)`
+`func (o *AllegroDetail) GetStockOk() (*int64, bool)`
 
 GetStockOk returns a tuple with the Stock field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetStock
 
-`func (o *AllegroDetail) SetStock(v int32)`
+`func (o *AllegroDetail) SetStock(v int64)`
 
 SetStock sets Stock field to given value.
 
@@ -2111,20 +2111,20 @@ SetStock sets Stock field to given value.
 UnsetStock ensures that no value is present for Stock, not even an explicit nil
 ### GetReturnDays
 
-`func (o *AllegroDetail) GetReturnDays() int32`
+`func (o *AllegroDetail) GetReturnDays() int64`
 
 GetReturnDays returns the ReturnDays field if non-nil, zero value otherwise.
 
 ### GetReturnDaysOk
 
-`func (o *AllegroDetail) GetReturnDaysOk() (*int32, bool)`
+`func (o *AllegroDetail) GetReturnDaysOk() (*int64, bool)`
 
 GetReturnDaysOk returns a tuple with the ReturnDays field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetReturnDays
 
-`func (o *AllegroDetail) SetReturnDays(v int32)`
+`func (o *AllegroDetail) SetReturnDays(v int64)`
 
 SetReturnDays sets ReturnDays field to given value.
 

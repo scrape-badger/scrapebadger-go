@@ -11,16 +11,16 @@ Name | Type | Description | Notes
 **DescriptionHtml** | Pointer to **NullableString** |  | [optional] 
 **Status** | Pointer to **NullableString** |  | [optional] 
 **Currency** | Pointer to **string** |  | [optional] [default to "EUR"]
-**Price** | Pointer to **NullableFloat32** |  | [optional] 
+**Price** | Pointer to **NullableFloat64** |  | [optional] 
 **PriceFormatted** | Pointer to **NullableString** |  | [optional] 
-**NetPrice** | Pointer to **NullableFloat32** |  | [optional] 
-**VatRate** | Pointer to **NullableFloat32** |  | [optional] 
+**NetPrice** | Pointer to **NullableFloat64** |  | [optional] 
+**VatRate** | Pointer to **NullableFloat64** |  | [optional] 
 **IsVatDeductible** | Pointer to **NullableBool** |  | [optional] 
 **IsNegotiable** | Pointer to **NullableBool** |  | [optional] 
 **IsPriceOnRequest** | Pointer to **NullableBool** |  | [optional] 
 **IsFinalPrice** | Pointer to **NullableBool** |  | [optional] 
-**MedianPrice** | Pointer to **NullableFloat32** |  | [optional] 
-**PriceEvaluation** | Pointer to **NullableInt32** |  | [optional] 
+**MedianPrice** | Pointer to **NullableFloat64** |  | [optional] 
+**PriceEvaluation** | Pointer to **NullableInt64** |  | [optional] 
 **PriceDetails** | Pointer to **map[string]interface{}** |  | [optional] 
 **Prices** | Pointer to **map[string]interface{}** |  | [optional] 
 **SuperDeal** | Pointer to **map[string]interface{}** |  | [optional] 
@@ -28,26 +28,26 @@ Name | Type | Description | Notes
 **Model** | Pointer to **NullableString** |  | [optional] 
 **Variant** | Pointer to **NullableString** |  | [optional] 
 **Version** | Pointer to **NullableString** |  | [optional] 
-**MileageKm** | Pointer to **NullableInt32** |  | [optional] 
-**FirstRegistration** | Pointer to **NullableString** |  | [optional] 
-**RegistrationYear** | Pointer to **NullableInt32** |  | [optional] 
-**RegistrationMonth** | Pointer to **NullableInt32** |  | [optional] 
-**PowerKw** | Pointer to **NullableFloat32** |  | [optional] 
-**PowerHp** | Pointer to **NullableFloat32** |  | [optional] 
-**DisplacementCc** | Pointer to **NullableInt32** |  | [optional] 
+**MileageKm** | Pointer to **NullableInt64** |  | [optional] 
+**FirstRegistration** | Pointer to **NullableString** | Month precision, YYYY-MM; no invented day or timestamp. | [optional] 
+**RegistrationYear** | Pointer to **NullableInt64** |  | [optional] 
+**RegistrationMonth** | Pointer to **NullableInt64** |  | [optional] 
+**PowerKw** | Pointer to **NullableFloat64** |  | [optional] 
+**PowerHp** | Pointer to **NullableFloat64** |  | [optional] 
+**DisplacementCc** | Pointer to **NullableInt64** |  | [optional] 
 **Transmission** | Pointer to **NullableString** |  | [optional] 
 **BodyType** | Pointer to **NullableString** |  | [optional] 
 **Fuel** | Pointer to **NullableString** |  | [optional] 
 **FuelType** | Pointer to **NullableString** |  | [optional] 
-**Seats** | Pointer to **NullableInt32** |  | [optional] 
-**Doors** | Pointer to **NullableInt32** |  | [optional] 
+**Seats** | Pointer to **NullableInt64** |  | [optional] 
+**Doors** | Pointer to **NullableInt64** |  | [optional] 
 **Vehicle** | Pointer to **map[string]interface{}** | Complete useful native specifications, including rawData, energy and history. | [optional] 
 **Equipment** | Pointer to **map[string][]interface{}** |  | [optional] 
 **Images** | Pointer to **[]string** |  | [optional] 
 **HeaderImage** | Pointer to **NullableString** |  | [optional] 
 **ImageAltText** | Pointer to **NullableString** |  | [optional] 
 **IsCoverImagePlaceholder** | Pointer to **NullableBool** |  | [optional] 
-**CoverImageAttractiveness** | Pointer to **NullableFloat32** |  | [optional] 
+**CoverImageAttractiveness** | Pointer to **NullableFloat64** |  | [optional] 
 **YoutubeLink** | Pointer to **NullableString** |  | [optional] 
 **TwinnerUrl** | Pointer to **NullableString** |  | [optional] 
 **Has360View** | Pointer to **NullableBool** |  | [optional] 
@@ -57,9 +57,9 @@ Name | Type | Description | Notes
 **Seller** | Pointer to **map[string]interface{}** |  | [optional] 
 **Location** | Pointer to **map[string]interface{}** |  | [optional] 
 **Ratings** | Pointer to **map[string]interface{}** |  | [optional] 
-**Rating** | Pointer to **NullableFloat32** |  | [optional] 
-**RatingCount** | Pointer to **NullableInt32** |  | [optional] 
-**RecommendPercentage** | Pointer to **NullableFloat32** |  | [optional] 
+**Rating** | Pointer to **NullableFloat64** |  | [optional] 
+**RatingCount** | Pointer to **NullableInt64** |  | [optional] 
+**RecommendPercentage** | Pointer to **NullableFloat64** |  | [optional] 
 **WhatsappNumber** | Pointer to **NullableString** |  | [optional] 
 **Identifier** | Pointer to **map[string]interface{}** |  | [optional] 
 **ArticleType** | Pointer to **NullableString** |  | [optional] 
@@ -68,15 +68,15 @@ Name | Type | Description | Notes
 **IsDeliverable** | Pointer to **NullableBool** |  | [optional] 
 **Availability** | Pointer to **map[string]interface{}** |  | [optional] 
 **AvailableAt** | Pointer to **NullableString** |  | [optional] 
-**AvailableUtc** | Pointer to **NullableFloat32** |  | [optional] 
+**AvailableUtc** | Pointer to **NullableFloat64** |  | [optional] 
 **CreatedAt** | Pointer to **NullableString** |  | [optional] 
-**CreatedUtc** | Pointer to **NullableFloat32** |  | [optional] 
+**CreatedUtc** | Pointer to **NullableFloat64** |  | [optional] 
 **LeasingDetails** | Pointer to **interface{}** |  | [optional] 
 **Warranty** | Pointer to **interface{}** |  | [optional] 
-**HasWarranty** | Pointer to **NullableBool** |  | [optional] 
+**WarrantyIncluded** | Pointer to **NullableBool** |  | [optional] 
 **FinancingFlags** | Pointer to **interface{}** |  | [optional] 
-**FinancingAndInsurance** | Pointer to **interface{}** |  | [optional] 
-**OnlinePurchase** | Pointer to **interface{}** |  | [optional] 
+**FinancingAndInsurance** | Pointer to **interface{}** | Summary of the financing, insurance and leasing offers shown on the listing (no tracking links). | [optional] 
+**OnlinePurchase** | Pointer to **interface{}** | Online-purchase (smyle) details; null for ordinary dealer listings. | [optional] 
 **Seals** | Pointer to **[]interface{}** |  | [optional] 
 **SpecialConditions** | Pointer to **[]interface{}** |  | [optional] 
 **SearchResultType** | Pointer to **NullableString** |  | [optional] 
@@ -299,20 +299,20 @@ HasCurrency returns a boolean if a field has been set.
 
 ### GetPrice
 
-`func (o *AutoScout24ListingDetail) GetPrice() float32`
+`func (o *AutoScout24ListingDetail) GetPrice() float64`
 
 GetPrice returns the Price field if non-nil, zero value otherwise.
 
 ### GetPriceOk
 
-`func (o *AutoScout24ListingDetail) GetPriceOk() (*float32, bool)`
+`func (o *AutoScout24ListingDetail) GetPriceOk() (*float64, bool)`
 
 GetPriceOk returns a tuple with the Price field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPrice
 
-`func (o *AutoScout24ListingDetail) SetPrice(v float32)`
+`func (o *AutoScout24ListingDetail) SetPrice(v float64)`
 
 SetPrice sets Price field to given value.
 
@@ -369,20 +369,20 @@ HasPriceFormatted returns a boolean if a field has been set.
 UnsetPriceFormatted ensures that no value is present for PriceFormatted, not even an explicit nil
 ### GetNetPrice
 
-`func (o *AutoScout24ListingDetail) GetNetPrice() float32`
+`func (o *AutoScout24ListingDetail) GetNetPrice() float64`
 
 GetNetPrice returns the NetPrice field if non-nil, zero value otherwise.
 
 ### GetNetPriceOk
 
-`func (o *AutoScout24ListingDetail) GetNetPriceOk() (*float32, bool)`
+`func (o *AutoScout24ListingDetail) GetNetPriceOk() (*float64, bool)`
 
 GetNetPriceOk returns a tuple with the NetPrice field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetNetPrice
 
-`func (o *AutoScout24ListingDetail) SetNetPrice(v float32)`
+`func (o *AutoScout24ListingDetail) SetNetPrice(v float64)`
 
 SetNetPrice sets NetPrice field to given value.
 
@@ -404,20 +404,20 @@ HasNetPrice returns a boolean if a field has been set.
 UnsetNetPrice ensures that no value is present for NetPrice, not even an explicit nil
 ### GetVatRate
 
-`func (o *AutoScout24ListingDetail) GetVatRate() float32`
+`func (o *AutoScout24ListingDetail) GetVatRate() float64`
 
 GetVatRate returns the VatRate field if non-nil, zero value otherwise.
 
 ### GetVatRateOk
 
-`func (o *AutoScout24ListingDetail) GetVatRateOk() (*float32, bool)`
+`func (o *AutoScout24ListingDetail) GetVatRateOk() (*float64, bool)`
 
 GetVatRateOk returns a tuple with the VatRate field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetVatRate
 
-`func (o *AutoScout24ListingDetail) SetVatRate(v float32)`
+`func (o *AutoScout24ListingDetail) SetVatRate(v float64)`
 
 SetVatRate sets VatRate field to given value.
 
@@ -579,20 +579,20 @@ HasIsFinalPrice returns a boolean if a field has been set.
 UnsetIsFinalPrice ensures that no value is present for IsFinalPrice, not even an explicit nil
 ### GetMedianPrice
 
-`func (o *AutoScout24ListingDetail) GetMedianPrice() float32`
+`func (o *AutoScout24ListingDetail) GetMedianPrice() float64`
 
 GetMedianPrice returns the MedianPrice field if non-nil, zero value otherwise.
 
 ### GetMedianPriceOk
 
-`func (o *AutoScout24ListingDetail) GetMedianPriceOk() (*float32, bool)`
+`func (o *AutoScout24ListingDetail) GetMedianPriceOk() (*float64, bool)`
 
 GetMedianPriceOk returns a tuple with the MedianPrice field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetMedianPrice
 
-`func (o *AutoScout24ListingDetail) SetMedianPrice(v float32)`
+`func (o *AutoScout24ListingDetail) SetMedianPrice(v float64)`
 
 SetMedianPrice sets MedianPrice field to given value.
 
@@ -614,20 +614,20 @@ HasMedianPrice returns a boolean if a field has been set.
 UnsetMedianPrice ensures that no value is present for MedianPrice, not even an explicit nil
 ### GetPriceEvaluation
 
-`func (o *AutoScout24ListingDetail) GetPriceEvaluation() int32`
+`func (o *AutoScout24ListingDetail) GetPriceEvaluation() int64`
 
 GetPriceEvaluation returns the PriceEvaluation field if non-nil, zero value otherwise.
 
 ### GetPriceEvaluationOk
 
-`func (o *AutoScout24ListingDetail) GetPriceEvaluationOk() (*int32, bool)`
+`func (o *AutoScout24ListingDetail) GetPriceEvaluationOk() (*int64, bool)`
 
 GetPriceEvaluationOk returns a tuple with the PriceEvaluation field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPriceEvaluation
 
-`func (o *AutoScout24ListingDetail) SetPriceEvaluation(v int32)`
+`func (o *AutoScout24ListingDetail) SetPriceEvaluation(v int64)`
 
 SetPriceEvaluation sets PriceEvaluation field to given value.
 
@@ -864,20 +864,20 @@ HasVersion returns a boolean if a field has been set.
 UnsetVersion ensures that no value is present for Version, not even an explicit nil
 ### GetMileageKm
 
-`func (o *AutoScout24ListingDetail) GetMileageKm() int32`
+`func (o *AutoScout24ListingDetail) GetMileageKm() int64`
 
 GetMileageKm returns the MileageKm field if non-nil, zero value otherwise.
 
 ### GetMileageKmOk
 
-`func (o *AutoScout24ListingDetail) GetMileageKmOk() (*int32, bool)`
+`func (o *AutoScout24ListingDetail) GetMileageKmOk() (*int64, bool)`
 
 GetMileageKmOk returns a tuple with the MileageKm field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetMileageKm
 
-`func (o *AutoScout24ListingDetail) SetMileageKm(v int32)`
+`func (o *AutoScout24ListingDetail) SetMileageKm(v int64)`
 
 SetMileageKm sets MileageKm field to given value.
 
@@ -934,20 +934,20 @@ HasFirstRegistration returns a boolean if a field has been set.
 UnsetFirstRegistration ensures that no value is present for FirstRegistration, not even an explicit nil
 ### GetRegistrationYear
 
-`func (o *AutoScout24ListingDetail) GetRegistrationYear() int32`
+`func (o *AutoScout24ListingDetail) GetRegistrationYear() int64`
 
 GetRegistrationYear returns the RegistrationYear field if non-nil, zero value otherwise.
 
 ### GetRegistrationYearOk
 
-`func (o *AutoScout24ListingDetail) GetRegistrationYearOk() (*int32, bool)`
+`func (o *AutoScout24ListingDetail) GetRegistrationYearOk() (*int64, bool)`
 
 GetRegistrationYearOk returns a tuple with the RegistrationYear field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRegistrationYear
 
-`func (o *AutoScout24ListingDetail) SetRegistrationYear(v int32)`
+`func (o *AutoScout24ListingDetail) SetRegistrationYear(v int64)`
 
 SetRegistrationYear sets RegistrationYear field to given value.
 
@@ -969,20 +969,20 @@ HasRegistrationYear returns a boolean if a field has been set.
 UnsetRegistrationYear ensures that no value is present for RegistrationYear, not even an explicit nil
 ### GetRegistrationMonth
 
-`func (o *AutoScout24ListingDetail) GetRegistrationMonth() int32`
+`func (o *AutoScout24ListingDetail) GetRegistrationMonth() int64`
 
 GetRegistrationMonth returns the RegistrationMonth field if non-nil, zero value otherwise.
 
 ### GetRegistrationMonthOk
 
-`func (o *AutoScout24ListingDetail) GetRegistrationMonthOk() (*int32, bool)`
+`func (o *AutoScout24ListingDetail) GetRegistrationMonthOk() (*int64, bool)`
 
 GetRegistrationMonthOk returns a tuple with the RegistrationMonth field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRegistrationMonth
 
-`func (o *AutoScout24ListingDetail) SetRegistrationMonth(v int32)`
+`func (o *AutoScout24ListingDetail) SetRegistrationMonth(v int64)`
 
 SetRegistrationMonth sets RegistrationMonth field to given value.
 
@@ -1004,20 +1004,20 @@ HasRegistrationMonth returns a boolean if a field has been set.
 UnsetRegistrationMonth ensures that no value is present for RegistrationMonth, not even an explicit nil
 ### GetPowerKw
 
-`func (o *AutoScout24ListingDetail) GetPowerKw() float32`
+`func (o *AutoScout24ListingDetail) GetPowerKw() float64`
 
 GetPowerKw returns the PowerKw field if non-nil, zero value otherwise.
 
 ### GetPowerKwOk
 
-`func (o *AutoScout24ListingDetail) GetPowerKwOk() (*float32, bool)`
+`func (o *AutoScout24ListingDetail) GetPowerKwOk() (*float64, bool)`
 
 GetPowerKwOk returns a tuple with the PowerKw field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPowerKw
 
-`func (o *AutoScout24ListingDetail) SetPowerKw(v float32)`
+`func (o *AutoScout24ListingDetail) SetPowerKw(v float64)`
 
 SetPowerKw sets PowerKw field to given value.
 
@@ -1039,20 +1039,20 @@ HasPowerKw returns a boolean if a field has been set.
 UnsetPowerKw ensures that no value is present for PowerKw, not even an explicit nil
 ### GetPowerHp
 
-`func (o *AutoScout24ListingDetail) GetPowerHp() float32`
+`func (o *AutoScout24ListingDetail) GetPowerHp() float64`
 
 GetPowerHp returns the PowerHp field if non-nil, zero value otherwise.
 
 ### GetPowerHpOk
 
-`func (o *AutoScout24ListingDetail) GetPowerHpOk() (*float32, bool)`
+`func (o *AutoScout24ListingDetail) GetPowerHpOk() (*float64, bool)`
 
 GetPowerHpOk returns a tuple with the PowerHp field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPowerHp
 
-`func (o *AutoScout24ListingDetail) SetPowerHp(v float32)`
+`func (o *AutoScout24ListingDetail) SetPowerHp(v float64)`
 
 SetPowerHp sets PowerHp field to given value.
 
@@ -1074,20 +1074,20 @@ HasPowerHp returns a boolean if a field has been set.
 UnsetPowerHp ensures that no value is present for PowerHp, not even an explicit nil
 ### GetDisplacementCc
 
-`func (o *AutoScout24ListingDetail) GetDisplacementCc() int32`
+`func (o *AutoScout24ListingDetail) GetDisplacementCc() int64`
 
 GetDisplacementCc returns the DisplacementCc field if non-nil, zero value otherwise.
 
 ### GetDisplacementCcOk
 
-`func (o *AutoScout24ListingDetail) GetDisplacementCcOk() (*int32, bool)`
+`func (o *AutoScout24ListingDetail) GetDisplacementCcOk() (*int64, bool)`
 
 GetDisplacementCcOk returns a tuple with the DisplacementCc field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDisplacementCc
 
-`func (o *AutoScout24ListingDetail) SetDisplacementCc(v int32)`
+`func (o *AutoScout24ListingDetail) SetDisplacementCc(v int64)`
 
 SetDisplacementCc sets DisplacementCc field to given value.
 
@@ -1249,20 +1249,20 @@ HasFuelType returns a boolean if a field has been set.
 UnsetFuelType ensures that no value is present for FuelType, not even an explicit nil
 ### GetSeats
 
-`func (o *AutoScout24ListingDetail) GetSeats() int32`
+`func (o *AutoScout24ListingDetail) GetSeats() int64`
 
 GetSeats returns the Seats field if non-nil, zero value otherwise.
 
 ### GetSeatsOk
 
-`func (o *AutoScout24ListingDetail) GetSeatsOk() (*int32, bool)`
+`func (o *AutoScout24ListingDetail) GetSeatsOk() (*int64, bool)`
 
 GetSeatsOk returns a tuple with the Seats field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSeats
 
-`func (o *AutoScout24ListingDetail) SetSeats(v int32)`
+`func (o *AutoScout24ListingDetail) SetSeats(v int64)`
 
 SetSeats sets Seats field to given value.
 
@@ -1284,20 +1284,20 @@ HasSeats returns a boolean if a field has been set.
 UnsetSeats ensures that no value is present for Seats, not even an explicit nil
 ### GetDoors
 
-`func (o *AutoScout24ListingDetail) GetDoors() int32`
+`func (o *AutoScout24ListingDetail) GetDoors() int64`
 
 GetDoors returns the Doors field if non-nil, zero value otherwise.
 
 ### GetDoorsOk
 
-`func (o *AutoScout24ListingDetail) GetDoorsOk() (*int32, bool)`
+`func (o *AutoScout24ListingDetail) GetDoorsOk() (*int64, bool)`
 
 GetDoorsOk returns a tuple with the Doors field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDoors
 
-`func (o *AutoScout24ListingDetail) SetDoors(v int32)`
+`func (o *AutoScout24ListingDetail) SetDoors(v int64)`
 
 SetDoors sets Doors field to given value.
 
@@ -1499,20 +1499,20 @@ HasIsCoverImagePlaceholder returns a boolean if a field has been set.
 UnsetIsCoverImagePlaceholder ensures that no value is present for IsCoverImagePlaceholder, not even an explicit nil
 ### GetCoverImageAttractiveness
 
-`func (o *AutoScout24ListingDetail) GetCoverImageAttractiveness() float32`
+`func (o *AutoScout24ListingDetail) GetCoverImageAttractiveness() float64`
 
 GetCoverImageAttractiveness returns the CoverImageAttractiveness field if non-nil, zero value otherwise.
 
 ### GetCoverImageAttractivenessOk
 
-`func (o *AutoScout24ListingDetail) GetCoverImageAttractivenessOk() (*float32, bool)`
+`func (o *AutoScout24ListingDetail) GetCoverImageAttractivenessOk() (*float64, bool)`
 
 GetCoverImageAttractivenessOk returns a tuple with the CoverImageAttractiveness field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCoverImageAttractiveness
 
-`func (o *AutoScout24ListingDetail) SetCoverImageAttractiveness(v float32)`
+`func (o *AutoScout24ListingDetail) SetCoverImageAttractiveness(v float64)`
 
 SetCoverImageAttractiveness sets CoverImageAttractiveness field to given value.
 
@@ -1709,20 +1709,20 @@ HasVehicleReport returns a boolean if a field has been set.
 UnsetVehicleReport ensures that no value is present for VehicleReport, not even an explicit nil
 ### GetPartnerIntegrations
 
-`func (o *AutoScout24ListingDetail) GetPartnerIntegrations() []*map[string]interface{}`
+`func (o *AutoScout24ListingDetail) GetPartnerIntegrations() []map[string]interface{}`
 
 GetPartnerIntegrations returns the PartnerIntegrations field if non-nil, zero value otherwise.
 
 ### GetPartnerIntegrationsOk
 
-`func (o *AutoScout24ListingDetail) GetPartnerIntegrationsOk() (*[]*map[string]interface{}, bool)`
+`func (o *AutoScout24ListingDetail) GetPartnerIntegrationsOk() (*[]map[string]interface{}, bool)`
 
 GetPartnerIntegrationsOk returns a tuple with the PartnerIntegrations field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPartnerIntegrations
 
-`func (o *AutoScout24ListingDetail) SetPartnerIntegrations(v []*map[string]interface{})`
+`func (o *AutoScout24ListingDetail) SetPartnerIntegrations(v []map[string]interface{})`
 
 SetPartnerIntegrations sets PartnerIntegrations field to given value.
 
@@ -1809,20 +1809,20 @@ HasRatings returns a boolean if a field has been set.
 
 ### GetRating
 
-`func (o *AutoScout24ListingDetail) GetRating() float32`
+`func (o *AutoScout24ListingDetail) GetRating() float64`
 
 GetRating returns the Rating field if non-nil, zero value otherwise.
 
 ### GetRatingOk
 
-`func (o *AutoScout24ListingDetail) GetRatingOk() (*float32, bool)`
+`func (o *AutoScout24ListingDetail) GetRatingOk() (*float64, bool)`
 
 GetRatingOk returns a tuple with the Rating field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRating
 
-`func (o *AutoScout24ListingDetail) SetRating(v float32)`
+`func (o *AutoScout24ListingDetail) SetRating(v float64)`
 
 SetRating sets Rating field to given value.
 
@@ -1844,20 +1844,20 @@ HasRating returns a boolean if a field has been set.
 UnsetRating ensures that no value is present for Rating, not even an explicit nil
 ### GetRatingCount
 
-`func (o *AutoScout24ListingDetail) GetRatingCount() int32`
+`func (o *AutoScout24ListingDetail) GetRatingCount() int64`
 
 GetRatingCount returns the RatingCount field if non-nil, zero value otherwise.
 
 ### GetRatingCountOk
 
-`func (o *AutoScout24ListingDetail) GetRatingCountOk() (*int32, bool)`
+`func (o *AutoScout24ListingDetail) GetRatingCountOk() (*int64, bool)`
 
 GetRatingCountOk returns a tuple with the RatingCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRatingCount
 
-`func (o *AutoScout24ListingDetail) SetRatingCount(v int32)`
+`func (o *AutoScout24ListingDetail) SetRatingCount(v int64)`
 
 SetRatingCount sets RatingCount field to given value.
 
@@ -1879,20 +1879,20 @@ HasRatingCount returns a boolean if a field has been set.
 UnsetRatingCount ensures that no value is present for RatingCount, not even an explicit nil
 ### GetRecommendPercentage
 
-`func (o *AutoScout24ListingDetail) GetRecommendPercentage() float32`
+`func (o *AutoScout24ListingDetail) GetRecommendPercentage() float64`
 
 GetRecommendPercentage returns the RecommendPercentage field if non-nil, zero value otherwise.
 
 ### GetRecommendPercentageOk
 
-`func (o *AutoScout24ListingDetail) GetRecommendPercentageOk() (*float32, bool)`
+`func (o *AutoScout24ListingDetail) GetRecommendPercentageOk() (*float64, bool)`
 
 GetRecommendPercentageOk returns a tuple with the RecommendPercentage field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRecommendPercentage
 
-`func (o *AutoScout24ListingDetail) SetRecommendPercentage(v float32)`
+`func (o *AutoScout24ListingDetail) SetRecommendPercentage(v float64)`
 
 SetRecommendPercentage sets RecommendPercentage field to given value.
 
@@ -2174,20 +2174,20 @@ HasAvailableAt returns a boolean if a field has been set.
 UnsetAvailableAt ensures that no value is present for AvailableAt, not even an explicit nil
 ### GetAvailableUtc
 
-`func (o *AutoScout24ListingDetail) GetAvailableUtc() float32`
+`func (o *AutoScout24ListingDetail) GetAvailableUtc() float64`
 
 GetAvailableUtc returns the AvailableUtc field if non-nil, zero value otherwise.
 
 ### GetAvailableUtcOk
 
-`func (o *AutoScout24ListingDetail) GetAvailableUtcOk() (*float32, bool)`
+`func (o *AutoScout24ListingDetail) GetAvailableUtcOk() (*float64, bool)`
 
 GetAvailableUtcOk returns a tuple with the AvailableUtc field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAvailableUtc
 
-`func (o *AutoScout24ListingDetail) SetAvailableUtc(v float32)`
+`func (o *AutoScout24ListingDetail) SetAvailableUtc(v float64)`
 
 SetAvailableUtc sets AvailableUtc field to given value.
 
@@ -2244,20 +2244,20 @@ HasCreatedAt returns a boolean if a field has been set.
 UnsetCreatedAt ensures that no value is present for CreatedAt, not even an explicit nil
 ### GetCreatedUtc
 
-`func (o *AutoScout24ListingDetail) GetCreatedUtc() float32`
+`func (o *AutoScout24ListingDetail) GetCreatedUtc() float64`
 
 GetCreatedUtc returns the CreatedUtc field if non-nil, zero value otherwise.
 
 ### GetCreatedUtcOk
 
-`func (o *AutoScout24ListingDetail) GetCreatedUtcOk() (*float32, bool)`
+`func (o *AutoScout24ListingDetail) GetCreatedUtcOk() (*float64, bool)`
 
 GetCreatedUtcOk returns a tuple with the CreatedUtc field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCreatedUtc
 
-`func (o *AutoScout24ListingDetail) SetCreatedUtc(v float32)`
+`func (o *AutoScout24ListingDetail) SetCreatedUtc(v float64)`
 
 SetCreatedUtc sets CreatedUtc field to given value.
 
@@ -2347,41 +2347,41 @@ HasWarranty returns a boolean if a field has been set.
 `func (o *AutoScout24ListingDetail) UnsetWarranty()`
 
 UnsetWarranty ensures that no value is present for Warranty, not even an explicit nil
-### GetHasWarranty
+### GetWarrantyIncluded
 
-`func (o *AutoScout24ListingDetail) GetHasWarranty() bool`
+`func (o *AutoScout24ListingDetail) GetWarrantyIncluded() bool`
 
-GetHasWarranty returns the HasWarranty field if non-nil, zero value otherwise.
+GetWarrantyIncluded returns the WarrantyIncluded field if non-nil, zero value otherwise.
 
-### GetHasWarrantyOk
+### GetWarrantyIncludedOk
 
-`func (o *AutoScout24ListingDetail) GetHasWarrantyOk() (*bool, bool)`
+`func (o *AutoScout24ListingDetail) GetWarrantyIncludedOk() (*bool, bool)`
 
-GetHasWarrantyOk returns a tuple with the HasWarranty field if it's non-nil, zero value otherwise
+GetWarrantyIncludedOk returns a tuple with the WarrantyIncluded field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetHasWarranty
+### SetWarrantyIncluded
 
-`func (o *AutoScout24ListingDetail) SetHasWarranty(v bool)`
+`func (o *AutoScout24ListingDetail) SetWarrantyIncluded(v bool)`
 
-SetHasWarranty sets HasWarranty field to given value.
+SetWarrantyIncluded sets WarrantyIncluded field to given value.
 
-### HasHasWarranty
+### HasWarrantyIncluded
 
-`func (o *AutoScout24ListingDetail) HasHasWarranty() bool`
+`func (o *AutoScout24ListingDetail) HasWarrantyIncluded() bool`
 
-HasHasWarranty returns a boolean if a field has been set.
+HasWarrantyIncluded returns a boolean if a field has been set.
 
-### SetHasWarrantyNil
+### SetWarrantyIncludedNil
 
-`func (o *AutoScout24ListingDetail) SetHasWarrantyNil(b bool)`
+`func (o *AutoScout24ListingDetail) SetWarrantyIncludedNil(b bool)`
 
- SetHasWarrantyNil sets the value for HasWarranty to be an explicit nil
+ SetWarrantyIncludedNil sets the value for WarrantyIncluded to be an explicit nil
 
-### UnsetHasWarranty
-`func (o *AutoScout24ListingDetail) UnsetHasWarranty()`
+### UnsetWarrantyIncluded
+`func (o *AutoScout24ListingDetail) UnsetWarrantyIncluded()`
 
-UnsetHasWarranty ensures that no value is present for HasWarranty, not even an explicit nil
+UnsetWarrantyIncluded ensures that no value is present for WarrantyIncluded, not even an explicit nil
 ### GetFinancingFlags
 
 `func (o *AutoScout24ListingDetail) GetFinancingFlags() interface{}`

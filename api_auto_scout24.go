@@ -143,7 +143,7 @@ type ApiAutoscout24GetListingRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -191,7 +191,7 @@ func (r ApiAutoscout24GetListingRequest) Async(async bool) ApiAutoscout24GetList
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAutoscout24GetListingRequest) AsyncWait(asyncWait int32) ApiAutoscout24GetListingRequest {
+func (r ApiAutoscout24GetListingRequest) AsyncWait(asyncWait int64) ApiAutoscout24GetListingRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -369,7 +369,7 @@ type ApiAutoscout24ListMarketsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -399,7 +399,7 @@ func (r ApiAutoscout24ListMarketsRequest) Async(async bool) ApiAutoscout24ListMa
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAutoscout24ListMarketsRequest) AsyncWait(asyncWait int32) ApiAutoscout24ListMarketsRequest {
+func (r ApiAutoscout24ListMarketsRequest) AsyncWait(asyncWait int64) ApiAutoscout24ListMarketsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -554,7 +554,7 @@ type ApiAutoscout24ListSearchFiltersRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -594,7 +594,7 @@ func (r ApiAutoscout24ListSearchFiltersRequest) Async(async bool) ApiAutoscout24
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAutoscout24ListSearchFiltersRequest) AsyncWait(asyncWait int32) ApiAutoscout24ListSearchFiltersRequest {
+func (r ApiAutoscout24ListSearchFiltersRequest) AsyncWait(asyncWait int64) ApiAutoscout24ListSearchFiltersRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -766,28 +766,28 @@ type ApiAutoscout24SearchVehiclesRequest struct {
 	market *string
 	make *string
 	model *string
-	priceMin *int32
-	priceMax *int32
-	mileageMin *int32
-	mileageMax *int32
-	yearMin *int32
-	yearMax *int32
-	powerMin *int32
-	powerMax *int32
+	priceMin *int64
+	priceMax *int64
+	mileageMin *int64
+	mileageMax *int64
+	yearMin *int64
+	yearMax *int64
+	powerMin *int64
+	powerMax *int64
 	fuelType *string
 	transmission *string
 	bodyType *string
 	sellerType *string
 	condition *string
 	zip *string
-	radius *int32
+	radius *int64
 	sortBy *string
-	page *int32
+	page *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -809,44 +809,44 @@ func (r ApiAutoscout24SearchVehiclesRequest) Model(model string) ApiAutoscout24S
 	return r
 }
 
-func (r ApiAutoscout24SearchVehiclesRequest) PriceMin(priceMin int32) ApiAutoscout24SearchVehiclesRequest {
+func (r ApiAutoscout24SearchVehiclesRequest) PriceMin(priceMin int64) ApiAutoscout24SearchVehiclesRequest {
 	r.priceMin = &priceMin
 	return r
 }
 
-func (r ApiAutoscout24SearchVehiclesRequest) PriceMax(priceMax int32) ApiAutoscout24SearchVehiclesRequest {
+func (r ApiAutoscout24SearchVehiclesRequest) PriceMax(priceMax int64) ApiAutoscout24SearchVehiclesRequest {
 	r.priceMax = &priceMax
 	return r
 }
 
 // Kilometres.
-func (r ApiAutoscout24SearchVehiclesRequest) MileageMin(mileageMin int32) ApiAutoscout24SearchVehiclesRequest {
+func (r ApiAutoscout24SearchVehiclesRequest) MileageMin(mileageMin int64) ApiAutoscout24SearchVehiclesRequest {
 	r.mileageMin = &mileageMin
 	return r
 }
 
-func (r ApiAutoscout24SearchVehiclesRequest) MileageMax(mileageMax int32) ApiAutoscout24SearchVehiclesRequest {
+func (r ApiAutoscout24SearchVehiclesRequest) MileageMax(mileageMax int64) ApiAutoscout24SearchVehiclesRequest {
 	r.mileageMax = &mileageMax
 	return r
 }
 
-func (r ApiAutoscout24SearchVehiclesRequest) YearMin(yearMin int32) ApiAutoscout24SearchVehiclesRequest {
+func (r ApiAutoscout24SearchVehiclesRequest) YearMin(yearMin int64) ApiAutoscout24SearchVehiclesRequest {
 	r.yearMin = &yearMin
 	return r
 }
 
-func (r ApiAutoscout24SearchVehiclesRequest) YearMax(yearMax int32) ApiAutoscout24SearchVehiclesRequest {
+func (r ApiAutoscout24SearchVehiclesRequest) YearMax(yearMax int64) ApiAutoscout24SearchVehiclesRequest {
 	r.yearMax = &yearMax
 	return r
 }
 
 // Engine power in kW.
-func (r ApiAutoscout24SearchVehiclesRequest) PowerMin(powerMin int32) ApiAutoscout24SearchVehiclesRequest {
+func (r ApiAutoscout24SearchVehiclesRequest) PowerMin(powerMin int64) ApiAutoscout24SearchVehiclesRequest {
 	r.powerMin = &powerMin
 	return r
 }
 
-func (r ApiAutoscout24SearchVehiclesRequest) PowerMax(powerMax int32) ApiAutoscout24SearchVehiclesRequest {
+func (r ApiAutoscout24SearchVehiclesRequest) PowerMax(powerMax int64) ApiAutoscout24SearchVehiclesRequest {
 	r.powerMax = &powerMax
 	return r
 }
@@ -883,7 +883,7 @@ func (r ApiAutoscout24SearchVehiclesRequest) Zip(zip string) ApiAutoscout24Searc
 }
 
 // Kilometres; requires zip.
-func (r ApiAutoscout24SearchVehiclesRequest) Radius(radius int32) ApiAutoscout24SearchVehiclesRequest {
+func (r ApiAutoscout24SearchVehiclesRequest) Radius(radius int64) ApiAutoscout24SearchVehiclesRequest {
 	r.radius = &radius
 	return r
 }
@@ -893,7 +893,7 @@ func (r ApiAutoscout24SearchVehiclesRequest) SortBy(sortBy string) ApiAutoscout2
 	return r
 }
 
-func (r ApiAutoscout24SearchVehiclesRequest) Page(page int32) ApiAutoscout24SearchVehiclesRequest {
+func (r ApiAutoscout24SearchVehiclesRequest) Page(page int64) ApiAutoscout24SearchVehiclesRequest {
 	r.page = &page
 	return r
 }
@@ -923,7 +923,7 @@ func (r ApiAutoscout24SearchVehiclesRequest) Async(async bool) ApiAutoscout24Sea
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAutoscout24SearchVehiclesRequest) AsyncWait(asyncWait int32) ApiAutoscout24SearchVehiclesRequest {
+func (r ApiAutoscout24SearchVehiclesRequest) AsyncWait(asyncWait int64) ApiAutoscout24SearchVehiclesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1050,7 +1050,7 @@ func (a *AutoScout24APIService) Autoscout24SearchVehiclesExecute(r ApiAutoscout2
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.async != nil {

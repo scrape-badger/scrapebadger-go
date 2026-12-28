@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Method** | Pointer to **string** |  | [optional] [default to "GET"]
 **Path** | **string** |  | 
-**Query** | Pointer to [**map[string]BatchItemQueryValue**](BatchItemQueryValue.md) |  | [optional] 
+**Query** | Pointer to **map[string]interface{}** |  | [optional] 
 
 ## Methods
 
@@ -74,20 +74,20 @@ SetPath sets Path field to given value.
 
 ### GetQuery
 
-`func (o *BatchItem) GetQuery() map[string]BatchItemQueryValue`
+`func (o *BatchItem) GetQuery() map[string]interface{}`
 
 GetQuery returns the Query field if non-nil, zero value otherwise.
 
 ### GetQueryOk
 
-`func (o *BatchItem) GetQueryOk() (*map[string]BatchItemQueryValue, bool)`
+`func (o *BatchItem) GetQueryOk() (*map[string]interface{}, bool)`
 
 GetQueryOk returns a tuple with the Query field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetQuery
 
-`func (o *BatchItem) SetQuery(v map[string]BatchItemQueryValue)`
+`func (o *BatchItem) SetQuery(v map[string]interface{})`
 
 SetQuery sets Query field to given value.
 

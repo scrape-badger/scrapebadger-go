@@ -21,14 +21,14 @@ var _ MappedNullable = &PortalApiRoutersV1AsosSearchResponse{}
 // PortalApiRoutersV1AsosSearchResponse struct for PortalApiRoutersV1AsosSearchResponse
 type PortalApiRoutersV1AsosSearchResponse struct {
 	Market string `json:"market"`
-	SearchTerm *Searchterm `json:"searchTerm,omitempty"`
-	CategoryName *Categoryname `json:"categoryName,omitempty"`
-	TotalResults int32 `json:"total_results"`
-	Offset int32 `json:"offset"`
-	Limit int32 `json:"limit"`
-	NextOffset *NextOffset `json:"next_offset,omitempty"`
+	SearchTerm NullableString `json:"searchTerm,omitempty"`
+	CategoryName NullableString `json:"categoryName,omitempty"`
+	TotalResults int64 `json:"total_results"`
+	Offset int64 `json:"offset"`
+	Limit int64 `json:"limit"`
+	NextOffset NullableInt64 `json:"next_offset,omitempty"`
 	Products []Product `json:"products"`
-	Facets []*map[string]interface{} `json:"facets,omitempty"`
+	Facets []map[string]interface{} `json:"facets,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -38,7 +38,7 @@ type _PortalApiRoutersV1AsosSearchResponse PortalApiRoutersV1AsosSearchResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewPortalApiRoutersV1AsosSearchResponse(market string, totalResults int32, offset int32, limit int32, products []Product) *PortalApiRoutersV1AsosSearchResponse {
+func NewPortalApiRoutersV1AsosSearchResponse(market string, totalResults int64, offset int64, limit int64, products []Product) *PortalApiRoutersV1AsosSearchResponse {
 	this := PortalApiRoutersV1AsosSearchResponse{}
 	this.Market = market
 	this.TotalResults = totalResults
@@ -80,74 +80,94 @@ func (o *PortalApiRoutersV1AsosSearchResponse) SetMarket(v string) {
 	o.Market = v
 }
 
-// GetSearchTerm returns the SearchTerm field value if set, zero value otherwise.
-func (o *PortalApiRoutersV1AsosSearchResponse) GetSearchTerm() Searchterm {
-	if o == nil || IsNil(o.SearchTerm) {
-		var ret Searchterm
+// GetSearchTerm returns the SearchTerm field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *PortalApiRoutersV1AsosSearchResponse) GetSearchTerm() string {
+	if o == nil || IsNil(o.SearchTerm.Get()) {
+		var ret string
 		return ret
 	}
-	return *o.SearchTerm
+	return *o.SearchTerm.Get()
 }
 
 // GetSearchTermOk returns a tuple with the SearchTerm field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PortalApiRoutersV1AsosSearchResponse) GetSearchTermOk() (*Searchterm, bool) {
-	if o == nil || IsNil(o.SearchTerm) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *PortalApiRoutersV1AsosSearchResponse) GetSearchTermOk() (*string, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.SearchTerm, true
+	return o.SearchTerm.Get(), o.SearchTerm.IsSet()
 }
 
 // HasSearchTerm returns a boolean if a field has been set.
 func (o *PortalApiRoutersV1AsosSearchResponse) HasSearchTerm() bool {
-	if o != nil && !IsNil(o.SearchTerm) {
+	if o != nil && o.SearchTerm.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetSearchTerm gets a reference to the given Searchterm and assigns it to the SearchTerm field.
-func (o *PortalApiRoutersV1AsosSearchResponse) SetSearchTerm(v Searchterm) {
-	o.SearchTerm = &v
+// SetSearchTerm gets a reference to the given NullableString and assigns it to the SearchTerm field.
+func (o *PortalApiRoutersV1AsosSearchResponse) SetSearchTerm(v string) {
+	o.SearchTerm.Set(&v)
+}
+// SetSearchTermNil sets the value for SearchTerm to be an explicit nil
+func (o *PortalApiRoutersV1AsosSearchResponse) SetSearchTermNil() {
+	o.SearchTerm.Set(nil)
 }
 
-// GetCategoryName returns the CategoryName field value if set, zero value otherwise.
-func (o *PortalApiRoutersV1AsosSearchResponse) GetCategoryName() Categoryname {
-	if o == nil || IsNil(o.CategoryName) {
-		var ret Categoryname
+// UnsetSearchTerm ensures that no value is present for SearchTerm, not even an explicit nil
+func (o *PortalApiRoutersV1AsosSearchResponse) UnsetSearchTerm() {
+	o.SearchTerm.Unset()
+}
+
+// GetCategoryName returns the CategoryName field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *PortalApiRoutersV1AsosSearchResponse) GetCategoryName() string {
+	if o == nil || IsNil(o.CategoryName.Get()) {
+		var ret string
 		return ret
 	}
-	return *o.CategoryName
+	return *o.CategoryName.Get()
 }
 
 // GetCategoryNameOk returns a tuple with the CategoryName field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PortalApiRoutersV1AsosSearchResponse) GetCategoryNameOk() (*Categoryname, bool) {
-	if o == nil || IsNil(o.CategoryName) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *PortalApiRoutersV1AsosSearchResponse) GetCategoryNameOk() (*string, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.CategoryName, true
+	return o.CategoryName.Get(), o.CategoryName.IsSet()
 }
 
 // HasCategoryName returns a boolean if a field has been set.
 func (o *PortalApiRoutersV1AsosSearchResponse) HasCategoryName() bool {
-	if o != nil && !IsNil(o.CategoryName) {
+	if o != nil && o.CategoryName.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetCategoryName gets a reference to the given Categoryname and assigns it to the CategoryName field.
-func (o *PortalApiRoutersV1AsosSearchResponse) SetCategoryName(v Categoryname) {
-	o.CategoryName = &v
+// SetCategoryName gets a reference to the given NullableString and assigns it to the CategoryName field.
+func (o *PortalApiRoutersV1AsosSearchResponse) SetCategoryName(v string) {
+	o.CategoryName.Set(&v)
+}
+// SetCategoryNameNil sets the value for CategoryName to be an explicit nil
+func (o *PortalApiRoutersV1AsosSearchResponse) SetCategoryNameNil() {
+	o.CategoryName.Set(nil)
+}
+
+// UnsetCategoryName ensures that no value is present for CategoryName, not even an explicit nil
+func (o *PortalApiRoutersV1AsosSearchResponse) UnsetCategoryName() {
+	o.CategoryName.Unset()
 }
 
 // GetTotalResults returns the TotalResults field value
-func (o *PortalApiRoutersV1AsosSearchResponse) GetTotalResults() int32 {
+func (o *PortalApiRoutersV1AsosSearchResponse) GetTotalResults() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -156,7 +176,7 @@ func (o *PortalApiRoutersV1AsosSearchResponse) GetTotalResults() int32 {
 
 // GetTotalResultsOk returns a tuple with the TotalResults field value
 // and a boolean to check if the value has been set.
-func (o *PortalApiRoutersV1AsosSearchResponse) GetTotalResultsOk() (*int32, bool) {
+func (o *PortalApiRoutersV1AsosSearchResponse) GetTotalResultsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -164,14 +184,14 @@ func (o *PortalApiRoutersV1AsosSearchResponse) GetTotalResultsOk() (*int32, bool
 }
 
 // SetTotalResults sets field value
-func (o *PortalApiRoutersV1AsosSearchResponse) SetTotalResults(v int32) {
+func (o *PortalApiRoutersV1AsosSearchResponse) SetTotalResults(v int64) {
 	o.TotalResults = v
 }
 
 // GetOffset returns the Offset field value
-func (o *PortalApiRoutersV1AsosSearchResponse) GetOffset() int32 {
+func (o *PortalApiRoutersV1AsosSearchResponse) GetOffset() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -180,7 +200,7 @@ func (o *PortalApiRoutersV1AsosSearchResponse) GetOffset() int32 {
 
 // GetOffsetOk returns a tuple with the Offset field value
 // and a boolean to check if the value has been set.
-func (o *PortalApiRoutersV1AsosSearchResponse) GetOffsetOk() (*int32, bool) {
+func (o *PortalApiRoutersV1AsosSearchResponse) GetOffsetOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -188,14 +208,14 @@ func (o *PortalApiRoutersV1AsosSearchResponse) GetOffsetOk() (*int32, bool) {
 }
 
 // SetOffset sets field value
-func (o *PortalApiRoutersV1AsosSearchResponse) SetOffset(v int32) {
+func (o *PortalApiRoutersV1AsosSearchResponse) SetOffset(v int64) {
 	o.Offset = v
 }
 
 // GetLimit returns the Limit field value
-func (o *PortalApiRoutersV1AsosSearchResponse) GetLimit() int32 {
+func (o *PortalApiRoutersV1AsosSearchResponse) GetLimit() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -204,7 +224,7 @@ func (o *PortalApiRoutersV1AsosSearchResponse) GetLimit() int32 {
 
 // GetLimitOk returns a tuple with the Limit field value
 // and a boolean to check if the value has been set.
-func (o *PortalApiRoutersV1AsosSearchResponse) GetLimitOk() (*int32, bool) {
+func (o *PortalApiRoutersV1AsosSearchResponse) GetLimitOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -212,40 +232,50 @@ func (o *PortalApiRoutersV1AsosSearchResponse) GetLimitOk() (*int32, bool) {
 }
 
 // SetLimit sets field value
-func (o *PortalApiRoutersV1AsosSearchResponse) SetLimit(v int32) {
+func (o *PortalApiRoutersV1AsosSearchResponse) SetLimit(v int64) {
 	o.Limit = v
 }
 
-// GetNextOffset returns the NextOffset field value if set, zero value otherwise.
-func (o *PortalApiRoutersV1AsosSearchResponse) GetNextOffset() NextOffset {
-	if o == nil || IsNil(o.NextOffset) {
-		var ret NextOffset
+// GetNextOffset returns the NextOffset field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *PortalApiRoutersV1AsosSearchResponse) GetNextOffset() int64 {
+	if o == nil || IsNil(o.NextOffset.Get()) {
+		var ret int64
 		return ret
 	}
-	return *o.NextOffset
+	return *o.NextOffset.Get()
 }
 
 // GetNextOffsetOk returns a tuple with the NextOffset field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PortalApiRoutersV1AsosSearchResponse) GetNextOffsetOk() (*NextOffset, bool) {
-	if o == nil || IsNil(o.NextOffset) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *PortalApiRoutersV1AsosSearchResponse) GetNextOffsetOk() (*int64, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.NextOffset, true
+	return o.NextOffset.Get(), o.NextOffset.IsSet()
 }
 
 // HasNextOffset returns a boolean if a field has been set.
 func (o *PortalApiRoutersV1AsosSearchResponse) HasNextOffset() bool {
-	if o != nil && !IsNil(o.NextOffset) {
+	if o != nil && o.NextOffset.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetNextOffset gets a reference to the given NextOffset and assigns it to the NextOffset field.
-func (o *PortalApiRoutersV1AsosSearchResponse) SetNextOffset(v NextOffset) {
-	o.NextOffset = &v
+// SetNextOffset gets a reference to the given NullableInt64 and assigns it to the NextOffset field.
+func (o *PortalApiRoutersV1AsosSearchResponse) SetNextOffset(v int64) {
+	o.NextOffset.Set(&v)
+}
+// SetNextOffsetNil sets the value for NextOffset to be an explicit nil
+func (o *PortalApiRoutersV1AsosSearchResponse) SetNextOffsetNil() {
+	o.NextOffset.Set(nil)
+}
+
+// UnsetNextOffset ensures that no value is present for NextOffset, not even an explicit nil
+func (o *PortalApiRoutersV1AsosSearchResponse) UnsetNextOffset() {
+	o.NextOffset.Unset()
 }
 
 // GetProducts returns the Products field value
@@ -273,9 +303,9 @@ func (o *PortalApiRoutersV1AsosSearchResponse) SetProducts(v []Product) {
 }
 
 // GetFacets returns the Facets field value if set, zero value otherwise.
-func (o *PortalApiRoutersV1AsosSearchResponse) GetFacets() []*map[string]interface{} {
+func (o *PortalApiRoutersV1AsosSearchResponse) GetFacets() []map[string]interface{} {
 	if o == nil || IsNil(o.Facets) {
-		var ret []*map[string]interface{}
+		var ret []map[string]interface{}
 		return ret
 	}
 	return o.Facets
@@ -283,7 +313,7 @@ func (o *PortalApiRoutersV1AsosSearchResponse) GetFacets() []*map[string]interfa
 
 // GetFacetsOk returns a tuple with the Facets field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PortalApiRoutersV1AsosSearchResponse) GetFacetsOk() ([]*map[string]interface{}, bool) {
+func (o *PortalApiRoutersV1AsosSearchResponse) GetFacetsOk() ([]map[string]interface{}, bool) {
 	if o == nil || IsNil(o.Facets) {
 		return nil, false
 	}
@@ -299,8 +329,8 @@ func (o *PortalApiRoutersV1AsosSearchResponse) HasFacets() bool {
 	return false
 }
 
-// SetFacets gets a reference to the given []*map[string]interface{} and assigns it to the Facets field.
-func (o *PortalApiRoutersV1AsosSearchResponse) SetFacets(v []*map[string]interface{}) {
+// SetFacets gets a reference to the given []map[string]interface{} and assigns it to the Facets field.
+func (o *PortalApiRoutersV1AsosSearchResponse) SetFacets(v []map[string]interface{}) {
 	o.Facets = v
 }
 
@@ -315,17 +345,17 @@ func (o PortalApiRoutersV1AsosSearchResponse) MarshalJSON() ([]byte, error) {
 func (o PortalApiRoutersV1AsosSearchResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["market"] = o.Market
-	if !IsNil(o.SearchTerm) {
-		toSerialize["searchTerm"] = o.SearchTerm
+	if o.SearchTerm.IsSet() {
+		toSerialize["searchTerm"] = o.SearchTerm.Get()
 	}
-	if !IsNil(o.CategoryName) {
-		toSerialize["categoryName"] = o.CategoryName
+	if o.CategoryName.IsSet() {
+		toSerialize["categoryName"] = o.CategoryName.Get()
 	}
 	toSerialize["total_results"] = o.TotalResults
 	toSerialize["offset"] = o.Offset
 	toSerialize["limit"] = o.Limit
-	if !IsNil(o.NextOffset) {
-		toSerialize["next_offset"] = o.NextOffset
+	if o.NextOffset.IsSet() {
+		toSerialize["next_offset"] = o.NextOffset.Get()
 	}
 	toSerialize["products"] = o.Products
 	if !IsNil(o.Facets) {

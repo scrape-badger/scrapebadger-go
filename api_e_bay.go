@@ -28,16 +28,16 @@ type ApiEbayBrowseACategoryRequest struct {
 	ApiService *EBayAPIService
 	categoryId string
 	domain *string
-	page *int32
-	perPage *int32
+	page *int64
+	perPage *int64
 	sortBy *string
-	minPrice *float32
-	maxPrice *float32
+	minPrice *float64
+	maxPrice *float64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -47,12 +47,12 @@ func (r ApiEbayBrowseACategoryRequest) Domain(domain string) ApiEbayBrowseACateg
 	return r
 }
 
-func (r ApiEbayBrowseACategoryRequest) Page(page int32) ApiEbayBrowseACategoryRequest {
+func (r ApiEbayBrowseACategoryRequest) Page(page int64) ApiEbayBrowseACategoryRequest {
 	r.page = &page
 	return r
 }
 
-func (r ApiEbayBrowseACategoryRequest) PerPage(perPage int32) ApiEbayBrowseACategoryRequest {
+func (r ApiEbayBrowseACategoryRequest) PerPage(perPage int64) ApiEbayBrowseACategoryRequest {
 	r.perPage = &perPage
 	return r
 }
@@ -63,12 +63,12 @@ func (r ApiEbayBrowseACategoryRequest) SortBy(sortBy string) ApiEbayBrowseACateg
 	return r
 }
 
-func (r ApiEbayBrowseACategoryRequest) MinPrice(minPrice float32) ApiEbayBrowseACategoryRequest {
+func (r ApiEbayBrowseACategoryRequest) MinPrice(minPrice float64) ApiEbayBrowseACategoryRequest {
 	r.minPrice = &minPrice
 	return r
 }
 
-func (r ApiEbayBrowseACategoryRequest) MaxPrice(maxPrice float32) ApiEbayBrowseACategoryRequest {
+func (r ApiEbayBrowseACategoryRequest) MaxPrice(maxPrice float64) ApiEbayBrowseACategoryRequest {
 	r.maxPrice = &maxPrice
 	return r
 }
@@ -98,7 +98,7 @@ func (r ApiEbayBrowseACategoryRequest) Async(async bool) ApiEbayBrowseACategoryR
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiEbayBrowseACategoryRequest) AsyncWait(asyncWait int32) ApiEbayBrowseACategoryRequest {
+func (r ApiEbayBrowseACategoryRequest) AsyncWait(asyncWait int64) ApiEbayBrowseACategoryRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -167,7 +167,7 @@ func (a *EBayAPIService) EbayBrowseACategoryExecute(r ApiEbayBrowseACategoryRequ
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.perPage != nil {
@@ -292,19 +292,19 @@ type ApiEbayCompletedSoldListingsRequest struct {
 	seller *string
 	domain *string
 	categoryId *string
-	page *int32
-	perPage *int32
+	page *int64
+	perPage *int64
 	sortBy *string
 	condition *string
-	minPrice *float32
-	maxPrice *float32
+	minPrice *float64
+	maxPrice *float64
 	location *string
 	language *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -333,13 +333,13 @@ func (r ApiEbayCompletedSoldListingsRequest) CategoryId(categoryId string) ApiEb
 	return r
 }
 
-func (r ApiEbayCompletedSoldListingsRequest) Page(page int32) ApiEbayCompletedSoldListingsRequest {
+func (r ApiEbayCompletedSoldListingsRequest) Page(page int64) ApiEbayCompletedSoldListingsRequest {
 	r.page = &page
 	return r
 }
 
 // 60, 120 or 240
-func (r ApiEbayCompletedSoldListingsRequest) PerPage(perPage int32) ApiEbayCompletedSoldListingsRequest {
+func (r ApiEbayCompletedSoldListingsRequest) PerPage(perPage int64) ApiEbayCompletedSoldListingsRequest {
 	r.perPage = &perPage
 	return r
 }
@@ -356,12 +356,12 @@ func (r ApiEbayCompletedSoldListingsRequest) Condition(condition string) ApiEbay
 	return r
 }
 
-func (r ApiEbayCompletedSoldListingsRequest) MinPrice(minPrice float32) ApiEbayCompletedSoldListingsRequest {
+func (r ApiEbayCompletedSoldListingsRequest) MinPrice(minPrice float64) ApiEbayCompletedSoldListingsRequest {
 	r.minPrice = &minPrice
 	return r
 }
 
-func (r ApiEbayCompletedSoldListingsRequest) MaxPrice(maxPrice float32) ApiEbayCompletedSoldListingsRequest {
+func (r ApiEbayCompletedSoldListingsRequest) MaxPrice(maxPrice float64) ApiEbayCompletedSoldListingsRequest {
 	r.maxPrice = &maxPrice
 	return r
 }
@@ -403,7 +403,7 @@ func (r ApiEbayCompletedSoldListingsRequest) Async(async bool) ApiEbayCompletedS
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiEbayCompletedSoldListingsRequest) AsyncWait(asyncWait int32) ApiEbayCompletedSoldListingsRequest {
+func (r ApiEbayCompletedSoldListingsRequest) AsyncWait(asyncWait int64) ApiEbayCompletedSoldListingsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -500,7 +500,7 @@ func (a *EBayAPIService) EbayCompletedSoldListingsExecute(r ApiEbayCompletedSold
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.perPage != nil {
@@ -862,7 +862,7 @@ type ApiEbayGetItemDetailRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -897,7 +897,7 @@ func (r ApiEbayGetItemDetailRequest) Async(async bool) ApiEbayGetItemDetailReque
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiEbayGetItemDetailRequest) AsyncWait(asyncWait int32) ApiEbayGetItemDetailRequest {
+func (r ApiEbayGetItemDetailRequest) AsyncWait(asyncWait int64) ApiEbayGetItemDetailRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1081,12 +1081,12 @@ type ApiEbayGetItemReviewsRequest struct {
 	ApiService *EBayAPIService
 	itemId string
 	domain *string
-	page *int32
+	page *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1096,7 +1096,7 @@ func (r ApiEbayGetItemReviewsRequest) Domain(domain string) ApiEbayGetItemReview
 	return r
 }
 
-func (r ApiEbayGetItemReviewsRequest) Page(page int32) ApiEbayGetItemReviewsRequest {
+func (r ApiEbayGetItemReviewsRequest) Page(page int64) ApiEbayGetItemReviewsRequest {
 	r.page = &page
 	return r
 }
@@ -1126,7 +1126,7 @@ func (r ApiEbayGetItemReviewsRequest) Async(async bool) ApiEbayGetItemReviewsReq
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiEbayGetItemReviewsRequest) AsyncWait(asyncWait int32) ApiEbayGetItemReviewsRequest {
+func (r ApiEbayGetItemReviewsRequest) AsyncWait(asyncWait int64) ApiEbayGetItemReviewsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1195,7 +1195,7 @@ func (a *EBayAPIService) EbayGetItemReviewsExecute(r ApiEbayGetItemReviewsReques
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.async != nil {
@@ -1303,12 +1303,12 @@ type ApiEbayGetSellerFeedbackRequest struct {
 	ApiService *EBayAPIService
 	username string
 	domain *string
-	page *int32
+	page *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1318,7 +1318,7 @@ func (r ApiEbayGetSellerFeedbackRequest) Domain(domain string) ApiEbayGetSellerF
 	return r
 }
 
-func (r ApiEbayGetSellerFeedbackRequest) Page(page int32) ApiEbayGetSellerFeedbackRequest {
+func (r ApiEbayGetSellerFeedbackRequest) Page(page int64) ApiEbayGetSellerFeedbackRequest {
 	r.page = &page
 	return r
 }
@@ -1348,7 +1348,7 @@ func (r ApiEbayGetSellerFeedbackRequest) Async(async bool) ApiEbayGetSellerFeedb
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiEbayGetSellerFeedbackRequest) AsyncWait(asyncWait int32) ApiEbayGetSellerFeedbackRequest {
+func (r ApiEbayGetSellerFeedbackRequest) AsyncWait(asyncWait int64) ApiEbayGetSellerFeedbackRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1417,7 +1417,7 @@ func (a *EBayAPIService) EbayGetSellerFeedbackExecute(r ApiEbayGetSellerFeedback
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.async != nil {
@@ -1526,13 +1526,13 @@ type ApiEbayGetSellerListingsRequest struct {
 	username string
 	domain *string
 	query *string
-	page *int32
-	perPage *int32
+	page *int64
+	perPage *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1547,12 +1547,12 @@ func (r ApiEbayGetSellerListingsRequest) Query(query string) ApiEbayGetSellerLis
 	return r
 }
 
-func (r ApiEbayGetSellerListingsRequest) Page(page int32) ApiEbayGetSellerListingsRequest {
+func (r ApiEbayGetSellerListingsRequest) Page(page int64) ApiEbayGetSellerListingsRequest {
 	r.page = &page
 	return r
 }
 
-func (r ApiEbayGetSellerListingsRequest) PerPage(perPage int32) ApiEbayGetSellerListingsRequest {
+func (r ApiEbayGetSellerListingsRequest) PerPage(perPage int64) ApiEbayGetSellerListingsRequest {
 	r.perPage = &perPage
 	return r
 }
@@ -1582,7 +1582,7 @@ func (r ApiEbayGetSellerListingsRequest) Async(async bool) ApiEbayGetSellerListi
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiEbayGetSellerListingsRequest) AsyncWait(asyncWait int32) ApiEbayGetSellerListingsRequest {
+func (r ApiEbayGetSellerListingsRequest) AsyncWait(asyncWait int64) ApiEbayGetSellerListingsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1654,7 +1654,7 @@ func (a *EBayAPIService) EbayGetSellerListingsExecute(r ApiEbayGetSellerListings
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.perPage != nil {
@@ -1769,7 +1769,7 @@ type ApiEbayGetSellerProfileRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1804,7 +1804,7 @@ func (r ApiEbayGetSellerProfileRequest) Async(async bool) ApiEbayGetSellerProfil
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiEbayGetSellerProfileRequest) AsyncWait(asyncWait int32) ApiEbayGetSellerProfileRequest {
+func (r ApiEbayGetSellerProfileRequest) AsyncWait(asyncWait int64) ApiEbayGetSellerProfileRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1979,7 +1979,7 @@ type ApiEbayKeywordSuggestionsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2020,7 +2020,7 @@ func (r ApiEbayKeywordSuggestionsRequest) Async(async bool) ApiEbayKeywordSugges
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiEbayKeywordSuggestionsRequest) AsyncWait(asyncWait int32) ApiEbayKeywordSuggestionsRequest {
+func (r ApiEbayKeywordSuggestionsRequest) AsyncWait(asyncWait int64) ApiEbayKeywordSuggestionsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2194,7 +2194,7 @@ type ApiEbayListCategoriesRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2224,7 +2224,7 @@ func (r ApiEbayListCategoriesRequest) Async(async bool) ApiEbayListCategoriesReq
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiEbayListCategoriesRequest) AsyncWait(asyncWait int32) ApiEbayListCategoriesRequest {
+func (r ApiEbayListCategoriesRequest) AsyncWait(asyncWait int64) ApiEbayListCategoriesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2377,7 +2377,7 @@ type ApiEbayListMarketsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2407,7 +2407,7 @@ func (r ApiEbayListMarketsRequest) Async(async bool) ApiEbayListMarketsRequest {
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiEbayListMarketsRequest) AsyncWait(asyncWait int32) ApiEbayListMarketsRequest {
+func (r ApiEbayListMarketsRequest) AsyncWait(asyncWait int64) ApiEbayListMarketsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2561,7 +2561,7 @@ type ApiEbaySearchByImageRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2596,7 +2596,7 @@ func (r ApiEbaySearchByImageRequest) Async(async bool) ApiEbaySearchByImageReque
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiEbaySearchByImageRequest) AsyncWait(asyncWait int32) ApiEbaySearchByImageRequest {
+func (r ApiEbaySearchByImageRequest) AsyncWait(asyncWait int64) ApiEbaySearchByImageRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2766,13 +2766,13 @@ type ApiEbaySearchListingsRequest struct {
 	query *string
 	domain *string
 	categoryId *string
-	page *int32
-	perPage *int32
+	page *int64
+	perPage *int64
 	sortBy *string
 	condition *string
 	buyingFormat *string
-	minPrice *float32
-	maxPrice *float32
+	minPrice *float64
+	maxPrice *float64
 	freeShipping *bool
 	location *string
 	language *string
@@ -2780,7 +2780,7 @@ type ApiEbaySearchListingsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2803,13 +2803,13 @@ func (r ApiEbaySearchListingsRequest) CategoryId(categoryId string) ApiEbaySearc
 	return r
 }
 
-func (r ApiEbaySearchListingsRequest) Page(page int32) ApiEbaySearchListingsRequest {
+func (r ApiEbaySearchListingsRequest) Page(page int64) ApiEbaySearchListingsRequest {
 	r.page = &page
 	return r
 }
 
 // 60, 120 or 240
-func (r ApiEbaySearchListingsRequest) PerPage(perPage int32) ApiEbaySearchListingsRequest {
+func (r ApiEbaySearchListingsRequest) PerPage(perPage int64) ApiEbaySearchListingsRequest {
 	r.perPage = &perPage
 	return r
 }
@@ -2832,12 +2832,12 @@ func (r ApiEbaySearchListingsRequest) BuyingFormat(buyingFormat string) ApiEbayS
 	return r
 }
 
-func (r ApiEbaySearchListingsRequest) MinPrice(minPrice float32) ApiEbaySearchListingsRequest {
+func (r ApiEbaySearchListingsRequest) MinPrice(minPrice float64) ApiEbaySearchListingsRequest {
 	r.minPrice = &minPrice
 	return r
 }
 
-func (r ApiEbaySearchListingsRequest) MaxPrice(maxPrice float32) ApiEbaySearchListingsRequest {
+func (r ApiEbaySearchListingsRequest) MaxPrice(maxPrice float64) ApiEbaySearchListingsRequest {
 	r.maxPrice = &maxPrice
 	return r
 }
@@ -2884,7 +2884,7 @@ func (r ApiEbaySearchListingsRequest) Async(async bool) ApiEbaySearchListingsReq
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiEbaySearchListingsRequest) AsyncWait(asyncWait int32) ApiEbaySearchListingsRequest {
+func (r ApiEbaySearchListingsRequest) AsyncWait(asyncWait int64) ApiEbaySearchListingsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2957,7 +2957,7 @@ func (a *EBayAPIService) EbaySearchListingsExecute(r ApiEbaySearchListingsReques
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.perPage != nil {

@@ -22,9 +22,11 @@ var _ MappedNullable = &WebhookTestResponse{}
 // WebhookTestResponse Test webhook delivery result.
 type WebhookTestResponse struct {
 	Success bool `json:"success"`
-	StatusCode NullableInt32 `json:"status_code,omitempty"`
+	// HTTP status code from the webhook URL
+	StatusCode NullableInt64 `json:"status_code,omitempty"`
 	// Round-trip time in milliseconds
-	ResponseTimeMs float32 `json:"response_time_ms"`
+	ResponseTimeMs float64 `json:"response_time_ms"`
+	// Error message if delivery failed
 	Error NullableString `json:"error,omitempty"`
 }
 
@@ -34,7 +36,7 @@ type _WebhookTestResponse WebhookTestResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewWebhookTestResponse(success bool, responseTimeMs float32) *WebhookTestResponse {
+func NewWebhookTestResponse(success bool, responseTimeMs float64) *WebhookTestResponse {
 	this := WebhookTestResponse{}
 	this.Success = success
 	this.ResponseTimeMs = responseTimeMs
@@ -74,9 +76,9 @@ func (o *WebhookTestResponse) SetSuccess(v bool) {
 }
 
 // GetStatusCode returns the StatusCode field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WebhookTestResponse) GetStatusCode() int32 {
+func (o *WebhookTestResponse) GetStatusCode() int64 {
 	if o == nil || IsNil(o.StatusCode.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.StatusCode.Get()
@@ -85,7 +87,7 @@ func (o *WebhookTestResponse) GetStatusCode() int32 {
 // GetStatusCodeOk returns a tuple with the StatusCode field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WebhookTestResponse) GetStatusCodeOk() (*int32, bool) {
+func (o *WebhookTestResponse) GetStatusCodeOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -101,8 +103,8 @@ func (o *WebhookTestResponse) HasStatusCode() bool {
 	return false
 }
 
-// SetStatusCode gets a reference to the given NullableInt32 and assigns it to the StatusCode field.
-func (o *WebhookTestResponse) SetStatusCode(v int32) {
+// SetStatusCode gets a reference to the given NullableInt64 and assigns it to the StatusCode field.
+func (o *WebhookTestResponse) SetStatusCode(v int64) {
 	o.StatusCode.Set(&v)
 }
 // SetStatusCodeNil sets the value for StatusCode to be an explicit nil
@@ -116,9 +118,9 @@ func (o *WebhookTestResponse) UnsetStatusCode() {
 }
 
 // GetResponseTimeMs returns the ResponseTimeMs field value
-func (o *WebhookTestResponse) GetResponseTimeMs() float32 {
+func (o *WebhookTestResponse) GetResponseTimeMs() float64 {
 	if o == nil {
-		var ret float32
+		var ret float64
 		return ret
 	}
 
@@ -127,7 +129,7 @@ func (o *WebhookTestResponse) GetResponseTimeMs() float32 {
 
 // GetResponseTimeMsOk returns a tuple with the ResponseTimeMs field value
 // and a boolean to check if the value has been set.
-func (o *WebhookTestResponse) GetResponseTimeMsOk() (*float32, bool) {
+func (o *WebhookTestResponse) GetResponseTimeMsOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -135,7 +137,7 @@ func (o *WebhookTestResponse) GetResponseTimeMsOk() (*float32, bool) {
 }
 
 // SetResponseTimeMs sets field value
-func (o *WebhookTestResponse) SetResponseTimeMs(v float32) {
+func (o *WebhookTestResponse) SetResponseTimeMs(v float64) {
 	o.ResponseTimeMs = v
 }
 

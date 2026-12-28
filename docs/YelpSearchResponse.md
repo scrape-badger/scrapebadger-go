@@ -10,25 +10,25 @@ Name | Type | Description | Notes
 **LocationResolved** | [**YelpResolvedLocation**](YelpResolvedLocation.md) |  | 
 **DidYouMean** | Pointer to **NullableString** |  | [optional] 
 **QueryMatched** | **bool** | False when Yelp could not place the query; results are then Yelp&#39;s broader ranking for the location, as Yelp shows them. | 
-**TotalResults** | **int32** | Yelp&#39;s reported total; at most 110 are browsable. | 
-**Page** | **int32** |  | 
-**PageSize** | **int32** |  | 
-**TotalPages** | **int32** |  | 
-**HasNextPage** | **bool** |  | 
-**NextPage** | Pointer to **NullableInt32** |  | [optional] 
+**TotalResults** | **int64** | Yelp&#39;s reported total; at most 110 are browsable. | 
+**Page** | **int64** |  | 
+**PageSize** | **int64** |  | 
+**TotalPages** | **int64** |  | 
+**NextPageAvailable** | **bool** |  | 
+**NextPage** | Pointer to **NullableInt64** |  | [optional] 
 **Results** | [**[]YelpBusiness**](YelpBusiness.md) |  | 
 **Ads** | [**[]YelpBusiness**](YelpBusiness.md) |  | 
 **Filters** | [**map[string]YelpFilterGroup**](YelpFilterGroup.md) |  | 
 **RelatedSearches** | [**[]YelpLink**](YelpLink.md) |  | 
 **SourceUrl** | **string** |  | 
 **FetchedAt** | **string** |  | 
-**FetchedUtc** | **float32** |  | 
+**FetchedUtc** | **float64** |  | 
 
 ## Methods
 
 ### NewYelpSearchResponse
 
-`func NewYelpSearchResponse(market string, query NullableString, location string, locationResolved YelpResolvedLocation, queryMatched bool, totalResults int32, page int32, pageSize int32, totalPages int32, hasNextPage bool, results []YelpBusiness, ads []YelpBusiness, filters map[string]YelpFilterGroup, relatedSearches []YelpLink, sourceUrl string, fetchedAt string, fetchedUtc float32, ) *YelpSearchResponse`
+`func NewYelpSearchResponse(market string, query NullableString, location string, locationResolved YelpResolvedLocation, queryMatched bool, totalResults int64, page int64, pageSize int64, totalPages int64, nextPageAvailable bool, results []YelpBusiness, ads []YelpBusiness, filters map[string]YelpFilterGroup, relatedSearches []YelpLink, sourceUrl string, fetchedAt string, fetchedUtc float64, ) *YelpSearchResponse`
 
 NewYelpSearchResponse instantiates a new YelpSearchResponse object
 This constructor will assign default values to properties that have it defined,
@@ -190,120 +190,120 @@ SetQueryMatched sets QueryMatched field to given value.
 
 ### GetTotalResults
 
-`func (o *YelpSearchResponse) GetTotalResults() int32`
+`func (o *YelpSearchResponse) GetTotalResults() int64`
 
 GetTotalResults returns the TotalResults field if non-nil, zero value otherwise.
 
 ### GetTotalResultsOk
 
-`func (o *YelpSearchResponse) GetTotalResultsOk() (*int32, bool)`
+`func (o *YelpSearchResponse) GetTotalResultsOk() (*int64, bool)`
 
 GetTotalResultsOk returns a tuple with the TotalResults field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTotalResults
 
-`func (o *YelpSearchResponse) SetTotalResults(v int32)`
+`func (o *YelpSearchResponse) SetTotalResults(v int64)`
 
 SetTotalResults sets TotalResults field to given value.
 
 
 ### GetPage
 
-`func (o *YelpSearchResponse) GetPage() int32`
+`func (o *YelpSearchResponse) GetPage() int64`
 
 GetPage returns the Page field if non-nil, zero value otherwise.
 
 ### GetPageOk
 
-`func (o *YelpSearchResponse) GetPageOk() (*int32, bool)`
+`func (o *YelpSearchResponse) GetPageOk() (*int64, bool)`
 
 GetPageOk returns a tuple with the Page field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPage
 
-`func (o *YelpSearchResponse) SetPage(v int32)`
+`func (o *YelpSearchResponse) SetPage(v int64)`
 
 SetPage sets Page field to given value.
 
 
 ### GetPageSize
 
-`func (o *YelpSearchResponse) GetPageSize() int32`
+`func (o *YelpSearchResponse) GetPageSize() int64`
 
 GetPageSize returns the PageSize field if non-nil, zero value otherwise.
 
 ### GetPageSizeOk
 
-`func (o *YelpSearchResponse) GetPageSizeOk() (*int32, bool)`
+`func (o *YelpSearchResponse) GetPageSizeOk() (*int64, bool)`
 
 GetPageSizeOk returns a tuple with the PageSize field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPageSize
 
-`func (o *YelpSearchResponse) SetPageSize(v int32)`
+`func (o *YelpSearchResponse) SetPageSize(v int64)`
 
 SetPageSize sets PageSize field to given value.
 
 
 ### GetTotalPages
 
-`func (o *YelpSearchResponse) GetTotalPages() int32`
+`func (o *YelpSearchResponse) GetTotalPages() int64`
 
 GetTotalPages returns the TotalPages field if non-nil, zero value otherwise.
 
 ### GetTotalPagesOk
 
-`func (o *YelpSearchResponse) GetTotalPagesOk() (*int32, bool)`
+`func (o *YelpSearchResponse) GetTotalPagesOk() (*int64, bool)`
 
 GetTotalPagesOk returns a tuple with the TotalPages field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTotalPages
 
-`func (o *YelpSearchResponse) SetTotalPages(v int32)`
+`func (o *YelpSearchResponse) SetTotalPages(v int64)`
 
 SetTotalPages sets TotalPages field to given value.
 
 
-### GetHasNextPage
+### GetNextPageAvailable
 
-`func (o *YelpSearchResponse) GetHasNextPage() bool`
+`func (o *YelpSearchResponse) GetNextPageAvailable() bool`
 
-GetHasNextPage returns the HasNextPage field if non-nil, zero value otherwise.
+GetNextPageAvailable returns the NextPageAvailable field if non-nil, zero value otherwise.
 
-### GetHasNextPageOk
+### GetNextPageAvailableOk
 
-`func (o *YelpSearchResponse) GetHasNextPageOk() (*bool, bool)`
+`func (o *YelpSearchResponse) GetNextPageAvailableOk() (*bool, bool)`
 
-GetHasNextPageOk returns a tuple with the HasNextPage field if it's non-nil, zero value otherwise
+GetNextPageAvailableOk returns a tuple with the NextPageAvailable field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetHasNextPage
+### SetNextPageAvailable
 
-`func (o *YelpSearchResponse) SetHasNextPage(v bool)`
+`func (o *YelpSearchResponse) SetNextPageAvailable(v bool)`
 
-SetHasNextPage sets HasNextPage field to given value.
+SetNextPageAvailable sets NextPageAvailable field to given value.
 
 
 ### GetNextPage
 
-`func (o *YelpSearchResponse) GetNextPage() int32`
+`func (o *YelpSearchResponse) GetNextPage() int64`
 
 GetNextPage returns the NextPage field if non-nil, zero value otherwise.
 
 ### GetNextPageOk
 
-`func (o *YelpSearchResponse) GetNextPageOk() (*int32, bool)`
+`func (o *YelpSearchResponse) GetNextPageOk() (*int64, bool)`
 
 GetNextPageOk returns a tuple with the NextPage field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetNextPage
 
-`func (o *YelpSearchResponse) SetNextPage(v int32)`
+`func (o *YelpSearchResponse) SetNextPage(v int64)`
 
 SetNextPage sets NextPage field to given value.
 
@@ -445,20 +445,20 @@ SetFetchedAt sets FetchedAt field to given value.
 
 ### GetFetchedUtc
 
-`func (o *YelpSearchResponse) GetFetchedUtc() float32`
+`func (o *YelpSearchResponse) GetFetchedUtc() float64`
 
 GetFetchedUtc returns the FetchedUtc field if non-nil, zero value otherwise.
 
 ### GetFetchedUtcOk
 
-`func (o *YelpSearchResponse) GetFetchedUtcOk() (*float32, bool)`
+`func (o *YelpSearchResponse) GetFetchedUtcOk() (*float64, bool)`
 
 GetFetchedUtcOk returns a tuple with the FetchedUtc field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetFetchedUtc
 
-`func (o *YelpSearchResponse) SetFetchedUtc(v float32)`
+`func (o *YelpSearchResponse) SetFetchedUtc(v float64)`
 
 SetFetchedUtc sets FetchedUtc field to given value.
 

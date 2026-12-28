@@ -23,7 +23,8 @@ var _ MappedNullable = &GoogleResolveResponse{}
 type GoogleResolveResponse struct {
 	// One row for each result sent, in the order sent.
 	Results []GoogleResolveRow `json:"results"`
-	RetryAfterSeconds NullableInt32 `json:"retry_after_seconds,omitempty"`
+	// The smallest `retry_after_seconds` among the rows that are not ready. Null when every row is resolved or failed.
+	RetryAfterSeconds NullableInt64 `json:"retry_after_seconds,omitempty"`
 }
 
 type _GoogleResolveResponse GoogleResolveResponse
@@ -71,9 +72,9 @@ func (o *GoogleResolveResponse) SetResults(v []GoogleResolveRow) {
 }
 
 // GetRetryAfterSeconds returns the RetryAfterSeconds field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GoogleResolveResponse) GetRetryAfterSeconds() int32 {
+func (o *GoogleResolveResponse) GetRetryAfterSeconds() int64 {
 	if o == nil || IsNil(o.RetryAfterSeconds.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.RetryAfterSeconds.Get()
@@ -82,7 +83,7 @@ func (o *GoogleResolveResponse) GetRetryAfterSeconds() int32 {
 // GetRetryAfterSecondsOk returns a tuple with the RetryAfterSeconds field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GoogleResolveResponse) GetRetryAfterSecondsOk() (*int32, bool) {
+func (o *GoogleResolveResponse) GetRetryAfterSecondsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -98,8 +99,8 @@ func (o *GoogleResolveResponse) HasRetryAfterSeconds() bool {
 	return false
 }
 
-// SetRetryAfterSeconds gets a reference to the given NullableInt32 and assigns it to the RetryAfterSeconds field.
-func (o *GoogleResolveResponse) SetRetryAfterSeconds(v int32) {
+// SetRetryAfterSeconds gets a reference to the given NullableInt64 and assigns it to the RetryAfterSeconds field.
+func (o *GoogleResolveResponse) SetRetryAfterSeconds(v int64) {
 	o.RetryAfterSeconds.Set(&v)
 }
 // SetRetryAfterSecondsNil sets the value for RetryAfterSeconds to be an explicit nil

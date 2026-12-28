@@ -20,7 +20,7 @@ var _ MappedNullable = &GitHubReadmeHeading{}
 
 // GitHubReadmeHeading struct for GitHubReadmeHeading
 type GitHubReadmeHeading struct {
-	Level int32 `json:"level"`
+	Level int64 `json:"level"`
 	Text string `json:"text"`
 	Anchor string `json:"anchor"`
 	AdditionalProperties map[string]interface{}
@@ -32,7 +32,7 @@ type _GitHubReadmeHeading GitHubReadmeHeading
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGitHubReadmeHeading(level int32, text string, anchor string) *GitHubReadmeHeading {
+func NewGitHubReadmeHeading(level int64, text string, anchor string) *GitHubReadmeHeading {
 	this := GitHubReadmeHeading{}
 	this.Level = level
 	this.Text = text
@@ -49,9 +49,9 @@ func NewGitHubReadmeHeadingWithDefaults() *GitHubReadmeHeading {
 }
 
 // GetLevel returns the Level field value
-func (o *GitHubReadmeHeading) GetLevel() int32 {
+func (o *GitHubReadmeHeading) GetLevel() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -60,7 +60,7 @@ func (o *GitHubReadmeHeading) GetLevel() int32 {
 
 // GetLevelOk returns a tuple with the Level field value
 // and a boolean to check if the value has been set.
-func (o *GitHubReadmeHeading) GetLevelOk() (*int32, bool) {
+func (o *GitHubReadmeHeading) GetLevelOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -68,7 +68,7 @@ func (o *GitHubReadmeHeading) GetLevelOk() (*int32, bool) {
 }
 
 // SetLevel sets field value
-func (o *GitHubReadmeHeading) SetLevel(v int32) {
+func (o *GitHubReadmeHeading) SetLevel(v int64) {
 	o.Level = v
 }
 

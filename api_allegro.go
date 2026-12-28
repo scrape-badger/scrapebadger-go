@@ -28,7 +28,7 @@ type ApiAllegroBrowseCategoryRequest struct {
 	ApiService *AllegroAPIService
 	category string
 	market *string
-	page *int32
+	page *int64
 	sort *string
 	minPrice *string
 	maxPrice *string
@@ -36,7 +36,7 @@ type ApiAllegroBrowseCategoryRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -47,7 +47,7 @@ func (r ApiAllegroBrowseCategoryRequest) Market(market string) ApiAllegroBrowseC
 	return r
 }
 
-func (r ApiAllegroBrowseCategoryRequest) Page(page int32) ApiAllegroBrowseCategoryRequest {
+func (r ApiAllegroBrowseCategoryRequest) Page(page int64) ApiAllegroBrowseCategoryRequest {
 	r.page = &page
 	return r
 }
@@ -92,7 +92,7 @@ func (r ApiAllegroBrowseCategoryRequest) Async(async bool) ApiAllegroBrowseCateg
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAllegroBrowseCategoryRequest) AsyncWait(asyncWait int32) ApiAllegroBrowseCategoryRequest {
+func (r ApiAllegroBrowseCategoryRequest) AsyncWait(asyncWait int64) ApiAllegroBrowseCategoryRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -161,7 +161,7 @@ func (a *AllegroAPIService) AllegroBrowseCategoryExecute(r ApiAllegroBrowseCateg
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.sort != nil {
@@ -282,7 +282,7 @@ type ApiAllegroGetOfferRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -318,7 +318,7 @@ func (r ApiAllegroGetOfferRequest) Async(async bool) ApiAllegroGetOfferRequest {
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAllegroGetOfferRequest) AsyncWait(asyncWait int32) ApiAllegroGetOfferRequest {
+func (r ApiAllegroGetOfferRequest) AsyncWait(asyncWait int64) ApiAllegroGetOfferRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -489,7 +489,7 @@ type ApiAllegroGetProductOffersRequest struct {
 	ApiService *AllegroAPIService
 	product string
 	market *string
-	page *int32
+	page *int64
 	sort *string
 	minPrice *string
 	maxPrice *string
@@ -497,7 +497,7 @@ type ApiAllegroGetProductOffersRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -508,7 +508,7 @@ func (r ApiAllegroGetProductOffersRequest) Market(market string) ApiAllegroGetPr
 	return r
 }
 
-func (r ApiAllegroGetProductOffersRequest) Page(page int32) ApiAllegroGetProductOffersRequest {
+func (r ApiAllegroGetProductOffersRequest) Page(page int64) ApiAllegroGetProductOffersRequest {
 	r.page = &page
 	return r
 }
@@ -553,7 +553,7 @@ func (r ApiAllegroGetProductOffersRequest) Async(async bool) ApiAllegroGetProduc
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAllegroGetProductOffersRequest) AsyncWait(asyncWait int32) ApiAllegroGetProductOffersRequest {
+func (r ApiAllegroGetProductOffersRequest) AsyncWait(asyncWait int64) ApiAllegroGetProductOffersRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -622,7 +622,7 @@ func (a *AllegroAPIService) AllegroGetProductOffersExecute(r ApiAllegroGetProduc
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.sort != nil {
@@ -743,7 +743,7 @@ type ApiAllegroGetProductReviewsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -779,7 +779,7 @@ func (r ApiAllegroGetProductReviewsRequest) Async(async bool) ApiAllegroGetProdu
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAllegroGetProductReviewsRequest) AsyncWait(asyncWait int32) ApiAllegroGetProductReviewsRequest {
+func (r ApiAllegroGetProductReviewsRequest) AsyncWait(asyncWait int64) ApiAllegroGetProductReviewsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -954,7 +954,7 @@ type ApiAllegroGetRepresentativeOfferRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -990,7 +990,7 @@ func (r ApiAllegroGetRepresentativeOfferRequest) Async(async bool) ApiAllegroGet
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAllegroGetRepresentativeOfferRequest) AsyncWait(asyncWait int32) ApiAllegroGetRepresentativeOfferRequest {
+func (r ApiAllegroGetRepresentativeOfferRequest) AsyncWait(asyncWait int64) ApiAllegroGetRepresentativeOfferRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1161,7 +1161,7 @@ type ApiAllegroGetSellerOffersRequest struct {
 	ApiService *AllegroAPIService
 	login string
 	market *string
-	page *int32
+	page *int64
 	sort *string
 	minPrice *string
 	maxPrice *string
@@ -1169,7 +1169,7 @@ type ApiAllegroGetSellerOffersRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1180,7 +1180,7 @@ func (r ApiAllegroGetSellerOffersRequest) Market(market string) ApiAllegroGetSel
 	return r
 }
 
-func (r ApiAllegroGetSellerOffersRequest) Page(page int32) ApiAllegroGetSellerOffersRequest {
+func (r ApiAllegroGetSellerOffersRequest) Page(page int64) ApiAllegroGetSellerOffersRequest {
 	r.page = &page
 	return r
 }
@@ -1225,7 +1225,7 @@ func (r ApiAllegroGetSellerOffersRequest) Async(async bool) ApiAllegroGetSellerO
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAllegroGetSellerOffersRequest) AsyncWait(asyncWait int32) ApiAllegroGetSellerOffersRequest {
+func (r ApiAllegroGetSellerOffersRequest) AsyncWait(asyncWait int64) ApiAllegroGetSellerOffersRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1294,7 +1294,7 @@ func (a *AllegroAPIService) AllegroGetSellerOffersExecute(r ApiAllegroGetSellerO
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.sort != nil {
@@ -1415,7 +1415,7 @@ type ApiAllegroGetSellerShopRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1451,7 +1451,7 @@ func (r ApiAllegroGetSellerShopRequest) Async(async bool) ApiAllegroGetSellerSho
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAllegroGetSellerShopRequest) AsyncWait(asyncWait int32) ApiAllegroGetSellerShopRequest {
+func (r ApiAllegroGetSellerShopRequest) AsyncWait(asyncWait int64) ApiAllegroGetSellerShopRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1626,7 +1626,7 @@ type ApiAllegroGetSellerSummaryRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1662,7 +1662,7 @@ func (r ApiAllegroGetSellerSummaryRequest) Async(async bool) ApiAllegroGetSeller
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAllegroGetSellerSummaryRequest) AsyncWait(asyncWait int32) ApiAllegroGetSellerSummaryRequest {
+func (r ApiAllegroGetSellerSummaryRequest) AsyncWait(asyncWait int64) ApiAllegroGetSellerSummaryRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1837,7 +1837,7 @@ type ApiAllegroGetSuggestionsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1878,7 +1878,7 @@ func (r ApiAllegroGetSuggestionsRequest) Async(async bool) ApiAllegroGetSuggesti
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAllegroGetSuggestionsRequest) AsyncWait(asyncWait int32) ApiAllegroGetSuggestionsRequest {
+func (r ApiAllegroGetSuggestionsRequest) AsyncWait(asyncWait int64) ApiAllegroGetSuggestionsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2056,8 +2056,8 @@ type ApiAllegroListProductReviewsRequest struct {
 	ApiService *AllegroAPIService
 	productId string
 	market *string
-	page *int32
-	rating *int32
+	page *int64
+	rating *int64
 	sort *string
 	featureId *string
 	sentiment *string
@@ -2065,7 +2065,7 @@ type ApiAllegroListProductReviewsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2076,12 +2076,12 @@ func (r ApiAllegroListProductReviewsRequest) Market(market string) ApiAllegroLis
 	return r
 }
 
-func (r ApiAllegroListProductReviewsRequest) Page(page int32) ApiAllegroListProductReviewsRequest {
+func (r ApiAllegroListProductReviewsRequest) Page(page int64) ApiAllegroListProductReviewsRequest {
 	r.page = &page
 	return r
 }
 
-func (r ApiAllegroListProductReviewsRequest) Rating(rating int32) ApiAllegroListProductReviewsRequest {
+func (r ApiAllegroListProductReviewsRequest) Rating(rating int64) ApiAllegroListProductReviewsRequest {
 	r.rating = &rating
 	return r
 }
@@ -2126,7 +2126,7 @@ func (r ApiAllegroListProductReviewsRequest) Async(async bool) ApiAllegroListPro
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAllegroListProductReviewsRequest) AsyncWait(asyncWait int32) ApiAllegroListProductReviewsRequest {
+func (r ApiAllegroListProductReviewsRequest) AsyncWait(asyncWait int64) ApiAllegroListProductReviewsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2195,7 +2195,7 @@ func (a *AllegroAPIService) AllegroListProductReviewsExecute(r ApiAllegroListPro
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.rating != nil {
@@ -2315,13 +2315,13 @@ type ApiAllegroListSellerRatingsRequest struct {
 	ApiService *AllegroAPIService
 	sellerId string
 	market *string
-	page *int32
+	page *int64
 	recommend *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2332,7 +2332,7 @@ func (r ApiAllegroListSellerRatingsRequest) Market(market string) ApiAllegroList
 	return r
 }
 
-func (r ApiAllegroListSellerRatingsRequest) Page(page int32) ApiAllegroListSellerRatingsRequest {
+func (r ApiAllegroListSellerRatingsRequest) Page(page int64) ApiAllegroListSellerRatingsRequest {
 	r.page = &page
 	return r
 }
@@ -2367,7 +2367,7 @@ func (r ApiAllegroListSellerRatingsRequest) Async(async bool) ApiAllegroListSell
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAllegroListSellerRatingsRequest) AsyncWait(asyncWait int32) ApiAllegroListSellerRatingsRequest {
+func (r ApiAllegroListSellerRatingsRequest) AsyncWait(asyncWait int64) ApiAllegroListSellerRatingsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2436,7 +2436,7 @@ func (a *AllegroAPIService) AllegroListSellerRatingsExecute(r ApiAllegroListSell
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.recommend != nil {
@@ -2547,7 +2547,7 @@ type ApiAllegroSearchOffersRequest struct {
 	ApiService *AllegroAPIService
 	query *string
 	market *string
-	page *int32
+	page *int64
 	sort *string
 	minPrice *string
 	maxPrice *string
@@ -2555,7 +2555,7 @@ type ApiAllegroSearchOffersRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2572,7 +2572,7 @@ func (r ApiAllegroSearchOffersRequest) Market(market string) ApiAllegroSearchOff
 	return r
 }
 
-func (r ApiAllegroSearchOffersRequest) Page(page int32) ApiAllegroSearchOffersRequest {
+func (r ApiAllegroSearchOffersRequest) Page(page int64) ApiAllegroSearchOffersRequest {
 	r.page = &page
 	return r
 }
@@ -2617,7 +2617,7 @@ func (r ApiAllegroSearchOffersRequest) Async(async bool) ApiAllegroSearchOffersR
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAllegroSearchOffersRequest) AsyncWait(asyncWait int32) ApiAllegroSearchOffersRequest {
+func (r ApiAllegroSearchOffersRequest) AsyncWait(asyncWait int64) ApiAllegroSearchOffersRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2692,7 +2692,7 @@ func (a *AllegroAPIService) AllegroSearchOffersExecute(r ApiAllegroSearchOffersR
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.sort != nil {

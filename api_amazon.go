@@ -254,12 +254,12 @@ type ApiAmazonBestsellersByCategoryRequest struct {
 	ApiService *AmazonAPIService
 	domain *string
 	category *string
-	page *int32
+	page *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -275,7 +275,7 @@ func (r ApiAmazonBestsellersByCategoryRequest) Category(category string) ApiAmaz
 	return r
 }
 
-func (r ApiAmazonBestsellersByCategoryRequest) Page(page int32) ApiAmazonBestsellersByCategoryRequest {
+func (r ApiAmazonBestsellersByCategoryRequest) Page(page int64) ApiAmazonBestsellersByCategoryRequest {
 	r.page = &page
 	return r
 }
@@ -305,7 +305,7 @@ func (r ApiAmazonBestsellersByCategoryRequest) Async(async bool) ApiAmazonBestse
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAmazonBestsellersByCategoryRequest) AsyncWait(asyncWait int32) ApiAmazonBestsellersByCategoryRequest {
+func (r ApiAmazonBestsellersByCategoryRequest) AsyncWait(asyncWait int64) ApiAmazonBestsellersByCategoryRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -374,7 +374,7 @@ func (a *AmazonAPIService) AmazonBestsellersByCategoryExecute(r ApiAmazonBestsel
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.async != nil {
@@ -482,13 +482,13 @@ type ApiAmazonBrowseNodeCategoryListingRequest struct {
 	ApiService *AmazonAPIService
 	node *string
 	domain *string
-	page *int32
+	page *int64
 	sortBy *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -504,7 +504,7 @@ func (r ApiAmazonBrowseNodeCategoryListingRequest) Domain(domain string) ApiAmaz
 	return r
 }
 
-func (r ApiAmazonBrowseNodeCategoryListingRequest) Page(page int32) ApiAmazonBrowseNodeCategoryListingRequest {
+func (r ApiAmazonBrowseNodeCategoryListingRequest) Page(page int64) ApiAmazonBrowseNodeCategoryListingRequest {
 	r.page = &page
 	return r
 }
@@ -539,7 +539,7 @@ func (r ApiAmazonBrowseNodeCategoryListingRequest) Async(async bool) ApiAmazonBr
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAmazonBrowseNodeCategoryListingRequest) AsyncWait(asyncWait int32) ApiAmazonBrowseNodeCategoryListingRequest {
+func (r ApiAmazonBrowseNodeCategoryListingRequest) AsyncWait(asyncWait int64) ApiAmazonBrowseNodeCategoryListingRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -609,7 +609,7 @@ func (a *AmazonAPIService) AmazonBrowseNodeCategoryListingExecute(r ApiAmazonBro
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.sortBy != nil {
@@ -721,12 +721,12 @@ type ApiAmazonGetAllSellerOffersBuyboxRequest struct {
 	asin string
 	domain *string
 	zip *string
-	page *int32
+	page *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -742,7 +742,7 @@ func (r ApiAmazonGetAllSellerOffersBuyboxRequest) Zip(zip string) ApiAmazonGetAl
 }
 
 // Offer page, 10 rows each
-func (r ApiAmazonGetAllSellerOffersBuyboxRequest) Page(page int32) ApiAmazonGetAllSellerOffersBuyboxRequest {
+func (r ApiAmazonGetAllSellerOffersBuyboxRequest) Page(page int64) ApiAmazonGetAllSellerOffersBuyboxRequest {
 	r.page = &page
 	return r
 }
@@ -772,7 +772,7 @@ func (r ApiAmazonGetAllSellerOffersBuyboxRequest) Async(async bool) ApiAmazonGet
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAmazonGetAllSellerOffersBuyboxRequest) AsyncWait(asyncWait int32) ApiAmazonGetAllSellerOffersBuyboxRequest {
+func (r ApiAmazonGetAllSellerOffersBuyboxRequest) AsyncWait(asyncWait int64) ApiAmazonGetAllSellerOffersBuyboxRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -844,7 +844,7 @@ func (a *AmazonAPIService) AmazonGetAllSellerOffersBuyboxExecute(r ApiAmazonGetA
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.async != nil {
@@ -958,7 +958,7 @@ type ApiAmazonGetProductDetailRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1004,7 +1004,7 @@ func (r ApiAmazonGetProductDetailRequest) Async(async bool) ApiAmazonGetProductD
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAmazonGetProductDetailRequest) AsyncWait(asyncWait int32) ApiAmazonGetProductDetailRequest {
+func (r ApiAmazonGetProductDetailRequest) AsyncWait(asyncWait int64) ApiAmazonGetProductDetailRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1181,21 +1181,21 @@ type ApiAmazonGetProductReviewsRequest struct {
 	ApiService *AmazonAPIService
 	asin string
 	domain *string
-	page *int32
+	page *int64
 	sortBy *string
 	star *string
 	verifiedOnly *bool
 	mediaOnly *bool
 	mode *string
-	maxPages *int32
+	maxPages *int64
 	perStar *bool
-	limit *int32
+	limit *int64
 	wootOffer *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1206,7 +1206,7 @@ func (r ApiAmazonGetProductReviewsRequest) Domain(domain string) ApiAmazonGetPro
 }
 
 // Review page (10 reviews/page)
-func (r ApiAmazonGetProductReviewsRequest) Page(page int32) ApiAmazonGetProductReviewsRequest {
+func (r ApiAmazonGetProductReviewsRequest) Page(page int64) ApiAmazonGetProductReviewsRequest {
 	r.page = &page
 	return r
 }
@@ -1240,7 +1240,7 @@ func (r ApiAmazonGetProductReviewsRequest) Mode(mode string) ApiAmazonGetProduct
 }
 
 // Ignored (belonged to mode&#x3D;full, no longer available)
-func (r ApiAmazonGetProductReviewsRequest) MaxPages(maxPages int32) ApiAmazonGetProductReviewsRequest {
+func (r ApiAmazonGetProductReviewsRequest) MaxPages(maxPages int64) ApiAmazonGetProductReviewsRequest {
 	r.maxPages = &maxPages
 	return r
 }
@@ -1252,7 +1252,7 @@ func (r ApiAmazonGetProductReviewsRequest) PerStar(perStar bool) ApiAmazonGetPro
 }
 
 // Ignored (belonged to mode&#x3D;full, no longer available)
-func (r ApiAmazonGetProductReviewsRequest) Limit(limit int32) ApiAmazonGetProductReviewsRequest {
+func (r ApiAmazonGetProductReviewsRequest) Limit(limit int64) ApiAmazonGetProductReviewsRequest {
 	r.limit = &limit
 	return r
 }
@@ -1288,7 +1288,7 @@ func (r ApiAmazonGetProductReviewsRequest) Async(async bool) ApiAmazonGetProduct
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAmazonGetProductReviewsRequest) AsyncWait(asyncWait int32) ApiAmazonGetProductReviewsRequest {
+func (r ApiAmazonGetProductReviewsRequest) AsyncWait(asyncWait int64) ApiAmazonGetProductReviewsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1375,7 +1375,7 @@ func (a *AmazonAPIService) AmazonGetProductReviewsExecute(r ApiAmazonGetProductR
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.sortBy != nil {
@@ -1408,7 +1408,7 @@ func (a *AmazonAPIService) AmazonGetProductReviewsExecute(r ApiAmazonGetProductR
 	if r.maxPages != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "max_pages", r.maxPages, "form", "")
 	} else {
-		var defaultValue int32 = 10
+		var defaultValue int64 = 10
 		r.maxPages = &defaultValue
 	}
 	if r.perStar != nil {
@@ -1528,12 +1528,12 @@ type ApiAmazonGetSellerFeedbackRequest struct {
 	ApiService *AmazonAPIService
 	sellerId string
 	domain *string
-	page *int32
+	page *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1543,7 +1543,7 @@ func (r ApiAmazonGetSellerFeedbackRequest) Domain(domain string) ApiAmazonGetSel
 	return r
 }
 
-func (r ApiAmazonGetSellerFeedbackRequest) Page(page int32) ApiAmazonGetSellerFeedbackRequest {
+func (r ApiAmazonGetSellerFeedbackRequest) Page(page int64) ApiAmazonGetSellerFeedbackRequest {
 	r.page = &page
 	return r
 }
@@ -1573,7 +1573,7 @@ func (r ApiAmazonGetSellerFeedbackRequest) Async(async bool) ApiAmazonGetSellerF
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAmazonGetSellerFeedbackRequest) AsyncWait(asyncWait int32) ApiAmazonGetSellerFeedbackRequest {
+func (r ApiAmazonGetSellerFeedbackRequest) AsyncWait(asyncWait int64) ApiAmazonGetSellerFeedbackRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1642,7 +1642,7 @@ func (a *AmazonAPIService) AmazonGetSellerFeedbackExecute(r ApiAmazonGetSellerFe
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.async != nil {
@@ -1754,7 +1754,7 @@ type ApiAmazonGetSellerProfileRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1789,7 +1789,7 @@ func (r ApiAmazonGetSellerProfileRequest) Async(async bool) ApiAmazonGetSellerPr
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAmazonGetSellerProfileRequest) AsyncWait(asyncWait int32) ApiAmazonGetSellerProfileRequest {
+func (r ApiAmazonGetSellerProfileRequest) AsyncWait(asyncWait int64) ApiAmazonGetSellerProfileRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1960,12 +1960,12 @@ type ApiAmazonGetSellerStorefrontProductsRequest struct {
 	ApiService *AmazonAPIService
 	sellerId string
 	domain *string
-	page *int32
+	page *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1975,7 +1975,7 @@ func (r ApiAmazonGetSellerStorefrontProductsRequest) Domain(domain string) ApiAm
 	return r
 }
 
-func (r ApiAmazonGetSellerStorefrontProductsRequest) Page(page int32) ApiAmazonGetSellerStorefrontProductsRequest {
+func (r ApiAmazonGetSellerStorefrontProductsRequest) Page(page int64) ApiAmazonGetSellerStorefrontProductsRequest {
 	r.page = &page
 	return r
 }
@@ -2005,7 +2005,7 @@ func (r ApiAmazonGetSellerStorefrontProductsRequest) Async(async bool) ApiAmazon
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAmazonGetSellerStorefrontProductsRequest) AsyncWait(asyncWait int32) ApiAmazonGetSellerStorefrontProductsRequest {
+func (r ApiAmazonGetSellerStorefrontProductsRequest) AsyncWait(asyncWait int64) ApiAmazonGetSellerStorefrontProductsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2074,7 +2074,7 @@ func (a *AmazonAPIService) AmazonGetSellerStorefrontProductsExecute(r ApiAmazonG
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.async != nil {
@@ -2186,7 +2186,7 @@ type ApiAmazonKeywordSuggestionsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2227,7 +2227,7 @@ func (r ApiAmazonKeywordSuggestionsRequest) Async(async bool) ApiAmazonKeywordSu
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAmazonKeywordSuggestionsRequest) AsyncWait(asyncWait int32) ApiAmazonKeywordSuggestionsRequest {
+func (r ApiAmazonKeywordSuggestionsRequest) AsyncWait(asyncWait int64) ApiAmazonKeywordSuggestionsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2402,7 +2402,7 @@ type ApiAmazonListCategoryAliasesRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2437,7 +2437,7 @@ func (r ApiAmazonListCategoryAliasesRequest) Async(async bool) ApiAmazonListCate
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAmazonListCategoryAliasesRequest) AsyncWait(asyncWait int32) ApiAmazonListCategoryAliasesRequest {
+func (r ApiAmazonListCategoryAliasesRequest) AsyncWait(asyncWait int64) ApiAmazonListCategoryAliasesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2607,7 +2607,7 @@ type ApiAmazonListMarketplacesRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2637,7 +2637,7 @@ func (r ApiAmazonListMarketplacesRequest) Async(async bool) ApiAmazonListMarketp
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAmazonListMarketplacesRequest) AsyncWait(asyncWait int32) ApiAmazonListMarketplacesRequest {
+func (r ApiAmazonListMarketplacesRequest) AsyncWait(asyncWait int64) ApiAmazonListMarketplacesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2788,12 +2788,12 @@ type ApiAmazonNewReleasesByCategoryRequest struct {
 	ApiService *AmazonAPIService
 	domain *string
 	category *string
-	page *int32
+	page *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2808,7 +2808,7 @@ func (r ApiAmazonNewReleasesByCategoryRequest) Category(category string) ApiAmaz
 	return r
 }
 
-func (r ApiAmazonNewReleasesByCategoryRequest) Page(page int32) ApiAmazonNewReleasesByCategoryRequest {
+func (r ApiAmazonNewReleasesByCategoryRequest) Page(page int64) ApiAmazonNewReleasesByCategoryRequest {
 	r.page = &page
 	return r
 }
@@ -2838,7 +2838,7 @@ func (r ApiAmazonNewReleasesByCategoryRequest) Async(async bool) ApiAmazonNewRel
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAmazonNewReleasesByCategoryRequest) AsyncWait(asyncWait int32) ApiAmazonNewReleasesByCategoryRequest {
+func (r ApiAmazonNewReleasesByCategoryRequest) AsyncWait(asyncWait int64) ApiAmazonNewReleasesByCategoryRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2907,7 +2907,7 @@ func (a *AmazonAPIService) AmazonNewReleasesByCategoryExecute(r ApiAmazonNewRele
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.async != nil {
@@ -3015,18 +3015,18 @@ type ApiAmazonSearchAmazonProductsRequest struct {
 	ApiService *AmazonAPIService
 	query *string
 	domain *string
-	page *int32
+	page *int64
 	sortBy *string
 	category *string
-	minPrice *float32
-	maxPrice *float32
+	minPrice *float64
+	maxPrice *float64
 	zip *string
 	language *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -3043,7 +3043,7 @@ func (r ApiAmazonSearchAmazonProductsRequest) Domain(domain string) ApiAmazonSea
 	return r
 }
 
-func (r ApiAmazonSearchAmazonProductsRequest) Page(page int32) ApiAmazonSearchAmazonProductsRequest {
+func (r ApiAmazonSearchAmazonProductsRequest) Page(page int64) ApiAmazonSearchAmazonProductsRequest {
 	r.page = &page
 	return r
 }
@@ -3060,12 +3060,12 @@ func (r ApiAmazonSearchAmazonProductsRequest) Category(category string) ApiAmazo
 	return r
 }
 
-func (r ApiAmazonSearchAmazonProductsRequest) MinPrice(minPrice float32) ApiAmazonSearchAmazonProductsRequest {
+func (r ApiAmazonSearchAmazonProductsRequest) MinPrice(minPrice float64) ApiAmazonSearchAmazonProductsRequest {
 	r.minPrice = &minPrice
 	return r
 }
 
-func (r ApiAmazonSearchAmazonProductsRequest) MaxPrice(maxPrice float32) ApiAmazonSearchAmazonProductsRequest {
+func (r ApiAmazonSearchAmazonProductsRequest) MaxPrice(maxPrice float64) ApiAmazonSearchAmazonProductsRequest {
 	r.maxPrice = &maxPrice
 	return r
 }
@@ -3107,7 +3107,7 @@ func (r ApiAmazonSearchAmazonProductsRequest) Async(async bool) ApiAmazonSearchA
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAmazonSearchAmazonProductsRequest) AsyncWait(asyncWait int32) ApiAmazonSearchAmazonProductsRequest {
+func (r ApiAmazonSearchAmazonProductsRequest) AsyncWait(asyncWait int64) ApiAmazonSearchAmazonProductsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -3177,7 +3177,7 @@ func (a *AmazonAPIService) AmazonSearchAmazonProductsExecute(r ApiAmazonSearchAm
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.sortBy != nil {
@@ -3303,12 +3303,12 @@ type ApiAmazonTodaySDealsRequest struct {
 	ApiService *AmazonAPIService
 	domain *string
 	category *string
-	page *int32
+	page *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -3323,7 +3323,7 @@ func (r ApiAmazonTodaySDealsRequest) Category(category string) ApiAmazonTodaySDe
 	return r
 }
 
-func (r ApiAmazonTodaySDealsRequest) Page(page int32) ApiAmazonTodaySDealsRequest {
+func (r ApiAmazonTodaySDealsRequest) Page(page int64) ApiAmazonTodaySDealsRequest {
 	r.page = &page
 	return r
 }
@@ -3353,7 +3353,7 @@ func (r ApiAmazonTodaySDealsRequest) Async(async bool) ApiAmazonTodaySDealsReque
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAmazonTodaySDealsRequest) AsyncWait(asyncWait int32) ApiAmazonTodaySDealsRequest {
+func (r ApiAmazonTodaySDealsRequest) AsyncWait(asyncWait int64) ApiAmazonTodaySDealsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -3422,7 +3422,7 @@ func (a *AmazonAPIService) AmazonTodaySDealsExecute(r ApiAmazonTodaySDealsReques
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.async != nil {

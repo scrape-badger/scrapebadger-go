@@ -6,8 +6,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Tag** | **string** |  | 
 **Query** | **string** |  | 
-**IntervalSeconds** | **float32** |  | 
-**MaxResultsPerPoll** | Pointer to **int32** |  | [optional] [default to 20]
+**IntervalSeconds** | **float64** |  | 
+**MaxResultsPerPoll** | Pointer to **int64** |  | [optional] [default to 20]
 **WebhookUrl** | Pointer to **NullableString** |  | [optional] 
 **WebhookSecret** | Pointer to **NullableString** |  | [optional] 
 
@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 
 ### NewFilterRuleCreate
 
-`func NewFilterRuleCreate(tag string, query string, intervalSeconds float32, ) *FilterRuleCreate`
+`func NewFilterRuleCreate(tag string, query string, intervalSeconds float64, ) *FilterRuleCreate`
 
 NewFilterRuleCreate instantiates a new FilterRuleCreate object
 This constructor will assign default values to properties that have it defined,
@@ -72,40 +72,40 @@ SetQuery sets Query field to given value.
 
 ### GetIntervalSeconds
 
-`func (o *FilterRuleCreate) GetIntervalSeconds() float32`
+`func (o *FilterRuleCreate) GetIntervalSeconds() float64`
 
 GetIntervalSeconds returns the IntervalSeconds field if non-nil, zero value otherwise.
 
 ### GetIntervalSecondsOk
 
-`func (o *FilterRuleCreate) GetIntervalSecondsOk() (*float32, bool)`
+`func (o *FilterRuleCreate) GetIntervalSecondsOk() (*float64, bool)`
 
 GetIntervalSecondsOk returns a tuple with the IntervalSeconds field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetIntervalSeconds
 
-`func (o *FilterRuleCreate) SetIntervalSeconds(v float32)`
+`func (o *FilterRuleCreate) SetIntervalSeconds(v float64)`
 
 SetIntervalSeconds sets IntervalSeconds field to given value.
 
 
 ### GetMaxResultsPerPoll
 
-`func (o *FilterRuleCreate) GetMaxResultsPerPoll() int32`
+`func (o *FilterRuleCreate) GetMaxResultsPerPoll() int64`
 
 GetMaxResultsPerPoll returns the MaxResultsPerPoll field if non-nil, zero value otherwise.
 
 ### GetMaxResultsPerPollOk
 
-`func (o *FilterRuleCreate) GetMaxResultsPerPollOk() (*int32, bool)`
+`func (o *FilterRuleCreate) GetMaxResultsPerPollOk() (*int64, bool)`
 
 GetMaxResultsPerPollOk returns a tuple with the MaxResultsPerPoll field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetMaxResultsPerPoll
 
-`func (o *FilterRuleCreate) SetMaxResultsPerPoll(v int32)`
+`func (o *FilterRuleCreate) SetMaxResultsPerPoll(v int64)`
 
 SetMaxResultsPerPoll sets MaxResultsPerPoll field to given value.
 

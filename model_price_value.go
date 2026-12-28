@@ -19,7 +19,7 @@ var _ MappedNullable = &PriceValue{}
 
 // PriceValue struct for PriceValue
 type PriceValue struct {
-	Value NullableFloat32 `json:"value,omitempty"`
+	Value NullableFloat64 `json:"value,omitempty"`
 	Text NullableString `json:"text,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
@@ -44,9 +44,9 @@ func NewPriceValueWithDefaults() *PriceValue {
 }
 
 // GetValue returns the Value field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PriceValue) GetValue() float32 {
+func (o *PriceValue) GetValue() float64 {
 	if o == nil || IsNil(o.Value.Get()) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.Value.Get()
@@ -55,7 +55,7 @@ func (o *PriceValue) GetValue() float32 {
 // GetValueOk returns a tuple with the Value field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PriceValue) GetValueOk() (*float32, bool) {
+func (o *PriceValue) GetValueOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -71,8 +71,8 @@ func (o *PriceValue) HasValue() bool {
 	return false
 }
 
-// SetValue gets a reference to the given NullableFloat32 and assigns it to the Value field.
-func (o *PriceValue) SetValue(v float32) {
+// SetValue gets a reference to the given NullableFloat64 and assigns it to the Value field.
+func (o *PriceValue) SetValue(v float64) {
 	o.Value.Set(&v)
 }
 // SetValueNil sets the value for Value to be an explicit nil

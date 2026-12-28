@@ -31,7 +31,7 @@ type ApiInstagramAboutThisAccountRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -61,7 +61,7 @@ func (r ApiInstagramAboutThisAccountRequest) Async(async bool) ApiInstagramAbout
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiInstagramAboutThisAccountRequest) AsyncWait(asyncWait int32) ApiInstagramAboutThisAccountRequest {
+func (r ApiInstagramAboutThisAccountRequest) AsyncWait(asyncWait int64) ApiInstagramAboutThisAccountRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -230,7 +230,7 @@ type ApiInstagramBlendedTopSearchRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -270,7 +270,7 @@ func (r ApiInstagramBlendedTopSearchRequest) Async(async bool) ApiInstagramBlend
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiInstagramBlendedTopSearchRequest) AsyncWait(asyncWait int32) ApiInstagramBlendedTopSearchRequest {
+func (r ApiInstagramBlendedTopSearchRequest) AsyncWait(asyncWait int64) ApiInstagramBlendedTopSearchRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -448,7 +448,7 @@ type ApiInstagramGetActiveStoriesRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -478,7 +478,7 @@ func (r ApiInstagramGetActiveStoriesRequest) Async(async bool) ApiInstagramGetAc
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiInstagramGetActiveStoriesRequest) AsyncWait(asyncWait int32) ApiInstagramGetActiveStoriesRequest {
+func (r ApiInstagramGetActiveStoriesRequest) AsyncWait(asyncWait int64) ApiInstagramGetActiveStoriesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -646,7 +646,7 @@ type ApiInstagramGetAudioTrackRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -676,7 +676,7 @@ func (r ApiInstagramGetAudioTrackRequest) Async(async bool) ApiInstagramGetAudio
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiInstagramGetAudioTrackRequest) AsyncWait(asyncWait int32) ApiInstagramGetAudioTrackRequest {
+func (r ApiInstagramGetAudioTrackRequest) AsyncWait(asyncWait int64) ApiInstagramGetAudioTrackRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -838,18 +838,18 @@ type ApiInstagramGetCommentsRequest struct {
 	ctx context.Context
 	ApiService *InstagramAPIService
 	code string
-	amount *int32
+	amount *int64
 	cursor *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
 
-func (r ApiInstagramGetCommentsRequest) Amount(amount int32) ApiInstagramGetCommentsRequest {
+func (r ApiInstagramGetCommentsRequest) Amount(amount int64) ApiInstagramGetCommentsRequest {
 	r.amount = &amount
 	return r
 }
@@ -884,7 +884,7 @@ func (r ApiInstagramGetCommentsRequest) Async(async bool) ApiInstagramGetComment
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiInstagramGetCommentsRequest) AsyncWait(asyncWait int32) ApiInstagramGetCommentsRequest {
+func (r ApiInstagramGetCommentsRequest) AsyncWait(asyncWait int64) ApiInstagramGetCommentsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -945,7 +945,7 @@ func (a *InstagramAPIService) InstagramGetCommentsExecute(r ApiInstagramGetComme
 	if r.amount != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "amount", r.amount, "form", "")
 	} else {
-		var defaultValue int32 = 20
+		var defaultValue int64 = 20
 		r.amount = &defaultValue
 	}
 	if r.cursor != nil {
@@ -1055,19 +1055,19 @@ type ApiInstagramGetFollowersRequest struct {
 	ctx context.Context
 	ApiService *InstagramAPIService
 	username string
-	amount *int32
+	amount *int64
 	cursor *string
 	order *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
 
-func (r ApiInstagramGetFollowersRequest) Amount(amount int32) ApiInstagramGetFollowersRequest {
+func (r ApiInstagramGetFollowersRequest) Amount(amount int64) ApiInstagramGetFollowersRequest {
 	r.amount = &amount
 	return r
 }
@@ -1108,7 +1108,7 @@ func (r ApiInstagramGetFollowersRequest) Async(async bool) ApiInstagramGetFollow
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiInstagramGetFollowersRequest) AsyncWait(asyncWait int32) ApiInstagramGetFollowersRequest {
+func (r ApiInstagramGetFollowersRequest) AsyncWait(asyncWait int64) ApiInstagramGetFollowersRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1171,7 +1171,7 @@ func (a *InstagramAPIService) InstagramGetFollowersExecute(r ApiInstagramGetFoll
 	if r.amount != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "amount", r.amount, "form", "")
 	} else {
-		var defaultValue int32 = 50
+		var defaultValue int64 = 50
 		r.amount = &defaultValue
 	}
 	if r.cursor != nil {
@@ -1284,18 +1284,18 @@ type ApiInstagramGetFollowingRequest struct {
 	ctx context.Context
 	ApiService *InstagramAPIService
 	username string
-	amount *int32
+	amount *int64
 	cursor *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
 
-func (r ApiInstagramGetFollowingRequest) Amount(amount int32) ApiInstagramGetFollowingRequest {
+func (r ApiInstagramGetFollowingRequest) Amount(amount int64) ApiInstagramGetFollowingRequest {
 	r.amount = &amount
 	return r
 }
@@ -1330,7 +1330,7 @@ func (r ApiInstagramGetFollowingRequest) Async(async bool) ApiInstagramGetFollow
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiInstagramGetFollowingRequest) AsyncWait(asyncWait int32) ApiInstagramGetFollowingRequest {
+func (r ApiInstagramGetFollowingRequest) AsyncWait(asyncWait int64) ApiInstagramGetFollowingRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1391,7 +1391,7 @@ func (a *InstagramAPIService) InstagramGetFollowingExecute(r ApiInstagramGetFoll
 	if r.amount != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "amount", r.amount, "form", "")
 	} else {
-		var defaultValue int32 = 50
+		var defaultValue int64 = 50
 		r.amount = &defaultValue
 	}
 	if r.cursor != nil {
@@ -1505,7 +1505,7 @@ type ApiInstagramGetHashtagInfoRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1535,7 +1535,7 @@ func (r ApiInstagramGetHashtagInfoRequest) Async(async bool) ApiInstagramGetHash
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiInstagramGetHashtagInfoRequest) AsyncWait(asyncWait int32) ApiInstagramGetHashtagInfoRequest {
+func (r ApiInstagramGetHashtagInfoRequest) AsyncWait(asyncWait int64) ApiInstagramGetHashtagInfoRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1701,7 +1701,7 @@ type ApiInstagramGetHighlightsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1731,7 +1731,7 @@ func (r ApiInstagramGetHighlightsRequest) Async(async bool) ApiInstagramGetHighl
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiInstagramGetHighlightsRequest) AsyncWait(asyncWait int32) ApiInstagramGetHighlightsRequest {
+func (r ApiInstagramGetHighlightsRequest) AsyncWait(asyncWait int64) ApiInstagramGetHighlightsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1897,7 +1897,7 @@ type ApiInstagramGetLikersRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1927,7 +1927,7 @@ func (r ApiInstagramGetLikersRequest) Async(async bool) ApiInstagramGetLikersReq
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiInstagramGetLikersRequest) AsyncWait(asyncWait int32) ApiInstagramGetLikersRequest {
+func (r ApiInstagramGetLikersRequest) AsyncWait(asyncWait int64) ApiInstagramGetLikersRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2088,12 +2088,12 @@ func (a *InstagramAPIService) InstagramGetLikersExecute(r ApiInstagramGetLikersR
 type ApiInstagramGetLocationRequest struct {
 	ctx context.Context
 	ApiService *InstagramAPIService
-	locationPk int32
+	locationPk int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2123,7 +2123,7 @@ func (r ApiInstagramGetLocationRequest) Async(async bool) ApiInstagramGetLocatio
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiInstagramGetLocationRequest) AsyncWait(asyncWait int32) ApiInstagramGetLocationRequest {
+func (r ApiInstagramGetLocationRequest) AsyncWait(asyncWait int64) ApiInstagramGetLocationRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2151,7 +2151,7 @@ InstagramGetLocation Get location
  @param locationPk
  @return ApiInstagramGetLocationRequest
 */
-func (a *InstagramAPIService) InstagramGetLocation(ctx context.Context, locationPk int32) ApiInstagramGetLocationRequest {
+func (a *InstagramAPIService) InstagramGetLocation(ctx context.Context, locationPk int64) ApiInstagramGetLocationRequest {
 	return ApiInstagramGetLocationRequest{
 		ApiService: a,
 		ctx: ctx,
@@ -2289,7 +2289,7 @@ type ApiInstagramGetPostReelDetailRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2319,7 +2319,7 @@ func (r ApiInstagramGetPostReelDetailRequest) Async(async bool) ApiInstagramGetP
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiInstagramGetPostReelDetailRequest) AsyncWait(asyncWait int32) ApiInstagramGetPostReelDetailRequest {
+func (r ApiInstagramGetPostReelDetailRequest) AsyncWait(asyncWait int64) ApiInstagramGetPostReelDetailRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2487,7 +2487,7 @@ type ApiInstagramGetProfileRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2517,7 +2517,7 @@ func (r ApiInstagramGetProfileRequest) Async(async bool) ApiInstagramGetProfileR
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiInstagramGetProfileRequest) AsyncWait(asyncWait int32) ApiInstagramGetProfileRequest {
+func (r ApiInstagramGetProfileRequest) AsyncWait(asyncWait int64) ApiInstagramGetProfileRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2681,18 +2681,18 @@ type ApiInstagramGetTaggedPostsRequest struct {
 	ctx context.Context
 	ApiService *InstagramAPIService
 	username string
-	amount *int32
+	amount *int64
 	cursor *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
 
-func (r ApiInstagramGetTaggedPostsRequest) Amount(amount int32) ApiInstagramGetTaggedPostsRequest {
+func (r ApiInstagramGetTaggedPostsRequest) Amount(amount int64) ApiInstagramGetTaggedPostsRequest {
 	r.amount = &amount
 	return r
 }
@@ -2727,7 +2727,7 @@ func (r ApiInstagramGetTaggedPostsRequest) Async(async bool) ApiInstagramGetTagg
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiInstagramGetTaggedPostsRequest) AsyncWait(asyncWait int32) ApiInstagramGetTaggedPostsRequest {
+func (r ApiInstagramGetTaggedPostsRequest) AsyncWait(asyncWait int64) ApiInstagramGetTaggedPostsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2788,7 +2788,7 @@ func (a *InstagramAPIService) InstagramGetTaggedPostsExecute(r ApiInstagramGetTa
 	if r.amount != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "amount", r.amount, "form", "")
 	} else {
-		var defaultValue int32 = 20
+		var defaultValue int64 = 20
 		r.amount = &defaultValue
 	}
 	if r.cursor != nil {
@@ -2898,18 +2898,18 @@ type ApiInstagramGetUserPostsRequest struct {
 	ctx context.Context
 	ApiService *InstagramAPIService
 	username string
-	amount *int32
+	amount *int64
 	cursor *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
 
-func (r ApiInstagramGetUserPostsRequest) Amount(amount int32) ApiInstagramGetUserPostsRequest {
+func (r ApiInstagramGetUserPostsRequest) Amount(amount int64) ApiInstagramGetUserPostsRequest {
 	r.amount = &amount
 	return r
 }
@@ -2944,7 +2944,7 @@ func (r ApiInstagramGetUserPostsRequest) Async(async bool) ApiInstagramGetUserPo
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiInstagramGetUserPostsRequest) AsyncWait(asyncWait int32) ApiInstagramGetUserPostsRequest {
+func (r ApiInstagramGetUserPostsRequest) AsyncWait(asyncWait int64) ApiInstagramGetUserPostsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -3007,7 +3007,7 @@ func (a *InstagramAPIService) InstagramGetUserPostsExecute(r ApiInstagramGetUser
 	if r.amount != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "amount", r.amount, "form", "")
 	} else {
-		var defaultValue int32 = 20
+		var defaultValue int64 = 20
 		r.amount = &defaultValue
 	}
 	if r.cursor != nil {
@@ -3117,18 +3117,18 @@ type ApiInstagramGetUserReelsRequest struct {
 	ctx context.Context
 	ApiService *InstagramAPIService
 	username string
-	amount *int32
+	amount *int64
 	cursor *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
 
-func (r ApiInstagramGetUserReelsRequest) Amount(amount int32) ApiInstagramGetUserReelsRequest {
+func (r ApiInstagramGetUserReelsRequest) Amount(amount int64) ApiInstagramGetUserReelsRequest {
 	r.amount = &amount
 	return r
 }
@@ -3163,7 +3163,7 @@ func (r ApiInstagramGetUserReelsRequest) Async(async bool) ApiInstagramGetUserRe
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiInstagramGetUserReelsRequest) AsyncWait(asyncWait int32) ApiInstagramGetUserReelsRequest {
+func (r ApiInstagramGetUserReelsRequest) AsyncWait(asyncWait int64) ApiInstagramGetUserReelsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -3224,7 +3224,7 @@ func (a *InstagramAPIService) InstagramGetUserReelsExecute(r ApiInstagramGetUser
 	if r.amount != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "amount", r.amount, "form", "")
 	} else {
-		var defaultValue int32 = 20
+		var defaultValue int64 = 20
 		r.amount = &defaultValue
 	}
 	if r.cursor != nil {
@@ -3556,18 +3556,18 @@ type ApiInstagramRecentHashtagPostsRequest struct {
 	ctx context.Context
 	ApiService *InstagramAPIService
 	tag string
-	amount *int32
+	amount *int64
 	cursor *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
 
-func (r ApiInstagramRecentHashtagPostsRequest) Amount(amount int32) ApiInstagramRecentHashtagPostsRequest {
+func (r ApiInstagramRecentHashtagPostsRequest) Amount(amount int64) ApiInstagramRecentHashtagPostsRequest {
 	r.amount = &amount
 	return r
 }
@@ -3602,7 +3602,7 @@ func (r ApiInstagramRecentHashtagPostsRequest) Async(async bool) ApiInstagramRec
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiInstagramRecentHashtagPostsRequest) AsyncWait(asyncWait int32) ApiInstagramRecentHashtagPostsRequest {
+func (r ApiInstagramRecentHashtagPostsRequest) AsyncWait(asyncWait int64) ApiInstagramRecentHashtagPostsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -3668,7 +3668,7 @@ func (a *InstagramAPIService) InstagramRecentHashtagPostsExecute(r ApiInstagramR
 	if r.amount != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "amount", r.amount, "form", "")
 	} else {
-		var defaultValue int32 = 20
+		var defaultValue int64 = 20
 		r.amount = &defaultValue
 	}
 	if r.cursor != nil {
@@ -3782,7 +3782,7 @@ type ApiInstagramRelatedProfilesRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -3812,7 +3812,7 @@ func (r ApiInstagramRelatedProfilesRequest) Async(async bool) ApiInstagramRelate
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiInstagramRelatedProfilesRequest) AsyncWait(asyncWait int32) ApiInstagramRelatedProfilesRequest {
+func (r ApiInstagramRelatedProfilesRequest) AsyncWait(asyncWait int64) ApiInstagramRelatedProfilesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -3978,7 +3978,7 @@ type ApiInstagramSearchHashtagsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -4013,7 +4013,7 @@ func (r ApiInstagramSearchHashtagsRequest) Async(async bool) ApiInstagramSearchH
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiInstagramSearchHashtagsRequest) AsyncWait(asyncWait int32) ApiInstagramSearchHashtagsRequest {
+func (r ApiInstagramSearchHashtagsRequest) AsyncWait(asyncWait int64) ApiInstagramSearchHashtagsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -4183,7 +4183,7 @@ type ApiInstagramSearchUsersRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -4218,7 +4218,7 @@ func (r ApiInstagramSearchUsersRequest) Async(async bool) ApiInstagramSearchUser
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiInstagramSearchUsersRequest) AsyncWait(asyncWait int32) ApiInstagramSearchUsersRequest {
+func (r ApiInstagramSearchUsersRequest) AsyncWait(asyncWait int64) ApiInstagramSearchUsersRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -4384,18 +4384,18 @@ type ApiInstagramTopHashtagPostsRequest struct {
 	ctx context.Context
 	ApiService *InstagramAPIService
 	tag string
-	amount *int32
+	amount *int64
 	cursor *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
 
-func (r ApiInstagramTopHashtagPostsRequest) Amount(amount int32) ApiInstagramTopHashtagPostsRequest {
+func (r ApiInstagramTopHashtagPostsRequest) Amount(amount int64) ApiInstagramTopHashtagPostsRequest {
 	r.amount = &amount
 	return r
 }
@@ -4430,7 +4430,7 @@ func (r ApiInstagramTopHashtagPostsRequest) Async(async bool) ApiInstagramTopHas
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiInstagramTopHashtagPostsRequest) AsyncWait(asyncWait int32) ApiInstagramTopHashtagPostsRequest {
+func (r ApiInstagramTopHashtagPostsRequest) AsyncWait(asyncWait int64) ApiInstagramTopHashtagPostsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -4494,7 +4494,7 @@ func (a *InstagramAPIService) InstagramTopHashtagPostsExecute(r ApiInstagramTopH
 	if r.amount != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "amount", r.amount, "form", "")
 	} else {
-		var defaultValue int32 = 20
+		var defaultValue int64 = 20
 		r.amount = &defaultValue
 	}
 	if r.cursor != nil {

@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Selector** | **string** | CSS or XPath selector. | 
-**Type** | Pointer to **NullableString** |  | [optional] 
+**Type** | Pointer to **NullableString** | Selector language; inferred from the selector when unset. | [optional] 
 **All** | Pointer to **bool** | Return every match as a list, not just the first. | [optional] [default to false]
 **Output** | Pointer to **string** | An element&#39;s text content, or its outer HTML. | [optional] [default to "text"]
 

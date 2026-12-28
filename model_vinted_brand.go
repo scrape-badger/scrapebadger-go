@@ -21,11 +21,11 @@ var _ MappedNullable = &VintedBrand{}
 
 // VintedBrand A brand, as the brand search returns it.
 type VintedBrand struct {
-	Id int32 `json:"id"`
+	Id int64 `json:"id"`
 	Title string `json:"title"`
 	Slug string `json:"slug"`
-	ItemCount *int32 `json:"item_count,omitempty"`
-	FavouriteCount *int32 `json:"favourite_count,omitempty"`
+	ItemCount *int64 `json:"item_count,omitempty"`
+	FavouriteCount *int64 `json:"favourite_count,omitempty"`
 	IsLuxury *bool `json:"is_luxury,omitempty"`
 	Url NullableString `json:"url,omitempty"`
 }
@@ -36,14 +36,14 @@ type _VintedBrand VintedBrand
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewVintedBrand(id int32, title string, slug string) *VintedBrand {
+func NewVintedBrand(id int64, title string, slug string) *VintedBrand {
 	this := VintedBrand{}
 	this.Id = id
 	this.Title = title
 	this.Slug = slug
-	var itemCount int32 = 0
+	var itemCount int64 = 0
 	this.ItemCount = &itemCount
-	var favouriteCount int32 = 0
+	var favouriteCount int64 = 0
 	this.FavouriteCount = &favouriteCount
 	var isLuxury bool = false
 	this.IsLuxury = &isLuxury
@@ -55,9 +55,9 @@ func NewVintedBrand(id int32, title string, slug string) *VintedBrand {
 // but it doesn't guarantee that properties required by API are set
 func NewVintedBrandWithDefaults() *VintedBrand {
 	this := VintedBrand{}
-	var itemCount int32 = 0
+	var itemCount int64 = 0
 	this.ItemCount = &itemCount
-	var favouriteCount int32 = 0
+	var favouriteCount int64 = 0
 	this.FavouriteCount = &favouriteCount
 	var isLuxury bool = false
 	this.IsLuxury = &isLuxury
@@ -65,9 +65,9 @@ func NewVintedBrandWithDefaults() *VintedBrand {
 }
 
 // GetId returns the Id field value
-func (o *VintedBrand) GetId() int32 {
+func (o *VintedBrand) GetId() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -76,7 +76,7 @@ func (o *VintedBrand) GetId() int32 {
 
 // GetIdOk returns a tuple with the Id field value
 // and a boolean to check if the value has been set.
-func (o *VintedBrand) GetIdOk() (*int32, bool) {
+func (o *VintedBrand) GetIdOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -84,7 +84,7 @@ func (o *VintedBrand) GetIdOk() (*int32, bool) {
 }
 
 // SetId sets field value
-func (o *VintedBrand) SetId(v int32) {
+func (o *VintedBrand) SetId(v int64) {
 	o.Id = v
 }
 
@@ -137,9 +137,9 @@ func (o *VintedBrand) SetSlug(v string) {
 }
 
 // GetItemCount returns the ItemCount field value if set, zero value otherwise.
-func (o *VintedBrand) GetItemCount() int32 {
+func (o *VintedBrand) GetItemCount() int64 {
 	if o == nil || IsNil(o.ItemCount) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.ItemCount
@@ -147,7 +147,7 @@ func (o *VintedBrand) GetItemCount() int32 {
 
 // GetItemCountOk returns a tuple with the ItemCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *VintedBrand) GetItemCountOk() (*int32, bool) {
+func (o *VintedBrand) GetItemCountOk() (*int64, bool) {
 	if o == nil || IsNil(o.ItemCount) {
 		return nil, false
 	}
@@ -163,15 +163,15 @@ func (o *VintedBrand) HasItemCount() bool {
 	return false
 }
 
-// SetItemCount gets a reference to the given int32 and assigns it to the ItemCount field.
-func (o *VintedBrand) SetItemCount(v int32) {
+// SetItemCount gets a reference to the given int64 and assigns it to the ItemCount field.
+func (o *VintedBrand) SetItemCount(v int64) {
 	o.ItemCount = &v
 }
 
 // GetFavouriteCount returns the FavouriteCount field value if set, zero value otherwise.
-func (o *VintedBrand) GetFavouriteCount() int32 {
+func (o *VintedBrand) GetFavouriteCount() int64 {
 	if o == nil || IsNil(o.FavouriteCount) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.FavouriteCount
@@ -179,7 +179,7 @@ func (o *VintedBrand) GetFavouriteCount() int32 {
 
 // GetFavouriteCountOk returns a tuple with the FavouriteCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *VintedBrand) GetFavouriteCountOk() (*int32, bool) {
+func (o *VintedBrand) GetFavouriteCountOk() (*int64, bool) {
 	if o == nil || IsNil(o.FavouriteCount) {
 		return nil, false
 	}
@@ -195,8 +195,8 @@ func (o *VintedBrand) HasFavouriteCount() bool {
 	return false
 }
 
-// SetFavouriteCount gets a reference to the given int32 and assigns it to the FavouriteCount field.
-func (o *VintedBrand) SetFavouriteCount(v int32) {
+// SetFavouriteCount gets a reference to the given int64 and assigns it to the FavouriteCount field.
+func (o *VintedBrand) SetFavouriteCount(v int64) {
 	o.FavouriteCount = &v
 }
 

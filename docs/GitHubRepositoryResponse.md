@@ -12,11 +12,11 @@ Name | Type | Description | Notes
 **LatestRelease** | Pointer to [**NullableGitHubRepositoryRelease**](GitHubRepositoryRelease.md) |  | [optional] 
 **Contributors** | Pointer to [**[]GitHubRepositoryAccount**](GitHubRepositoryAccount.md) |  | [optional] 
 **ContributorsTruncated** | Pointer to **NullableBool** |  | [optional] 
-**Dependents** | Pointer to [**[]GitHubRepositoryAccount**](GitHubRepositoryAccount.md) |  | [optional] 
+**Dependents** | Pointer to [**[]GitHubRepositoryAccount**](GitHubRepositoryAccount.md) | Dependent owner account preview; not a repository or dependency tree. | [optional] 
 **DependentsTruncated** | Pointer to **NullableBool** |  | [optional] 
 **Funding** | Pointer to [**NullableGitHubRepositoryFunding**](GitHubRepositoryFunding.md) |  | [optional] 
 **CommunityFiles** | Pointer to [**[]GitHubCommunityFile**](GitHubCommunityFile.md) |  | [optional] 
-**MetadataAvailable** | Pointer to **NullableBool** |  | [optional] 
+**MetadataAvailable** | Pointer to **NullableBool** | Whether supplemental public REST metadata was available. | [optional] 
 
 ## Methods
 

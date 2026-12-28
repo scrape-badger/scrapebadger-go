@@ -5,12 +5,12 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Url** | **string** | The page to fetch. | 
-**WaitFor** | Pointer to **NullableString** |  | [optional] 
-**Country** | Pointer to **NullableString** |  | [optional] 
+**WaitFor** | Pointer to **NullableString** | CSS selector to wait for before capturing (browser render). | [optional] 
+**Country** | Pointer to **NullableString** | Proxy exit country (ISO code). | [optional] 
 **ProxyTier** | Pointer to **string** | Proxy pool: simple, premium or ultra. | [optional] [default to "simple"]
 **FullPage** | Pointer to **bool** | Capture the whole scrollable page instead of the viewport. | [optional] [default to false]
-**Width** | Pointer to **NullableInt32** |  | [optional] 
-**Height** | Pointer to **NullableInt32** |  | [optional] 
+**Width** | Pointer to **NullableInt64** | Viewport width in pixels. | [optional] 
+**Height** | Pointer to **NullableInt64** | Viewport height in pixels. | [optional] 
 
 ## Methods
 
@@ -173,20 +173,20 @@ HasFullPage returns a boolean if a field has been set.
 
 ### GetWidth
 
-`func (o *ScreenshotRequest) GetWidth() int32`
+`func (o *ScreenshotRequest) GetWidth() int64`
 
 GetWidth returns the Width field if non-nil, zero value otherwise.
 
 ### GetWidthOk
 
-`func (o *ScreenshotRequest) GetWidthOk() (*int32, bool)`
+`func (o *ScreenshotRequest) GetWidthOk() (*int64, bool)`
 
 GetWidthOk returns a tuple with the Width field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetWidth
 
-`func (o *ScreenshotRequest) SetWidth(v int32)`
+`func (o *ScreenshotRequest) SetWidth(v int64)`
 
 SetWidth sets Width field to given value.
 
@@ -208,20 +208,20 @@ HasWidth returns a boolean if a field has been set.
 UnsetWidth ensures that no value is present for Width, not even an explicit nil
 ### GetHeight
 
-`func (o *ScreenshotRequest) GetHeight() int32`
+`func (o *ScreenshotRequest) GetHeight() int64`
 
 GetHeight returns the Height field if non-nil, zero value otherwise.
 
 ### GetHeightOk
 
-`func (o *ScreenshotRequest) GetHeightOk() (*int32, bool)`
+`func (o *ScreenshotRequest) GetHeightOk() (*int64, bool)`
 
 GetHeightOk returns a tuple with the Height field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetHeight
 
-`func (o *ScreenshotRequest) SetHeight(v int32)`
+`func (o *ScreenshotRequest) SetHeight(v int64)`
 
 SetHeight sets Height field to given value.
 

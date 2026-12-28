@@ -31,7 +31,7 @@ type ApiTrustpilotGetBusinessRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -61,7 +61,7 @@ func (r ApiTrustpilotGetBusinessRequest) Async(async bool) ApiTrustpilotGetBusin
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTrustpilotGetBusinessRequest) AsyncWait(asyncWait int32) ApiTrustpilotGetBusinessRequest {
+func (r ApiTrustpilotGetBusinessRequest) AsyncWait(asyncWait int64) ApiTrustpilotGetBusinessRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -225,7 +225,7 @@ type ApiTrustpilotGetBusinessReviewsRequest struct {
 	ctx context.Context
 	ApiService *TrustpilotAPIService
 	domain string
-	page *int32
+	page *int64
 	stars *string
 	languages *string
 	sort *string
@@ -238,13 +238,13 @@ type ApiTrustpilotGetBusinessReviewsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
 
 // 1-based page of 20 reviews. Trustpilot shows 10 pages of each list; narrow it with stars, languages or date to reach older reviews.
-func (r ApiTrustpilotGetBusinessReviewsRequest) Page(page int32) ApiTrustpilotGetBusinessReviewsRequest {
+func (r ApiTrustpilotGetBusinessReviewsRequest) Page(page int64) ApiTrustpilotGetBusinessReviewsRequest {
 	r.page = &page
 	return r
 }
@@ -321,7 +321,7 @@ func (r ApiTrustpilotGetBusinessReviewsRequest) Async(async bool) ApiTrustpilotG
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTrustpilotGetBusinessReviewsRequest) AsyncWait(asyncWait int32) ApiTrustpilotGetBusinessReviewsRequest {
+func (r ApiTrustpilotGetBusinessReviewsRequest) AsyncWait(asyncWait int64) ApiTrustpilotGetBusinessReviewsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -387,7 +387,7 @@ func (a *TrustpilotAPIService) TrustpilotGetBusinessReviewsExecute(r ApiTrustpil
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.stars != nil {
@@ -531,7 +531,7 @@ type ApiTrustpilotGetCategoryBusinessesRequest struct {
 	ApiService *TrustpilotAPIService
 	categoryId string
 	country *string
-	page *int32
+	page *int64
 	sort *string
 	minStars *string
 	claimed *bool
@@ -539,7 +539,7 @@ type ApiTrustpilotGetCategoryBusinessesRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -551,7 +551,7 @@ func (r ApiTrustpilotGetCategoryBusinessesRequest) Country(country string) ApiTr
 }
 
 // 1-based page of 20 businesses.
-func (r ApiTrustpilotGetCategoryBusinessesRequest) Page(page int32) ApiTrustpilotGetCategoryBusinessesRequest {
+func (r ApiTrustpilotGetCategoryBusinessesRequest) Page(page int64) ApiTrustpilotGetCategoryBusinessesRequest {
 	r.page = &page
 	return r
 }
@@ -598,7 +598,7 @@ func (r ApiTrustpilotGetCategoryBusinessesRequest) Async(async bool) ApiTrustpil
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTrustpilotGetCategoryBusinessesRequest) AsyncWait(asyncWait int32) ApiTrustpilotGetCategoryBusinessesRequest {
+func (r ApiTrustpilotGetCategoryBusinessesRequest) AsyncWait(asyncWait int64) ApiTrustpilotGetCategoryBusinessesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -667,7 +667,7 @@ func (a *TrustpilotAPIService) TrustpilotGetCategoryBusinessesExecute(r ApiTrust
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.sort != nil {
@@ -793,7 +793,7 @@ type ApiTrustpilotGetReviewRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -823,7 +823,7 @@ func (r ApiTrustpilotGetReviewRequest) Async(async bool) ApiTrustpilotGetReviewR
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTrustpilotGetReviewRequest) AsyncWait(asyncWait int32) ApiTrustpilotGetReviewRequest {
+func (r ApiTrustpilotGetReviewRequest) AsyncWait(asyncWait int64) ApiTrustpilotGetReviewRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -990,7 +990,7 @@ type ApiTrustpilotListCategoriesRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1020,7 +1020,7 @@ func (r ApiTrustpilotListCategoriesRequest) Async(async bool) ApiTrustpilotListC
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTrustpilotListCategoriesRequest) AsyncWait(asyncWait int32) ApiTrustpilotListCategoriesRequest {
+func (r ApiTrustpilotListCategoriesRequest) AsyncWait(asyncWait int64) ApiTrustpilotListCategoriesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1171,13 +1171,13 @@ type ApiTrustpilotSearchBusinessesRequest struct {
 	ApiService *TrustpilotAPIService
 	query *string
 	country *string
-	page *int32
-	pageSize *int32
+	page *int64
+	pageSize *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1194,12 +1194,12 @@ func (r ApiTrustpilotSearchBusinessesRequest) Country(country string) ApiTrustpi
 	return r
 }
 
-func (r ApiTrustpilotSearchBusinessesRequest) Page(page int32) ApiTrustpilotSearchBusinessesRequest {
+func (r ApiTrustpilotSearchBusinessesRequest) Page(page int64) ApiTrustpilotSearchBusinessesRequest {
 	r.page = &page
 	return r
 }
 
-func (r ApiTrustpilotSearchBusinessesRequest) PageSize(pageSize int32) ApiTrustpilotSearchBusinessesRequest {
+func (r ApiTrustpilotSearchBusinessesRequest) PageSize(pageSize int64) ApiTrustpilotSearchBusinessesRequest {
 	r.pageSize = &pageSize
 	return r
 }
@@ -1229,7 +1229,7 @@ func (r ApiTrustpilotSearchBusinessesRequest) Async(async bool) ApiTrustpilotSea
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiTrustpilotSearchBusinessesRequest) AsyncWait(asyncWait int32) ApiTrustpilotSearchBusinessesRequest {
+func (r ApiTrustpilotSearchBusinessesRequest) AsyncWait(asyncWait int64) ApiTrustpilotSearchBusinessesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1305,13 +1305,13 @@ func (a *TrustpilotAPIService) TrustpilotSearchBusinessesExecute(r ApiTrustpilot
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.pageSize != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page_size", r.pageSize, "form", "")
 	} else {
-		var defaultValue int32 = 20
+		var defaultValue int64 = 20
 		r.pageSize = &defaultValue
 	}
 	if r.async != nil {

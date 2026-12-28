@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int32** |  | 
+**Id** | **int64** |  | 
 **Title** | **string** |  | 
 **Hex** | **string** |  | 
 **Code** | **string** |  | 
@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 
 ### NewVintedColor
 
-`func NewVintedColor(id int32, title string, hex string, code string, ) *VintedColor`
+`func NewVintedColor(id int64, title string, hex string, code string, ) *VintedColor`
 
 NewVintedColor instantiates a new VintedColor object
 This constructor will assign default values to properties that have it defined,
@@ -30,20 +30,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *VintedColor) GetId() int32`
+`func (o *VintedColor) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *VintedColor) GetIdOk() (*int32, bool)`
+`func (o *VintedColor) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *VintedColor) SetId(v int32)`
+`func (o *VintedColor) SetId(v int64)`
 
 SetId sets Id field to given value.
 

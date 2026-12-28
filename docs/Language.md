@@ -6,13 +6,13 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Code** | **string** |  | 
 **Name** | **string** |  | 
-**ReviewCount** | **int32** |  | 
+**ReviewCount** | **int64** |  | 
 
 ## Methods
 
 ### NewLanguage
 
-`func NewLanguage(code string, name string, reviewCount int32, ) *Language`
+`func NewLanguage(code string, name string, reviewCount int64, ) *Language`
 
 NewLanguage instantiates a new Language object
 This constructor will assign default values to properties that have it defined,
@@ -69,20 +69,20 @@ SetName sets Name field to given value.
 
 ### GetReviewCount
 
-`func (o *Language) GetReviewCount() int32`
+`func (o *Language) GetReviewCount() int64`
 
 GetReviewCount returns the ReviewCount field if non-nil, zero value otherwise.
 
 ### GetReviewCountOk
 
-`func (o *Language) GetReviewCountOk() (*int32, bool)`
+`func (o *Language) GetReviewCountOk() (*int64, bool)`
 
 GetReviewCountOk returns a tuple with the ReviewCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetReviewCount
 
-`func (o *Language) SetReviewCount(v int32)`
+`func (o *Language) SetReviewCount(v int64)`
 
 SetReviewCount sets ReviewCount field to given value.
 

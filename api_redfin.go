@@ -32,7 +32,7 @@ type ApiRedfinGetAgentProfileListingsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -74,7 +74,7 @@ func (r ApiRedfinGetAgentProfileListingsRequest) Async(async bool) ApiRedfinGetA
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiRedfinGetAgentProfileListingsRequest) AsyncWait(asyncWait int32) ApiRedfinGetAgentProfileListingsRequest {
+func (r ApiRedfinGetAgentProfileListingsRequest) AsyncWait(asyncWait int64) ApiRedfinGetAgentProfileListingsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -245,7 +245,7 @@ type ApiRedfinGetPropertyDetailRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -275,7 +275,7 @@ func (r ApiRedfinGetPropertyDetailRequest) Async(async bool) ApiRedfinGetPropert
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiRedfinGetPropertyDetailRequest) AsyncWait(asyncWait int32) ApiRedfinGetPropertyDetailRequest {
+func (r ApiRedfinGetPropertyDetailRequest) AsyncWait(asyncWait int64) ApiRedfinGetPropertyDetailRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -443,7 +443,7 @@ type ApiRedfinGetPropertyDetailByUrlRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -479,7 +479,7 @@ func (r ApiRedfinGetPropertyDetailByUrlRequest) Async(async bool) ApiRedfinGetPr
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiRedfinGetPropertyDetailByUrlRequest) AsyncWait(asyncWait int32) ApiRedfinGetPropertyDetailByUrlRequest {
+func (r ApiRedfinGetPropertyDetailByUrlRequest) AsyncWait(asyncWait int64) ApiRedfinGetPropertyDetailByUrlRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -647,7 +647,7 @@ type ApiRedfinListCoverageMarketsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -677,7 +677,7 @@ func (r ApiRedfinListCoverageMarketsRequest) Async(async bool) ApiRedfinListCove
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiRedfinListCoverageMarketsRequest) AsyncWait(asyncWait int32) ApiRedfinListCoverageMarketsRequest {
+func (r ApiRedfinListCoverageMarketsRequest) AsyncWait(asyncWait int64) ApiRedfinListCoverageMarketsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1057,7 +1057,7 @@ type ApiRedfinRegionAddressSuggestionsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1093,7 +1093,7 @@ func (r ApiRedfinRegionAddressSuggestionsRequest) Async(async bool) ApiRedfinReg
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiRedfinRegionAddressSuggestionsRequest) AsyncWait(asyncWait int32) ApiRedfinRegionAddressSuggestionsRequest {
+func (r ApiRedfinRegionAddressSuggestionsRequest) AsyncWait(asyncWait int64) ApiRedfinRegionAddressSuggestionsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1258,29 +1258,29 @@ type ApiRedfinSearchPropertiesRequest struct {
 	ctx context.Context
 	ApiService *RedfinAPIService
 	location *string
-	page *int32
+	page *int64
 	sort *string
-	priceMin *int32
-	priceMax *int32
-	bedsMin *int32
-	bathsMin *float32
+	priceMin *int64
+	priceMax *int64
+	bedsMin *int64
+	bathsMin *float64
 	homeType *string
-	sqftMin *int32
-	sqftMax *int32
-	lotMin *int32
-	lotMax *int32
-	yearBuiltMin *int32
-	yearBuiltMax *int32
-	maxDaysOnMarket *int32
-	north *float32
-	south *float32
-	east *float32
-	west *float32
+	sqftMin *int64
+	sqftMax *int64
+	lotMin *int64
+	lotMax *int64
+	yearBuiltMin *int64
+	yearBuiltMax *int64
+	maxDaysOnMarket *int64
+	north *float64
+	south *float64
+	east *float64
+	west *float64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1291,7 +1291,7 @@ func (r ApiRedfinSearchPropertiesRequest) Location(location string) ApiRedfinSea
 	return r
 }
 
-func (r ApiRedfinSearchPropertiesRequest) Page(page int32) ApiRedfinSearchPropertiesRequest {
+func (r ApiRedfinSearchPropertiesRequest) Page(page int64) ApiRedfinSearchPropertiesRequest {
 	r.page = &page
 	return r
 }
@@ -1302,22 +1302,22 @@ func (r ApiRedfinSearchPropertiesRequest) Sort(sort string) ApiRedfinSearchPrope
 	return r
 }
 
-func (r ApiRedfinSearchPropertiesRequest) PriceMin(priceMin int32) ApiRedfinSearchPropertiesRequest {
+func (r ApiRedfinSearchPropertiesRequest) PriceMin(priceMin int64) ApiRedfinSearchPropertiesRequest {
 	r.priceMin = &priceMin
 	return r
 }
 
-func (r ApiRedfinSearchPropertiesRequest) PriceMax(priceMax int32) ApiRedfinSearchPropertiesRequest {
+func (r ApiRedfinSearchPropertiesRequest) PriceMax(priceMax int64) ApiRedfinSearchPropertiesRequest {
 	r.priceMax = &priceMax
 	return r
 }
 
-func (r ApiRedfinSearchPropertiesRequest) BedsMin(bedsMin int32) ApiRedfinSearchPropertiesRequest {
+func (r ApiRedfinSearchPropertiesRequest) BedsMin(bedsMin int64) ApiRedfinSearchPropertiesRequest {
 	r.bedsMin = &bedsMin
 	return r
 }
 
-func (r ApiRedfinSearchPropertiesRequest) BathsMin(bathsMin float32) ApiRedfinSearchPropertiesRequest {
+func (r ApiRedfinSearchPropertiesRequest) BathsMin(bathsMin float64) ApiRedfinSearchPropertiesRequest {
 	r.bathsMin = &bathsMin
 	return r
 }
@@ -1328,58 +1328,58 @@ func (r ApiRedfinSearchPropertiesRequest) HomeType(homeType string) ApiRedfinSea
 	return r
 }
 
-func (r ApiRedfinSearchPropertiesRequest) SqftMin(sqftMin int32) ApiRedfinSearchPropertiesRequest {
+func (r ApiRedfinSearchPropertiesRequest) SqftMin(sqftMin int64) ApiRedfinSearchPropertiesRequest {
 	r.sqftMin = &sqftMin
 	return r
 }
 
-func (r ApiRedfinSearchPropertiesRequest) SqftMax(sqftMax int32) ApiRedfinSearchPropertiesRequest {
+func (r ApiRedfinSearchPropertiesRequest) SqftMax(sqftMax int64) ApiRedfinSearchPropertiesRequest {
 	r.sqftMax = &sqftMax
 	return r
 }
 
-func (r ApiRedfinSearchPropertiesRequest) LotMin(lotMin int32) ApiRedfinSearchPropertiesRequest {
+func (r ApiRedfinSearchPropertiesRequest) LotMin(lotMin int64) ApiRedfinSearchPropertiesRequest {
 	r.lotMin = &lotMin
 	return r
 }
 
-func (r ApiRedfinSearchPropertiesRequest) LotMax(lotMax int32) ApiRedfinSearchPropertiesRequest {
+func (r ApiRedfinSearchPropertiesRequest) LotMax(lotMax int64) ApiRedfinSearchPropertiesRequest {
 	r.lotMax = &lotMax
 	return r
 }
 
-func (r ApiRedfinSearchPropertiesRequest) YearBuiltMin(yearBuiltMin int32) ApiRedfinSearchPropertiesRequest {
+func (r ApiRedfinSearchPropertiesRequest) YearBuiltMin(yearBuiltMin int64) ApiRedfinSearchPropertiesRequest {
 	r.yearBuiltMin = &yearBuiltMin
 	return r
 }
 
-func (r ApiRedfinSearchPropertiesRequest) YearBuiltMax(yearBuiltMax int32) ApiRedfinSearchPropertiesRequest {
+func (r ApiRedfinSearchPropertiesRequest) YearBuiltMax(yearBuiltMax int64) ApiRedfinSearchPropertiesRequest {
 	r.yearBuiltMax = &yearBuiltMax
 	return r
 }
 
-func (r ApiRedfinSearchPropertiesRequest) MaxDaysOnMarket(maxDaysOnMarket int32) ApiRedfinSearchPropertiesRequest {
+func (r ApiRedfinSearchPropertiesRequest) MaxDaysOnMarket(maxDaysOnMarket int64) ApiRedfinSearchPropertiesRequest {
 	r.maxDaysOnMarket = &maxDaysOnMarket
 	return r
 }
 
 // Map bounds for tiling past the cap
-func (r ApiRedfinSearchPropertiesRequest) North(north float32) ApiRedfinSearchPropertiesRequest {
+func (r ApiRedfinSearchPropertiesRequest) North(north float64) ApiRedfinSearchPropertiesRequest {
 	r.north = &north
 	return r
 }
 
-func (r ApiRedfinSearchPropertiesRequest) South(south float32) ApiRedfinSearchPropertiesRequest {
+func (r ApiRedfinSearchPropertiesRequest) South(south float64) ApiRedfinSearchPropertiesRequest {
 	r.south = &south
 	return r
 }
 
-func (r ApiRedfinSearchPropertiesRequest) East(east float32) ApiRedfinSearchPropertiesRequest {
+func (r ApiRedfinSearchPropertiesRequest) East(east float64) ApiRedfinSearchPropertiesRequest {
 	r.east = &east
 	return r
 }
 
-func (r ApiRedfinSearchPropertiesRequest) West(west float32) ApiRedfinSearchPropertiesRequest {
+func (r ApiRedfinSearchPropertiesRequest) West(west float64) ApiRedfinSearchPropertiesRequest {
 	r.west = &west
 	return r
 }
@@ -1409,7 +1409,7 @@ func (r ApiRedfinSearchPropertiesRequest) Async(async bool) ApiRedfinSearchPrope
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiRedfinSearchPropertiesRequest) AsyncWait(asyncWait int32) ApiRedfinSearchPropertiesRequest {
+func (r ApiRedfinSearchPropertiesRequest) AsyncWait(asyncWait int64) ApiRedfinSearchPropertiesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1475,7 +1475,7 @@ func (a *RedfinAPIService) RedfinSearchPropertiesExecute(r ApiRedfinSearchProper
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.sort != nil {

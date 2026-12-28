@@ -30,14 +30,14 @@ type AllegroDetail struct {
 	Seller string `json:"seller"`
 	SellerId string `json:"seller_id"`
 	SuperSeller NullableBool `json:"super_seller"`
-	Rating NullableFloat32 `json:"rating"`
-	RatingCount NullableInt32 `json:"rating_count"`
+	Rating NullableFloat64 `json:"rating"`
+	RatingCount NullableInt64 `json:"rating_count"`
 	Parameters map[string][]string `json:"parameters"`
 	OfferStatus *string `json:"offer_status,omitempty"`
 	OriginalTitle *string `json:"original_title,omitempty"`
 	BuyNow NullableBool `json:"buy_now,omitempty"`
-	BuyerCount NullableInt32 `json:"buyer_count,omitempty"`
-	OfferCount NullableInt32 `json:"offer_count,omitempty"`
+	BuyerCount NullableInt64 `json:"buyer_count,omitempty"`
+	OfferCount NullableInt64 `json:"offer_count,omitempty"`
 	ProductOffersUrl *string `json:"product_offers_url,omitempty"`
 	DispatchCountry *string `json:"dispatch_country,omitempty"`
 	DispatchCountryName *string `json:"dispatch_country_name,omitempty"`
@@ -52,16 +52,16 @@ type AllegroDetail struct {
 	WithdrawalPeriodLabel *string `json:"withdrawal_period_label,omitempty"`
 	ReturnCostLabel *string `json:"return_cost_label,omitempty"`
 	SellerCompanyVerified NullableBool `json:"seller_company_verified,omitempty"`
-	SellerPositiveCountLastYear NullableInt32 `json:"seller_positive_count_last_year,omitempty"`
-	SellerNegativeCountLastYear NullableInt32 `json:"seller_negative_count_last_year,omitempty"`
-	SellerPositivePercentLastYear NullableFloat32 `json:"seller_positive_percent_last_year,omitempty"`
-	SellerNegativePercentLastYear NullableFloat32 `json:"seller_negative_percent_last_year,omitempty"`
+	SellerPositiveCountLastYear NullableInt64 `json:"seller_positive_count_last_year,omitempty"`
+	SellerNegativeCountLastYear NullableInt64 `json:"seller_negative_count_last_year,omitempty"`
+	SellerPositivePercentLastYear NullableFloat64 `json:"seller_positive_percent_last_year,omitempty"`
+	SellerNegativePercentLastYear NullableFloat64 `json:"seller_negative_percent_last_year,omitempty"`
 	StartedAt NullableString `json:"started_at,omitempty"`
-	StartedUtc NullableFloat32 `json:"started_utc,omitempty"`
+	StartedUtc NullableFloat64 `json:"started_utc,omitempty"`
 	EndingAt NullableString `json:"ending_at,omitempty"`
-	EndingUtc NullableFloat32 `json:"ending_utc,omitempty"`
+	EndingUtc NullableFloat64 `json:"ending_utc,omitempty"`
 	EndedAt NullableString `json:"ended_at,omitempty"`
-	EndedUtc NullableFloat32 `json:"ended_utc,omitempty"`
+	EndedUtc NullableFloat64 `json:"ended_utc,omitempty"`
 	ProductName *string `json:"product_name,omitempty"`
 	SellerLogo *string `json:"seller_logo,omitempty"`
 	Pharmacy NullableBool `json:"pharmacy,omitempty"`
@@ -79,11 +79,11 @@ type AllegroDetail struct {
 	StockLabel string `json:"stock_label"`
 	StockType string `json:"stock_type"`
 	StockHidden NullableBool `json:"stock_hidden"`
-	PurchaseLimit NullableInt32 `json:"purchase_limit"`
+	PurchaseLimit NullableInt64 `json:"purchase_limit"`
 	VerifiedInternationalSeller NullableBool `json:"verified_international_seller"`
 	RatingLabel string `json:"rating_label"`
-	ReviewCount NullableInt32 `json:"review_count"`
-	DeletedRatingCount NullableInt32 `json:"deleted_rating_count"`
+	ReviewCount NullableInt64 `json:"review_count"`
+	DeletedRatingCount NullableInt64 `json:"deleted_rating_count"`
 	RatingDistribution map[string]AllegroRatingBucket `json:"rating_distribution"`
 	Features []AllegroFeature `json:"features"`
 	Breadcrumbs []AllegroBreadcrumb `json:"breadcrumbs"`
@@ -97,8 +97,8 @@ type AllegroDetail struct {
 	Images []string `json:"images"`
 	Condition string `json:"condition"`
 	Availability string `json:"availability"`
-	Stock NullableInt32 `json:"stock"`
-	ReturnDays NullableInt32 `json:"return_days"`
+	Stock NullableInt64 `json:"stock"`
+	ReturnDays NullableInt64 `json:"return_days"`
 	SellerRating string `json:"seller_rating"`
 	Reviews []AllegroReview `json:"reviews"`
 }
@@ -109,7 +109,7 @@ type _AllegroDetail AllegroDetail
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAllegroDetail(offerId string, productId string, title string, url string, price string, currency string, seller string, sellerId string, superSeller NullableBool, rating NullableFloat32, ratingCount NullableInt32, parameters map[string][]string, shippingOptions []AllegroShippingOption, returnPolicyUrl string, returnPolicyCategory string, returnMethods []string, popularity string, popularityTooltip string, stockLabel string, stockType string, stockHidden NullableBool, purchaseLimit NullableInt32, verifiedInternationalSeller NullableBool, ratingLabel string, reviewCount NullableInt32, deletedRatingCount NullableInt32, ratingDistribution map[string]AllegroRatingBucket, features []AllegroFeature, breadcrumbs []AllegroBreadcrumb, deliveryCostLabel string, sellerUrl string, privateSeller NullableBool, market string, gtin string, brand string, description string, images []string, condition string, availability string, stock NullableInt32, returnDays NullableInt32, sellerRating string, reviews []AllegroReview) *AllegroDetail {
+func NewAllegroDetail(offerId string, productId string, title string, url string, price string, currency string, seller string, sellerId string, superSeller NullableBool, rating NullableFloat64, ratingCount NullableInt64, parameters map[string][]string, shippingOptions []AllegroShippingOption, returnPolicyUrl string, returnPolicyCategory string, returnMethods []string, popularity string, popularityTooltip string, stockLabel string, stockType string, stockHidden NullableBool, purchaseLimit NullableInt64, verifiedInternationalSeller NullableBool, ratingLabel string, reviewCount NullableInt64, deletedRatingCount NullableInt64, ratingDistribution map[string]AllegroRatingBucket, features []AllegroFeature, breadcrumbs []AllegroBreadcrumb, deliveryCostLabel string, sellerUrl string, privateSeller NullableBool, market string, gtin string, brand string, description string, images []string, condition string, availability string, stock NullableInt64, returnDays NullableInt64, sellerRating string, reviews []AllegroReview) *AllegroDetail {
 	this := AllegroDetail{}
 	this.OfferId = offerId
 	this.ProductId = productId
@@ -456,10 +456,10 @@ func (o *AllegroDetail) SetSuperSeller(v bool) {
 }
 
 // GetRating returns the Rating field value
-// If the value is explicit nil, the zero value for float32 will be returned
-func (o *AllegroDetail) GetRating() float32 {
+// If the value is explicit nil, the zero value for float64 will be returned
+func (o *AllegroDetail) GetRating() float64 {
 	if o == nil || o.Rating.Get() == nil {
-		var ret float32
+		var ret float64
 		return ret
 	}
 
@@ -469,7 +469,7 @@ func (o *AllegroDetail) GetRating() float32 {
 // GetRatingOk returns a tuple with the Rating field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AllegroDetail) GetRatingOk() (*float32, bool) {
+func (o *AllegroDetail) GetRatingOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -477,15 +477,15 @@ func (o *AllegroDetail) GetRatingOk() (*float32, bool) {
 }
 
 // SetRating sets field value
-func (o *AllegroDetail) SetRating(v float32) {
+func (o *AllegroDetail) SetRating(v float64) {
 	o.Rating.Set(&v)
 }
 
 // GetRatingCount returns the RatingCount field value
-// If the value is explicit nil, the zero value for int32 will be returned
-func (o *AllegroDetail) GetRatingCount() int32 {
+// If the value is explicit nil, the zero value for int64 will be returned
+func (o *AllegroDetail) GetRatingCount() int64 {
 	if o == nil || o.RatingCount.Get() == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -495,7 +495,7 @@ func (o *AllegroDetail) GetRatingCount() int32 {
 // GetRatingCountOk returns a tuple with the RatingCount field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AllegroDetail) GetRatingCountOk() (*int32, bool) {
+func (o *AllegroDetail) GetRatingCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -503,7 +503,7 @@ func (o *AllegroDetail) GetRatingCountOk() (*int32, bool) {
 }
 
 // SetRatingCount sets field value
-func (o *AllegroDetail) SetRatingCount(v int32) {
+func (o *AllegroDetail) SetRatingCount(v int64) {
 	o.RatingCount.Set(&v)
 }
 
@@ -519,11 +519,11 @@ func (o *AllegroDetail) GetParameters() map[string][]string {
 
 // GetParametersOk returns a tuple with the Parameters field value
 // and a boolean to check if the value has been set.
-func (o *AllegroDetail) GetParametersOk() (map[string][]string, bool) {
+func (o *AllegroDetail) GetParametersOk() (*map[string][]string, bool) {
 	if o == nil {
-		return map[string][]string{}, false
+		return nil, false
 	}
-	return o.Parameters, true
+	return &o.Parameters, true
 }
 
 // SetParameters sets field value
@@ -638,9 +638,9 @@ func (o *AllegroDetail) UnsetBuyNow() {
 }
 
 // GetBuyerCount returns the BuyerCount field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *AllegroDetail) GetBuyerCount() int32 {
+func (o *AllegroDetail) GetBuyerCount() int64 {
 	if o == nil || IsNil(o.BuyerCount.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.BuyerCount.Get()
@@ -649,7 +649,7 @@ func (o *AllegroDetail) GetBuyerCount() int32 {
 // GetBuyerCountOk returns a tuple with the BuyerCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AllegroDetail) GetBuyerCountOk() (*int32, bool) {
+func (o *AllegroDetail) GetBuyerCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -665,8 +665,8 @@ func (o *AllegroDetail) HasBuyerCount() bool {
 	return false
 }
 
-// SetBuyerCount gets a reference to the given NullableInt32 and assigns it to the BuyerCount field.
-func (o *AllegroDetail) SetBuyerCount(v int32) {
+// SetBuyerCount gets a reference to the given NullableInt64 and assigns it to the BuyerCount field.
+func (o *AllegroDetail) SetBuyerCount(v int64) {
 	o.BuyerCount.Set(&v)
 }
 // SetBuyerCountNil sets the value for BuyerCount to be an explicit nil
@@ -680,9 +680,9 @@ func (o *AllegroDetail) UnsetBuyerCount() {
 }
 
 // GetOfferCount returns the OfferCount field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *AllegroDetail) GetOfferCount() int32 {
+func (o *AllegroDetail) GetOfferCount() int64 {
 	if o == nil || IsNil(o.OfferCount.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.OfferCount.Get()
@@ -691,7 +691,7 @@ func (o *AllegroDetail) GetOfferCount() int32 {
 // GetOfferCountOk returns a tuple with the OfferCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AllegroDetail) GetOfferCountOk() (*int32, bool) {
+func (o *AllegroDetail) GetOfferCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -707,8 +707,8 @@ func (o *AllegroDetail) HasOfferCount() bool {
 	return false
 }
 
-// SetOfferCount gets a reference to the given NullableInt32 and assigns it to the OfferCount field.
-func (o *AllegroDetail) SetOfferCount(v int32) {
+// SetOfferCount gets a reference to the given NullableInt64 and assigns it to the OfferCount field.
+func (o *AllegroDetail) SetOfferCount(v int64) {
 	o.OfferCount.Set(&v)
 }
 // SetOfferCountNil sets the value for OfferCount to be an explicit nil
@@ -1200,9 +1200,9 @@ func (o *AllegroDetail) UnsetSellerCompanyVerified() {
 }
 
 // GetSellerPositiveCountLastYear returns the SellerPositiveCountLastYear field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *AllegroDetail) GetSellerPositiveCountLastYear() int32 {
+func (o *AllegroDetail) GetSellerPositiveCountLastYear() int64 {
 	if o == nil || IsNil(o.SellerPositiveCountLastYear.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.SellerPositiveCountLastYear.Get()
@@ -1211,7 +1211,7 @@ func (o *AllegroDetail) GetSellerPositiveCountLastYear() int32 {
 // GetSellerPositiveCountLastYearOk returns a tuple with the SellerPositiveCountLastYear field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AllegroDetail) GetSellerPositiveCountLastYearOk() (*int32, bool) {
+func (o *AllegroDetail) GetSellerPositiveCountLastYearOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1227,8 +1227,8 @@ func (o *AllegroDetail) HasSellerPositiveCountLastYear() bool {
 	return false
 }
 
-// SetSellerPositiveCountLastYear gets a reference to the given NullableInt32 and assigns it to the SellerPositiveCountLastYear field.
-func (o *AllegroDetail) SetSellerPositiveCountLastYear(v int32) {
+// SetSellerPositiveCountLastYear gets a reference to the given NullableInt64 and assigns it to the SellerPositiveCountLastYear field.
+func (o *AllegroDetail) SetSellerPositiveCountLastYear(v int64) {
 	o.SellerPositiveCountLastYear.Set(&v)
 }
 // SetSellerPositiveCountLastYearNil sets the value for SellerPositiveCountLastYear to be an explicit nil
@@ -1242,9 +1242,9 @@ func (o *AllegroDetail) UnsetSellerPositiveCountLastYear() {
 }
 
 // GetSellerNegativeCountLastYear returns the SellerNegativeCountLastYear field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *AllegroDetail) GetSellerNegativeCountLastYear() int32 {
+func (o *AllegroDetail) GetSellerNegativeCountLastYear() int64 {
 	if o == nil || IsNil(o.SellerNegativeCountLastYear.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.SellerNegativeCountLastYear.Get()
@@ -1253,7 +1253,7 @@ func (o *AllegroDetail) GetSellerNegativeCountLastYear() int32 {
 // GetSellerNegativeCountLastYearOk returns a tuple with the SellerNegativeCountLastYear field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AllegroDetail) GetSellerNegativeCountLastYearOk() (*int32, bool) {
+func (o *AllegroDetail) GetSellerNegativeCountLastYearOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1269,8 +1269,8 @@ func (o *AllegroDetail) HasSellerNegativeCountLastYear() bool {
 	return false
 }
 
-// SetSellerNegativeCountLastYear gets a reference to the given NullableInt32 and assigns it to the SellerNegativeCountLastYear field.
-func (o *AllegroDetail) SetSellerNegativeCountLastYear(v int32) {
+// SetSellerNegativeCountLastYear gets a reference to the given NullableInt64 and assigns it to the SellerNegativeCountLastYear field.
+func (o *AllegroDetail) SetSellerNegativeCountLastYear(v int64) {
 	o.SellerNegativeCountLastYear.Set(&v)
 }
 // SetSellerNegativeCountLastYearNil sets the value for SellerNegativeCountLastYear to be an explicit nil
@@ -1284,9 +1284,9 @@ func (o *AllegroDetail) UnsetSellerNegativeCountLastYear() {
 }
 
 // GetSellerPositivePercentLastYear returns the SellerPositivePercentLastYear field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *AllegroDetail) GetSellerPositivePercentLastYear() float32 {
+func (o *AllegroDetail) GetSellerPositivePercentLastYear() float64 {
 	if o == nil || IsNil(o.SellerPositivePercentLastYear.Get()) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.SellerPositivePercentLastYear.Get()
@@ -1295,7 +1295,7 @@ func (o *AllegroDetail) GetSellerPositivePercentLastYear() float32 {
 // GetSellerPositivePercentLastYearOk returns a tuple with the SellerPositivePercentLastYear field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AllegroDetail) GetSellerPositivePercentLastYearOk() (*float32, bool) {
+func (o *AllegroDetail) GetSellerPositivePercentLastYearOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1311,8 +1311,8 @@ func (o *AllegroDetail) HasSellerPositivePercentLastYear() bool {
 	return false
 }
 
-// SetSellerPositivePercentLastYear gets a reference to the given NullableFloat32 and assigns it to the SellerPositivePercentLastYear field.
-func (o *AllegroDetail) SetSellerPositivePercentLastYear(v float32) {
+// SetSellerPositivePercentLastYear gets a reference to the given NullableFloat64 and assigns it to the SellerPositivePercentLastYear field.
+func (o *AllegroDetail) SetSellerPositivePercentLastYear(v float64) {
 	o.SellerPositivePercentLastYear.Set(&v)
 }
 // SetSellerPositivePercentLastYearNil sets the value for SellerPositivePercentLastYear to be an explicit nil
@@ -1326,9 +1326,9 @@ func (o *AllegroDetail) UnsetSellerPositivePercentLastYear() {
 }
 
 // GetSellerNegativePercentLastYear returns the SellerNegativePercentLastYear field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *AllegroDetail) GetSellerNegativePercentLastYear() float32 {
+func (o *AllegroDetail) GetSellerNegativePercentLastYear() float64 {
 	if o == nil || IsNil(o.SellerNegativePercentLastYear.Get()) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.SellerNegativePercentLastYear.Get()
@@ -1337,7 +1337,7 @@ func (o *AllegroDetail) GetSellerNegativePercentLastYear() float32 {
 // GetSellerNegativePercentLastYearOk returns a tuple with the SellerNegativePercentLastYear field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AllegroDetail) GetSellerNegativePercentLastYearOk() (*float32, bool) {
+func (o *AllegroDetail) GetSellerNegativePercentLastYearOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1353,8 +1353,8 @@ func (o *AllegroDetail) HasSellerNegativePercentLastYear() bool {
 	return false
 }
 
-// SetSellerNegativePercentLastYear gets a reference to the given NullableFloat32 and assigns it to the SellerNegativePercentLastYear field.
-func (o *AllegroDetail) SetSellerNegativePercentLastYear(v float32) {
+// SetSellerNegativePercentLastYear gets a reference to the given NullableFloat64 and assigns it to the SellerNegativePercentLastYear field.
+func (o *AllegroDetail) SetSellerNegativePercentLastYear(v float64) {
 	o.SellerNegativePercentLastYear.Set(&v)
 }
 // SetSellerNegativePercentLastYearNil sets the value for SellerNegativePercentLastYear to be an explicit nil
@@ -1410,9 +1410,9 @@ func (o *AllegroDetail) UnsetStartedAt() {
 }
 
 // GetStartedUtc returns the StartedUtc field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *AllegroDetail) GetStartedUtc() float32 {
+func (o *AllegroDetail) GetStartedUtc() float64 {
 	if o == nil || IsNil(o.StartedUtc.Get()) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.StartedUtc.Get()
@@ -1421,7 +1421,7 @@ func (o *AllegroDetail) GetStartedUtc() float32 {
 // GetStartedUtcOk returns a tuple with the StartedUtc field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AllegroDetail) GetStartedUtcOk() (*float32, bool) {
+func (o *AllegroDetail) GetStartedUtcOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1437,8 +1437,8 @@ func (o *AllegroDetail) HasStartedUtc() bool {
 	return false
 }
 
-// SetStartedUtc gets a reference to the given NullableFloat32 and assigns it to the StartedUtc field.
-func (o *AllegroDetail) SetStartedUtc(v float32) {
+// SetStartedUtc gets a reference to the given NullableFloat64 and assigns it to the StartedUtc field.
+func (o *AllegroDetail) SetStartedUtc(v float64) {
 	o.StartedUtc.Set(&v)
 }
 // SetStartedUtcNil sets the value for StartedUtc to be an explicit nil
@@ -1494,9 +1494,9 @@ func (o *AllegroDetail) UnsetEndingAt() {
 }
 
 // GetEndingUtc returns the EndingUtc field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *AllegroDetail) GetEndingUtc() float32 {
+func (o *AllegroDetail) GetEndingUtc() float64 {
 	if o == nil || IsNil(o.EndingUtc.Get()) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.EndingUtc.Get()
@@ -1505,7 +1505,7 @@ func (o *AllegroDetail) GetEndingUtc() float32 {
 // GetEndingUtcOk returns a tuple with the EndingUtc field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AllegroDetail) GetEndingUtcOk() (*float32, bool) {
+func (o *AllegroDetail) GetEndingUtcOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1521,8 +1521,8 @@ func (o *AllegroDetail) HasEndingUtc() bool {
 	return false
 }
 
-// SetEndingUtc gets a reference to the given NullableFloat32 and assigns it to the EndingUtc field.
-func (o *AllegroDetail) SetEndingUtc(v float32) {
+// SetEndingUtc gets a reference to the given NullableFloat64 and assigns it to the EndingUtc field.
+func (o *AllegroDetail) SetEndingUtc(v float64) {
 	o.EndingUtc.Set(&v)
 }
 // SetEndingUtcNil sets the value for EndingUtc to be an explicit nil
@@ -1578,9 +1578,9 @@ func (o *AllegroDetail) UnsetEndedAt() {
 }
 
 // GetEndedUtc returns the EndedUtc field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *AllegroDetail) GetEndedUtc() float32 {
+func (o *AllegroDetail) GetEndedUtc() float64 {
 	if o == nil || IsNil(o.EndedUtc.Get()) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.EndedUtc.Get()
@@ -1589,7 +1589,7 @@ func (o *AllegroDetail) GetEndedUtc() float32 {
 // GetEndedUtcOk returns a tuple with the EndedUtc field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AllegroDetail) GetEndedUtcOk() (*float32, bool) {
+func (o *AllegroDetail) GetEndedUtcOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1605,8 +1605,8 @@ func (o *AllegroDetail) HasEndedUtc() bool {
 	return false
 }
 
-// SetEndedUtc gets a reference to the given NullableFloat32 and assigns it to the EndedUtc field.
-func (o *AllegroDetail) SetEndedUtc(v float32) {
+// SetEndedUtc gets a reference to the given NullableFloat64 and assigns it to the EndedUtc field.
+func (o *AllegroDetail) SetEndedUtc(v float64) {
 	o.EndedUtc.Set(&v)
 }
 // SetEndedUtcNil sets the value for EndedUtc to be an explicit nil
@@ -2114,10 +2114,10 @@ func (o *AllegroDetail) SetStockHidden(v bool) {
 }
 
 // GetPurchaseLimit returns the PurchaseLimit field value
-// If the value is explicit nil, the zero value for int32 will be returned
-func (o *AllegroDetail) GetPurchaseLimit() int32 {
+// If the value is explicit nil, the zero value for int64 will be returned
+func (o *AllegroDetail) GetPurchaseLimit() int64 {
 	if o == nil || o.PurchaseLimit.Get() == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -2127,7 +2127,7 @@ func (o *AllegroDetail) GetPurchaseLimit() int32 {
 // GetPurchaseLimitOk returns a tuple with the PurchaseLimit field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AllegroDetail) GetPurchaseLimitOk() (*int32, bool) {
+func (o *AllegroDetail) GetPurchaseLimitOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -2135,7 +2135,7 @@ func (o *AllegroDetail) GetPurchaseLimitOk() (*int32, bool) {
 }
 
 // SetPurchaseLimit sets field value
-func (o *AllegroDetail) SetPurchaseLimit(v int32) {
+func (o *AllegroDetail) SetPurchaseLimit(v int64) {
 	o.PurchaseLimit.Set(&v)
 }
 
@@ -2190,10 +2190,10 @@ func (o *AllegroDetail) SetRatingLabel(v string) {
 }
 
 // GetReviewCount returns the ReviewCount field value
-// If the value is explicit nil, the zero value for int32 will be returned
-func (o *AllegroDetail) GetReviewCount() int32 {
+// If the value is explicit nil, the zero value for int64 will be returned
+func (o *AllegroDetail) GetReviewCount() int64 {
 	if o == nil || o.ReviewCount.Get() == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -2203,7 +2203,7 @@ func (o *AllegroDetail) GetReviewCount() int32 {
 // GetReviewCountOk returns a tuple with the ReviewCount field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AllegroDetail) GetReviewCountOk() (*int32, bool) {
+func (o *AllegroDetail) GetReviewCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -2211,15 +2211,15 @@ func (o *AllegroDetail) GetReviewCountOk() (*int32, bool) {
 }
 
 // SetReviewCount sets field value
-func (o *AllegroDetail) SetReviewCount(v int32) {
+func (o *AllegroDetail) SetReviewCount(v int64) {
 	o.ReviewCount.Set(&v)
 }
 
 // GetDeletedRatingCount returns the DeletedRatingCount field value
-// If the value is explicit nil, the zero value for int32 will be returned
-func (o *AllegroDetail) GetDeletedRatingCount() int32 {
+// If the value is explicit nil, the zero value for int64 will be returned
+func (o *AllegroDetail) GetDeletedRatingCount() int64 {
 	if o == nil || o.DeletedRatingCount.Get() == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -2229,7 +2229,7 @@ func (o *AllegroDetail) GetDeletedRatingCount() int32 {
 // GetDeletedRatingCountOk returns a tuple with the DeletedRatingCount field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AllegroDetail) GetDeletedRatingCountOk() (*int32, bool) {
+func (o *AllegroDetail) GetDeletedRatingCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -2237,7 +2237,7 @@ func (o *AllegroDetail) GetDeletedRatingCountOk() (*int32, bool) {
 }
 
 // SetDeletedRatingCount sets field value
-func (o *AllegroDetail) SetDeletedRatingCount(v int32) {
+func (o *AllegroDetail) SetDeletedRatingCount(v int64) {
 	o.DeletedRatingCount.Set(&v)
 }
 
@@ -2253,11 +2253,11 @@ func (o *AllegroDetail) GetRatingDistribution() map[string]AllegroRatingBucket {
 
 // GetRatingDistributionOk returns a tuple with the RatingDistribution field value
 // and a boolean to check if the value has been set.
-func (o *AllegroDetail) GetRatingDistributionOk() (map[string]AllegroRatingBucket, bool) {
+func (o *AllegroDetail) GetRatingDistributionOk() (*map[string]AllegroRatingBucket, bool) {
 	if o == nil {
-		return map[string]AllegroRatingBucket{}, false
+		return nil, false
 	}
-	return o.RatingDistribution, true
+	return &o.RatingDistribution, true
 }
 
 // SetRatingDistribution sets field value
@@ -2556,10 +2556,10 @@ func (o *AllegroDetail) SetAvailability(v string) {
 }
 
 // GetStock returns the Stock field value
-// If the value is explicit nil, the zero value for int32 will be returned
-func (o *AllegroDetail) GetStock() int32 {
+// If the value is explicit nil, the zero value for int64 will be returned
+func (o *AllegroDetail) GetStock() int64 {
 	if o == nil || o.Stock.Get() == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -2569,7 +2569,7 @@ func (o *AllegroDetail) GetStock() int32 {
 // GetStockOk returns a tuple with the Stock field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AllegroDetail) GetStockOk() (*int32, bool) {
+func (o *AllegroDetail) GetStockOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -2577,15 +2577,15 @@ func (o *AllegroDetail) GetStockOk() (*int32, bool) {
 }
 
 // SetStock sets field value
-func (o *AllegroDetail) SetStock(v int32) {
+func (o *AllegroDetail) SetStock(v int64) {
 	o.Stock.Set(&v)
 }
 
 // GetReturnDays returns the ReturnDays field value
-// If the value is explicit nil, the zero value for int32 will be returned
-func (o *AllegroDetail) GetReturnDays() int32 {
+// If the value is explicit nil, the zero value for int64 will be returned
+func (o *AllegroDetail) GetReturnDays() int64 {
 	if o == nil || o.ReturnDays.Get() == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -2595,7 +2595,7 @@ func (o *AllegroDetail) GetReturnDays() int32 {
 // GetReturnDaysOk returns a tuple with the ReturnDays field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AllegroDetail) GetReturnDaysOk() (*int32, bool) {
+func (o *AllegroDetail) GetReturnDaysOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -2603,7 +2603,7 @@ func (o *AllegroDetail) GetReturnDaysOk() (*int32, bool) {
 }
 
 // SetReturnDays sets field value
-func (o *AllegroDetail) SetReturnDays(v int32) {
+func (o *AllegroDetail) SetReturnDays(v int64) {
 	o.ReturnDays.Set(&v)
 }
 

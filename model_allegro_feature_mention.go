@@ -22,8 +22,8 @@ var _ MappedNullable = &AllegroFeatureMention{}
 // AllegroFeatureMention struct for AllegroFeatureMention
 type AllegroFeatureMention struct {
 	Source string `json:"source"`
-	Start int32 `json:"start"`
-	End int32 `json:"end"`
+	Start int64 `json:"start"`
+	End int64 `json:"end"`
 }
 
 type _AllegroFeatureMention AllegroFeatureMention
@@ -32,7 +32,7 @@ type _AllegroFeatureMention AllegroFeatureMention
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAllegroFeatureMention(source string, start int32, end int32) *AllegroFeatureMention {
+func NewAllegroFeatureMention(source string, start int64, end int64) *AllegroFeatureMention {
 	this := AllegroFeatureMention{}
 	this.Source = source
 	this.Start = start
@@ -73,9 +73,9 @@ func (o *AllegroFeatureMention) SetSource(v string) {
 }
 
 // GetStart returns the Start field value
-func (o *AllegroFeatureMention) GetStart() int32 {
+func (o *AllegroFeatureMention) GetStart() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -84,7 +84,7 @@ func (o *AllegroFeatureMention) GetStart() int32 {
 
 // GetStartOk returns a tuple with the Start field value
 // and a boolean to check if the value has been set.
-func (o *AllegroFeatureMention) GetStartOk() (*int32, bool) {
+func (o *AllegroFeatureMention) GetStartOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -92,14 +92,14 @@ func (o *AllegroFeatureMention) GetStartOk() (*int32, bool) {
 }
 
 // SetStart sets field value
-func (o *AllegroFeatureMention) SetStart(v int32) {
+func (o *AllegroFeatureMention) SetStart(v int64) {
 	o.Start = v
 }
 
 // GetEnd returns the End field value
-func (o *AllegroFeatureMention) GetEnd() int32 {
+func (o *AllegroFeatureMention) GetEnd() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -108,7 +108,7 @@ func (o *AllegroFeatureMention) GetEnd() int32 {
 
 // GetEndOk returns a tuple with the End field value
 // and a boolean to check if the value has been set.
-func (o *AllegroFeatureMention) GetEndOk() (*int32, bool) {
+func (o *AllegroFeatureMention) GetEndOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -116,7 +116,7 @@ func (o *AllegroFeatureMention) GetEndOk() (*int32, bool) {
 }
 
 // SetEnd sets field value
-func (o *AllegroFeatureMention) SetEnd(v int32) {
+func (o *AllegroFeatureMention) SetEnd(v int64) {
 	o.End = v
 }
 

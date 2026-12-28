@@ -24,10 +24,10 @@ type BraveAutocompleteResponse struct {
 	Query string `json:"query"`
 	Country string `json:"country"`
 	Suggestions []BraveSuggestion `json:"suggestions"`
-	ResultCount int32 `json:"result_count"`
+	ResultCount int64 `json:"result_count"`
 	SourceUrl string `json:"source_url"`
 	FetchedAt string `json:"fetched_at"`
-	FetchedUtc float32 `json:"fetched_utc"`
+	FetchedUtc float64 `json:"fetched_utc"`
 }
 
 type _BraveAutocompleteResponse BraveAutocompleteResponse
@@ -36,7 +36,7 @@ type _BraveAutocompleteResponse BraveAutocompleteResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewBraveAutocompleteResponse(query string, country string, suggestions []BraveSuggestion, resultCount int32, sourceUrl string, fetchedAt string, fetchedUtc float32) *BraveAutocompleteResponse {
+func NewBraveAutocompleteResponse(query string, country string, suggestions []BraveSuggestion, resultCount int64, sourceUrl string, fetchedAt string, fetchedUtc float64) *BraveAutocompleteResponse {
 	this := BraveAutocompleteResponse{}
 	this.Query = query
 	this.Country = country
@@ -129,9 +129,9 @@ func (o *BraveAutocompleteResponse) SetSuggestions(v []BraveSuggestion) {
 }
 
 // GetResultCount returns the ResultCount field value
-func (o *BraveAutocompleteResponse) GetResultCount() int32 {
+func (o *BraveAutocompleteResponse) GetResultCount() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -140,7 +140,7 @@ func (o *BraveAutocompleteResponse) GetResultCount() int32 {
 
 // GetResultCountOk returns a tuple with the ResultCount field value
 // and a boolean to check if the value has been set.
-func (o *BraveAutocompleteResponse) GetResultCountOk() (*int32, bool) {
+func (o *BraveAutocompleteResponse) GetResultCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -148,7 +148,7 @@ func (o *BraveAutocompleteResponse) GetResultCountOk() (*int32, bool) {
 }
 
 // SetResultCount sets field value
-func (o *BraveAutocompleteResponse) SetResultCount(v int32) {
+func (o *BraveAutocompleteResponse) SetResultCount(v int64) {
 	o.ResultCount = v
 }
 
@@ -201,9 +201,9 @@ func (o *BraveAutocompleteResponse) SetFetchedAt(v string) {
 }
 
 // GetFetchedUtc returns the FetchedUtc field value
-func (o *BraveAutocompleteResponse) GetFetchedUtc() float32 {
+func (o *BraveAutocompleteResponse) GetFetchedUtc() float64 {
 	if o == nil {
-		var ret float32
+		var ret float64
 		return ret
 	}
 
@@ -212,7 +212,7 @@ func (o *BraveAutocompleteResponse) GetFetchedUtc() float32 {
 
 // GetFetchedUtcOk returns a tuple with the FetchedUtc field value
 // and a boolean to check if the value has been set.
-func (o *BraveAutocompleteResponse) GetFetchedUtcOk() (*float32, bool) {
+func (o *BraveAutocompleteResponse) GetFetchedUtcOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -220,7 +220,7 @@ func (o *BraveAutocompleteResponse) GetFetchedUtcOk() (*float32, bool) {
 }
 
 // SetFetchedUtc sets field value
-func (o *BraveAutocompleteResponse) SetFetchedUtc(v float32) {
+func (o *BraveAutocompleteResponse) SetFetchedUtc(v float64) {
 	o.FetchedUtc = v
 }
 

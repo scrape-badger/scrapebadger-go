@@ -371,11 +371,11 @@ func (a *AccountAPIService) AccountRotateTheWebhookSigningSecretExecute(r ApiAcc
 type ApiAccountWebhookDeliveriesRequest struct {
 	ctx context.Context
 	ApiService *AccountAPIService
-	limit *int32
+	limit *int64
 }
 
 // How many deliveries to return (1-200).
-func (r ApiAccountWebhookDeliveriesRequest) Limit(limit int32) ApiAccountWebhookDeliveriesRequest {
+func (r ApiAccountWebhookDeliveriesRequest) Limit(limit int64) ApiAccountWebhookDeliveriesRequest {
 	r.limit = &limit
 	return r
 }
@@ -423,7 +423,7 @@ func (a *AccountAPIService) AccountWebhookDeliveriesExecute(r ApiAccountWebhookD
 	if r.limit != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
 	} else {
-		var defaultValue int32 = 50
+		var defaultValue int64 = 50
 		r.limit = &defaultValue
 	}
 	// to determine the Content-Type header

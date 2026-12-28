@@ -30,7 +30,7 @@ type ApiAliexpressGetCategoryNavigationRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -60,7 +60,7 @@ func (r ApiAliexpressGetCategoryNavigationRequest) Async(async bool) ApiAliexpre
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAliexpressGetCategoryNavigationRequest) AsyncWait(asyncWait int32) ApiAliexpressGetCategoryNavigationRequest {
+func (r ApiAliexpressGetCategoryNavigationRequest) AsyncWait(asyncWait int64) ApiAliexpressGetCategoryNavigationRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -215,7 +215,7 @@ type ApiAliexpressGetProductDetailRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -260,7 +260,7 @@ func (r ApiAliexpressGetProductDetailRequest) Async(async bool) ApiAliexpressGet
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAliexpressGetProductDetailRequest) AsyncWait(asyncWait int32) ApiAliexpressGetProductDetailRequest {
+func (r ApiAliexpressGetProductDetailRequest) AsyncWait(asyncWait int64) ApiAliexpressGetProductDetailRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -440,24 +440,24 @@ type ApiAliexpressGetProductReviewsRequest struct {
 	ctx context.Context
 	ApiService *AliExpressAPIService
 	productId string
-	page *int32
-	pageSize *int32
+	page *int64
+	pageSize *int64
 	sort *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
 
-func (r ApiAliexpressGetProductReviewsRequest) Page(page int32) ApiAliexpressGetProductReviewsRequest {
+func (r ApiAliexpressGetProductReviewsRequest) Page(page int64) ApiAliexpressGetProductReviewsRequest {
 	r.page = &page
 	return r
 }
 
-func (r ApiAliexpressGetProductReviewsRequest) PageSize(pageSize int32) ApiAliexpressGetProductReviewsRequest {
+func (r ApiAliexpressGetProductReviewsRequest) PageSize(pageSize int64) ApiAliexpressGetProductReviewsRequest {
 	r.pageSize = &pageSize
 	return r
 }
@@ -492,7 +492,7 @@ func (r ApiAliexpressGetProductReviewsRequest) Async(async bool) ApiAliexpressGe
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAliexpressGetProductReviewsRequest) AsyncWait(asyncWait int32) ApiAliexpressGetProductReviewsRequest {
+func (r ApiAliexpressGetProductReviewsRequest) AsyncWait(asyncWait int64) ApiAliexpressGetProductReviewsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -553,13 +553,13 @@ func (a *AliExpressAPIService) AliexpressGetProductReviewsExecute(r ApiAliexpres
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.pageSize != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page_size", r.pageSize, "form", "")
 	} else {
-		var defaultValue int32 = 10
+		var defaultValue int64 = 10
 		r.pageSize = &defaultValue
 	}
 	if r.sort != nil {
@@ -678,7 +678,7 @@ type ApiAliexpressGetSearchSuggestionsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -723,7 +723,7 @@ func (r ApiAliexpressGetSearchSuggestionsRequest) Async(async bool) ApiAliexpres
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAliexpressGetSearchSuggestionsRequest) AsyncWait(asyncWait int32) ApiAliexpressGetSearchSuggestionsRequest {
+func (r ApiAliexpressGetSearchSuggestionsRequest) AsyncWait(asyncWait int64) ApiAliexpressGetSearchSuggestionsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -909,7 +909,7 @@ type ApiAliexpressGetStoreProductCategoriesRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -944,7 +944,7 @@ func (r ApiAliexpressGetStoreProductCategoriesRequest) Async(async bool) ApiAlie
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAliexpressGetStoreProductCategoriesRequest) AsyncWait(asyncWait int32) ApiAliexpressGetStoreProductCategoriesRequest {
+func (r ApiAliexpressGetStoreProductCategoriesRequest) AsyncWait(asyncWait int64) ApiAliexpressGetStoreProductCategoriesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1112,8 +1112,8 @@ type ApiAliexpressGetStoreProductsRequest struct {
 	ctx context.Context
 	ApiService *AliExpressAPIService
 	storeId string
-	page *int32
-	pageSize *int32
+	page *int64
+	pageSize *int64
 	country *string
 	currency *string
 	language *string
@@ -1123,17 +1123,17 @@ type ApiAliexpressGetStoreProductsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
 
-func (r ApiAliexpressGetStoreProductsRequest) Page(page int32) ApiAliexpressGetStoreProductsRequest {
+func (r ApiAliexpressGetStoreProductsRequest) Page(page int64) ApiAliexpressGetStoreProductsRequest {
 	r.page = &page
 	return r
 }
 
-func (r ApiAliexpressGetStoreProductsRequest) PageSize(pageSize int32) ApiAliexpressGetStoreProductsRequest {
+func (r ApiAliexpressGetStoreProductsRequest) PageSize(pageSize int64) ApiAliexpressGetStoreProductsRequest {
 	r.pageSize = &pageSize
 	return r
 }
@@ -1188,7 +1188,7 @@ func (r ApiAliexpressGetStoreProductsRequest) Async(async bool) ApiAliexpressGet
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAliexpressGetStoreProductsRequest) AsyncWait(asyncWait int32) ApiAliexpressGetStoreProductsRequest {
+func (r ApiAliexpressGetStoreProductsRequest) AsyncWait(asyncWait int64) ApiAliexpressGetStoreProductsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1249,13 +1249,13 @@ func (a *AliExpressAPIService) AliexpressGetStoreProductsExecute(r ApiAliexpress
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.pageSize != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page_size", r.pageSize, "form", "")
 	} else {
-		var defaultValue int32 = 24
+		var defaultValue int64 = 24
 		r.pageSize = &defaultValue
 	}
 	if r.country != nil {
@@ -1399,7 +1399,7 @@ type ApiAliexpressGetStoreProfileRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1444,7 +1444,7 @@ func (r ApiAliexpressGetStoreProfileRequest) Async(async bool) ApiAliexpressGetS
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAliexpressGetStoreProfileRequest) AsyncWait(asyncWait int32) ApiAliexpressGetStoreProfileRequest {
+func (r ApiAliexpressGetStoreProfileRequest) AsyncWait(asyncWait int64) ApiAliexpressGetStoreProfileRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1624,18 +1624,18 @@ type ApiAliexpressSearchProductsRequest struct {
 	ctx context.Context
 	ApiService *AliExpressAPIService
 	query *string
-	page *int32
+	page *int64
 	country *string
 	currency *string
 	language *string
 	sort *string
-	minPrice *float32
-	maxPrice *float32
+	minPrice *float64
+	maxPrice *float64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1645,7 +1645,7 @@ func (r ApiAliexpressSearchProductsRequest) Query(query string) ApiAliexpressSea
 	return r
 }
 
-func (r ApiAliexpressSearchProductsRequest) Page(page int32) ApiAliexpressSearchProductsRequest {
+func (r ApiAliexpressSearchProductsRequest) Page(page int64) ApiAliexpressSearchProductsRequest {
 	r.page = &page
 	return r
 }
@@ -1670,12 +1670,12 @@ func (r ApiAliexpressSearchProductsRequest) Sort(sort string) ApiAliexpressSearc
 	return r
 }
 
-func (r ApiAliexpressSearchProductsRequest) MinPrice(minPrice float32) ApiAliexpressSearchProductsRequest {
+func (r ApiAliexpressSearchProductsRequest) MinPrice(minPrice float64) ApiAliexpressSearchProductsRequest {
 	r.minPrice = &minPrice
 	return r
 }
 
-func (r ApiAliexpressSearchProductsRequest) MaxPrice(maxPrice float32) ApiAliexpressSearchProductsRequest {
+func (r ApiAliexpressSearchProductsRequest) MaxPrice(maxPrice float64) ApiAliexpressSearchProductsRequest {
 	r.maxPrice = &maxPrice
 	return r
 }
@@ -1705,7 +1705,7 @@ func (r ApiAliexpressSearchProductsRequest) Async(async bool) ApiAliexpressSearc
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAliexpressSearchProductsRequest) AsyncWait(asyncWait int32) ApiAliexpressSearchProductsRequest {
+func (r ApiAliexpressSearchProductsRequest) AsyncWait(asyncWait int64) ApiAliexpressSearchProductsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1773,7 +1773,7 @@ func (a *AliExpressAPIService) AliexpressSearchProductsExecute(r ApiAliexpressSe
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.country != nil {

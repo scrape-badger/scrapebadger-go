@@ -29,7 +29,7 @@ type ApiYelpListMarketsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -59,7 +59,7 @@ func (r ApiYelpListMarketsRequest) Async(async bool) ApiYelpListMarketsRequest {
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiYelpListMarketsRequest) AsyncWait(asyncWait int32) ApiYelpListMarketsRequest {
+func (r ApiYelpListMarketsRequest) AsyncWait(asyncWait int64) ApiYelpListMarketsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -215,12 +215,12 @@ type ApiYelpSearchBusinessesRequest struct {
 	sortBy *string
 	price *string
 	features *string
-	page *int32
+	page *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -267,7 +267,7 @@ func (r ApiYelpSearchBusinessesRequest) Features(features string) ApiYelpSearchB
 }
 
 // 1-based page, ten businesses each; pages 1-11.
-func (r ApiYelpSearchBusinessesRequest) Page(page int32) ApiYelpSearchBusinessesRequest {
+func (r ApiYelpSearchBusinessesRequest) Page(page int64) ApiYelpSearchBusinessesRequest {
 	r.page = &page
 	return r
 }
@@ -297,7 +297,7 @@ func (r ApiYelpSearchBusinessesRequest) Async(async bool) ApiYelpSearchBusinesse
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiYelpSearchBusinessesRequest) AsyncWait(asyncWait int32) ApiYelpSearchBusinessesRequest {
+func (r ApiYelpSearchBusinessesRequest) AsyncWait(asyncWait int64) ApiYelpSearchBusinessesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -394,7 +394,7 @@ func (a *YelpAPIService) YelpSearchBusinessesExecute(r ApiYelpSearchBusinessesRe
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.async != nil {

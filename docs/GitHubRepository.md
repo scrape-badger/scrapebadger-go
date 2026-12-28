@@ -4,19 +4,19 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Position** | **int32** |  | 
+**Position** | **int64** |  | 
 **Name** | **string** |  | 
 **FullName** | **string** |  | 
 **Owner** | [**GitHubAccountPreview**](GitHubAccountPreview.md) |  | 
 **Link** | **string** |  | 
-**Id** | Pointer to **NullableInt32** |  | [optional] 
+**Id** | Pointer to **NullableInt64** |  | [optional] 
 **Description** | Pointer to **NullableString** |  | [optional] 
 **Language** | Pointer to **NullableString** |  | [optional] 
 **LanguageColor** | Pointer to **NullableString** |  | [optional] 
-**Stars** | Pointer to **NullableInt32** |  | [optional] 
-**Forks** | Pointer to **NullableInt32** |  | [optional] 
-**Issues** | Pointer to **NullableInt32** |  | [optional] 
-**PullRequests** | Pointer to **NullableInt32** |  | [optional] 
+**Stars** | Pointer to **NullableInt64** |  | [optional] 
+**Forks** | Pointer to **NullableInt64** |  | [optional] 
+**Issues** | Pointer to **NullableInt64** |  | [optional] 
+**PullRequests** | Pointer to **NullableInt64** |  | [optional] 
 **StarsApproximate** | Pointer to **NullableBool** |  | [optional] 
 **ForksApproximate** | Pointer to **NullableBool** |  | [optional] 
 **IssuesApproximate** | Pointer to **NullableBool** |  | [optional] 
@@ -25,15 +25,15 @@ Name | Type | Description | Notes
 **IsFork** | Pointer to **NullableBool** |  | [optional] 
 **License** | Pointer to **NullableString** |  | [optional] 
 **Topics** | Pointer to **[]string** |  | [optional] 
-**Participation** | Pointer to **[]int32** |  | [optional] 
-**UpdatedAt** | Pointer to **NullableString** |  | [optional] 
-**UpdatedUtc** | Pointer to **NullableFloat32** |  | [optional] 
+**Participation** | Pointer to **[]int64** |  | [optional] 
+**UpdatedAt** | Pointer to **NullableTime** |  | [optional] 
+**UpdatedUtc** | Pointer to **NullableFloat64** |  | [optional] 
 
 ## Methods
 
 ### NewGitHubRepository
 
-`func NewGitHubRepository(position int32, name string, fullName string, owner GitHubAccountPreview, link string, ) *GitHubRepository`
+`func NewGitHubRepository(position int64, name string, fullName string, owner GitHubAccountPreview, link string, ) *GitHubRepository`
 
 NewGitHubRepository instantiates a new GitHubRepository object
 This constructor will assign default values to properties that have it defined,
@@ -50,20 +50,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetPosition
 
-`func (o *GitHubRepository) GetPosition() int32`
+`func (o *GitHubRepository) GetPosition() int64`
 
 GetPosition returns the Position field if non-nil, zero value otherwise.
 
 ### GetPositionOk
 
-`func (o *GitHubRepository) GetPositionOk() (*int32, bool)`
+`func (o *GitHubRepository) GetPositionOk() (*int64, bool)`
 
 GetPositionOk returns a tuple with the Position field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPosition
 
-`func (o *GitHubRepository) SetPosition(v int32)`
+`func (o *GitHubRepository) SetPosition(v int64)`
 
 SetPosition sets Position field to given value.
 
@@ -150,20 +150,20 @@ SetLink sets Link field to given value.
 
 ### GetId
 
-`func (o *GitHubRepository) GetId() int32`
+`func (o *GitHubRepository) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *GitHubRepository) GetIdOk() (*int32, bool)`
+`func (o *GitHubRepository) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *GitHubRepository) SetId(v int32)`
+`func (o *GitHubRepository) SetId(v int64)`
 
 SetId sets Id field to given value.
 
@@ -290,20 +290,20 @@ HasLanguageColor returns a boolean if a field has been set.
 UnsetLanguageColor ensures that no value is present for LanguageColor, not even an explicit nil
 ### GetStars
 
-`func (o *GitHubRepository) GetStars() int32`
+`func (o *GitHubRepository) GetStars() int64`
 
 GetStars returns the Stars field if non-nil, zero value otherwise.
 
 ### GetStarsOk
 
-`func (o *GitHubRepository) GetStarsOk() (*int32, bool)`
+`func (o *GitHubRepository) GetStarsOk() (*int64, bool)`
 
 GetStarsOk returns a tuple with the Stars field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetStars
 
-`func (o *GitHubRepository) SetStars(v int32)`
+`func (o *GitHubRepository) SetStars(v int64)`
 
 SetStars sets Stars field to given value.
 
@@ -325,20 +325,20 @@ HasStars returns a boolean if a field has been set.
 UnsetStars ensures that no value is present for Stars, not even an explicit nil
 ### GetForks
 
-`func (o *GitHubRepository) GetForks() int32`
+`func (o *GitHubRepository) GetForks() int64`
 
 GetForks returns the Forks field if non-nil, zero value otherwise.
 
 ### GetForksOk
 
-`func (o *GitHubRepository) GetForksOk() (*int32, bool)`
+`func (o *GitHubRepository) GetForksOk() (*int64, bool)`
 
 GetForksOk returns a tuple with the Forks field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetForks
 
-`func (o *GitHubRepository) SetForks(v int32)`
+`func (o *GitHubRepository) SetForks(v int64)`
 
 SetForks sets Forks field to given value.
 
@@ -360,20 +360,20 @@ HasForks returns a boolean if a field has been set.
 UnsetForks ensures that no value is present for Forks, not even an explicit nil
 ### GetIssues
 
-`func (o *GitHubRepository) GetIssues() int32`
+`func (o *GitHubRepository) GetIssues() int64`
 
 GetIssues returns the Issues field if non-nil, zero value otherwise.
 
 ### GetIssuesOk
 
-`func (o *GitHubRepository) GetIssuesOk() (*int32, bool)`
+`func (o *GitHubRepository) GetIssuesOk() (*int64, bool)`
 
 GetIssuesOk returns a tuple with the Issues field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetIssues
 
-`func (o *GitHubRepository) SetIssues(v int32)`
+`func (o *GitHubRepository) SetIssues(v int64)`
 
 SetIssues sets Issues field to given value.
 
@@ -395,20 +395,20 @@ HasIssues returns a boolean if a field has been set.
 UnsetIssues ensures that no value is present for Issues, not even an explicit nil
 ### GetPullRequests
 
-`func (o *GitHubRepository) GetPullRequests() int32`
+`func (o *GitHubRepository) GetPullRequests() int64`
 
 GetPullRequests returns the PullRequests field if non-nil, zero value otherwise.
 
 ### GetPullRequestsOk
 
-`func (o *GitHubRepository) GetPullRequestsOk() (*int32, bool)`
+`func (o *GitHubRepository) GetPullRequestsOk() (*int64, bool)`
 
 GetPullRequestsOk returns a tuple with the PullRequests field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPullRequests
 
-`func (o *GitHubRepository) SetPullRequests(v int32)`
+`func (o *GitHubRepository) SetPullRequests(v int64)`
 
 SetPullRequests sets PullRequests field to given value.
 
@@ -710,20 +710,20 @@ HasTopics returns a boolean if a field has been set.
 UnsetTopics ensures that no value is present for Topics, not even an explicit nil
 ### GetParticipation
 
-`func (o *GitHubRepository) GetParticipation() []int32`
+`func (o *GitHubRepository) GetParticipation() []int64`
 
 GetParticipation returns the Participation field if non-nil, zero value otherwise.
 
 ### GetParticipationOk
 
-`func (o *GitHubRepository) GetParticipationOk() (*[]int32, bool)`
+`func (o *GitHubRepository) GetParticipationOk() (*[]int64, bool)`
 
 GetParticipationOk returns a tuple with the Participation field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetParticipation
 
-`func (o *GitHubRepository) SetParticipation(v []int32)`
+`func (o *GitHubRepository) SetParticipation(v []int64)`
 
 SetParticipation sets Participation field to given value.
 
@@ -745,20 +745,20 @@ HasParticipation returns a boolean if a field has been set.
 UnsetParticipation ensures that no value is present for Participation, not even an explicit nil
 ### GetUpdatedAt
 
-`func (o *GitHubRepository) GetUpdatedAt() string`
+`func (o *GitHubRepository) GetUpdatedAt() time.Time`
 
 GetUpdatedAt returns the UpdatedAt field if non-nil, zero value otherwise.
 
 ### GetUpdatedAtOk
 
-`func (o *GitHubRepository) GetUpdatedAtOk() (*string, bool)`
+`func (o *GitHubRepository) GetUpdatedAtOk() (*time.Time, bool)`
 
 GetUpdatedAtOk returns a tuple with the UpdatedAt field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetUpdatedAt
 
-`func (o *GitHubRepository) SetUpdatedAt(v string)`
+`func (o *GitHubRepository) SetUpdatedAt(v time.Time)`
 
 SetUpdatedAt sets UpdatedAt field to given value.
 
@@ -780,20 +780,20 @@ HasUpdatedAt returns a boolean if a field has been set.
 UnsetUpdatedAt ensures that no value is present for UpdatedAt, not even an explicit nil
 ### GetUpdatedUtc
 
-`func (o *GitHubRepository) GetUpdatedUtc() float32`
+`func (o *GitHubRepository) GetUpdatedUtc() float64`
 
 GetUpdatedUtc returns the UpdatedUtc field if non-nil, zero value otherwise.
 
 ### GetUpdatedUtcOk
 
-`func (o *GitHubRepository) GetUpdatedUtcOk() (*float32, bool)`
+`func (o *GitHubRepository) GetUpdatedUtcOk() (*float64, bool)`
 
 GetUpdatedUtcOk returns a tuple with the UpdatedUtc field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetUpdatedUtc
 
-`func (o *GitHubRepository) SetUpdatedUtc(v float32)`
+`func (o *GitHubRepository) SetUpdatedUtc(v float64)`
 
 SetUpdatedUtc sets UpdatedUtc field to given value.
 

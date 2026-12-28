@@ -26,12 +26,12 @@ type ApiBaiduBaiduImageSearchRequest struct {
 	ctx context.Context
 	ApiService *BaiduAPIService
 	query *string
-	page *int32
+	page *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -43,7 +43,7 @@ func (r ApiBaiduBaiduImageSearchRequest) Query(query string) ApiBaiduBaiduImageS
 }
 
 // 30 images per page
-func (r ApiBaiduBaiduImageSearchRequest) Page(page int32) ApiBaiduBaiduImageSearchRequest {
+func (r ApiBaiduBaiduImageSearchRequest) Page(page int64) ApiBaiduBaiduImageSearchRequest {
 	r.page = &page
 	return r
 }
@@ -73,7 +73,7 @@ func (r ApiBaiduBaiduImageSearchRequest) Async(async bool) ApiBaiduBaiduImageSea
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiBaiduBaiduImageSearchRequest) AsyncWait(asyncWait int32) ApiBaiduBaiduImageSearchRequest {
+func (r ApiBaiduBaiduImageSearchRequest) AsyncWait(asyncWait int64) ApiBaiduBaiduImageSearchRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -138,7 +138,7 @@ func (a *BaiduAPIService) BaiduBaiduImageSearchExecute(r ApiBaiduBaiduImageSearc
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.async != nil {
@@ -245,13 +245,13 @@ type ApiBaiduBaiduNewsSearchRequest struct {
 	ctx context.Context
 	ApiService *BaiduAPIService
 	query *string
-	page *int32
+	page *int64
 	sort *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -262,7 +262,7 @@ func (r ApiBaiduBaiduNewsSearchRequest) Query(query string) ApiBaiduBaiduNewsSea
 	return r
 }
 
-func (r ApiBaiduBaiduNewsSearchRequest) Page(page int32) ApiBaiduBaiduNewsSearchRequest {
+func (r ApiBaiduBaiduNewsSearchRequest) Page(page int64) ApiBaiduBaiduNewsSearchRequest {
 	r.page = &page
 	return r
 }
@@ -298,7 +298,7 @@ func (r ApiBaiduBaiduNewsSearchRequest) Async(async bool) ApiBaiduBaiduNewsSearc
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiBaiduBaiduNewsSearchRequest) AsyncWait(asyncWait int32) ApiBaiduBaiduNewsSearchRequest {
+func (r ApiBaiduBaiduNewsSearchRequest) AsyncWait(asyncWait int64) ApiBaiduBaiduNewsSearchRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -362,7 +362,7 @@ func (a *BaiduAPIService) BaiduBaiduNewsSearchExecute(r ApiBaiduBaiduNewsSearchR
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.sort != nil {
@@ -701,16 +701,16 @@ type ApiBaiduBaiduWebSearchRequest struct {
 	ctx context.Context
 	ApiService *BaiduAPIService
 	query *string
-	page *int32
-	num *int32
+	page *int64
+	num *int64
 	language *string
-	timeFrom *int32
-	timeTo *int32
+	timeFrom *int64
+	timeTo *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -722,13 +722,13 @@ func (r ApiBaiduBaiduWebSearchRequest) Query(query string) ApiBaiduBaiduWebSearc
 }
 
 // Result page (10 results per page)
-func (r ApiBaiduBaiduWebSearchRequest) Page(page int32) ApiBaiduBaiduWebSearchRequest {
+func (r ApiBaiduBaiduWebSearchRequest) Page(page int64) ApiBaiduBaiduWebSearchRequest {
 	r.page = &page
 	return r
 }
 
 // Results per page (rn)
-func (r ApiBaiduBaiduWebSearchRequest) Num(num int32) ApiBaiduBaiduWebSearchRequest {
+func (r ApiBaiduBaiduWebSearchRequest) Num(num int64) ApiBaiduBaiduWebSearchRequest {
 	r.num = &num
 	return r
 }
@@ -740,13 +740,13 @@ func (r ApiBaiduBaiduWebSearchRequest) Language(language string) ApiBaiduBaiduWe
 }
 
 // Only pages Baidu dates at or after this Unix time (seconds).
-func (r ApiBaiduBaiduWebSearchRequest) TimeFrom(timeFrom int32) ApiBaiduBaiduWebSearchRequest {
+func (r ApiBaiduBaiduWebSearchRequest) TimeFrom(timeFrom int64) ApiBaiduBaiduWebSearchRequest {
 	r.timeFrom = &timeFrom
 	return r
 }
 
 // Only pages Baidu dates at or before this Unix time (seconds). Default: now.
-func (r ApiBaiduBaiduWebSearchRequest) TimeTo(timeTo int32) ApiBaiduBaiduWebSearchRequest {
+func (r ApiBaiduBaiduWebSearchRequest) TimeTo(timeTo int64) ApiBaiduBaiduWebSearchRequest {
 	r.timeTo = &timeTo
 	return r
 }
@@ -776,7 +776,7 @@ func (r ApiBaiduBaiduWebSearchRequest) Async(async bool) ApiBaiduBaiduWebSearchR
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiBaiduBaiduWebSearchRequest) AsyncWait(asyncWait int32) ApiBaiduBaiduWebSearchRequest {
+func (r ApiBaiduBaiduWebSearchRequest) AsyncWait(asyncWait int64) ApiBaiduBaiduWebSearchRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -841,13 +841,13 @@ func (a *BaiduAPIService) BaiduBaiduWebSearchExecute(r ApiBaiduBaiduWebSearchReq
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.num != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "num", r.num, "form", "")
 	} else {
-		var defaultValue int32 = 10
+		var defaultValue int64 = 10
 		r.num = &defaultValue
 	}
 	if r.language != nil {
@@ -970,7 +970,7 @@ type ApiBaiduSearchSuggestionsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1006,7 +1006,7 @@ func (r ApiBaiduSearchSuggestionsRequest) Async(async bool) ApiBaiduSearchSugges
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiBaiduSearchSuggestionsRequest) AsyncWait(asyncWait int32) ApiBaiduSearchSuggestionsRequest {
+func (r ApiBaiduSearchSuggestionsRequest) AsyncWait(asyncWait int64) ApiBaiduSearchSuggestionsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }

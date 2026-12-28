@@ -21,11 +21,11 @@ var _ MappedNullable = &AccountInfo{}
 
 // AccountInfo Account information response: credit balances and max concurrency.
 type AccountInfo struct {
-	CreditsBalance int32 `json:"credits_balance"`
-	SubscriptionCreditsBalance int32 `json:"subscription_credits_balance"`
-	TotalCreditsBalance int32 `json:"total_credits_balance"`
-	MaxConcurrency int32 `json:"max_concurrency"`
-	ConcurrentRequests int32 `json:"concurrent_requests"`
+	CreditsBalance int64 `json:"credits_balance"`
+	SubscriptionCreditsBalance int64 `json:"subscription_credits_balance"`
+	TotalCreditsBalance int64 `json:"total_credits_balance"`
+	MaxConcurrency int64 `json:"max_concurrency"`
+	ConcurrentRequests int64 `json:"concurrent_requests"`
 	Subscription NullableSubscriptionInfo `json:"subscription,omitempty"`
 	AgentTrial NullableAgentTrialInfo `json:"agent_trial,omitempty"`
 }
@@ -36,7 +36,7 @@ type _AccountInfo AccountInfo
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAccountInfo(creditsBalance int32, subscriptionCreditsBalance int32, totalCreditsBalance int32, maxConcurrency int32, concurrentRequests int32) *AccountInfo {
+func NewAccountInfo(creditsBalance int64, subscriptionCreditsBalance int64, totalCreditsBalance int64, maxConcurrency int64, concurrentRequests int64) *AccountInfo {
 	this := AccountInfo{}
 	this.CreditsBalance = creditsBalance
 	this.SubscriptionCreditsBalance = subscriptionCreditsBalance
@@ -55,9 +55,9 @@ func NewAccountInfoWithDefaults() *AccountInfo {
 }
 
 // GetCreditsBalance returns the CreditsBalance field value
-func (o *AccountInfo) GetCreditsBalance() int32 {
+func (o *AccountInfo) GetCreditsBalance() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -66,7 +66,7 @@ func (o *AccountInfo) GetCreditsBalance() int32 {
 
 // GetCreditsBalanceOk returns a tuple with the CreditsBalance field value
 // and a boolean to check if the value has been set.
-func (o *AccountInfo) GetCreditsBalanceOk() (*int32, bool) {
+func (o *AccountInfo) GetCreditsBalanceOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -74,14 +74,14 @@ func (o *AccountInfo) GetCreditsBalanceOk() (*int32, bool) {
 }
 
 // SetCreditsBalance sets field value
-func (o *AccountInfo) SetCreditsBalance(v int32) {
+func (o *AccountInfo) SetCreditsBalance(v int64) {
 	o.CreditsBalance = v
 }
 
 // GetSubscriptionCreditsBalance returns the SubscriptionCreditsBalance field value
-func (o *AccountInfo) GetSubscriptionCreditsBalance() int32 {
+func (o *AccountInfo) GetSubscriptionCreditsBalance() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -90,7 +90,7 @@ func (o *AccountInfo) GetSubscriptionCreditsBalance() int32 {
 
 // GetSubscriptionCreditsBalanceOk returns a tuple with the SubscriptionCreditsBalance field value
 // and a boolean to check if the value has been set.
-func (o *AccountInfo) GetSubscriptionCreditsBalanceOk() (*int32, bool) {
+func (o *AccountInfo) GetSubscriptionCreditsBalanceOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -98,14 +98,14 @@ func (o *AccountInfo) GetSubscriptionCreditsBalanceOk() (*int32, bool) {
 }
 
 // SetSubscriptionCreditsBalance sets field value
-func (o *AccountInfo) SetSubscriptionCreditsBalance(v int32) {
+func (o *AccountInfo) SetSubscriptionCreditsBalance(v int64) {
 	o.SubscriptionCreditsBalance = v
 }
 
 // GetTotalCreditsBalance returns the TotalCreditsBalance field value
-func (o *AccountInfo) GetTotalCreditsBalance() int32 {
+func (o *AccountInfo) GetTotalCreditsBalance() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -114,7 +114,7 @@ func (o *AccountInfo) GetTotalCreditsBalance() int32 {
 
 // GetTotalCreditsBalanceOk returns a tuple with the TotalCreditsBalance field value
 // and a boolean to check if the value has been set.
-func (o *AccountInfo) GetTotalCreditsBalanceOk() (*int32, bool) {
+func (o *AccountInfo) GetTotalCreditsBalanceOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -122,14 +122,14 @@ func (o *AccountInfo) GetTotalCreditsBalanceOk() (*int32, bool) {
 }
 
 // SetTotalCreditsBalance sets field value
-func (o *AccountInfo) SetTotalCreditsBalance(v int32) {
+func (o *AccountInfo) SetTotalCreditsBalance(v int64) {
 	o.TotalCreditsBalance = v
 }
 
 // GetMaxConcurrency returns the MaxConcurrency field value
-func (o *AccountInfo) GetMaxConcurrency() int32 {
+func (o *AccountInfo) GetMaxConcurrency() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -138,7 +138,7 @@ func (o *AccountInfo) GetMaxConcurrency() int32 {
 
 // GetMaxConcurrencyOk returns a tuple with the MaxConcurrency field value
 // and a boolean to check if the value has been set.
-func (o *AccountInfo) GetMaxConcurrencyOk() (*int32, bool) {
+func (o *AccountInfo) GetMaxConcurrencyOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -146,14 +146,14 @@ func (o *AccountInfo) GetMaxConcurrencyOk() (*int32, bool) {
 }
 
 // SetMaxConcurrency sets field value
-func (o *AccountInfo) SetMaxConcurrency(v int32) {
+func (o *AccountInfo) SetMaxConcurrency(v int64) {
 	o.MaxConcurrency = v
 }
 
 // GetConcurrentRequests returns the ConcurrentRequests field value
-func (o *AccountInfo) GetConcurrentRequests() int32 {
+func (o *AccountInfo) GetConcurrentRequests() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -162,7 +162,7 @@ func (o *AccountInfo) GetConcurrentRequests() int32 {
 
 // GetConcurrentRequestsOk returns a tuple with the ConcurrentRequests field value
 // and a boolean to check if the value has been set.
-func (o *AccountInfo) GetConcurrentRequestsOk() (*int32, bool) {
+func (o *AccountInfo) GetConcurrentRequestsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -170,7 +170,7 @@ func (o *AccountInfo) GetConcurrentRequestsOk() (*int32, bool) {
 }
 
 // SetConcurrentRequests sets field value
-func (o *AccountInfo) SetConcurrentRequests(v int32) {
+func (o *AccountInfo) SetConcurrentRequests(v int64) {
 	o.ConcurrentRequests = v
 }
 

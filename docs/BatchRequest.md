@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Requests** | [**[]BatchItem**](BatchItem.md) |  | 
-**CallbackUrl** | Pointer to **NullableString** |  | [optional] 
+**CallbackUrl** | Pointer to **NullableString** | Webhook for every item. | [optional] 
 
 ## Methods
 

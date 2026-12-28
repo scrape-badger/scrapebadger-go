@@ -7,18 +7,18 @@ Name | Type | Description | Notes
 **RequestId** | **string** |  | 
 **Endpoint** | **string** | Path of the call, e.g. &#x60;/v1/chatgpt/ask&#x60; (never its query). | 
 **State** | **string** | &#x60;pending&#x60;: the call is still running. &#x60;delivering&#x60;: an attempt is under way or the next retry is due at &#x60;next_attempt_at&#x60;. &#x60;delivered&#x60;: the endpoint answered 2xx. &#x60;failed&#x60;: every attempt failed, a final status (not 408/429/5xx) came back, or a gateway restart interrupted the delivery (&#x60;last_error&#x60; \&quot;interrupted (gateway restart)\&quot;). | 
-**Attempts** | **int32** |  | 
-**LastStatus** | Pointer to **NullableInt32** |  | [optional] 
+**Attempts** | **int64** |  | 
+**LastStatus** | Pointer to **NullableInt64** |  | [optional] 
 **LastError** | Pointer to **NullableString** |  | [optional] 
-**CreatedAt** | **int32** | Unix time the call was submitted. | 
-**DeliveredAt** | Pointer to **NullableInt32** |  | [optional] 
+**CreatedAt** | **int64** | Unix time the call was submitted. | 
+**DeliveredAt** | Pointer to **NullableInt64** |  | [optional] 
 **CallbackHost** | **string** |  | 
 
 ## Methods
 
 ### NewWebhookDelivery
 
-`func NewWebhookDelivery(requestId string, endpoint string, state string, attempts int32, createdAt int32, callbackHost string, ) *WebhookDelivery`
+`func NewWebhookDelivery(requestId string, endpoint string, state string, attempts int64, createdAt int64, callbackHost string, ) *WebhookDelivery`
 
 NewWebhookDelivery instantiates a new WebhookDelivery object
 This constructor will assign default values to properties that have it defined,
@@ -95,40 +95,40 @@ SetState sets State field to given value.
 
 ### GetAttempts
 
-`func (o *WebhookDelivery) GetAttempts() int32`
+`func (o *WebhookDelivery) GetAttempts() int64`
 
 GetAttempts returns the Attempts field if non-nil, zero value otherwise.
 
 ### GetAttemptsOk
 
-`func (o *WebhookDelivery) GetAttemptsOk() (*int32, bool)`
+`func (o *WebhookDelivery) GetAttemptsOk() (*int64, bool)`
 
 GetAttemptsOk returns a tuple with the Attempts field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAttempts
 
-`func (o *WebhookDelivery) SetAttempts(v int32)`
+`func (o *WebhookDelivery) SetAttempts(v int64)`
 
 SetAttempts sets Attempts field to given value.
 
 
 ### GetLastStatus
 
-`func (o *WebhookDelivery) GetLastStatus() int32`
+`func (o *WebhookDelivery) GetLastStatus() int64`
 
 GetLastStatus returns the LastStatus field if non-nil, zero value otherwise.
 
 ### GetLastStatusOk
 
-`func (o *WebhookDelivery) GetLastStatusOk() (*int32, bool)`
+`func (o *WebhookDelivery) GetLastStatusOk() (*int64, bool)`
 
 GetLastStatusOk returns a tuple with the LastStatus field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLastStatus
 
-`func (o *WebhookDelivery) SetLastStatus(v int32)`
+`func (o *WebhookDelivery) SetLastStatus(v int64)`
 
 SetLastStatus sets LastStatus field to given value.
 
@@ -185,40 +185,40 @@ HasLastError returns a boolean if a field has been set.
 UnsetLastError ensures that no value is present for LastError, not even an explicit nil
 ### GetCreatedAt
 
-`func (o *WebhookDelivery) GetCreatedAt() int32`
+`func (o *WebhookDelivery) GetCreatedAt() int64`
 
 GetCreatedAt returns the CreatedAt field if non-nil, zero value otherwise.
 
 ### GetCreatedAtOk
 
-`func (o *WebhookDelivery) GetCreatedAtOk() (*int32, bool)`
+`func (o *WebhookDelivery) GetCreatedAtOk() (*int64, bool)`
 
 GetCreatedAtOk returns a tuple with the CreatedAt field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCreatedAt
 
-`func (o *WebhookDelivery) SetCreatedAt(v int32)`
+`func (o *WebhookDelivery) SetCreatedAt(v int64)`
 
 SetCreatedAt sets CreatedAt field to given value.
 
 
 ### GetDeliveredAt
 
-`func (o *WebhookDelivery) GetDeliveredAt() int32`
+`func (o *WebhookDelivery) GetDeliveredAt() int64`
 
 GetDeliveredAt returns the DeliveredAt field if non-nil, zero value otherwise.
 
 ### GetDeliveredAtOk
 
-`func (o *WebhookDelivery) GetDeliveredAtOk() (*int32, bool)`
+`func (o *WebhookDelivery) GetDeliveredAtOk() (*int64, bool)`
 
 GetDeliveredAtOk returns a tuple with the DeliveredAt field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDeliveredAt
 
-`func (o *WebhookDelivery) SetDeliveredAt(v int32)`
+`func (o *WebhookDelivery) SetDeliveredAt(v int64)`
 
 SetDeliveredAt sets DeliveredAt field to given value.
 

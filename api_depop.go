@@ -254,14 +254,14 @@ type ApiDepopGetAUserSProductsRequest struct {
 	ApiService *DepopAPIService
 	username string
 	market *string
-	perPage *int32
-	page *int32
+	perPage *int64
+	page *int64
 	cursor *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -273,13 +273,13 @@ func (r ApiDepopGetAUserSProductsRequest) Market(market string) ApiDepopGetAUser
 }
 
 // Results per page (at most 24)
-func (r ApiDepopGetAUserSProductsRequest) PerPage(perPage int32) ApiDepopGetAUserSProductsRequest {
+func (r ApiDepopGetAUserSProductsRequest) PerPage(perPage int64) ApiDepopGetAUserSProductsRequest {
 	r.perPage = &perPage
 	return r
 }
 
 // Page number; or page with &#x60;cursor&#x60;
-func (r ApiDepopGetAUserSProductsRequest) Page(page int32) ApiDepopGetAUserSProductsRequest {
+func (r ApiDepopGetAUserSProductsRequest) Page(page int64) ApiDepopGetAUserSProductsRequest {
 	r.page = &page
 	return r
 }
@@ -315,7 +315,7 @@ func (r ApiDepopGetAUserSProductsRequest) Async(async bool) ApiDepopGetAUserSPro
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiDepopGetAUserSProductsRequest) AsyncWait(asyncWait int32) ApiDepopGetAUserSProductsRequest {
+func (r ApiDepopGetAUserSProductsRequest) AsyncWait(asyncWait int64) ApiDepopGetAUserSProductsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -384,13 +384,13 @@ func (a *DepopAPIService) DepopGetAUserSProductsExecute(r ApiDepopGetAUserSProdu
 	if r.perPage != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "per_page", r.perPage, "form", "")
 	} else {
-		var defaultValue int32 = 24
+		var defaultValue int64 = 24
 		r.perPage = &defaultValue
 	}
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.cursor != nil {
@@ -505,7 +505,7 @@ type ApiDepopGetProductDetailRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -541,7 +541,7 @@ func (r ApiDepopGetProductDetailRequest) Async(async bool) ApiDepopGetProductDet
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiDepopGetProductDetailRequest) AsyncWait(asyncWait int32) ApiDepopGetProductDetailRequest {
+func (r ApiDepopGetProductDetailRequest) AsyncWait(asyncWait int64) ApiDepopGetProductDetailRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -716,7 +716,7 @@ type ApiDepopGetShopUserProfileRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -752,7 +752,7 @@ func (r ApiDepopGetShopUserProfileRequest) Async(async bool) ApiDepopGetShopUser
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiDepopGetShopUserProfileRequest) AsyncWait(asyncWait int32) ApiDepopGetShopUserProfileRequest {
+func (r ApiDepopGetShopUserProfileRequest) AsyncWait(asyncWait int64) ApiDepopGetShopUserProfileRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -925,7 +925,7 @@ type ApiDepopListMarketsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -955,7 +955,7 @@ func (r ApiDepopListMarketsRequest) Async(async bool) ApiDepopListMarketsRequest
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiDepopListMarketsRequest) AsyncWait(asyncWait int32) ApiDepopListMarketsRequest {
+func (r ApiDepopListMarketsRequest) AsyncWait(asyncWait int64) ApiDepopListMarketsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1106,11 +1106,11 @@ type ApiDepopSearchDepopProductsRequest struct {
 	ApiService *DepopAPIService
 	query *string
 	market *string
-	perPage *int32
-	page *int32
+	perPage *int64
+	page *int64
 	cursor *string
-	priceMin *float32
-	priceMax *float32
+	priceMin *float64
+	priceMax *float64
 	brands *string
 	colours *string
 	sizes *string
@@ -1121,7 +1121,7 @@ type ApiDepopSearchDepopProductsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1139,13 +1139,13 @@ func (r ApiDepopSearchDepopProductsRequest) Market(market string) ApiDepopSearch
 }
 
 // Results per page (at most 24)
-func (r ApiDepopSearchDepopProductsRequest) PerPage(perPage int32) ApiDepopSearchDepopProductsRequest {
+func (r ApiDepopSearchDepopProductsRequest) PerPage(perPage int64) ApiDepopSearchDepopProductsRequest {
 	r.perPage = &perPage
 	return r
 }
 
 // Page number; or page with &#x60;cursor&#x60;
-func (r ApiDepopSearchDepopProductsRequest) Page(page int32) ApiDepopSearchDepopProductsRequest {
+func (r ApiDepopSearchDepopProductsRequest) Page(page int64) ApiDepopSearchDepopProductsRequest {
 	r.page = &page
 	return r
 }
@@ -1157,13 +1157,13 @@ func (r ApiDepopSearchDepopProductsRequest) Cursor(cursor string) ApiDepopSearch
 }
 
 // Minimum price
-func (r ApiDepopSearchDepopProductsRequest) PriceMin(priceMin float32) ApiDepopSearchDepopProductsRequest {
+func (r ApiDepopSearchDepopProductsRequest) PriceMin(priceMin float64) ApiDepopSearchDepopProductsRequest {
 	r.priceMin = &priceMin
 	return r
 }
 
 // Maximum price
-func (r ApiDepopSearchDepopProductsRequest) PriceMax(priceMax float32) ApiDepopSearchDepopProductsRequest {
+func (r ApiDepopSearchDepopProductsRequest) PriceMax(priceMax float64) ApiDepopSearchDepopProductsRequest {
 	r.priceMax = &priceMax
 	return r
 }
@@ -1229,7 +1229,7 @@ func (r ApiDepopSearchDepopProductsRequest) Async(async bool) ApiDepopSearchDepo
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiDepopSearchDepopProductsRequest) AsyncWait(asyncWait int32) ApiDepopSearchDepopProductsRequest {
+func (r ApiDepopSearchDepopProductsRequest) AsyncWait(asyncWait int64) ApiDepopSearchDepopProductsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1303,13 +1303,13 @@ func (a *DepopAPIService) DepopSearchDepopProductsExecute(r ApiDepopSearchDepopP
 	if r.perPage != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "per_page", r.perPage, "form", "")
 	} else {
-		var defaultValue int32 = 24
+		var defaultValue int64 = 24
 		r.perPage = &defaultValue
 	}
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.cursor != nil {

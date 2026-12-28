@@ -5,14 +5,14 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Source** | **string** |  | 
-**Start** | **int32** |  | 
-**End** | **int32** |  | 
+**Start** | **int64** |  | 
+**End** | **int64** |  | 
 
 ## Methods
 
 ### NewAllegroFeatureMention
 
-`func NewAllegroFeatureMention(source string, start int32, end int32, ) *AllegroFeatureMention`
+`func NewAllegroFeatureMention(source string, start int64, end int64, ) *AllegroFeatureMention`
 
 NewAllegroFeatureMention instantiates a new AllegroFeatureMention object
 This constructor will assign default values to properties that have it defined,
@@ -49,40 +49,40 @@ SetSource sets Source field to given value.
 
 ### GetStart
 
-`func (o *AllegroFeatureMention) GetStart() int32`
+`func (o *AllegroFeatureMention) GetStart() int64`
 
 GetStart returns the Start field if non-nil, zero value otherwise.
 
 ### GetStartOk
 
-`func (o *AllegroFeatureMention) GetStartOk() (*int32, bool)`
+`func (o *AllegroFeatureMention) GetStartOk() (*int64, bool)`
 
 GetStartOk returns a tuple with the Start field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetStart
 
-`func (o *AllegroFeatureMention) SetStart(v int32)`
+`func (o *AllegroFeatureMention) SetStart(v int64)`
 
 SetStart sets Start field to given value.
 
 
 ### GetEnd
 
-`func (o *AllegroFeatureMention) GetEnd() int32`
+`func (o *AllegroFeatureMention) GetEnd() int64`
 
 GetEnd returns the End field if non-nil, zero value otherwise.
 
 ### GetEndOk
 
-`func (o *AllegroFeatureMention) GetEndOk() (*int32, bool)`
+`func (o *AllegroFeatureMention) GetEndOk() (*int64, bool)`
 
 GetEndOk returns a tuple with the End field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetEnd
 
-`func (o *AllegroFeatureMention) SetEnd(v int32)`
+`func (o *AllegroFeatureMention) SetEnd(v int64)`
 
 SetEnd sets End field to given value.
 

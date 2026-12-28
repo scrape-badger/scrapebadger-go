@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CreditsRemaining** | **int32** |  | 
+**CreditsRemaining** | **int64** |  | 
 **ExpiresAt** | Pointer to **NullableTime** |  | [optional] 
 **ClaimUrl** | **string** |  | 
 
@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 
 ### NewAgentTrialInfo
 
-`func NewAgentTrialInfo(creditsRemaining int32, claimUrl string, ) *AgentTrialInfo`
+`func NewAgentTrialInfo(creditsRemaining int64, claimUrl string, ) *AgentTrialInfo`
 
 NewAgentTrialInfo instantiates a new AgentTrialInfo object
 This constructor will assign default values to properties that have it defined,
@@ -29,20 +29,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetCreditsRemaining
 
-`func (o *AgentTrialInfo) GetCreditsRemaining() int32`
+`func (o *AgentTrialInfo) GetCreditsRemaining() int64`
 
 GetCreditsRemaining returns the CreditsRemaining field if non-nil, zero value otherwise.
 
 ### GetCreditsRemainingOk
 
-`func (o *AgentTrialInfo) GetCreditsRemainingOk() (*int32, bool)`
+`func (o *AgentTrialInfo) GetCreditsRemainingOk() (*int64, bool)`
 
 GetCreditsRemainingOk returns a tuple with the CreditsRemaining field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCreditsRemaining
 
-`func (o *AgentTrialInfo) SetCreditsRemaining(v int32)`
+`func (o *AgentTrialInfo) SetCreditsRemaining(v int64)`
 
 SetCreditsRemaining sets CreditsRemaining field to given value.
 

@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Rating** | **float32** |  | 
+**Rating** | **float64** |  | 
 **Body** | **string** |  | 
 **PublishedAt** | **string** |  | 
-**PublishedUtc** | **float32** |  | 
+**PublishedUtc** | **float64** |  | 
 **Id** | **string** |  | 
 **Source** | **string** |  | 
 **Seller** | **string** |  | 
@@ -15,13 +15,13 @@ Name | Type | Description | Notes
 **Pros** | **string** |  | 
 **Cons** | **string** |  | 
 **Flags** | **[]string** |  | 
-**Helpful** | **NullableInt32** |  | 
+**Helpful** | **NullableInt64** |  | 
 
 ## Methods
 
 ### NewAllegroReview
 
-`func NewAllegroReview(rating float32, body string, publishedAt string, publishedUtc float32, id string, source string, seller string, language string, pros string, cons string, flags []string, helpful NullableInt32, ) *AllegroReview`
+`func NewAllegroReview(rating float64, body string, publishedAt string, publishedUtc float64, id string, source string, seller string, language string, pros string, cons string, flags []string, helpful NullableInt64, ) *AllegroReview`
 
 NewAllegroReview instantiates a new AllegroReview object
 This constructor will assign default values to properties that have it defined,
@@ -38,20 +38,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetRating
 
-`func (o *AllegroReview) GetRating() float32`
+`func (o *AllegroReview) GetRating() float64`
 
 GetRating returns the Rating field if non-nil, zero value otherwise.
 
 ### GetRatingOk
 
-`func (o *AllegroReview) GetRatingOk() (*float32, bool)`
+`func (o *AllegroReview) GetRatingOk() (*float64, bool)`
 
 GetRatingOk returns a tuple with the Rating field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRating
 
-`func (o *AllegroReview) SetRating(v float32)`
+`func (o *AllegroReview) SetRating(v float64)`
 
 SetRating sets Rating field to given value.
 
@@ -98,20 +98,20 @@ SetPublishedAt sets PublishedAt field to given value.
 
 ### GetPublishedUtc
 
-`func (o *AllegroReview) GetPublishedUtc() float32`
+`func (o *AllegroReview) GetPublishedUtc() float64`
 
 GetPublishedUtc returns the PublishedUtc field if non-nil, zero value otherwise.
 
 ### GetPublishedUtcOk
 
-`func (o *AllegroReview) GetPublishedUtcOk() (*float32, bool)`
+`func (o *AllegroReview) GetPublishedUtcOk() (*float64, bool)`
 
 GetPublishedUtcOk returns a tuple with the PublishedUtc field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPublishedUtc
 
-`func (o *AllegroReview) SetPublishedUtc(v float32)`
+`func (o *AllegroReview) SetPublishedUtc(v float64)`
 
 SetPublishedUtc sets PublishedUtc field to given value.
 
@@ -258,20 +258,20 @@ SetFlags sets Flags field to given value.
 
 ### GetHelpful
 
-`func (o *AllegroReview) GetHelpful() int32`
+`func (o *AllegroReview) GetHelpful() int64`
 
 GetHelpful returns the Helpful field if non-nil, zero value otherwise.
 
 ### GetHelpfulOk
 
-`func (o *AllegroReview) GetHelpfulOk() (*int32, bool)`
+`func (o *AllegroReview) GetHelpfulOk() (*int64, bool)`
 
 GetHelpfulOk returns a tuple with the Helpful field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetHelpful
 
-`func (o *AllegroReview) SetHelpful(v int32)`
+`func (o *AllegroReview) SetHelpful(v int64)`
 
 SetHelpful sets Helpful field to given value.
 

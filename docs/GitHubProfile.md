@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **Login** | **string** |  | 
 **Link** | **string** |  | 
 **IsOrganization** | **bool** |  | 
-**Id** | Pointer to **NullableInt32** |  | [optional] 
+**Id** | Pointer to **NullableInt64** |  | [optional] 
 **NodeId** | Pointer to **NullableString** |  | [optional] 
 **Type** | Pointer to **NullableString** |  | [optional] 
 **UserViewType** | Pointer to **NullableString** |  | [optional] 
@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 **Description** | Pointer to **NullableString** |  | [optional] 
 **Pronouns** | Pointer to **NullableString** |  | [optional] 
 **LocalTime** | Pointer to **NullableString** |  | [optional] 
-**UtcOffset** | Pointer to **NullableFloat32** |  | [optional] 
+**UtcOffset** | Pointer to **NullableFloat64** | Public profile UTC offset in hours. | [optional] 
 **Company** | Pointer to **NullableString** |  | [optional] 
 **Location** | Pointer to **NullableString** |  | [optional] 
 **Email** | Pointer to **NullableString** |  | [optional] 
@@ -27,36 +27,36 @@ Name | Type | Description | Notes
 **Hireable** | Pointer to **NullableBool** |  | [optional] 
 **SocialAccounts** | Pointer to [**[]GitHubSocialAccount**](GitHubSocialAccount.md) |  | [optional] 
 **Status** | Pointer to [**NullableGitHubStatus**](GitHubStatus.md) |  | [optional] 
-**Followers** | Pointer to **NullableInt32** |  | [optional] 
-**Following** | Pointer to **NullableInt32** |  | [optional] 
-**Repos** | Pointer to **NullableInt32** |  | [optional] 
-**PublicRepos** | Pointer to **NullableInt32** |  | [optional] 
-**PublicGists** | Pointer to **NullableInt32** |  | [optional] 
-**FollowersDisplayCount** | Pointer to **NullableInt32** |  | [optional] 
-**FollowingDisplayCount** | Pointer to **NullableInt32** |  | [optional] 
-**ReposDisplayCount** | Pointer to **NullableInt32** |  | [optional] 
+**Followers** | Pointer to **NullableInt64** | Exact when public metadata is available. | [optional] 
+**Following** | Pointer to **NullableInt64** |  | [optional] 
+**Repos** | Pointer to **NullableInt64** |  | [optional] 
+**PublicRepos** | Pointer to **NullableInt64** |  | [optional] 
+**PublicGists** | Pointer to **NullableInt64** |  | [optional] 
+**FollowersDisplayCount** | Pointer to **NullableInt64** |  | [optional] 
+**FollowingDisplayCount** | Pointer to **NullableInt64** |  | [optional] 
+**ReposDisplayCount** | Pointer to **NullableInt64** |  | [optional] 
 **FollowersApproximate** | Pointer to **NullableBool** |  | [optional] 
 **FollowingApproximate** | Pointer to **NullableBool** |  | [optional] 
 **ReposApproximate** | Pointer to **NullableBool** |  | [optional] 
-**StarredCount** | Pointer to **NullableInt32** |  | [optional] 
+**StarredCount** | Pointer to **NullableInt64** |  | [optional] 
 **StarredCountApproximate** | Pointer to **NullableBool** |  | [optional] 
-**ProjectsCount** | Pointer to **NullableInt32** |  | [optional] 
+**ProjectsCount** | Pointer to **NullableInt64** |  | [optional] 
 **ProjectsCountApproximate** | Pointer to **NullableBool** |  | [optional] 
-**PackagesCount** | Pointer to **NullableInt32** |  | [optional] 
+**PackagesCount** | Pointer to **NullableInt64** |  | [optional] 
 **PackagesCountApproximate** | Pointer to **NullableBool** |  | [optional] 
-**SponsoringCount** | Pointer to **NullableInt32** |  | [optional] 
+**SponsoringCount** | Pointer to **NullableInt64** |  | [optional] 
 **SponsoringCountApproximate** | Pointer to **NullableBool** |  | [optional] 
 **IsSponsorable** | Pointer to **NullableBool** |  | [optional] 
 **SponsorsLink** | Pointer to **NullableString** |  | [optional] 
 **IsVerified** | Pointer to **NullableBool** |  | [optional] 
 **HasOrganizationProjects** | Pointer to **NullableBool** |  | [optional] 
 **HasRepositoryProjects** | Pointer to **NullableBool** |  | [optional] 
-**CreatedAt** | Pointer to **NullableString** |  | [optional] 
-**CreatedUtc** | Pointer to **NullableFloat32** |  | [optional] 
-**UpdatedAt** | Pointer to **NullableString** |  | [optional] 
-**UpdatedUtc** | Pointer to **NullableFloat32** |  | [optional] 
-**ArchivedAt** | Pointer to **NullableString** |  | [optional] 
-**ArchivedUtc** | Pointer to **NullableFloat32** |  | [optional] 
+**CreatedAt** | Pointer to **NullableTime** |  | [optional] 
+**CreatedUtc** | Pointer to **NullableFloat64** |  | [optional] 
+**UpdatedAt** | Pointer to **NullableTime** |  | [optional] 
+**UpdatedUtc** | Pointer to **NullableFloat64** |  | [optional] 
+**ArchivedAt** | Pointer to **NullableTime** |  | [optional] 
+**ArchivedUtc** | Pointer to **NullableFloat64** |  | [optional] 
 
 ## Methods
 
@@ -139,20 +139,20 @@ SetIsOrganization sets IsOrganization field to given value.
 
 ### GetId
 
-`func (o *GitHubProfile) GetId() int32`
+`func (o *GitHubProfile) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *GitHubProfile) GetIdOk() (*int32, bool)`
+`func (o *GitHubProfile) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *GitHubProfile) SetId(v int32)`
+`func (o *GitHubProfile) SetId(v int64)`
 
 SetId sets Id field to given value.
 
@@ -524,20 +524,20 @@ HasLocalTime returns a boolean if a field has been set.
 UnsetLocalTime ensures that no value is present for LocalTime, not even an explicit nil
 ### GetUtcOffset
 
-`func (o *GitHubProfile) GetUtcOffset() float32`
+`func (o *GitHubProfile) GetUtcOffset() float64`
 
 GetUtcOffset returns the UtcOffset field if non-nil, zero value otherwise.
 
 ### GetUtcOffsetOk
 
-`func (o *GitHubProfile) GetUtcOffsetOk() (*float32, bool)`
+`func (o *GitHubProfile) GetUtcOffsetOk() (*float64, bool)`
 
 GetUtcOffsetOk returns a tuple with the UtcOffset field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetUtcOffset
 
-`func (o *GitHubProfile) SetUtcOffset(v float32)`
+`func (o *GitHubProfile) SetUtcOffset(v float64)`
 
 SetUtcOffset sets UtcOffset field to given value.
 
@@ -839,20 +839,20 @@ HasStatus returns a boolean if a field has been set.
 UnsetStatus ensures that no value is present for Status, not even an explicit nil
 ### GetFollowers
 
-`func (o *GitHubProfile) GetFollowers() int32`
+`func (o *GitHubProfile) GetFollowers() int64`
 
 GetFollowers returns the Followers field if non-nil, zero value otherwise.
 
 ### GetFollowersOk
 
-`func (o *GitHubProfile) GetFollowersOk() (*int32, bool)`
+`func (o *GitHubProfile) GetFollowersOk() (*int64, bool)`
 
 GetFollowersOk returns a tuple with the Followers field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetFollowers
 
-`func (o *GitHubProfile) SetFollowers(v int32)`
+`func (o *GitHubProfile) SetFollowers(v int64)`
 
 SetFollowers sets Followers field to given value.
 
@@ -874,20 +874,20 @@ HasFollowers returns a boolean if a field has been set.
 UnsetFollowers ensures that no value is present for Followers, not even an explicit nil
 ### GetFollowing
 
-`func (o *GitHubProfile) GetFollowing() int32`
+`func (o *GitHubProfile) GetFollowing() int64`
 
 GetFollowing returns the Following field if non-nil, zero value otherwise.
 
 ### GetFollowingOk
 
-`func (o *GitHubProfile) GetFollowingOk() (*int32, bool)`
+`func (o *GitHubProfile) GetFollowingOk() (*int64, bool)`
 
 GetFollowingOk returns a tuple with the Following field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetFollowing
 
-`func (o *GitHubProfile) SetFollowing(v int32)`
+`func (o *GitHubProfile) SetFollowing(v int64)`
 
 SetFollowing sets Following field to given value.
 
@@ -909,20 +909,20 @@ HasFollowing returns a boolean if a field has been set.
 UnsetFollowing ensures that no value is present for Following, not even an explicit nil
 ### GetRepos
 
-`func (o *GitHubProfile) GetRepos() int32`
+`func (o *GitHubProfile) GetRepos() int64`
 
 GetRepos returns the Repos field if non-nil, zero value otherwise.
 
 ### GetReposOk
 
-`func (o *GitHubProfile) GetReposOk() (*int32, bool)`
+`func (o *GitHubProfile) GetReposOk() (*int64, bool)`
 
 GetReposOk returns a tuple with the Repos field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRepos
 
-`func (o *GitHubProfile) SetRepos(v int32)`
+`func (o *GitHubProfile) SetRepos(v int64)`
 
 SetRepos sets Repos field to given value.
 
@@ -944,20 +944,20 @@ HasRepos returns a boolean if a field has been set.
 UnsetRepos ensures that no value is present for Repos, not even an explicit nil
 ### GetPublicRepos
 
-`func (o *GitHubProfile) GetPublicRepos() int32`
+`func (o *GitHubProfile) GetPublicRepos() int64`
 
 GetPublicRepos returns the PublicRepos field if non-nil, zero value otherwise.
 
 ### GetPublicReposOk
 
-`func (o *GitHubProfile) GetPublicReposOk() (*int32, bool)`
+`func (o *GitHubProfile) GetPublicReposOk() (*int64, bool)`
 
 GetPublicReposOk returns a tuple with the PublicRepos field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPublicRepos
 
-`func (o *GitHubProfile) SetPublicRepos(v int32)`
+`func (o *GitHubProfile) SetPublicRepos(v int64)`
 
 SetPublicRepos sets PublicRepos field to given value.
 
@@ -979,20 +979,20 @@ HasPublicRepos returns a boolean if a field has been set.
 UnsetPublicRepos ensures that no value is present for PublicRepos, not even an explicit nil
 ### GetPublicGists
 
-`func (o *GitHubProfile) GetPublicGists() int32`
+`func (o *GitHubProfile) GetPublicGists() int64`
 
 GetPublicGists returns the PublicGists field if non-nil, zero value otherwise.
 
 ### GetPublicGistsOk
 
-`func (o *GitHubProfile) GetPublicGistsOk() (*int32, bool)`
+`func (o *GitHubProfile) GetPublicGistsOk() (*int64, bool)`
 
 GetPublicGistsOk returns a tuple with the PublicGists field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPublicGists
 
-`func (o *GitHubProfile) SetPublicGists(v int32)`
+`func (o *GitHubProfile) SetPublicGists(v int64)`
 
 SetPublicGists sets PublicGists field to given value.
 
@@ -1014,20 +1014,20 @@ HasPublicGists returns a boolean if a field has been set.
 UnsetPublicGists ensures that no value is present for PublicGists, not even an explicit nil
 ### GetFollowersDisplayCount
 
-`func (o *GitHubProfile) GetFollowersDisplayCount() int32`
+`func (o *GitHubProfile) GetFollowersDisplayCount() int64`
 
 GetFollowersDisplayCount returns the FollowersDisplayCount field if non-nil, zero value otherwise.
 
 ### GetFollowersDisplayCountOk
 
-`func (o *GitHubProfile) GetFollowersDisplayCountOk() (*int32, bool)`
+`func (o *GitHubProfile) GetFollowersDisplayCountOk() (*int64, bool)`
 
 GetFollowersDisplayCountOk returns a tuple with the FollowersDisplayCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetFollowersDisplayCount
 
-`func (o *GitHubProfile) SetFollowersDisplayCount(v int32)`
+`func (o *GitHubProfile) SetFollowersDisplayCount(v int64)`
 
 SetFollowersDisplayCount sets FollowersDisplayCount field to given value.
 
@@ -1049,20 +1049,20 @@ HasFollowersDisplayCount returns a boolean if a field has been set.
 UnsetFollowersDisplayCount ensures that no value is present for FollowersDisplayCount, not even an explicit nil
 ### GetFollowingDisplayCount
 
-`func (o *GitHubProfile) GetFollowingDisplayCount() int32`
+`func (o *GitHubProfile) GetFollowingDisplayCount() int64`
 
 GetFollowingDisplayCount returns the FollowingDisplayCount field if non-nil, zero value otherwise.
 
 ### GetFollowingDisplayCountOk
 
-`func (o *GitHubProfile) GetFollowingDisplayCountOk() (*int32, bool)`
+`func (o *GitHubProfile) GetFollowingDisplayCountOk() (*int64, bool)`
 
 GetFollowingDisplayCountOk returns a tuple with the FollowingDisplayCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetFollowingDisplayCount
 
-`func (o *GitHubProfile) SetFollowingDisplayCount(v int32)`
+`func (o *GitHubProfile) SetFollowingDisplayCount(v int64)`
 
 SetFollowingDisplayCount sets FollowingDisplayCount field to given value.
 
@@ -1084,20 +1084,20 @@ HasFollowingDisplayCount returns a boolean if a field has been set.
 UnsetFollowingDisplayCount ensures that no value is present for FollowingDisplayCount, not even an explicit nil
 ### GetReposDisplayCount
 
-`func (o *GitHubProfile) GetReposDisplayCount() int32`
+`func (o *GitHubProfile) GetReposDisplayCount() int64`
 
 GetReposDisplayCount returns the ReposDisplayCount field if non-nil, zero value otherwise.
 
 ### GetReposDisplayCountOk
 
-`func (o *GitHubProfile) GetReposDisplayCountOk() (*int32, bool)`
+`func (o *GitHubProfile) GetReposDisplayCountOk() (*int64, bool)`
 
 GetReposDisplayCountOk returns a tuple with the ReposDisplayCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetReposDisplayCount
 
-`func (o *GitHubProfile) SetReposDisplayCount(v int32)`
+`func (o *GitHubProfile) SetReposDisplayCount(v int64)`
 
 SetReposDisplayCount sets ReposDisplayCount field to given value.
 
@@ -1224,20 +1224,20 @@ HasReposApproximate returns a boolean if a field has been set.
 UnsetReposApproximate ensures that no value is present for ReposApproximate, not even an explicit nil
 ### GetStarredCount
 
-`func (o *GitHubProfile) GetStarredCount() int32`
+`func (o *GitHubProfile) GetStarredCount() int64`
 
 GetStarredCount returns the StarredCount field if non-nil, zero value otherwise.
 
 ### GetStarredCountOk
 
-`func (o *GitHubProfile) GetStarredCountOk() (*int32, bool)`
+`func (o *GitHubProfile) GetStarredCountOk() (*int64, bool)`
 
 GetStarredCountOk returns a tuple with the StarredCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetStarredCount
 
-`func (o *GitHubProfile) SetStarredCount(v int32)`
+`func (o *GitHubProfile) SetStarredCount(v int64)`
 
 SetStarredCount sets StarredCount field to given value.
 
@@ -1294,20 +1294,20 @@ HasStarredCountApproximate returns a boolean if a field has been set.
 UnsetStarredCountApproximate ensures that no value is present for StarredCountApproximate, not even an explicit nil
 ### GetProjectsCount
 
-`func (o *GitHubProfile) GetProjectsCount() int32`
+`func (o *GitHubProfile) GetProjectsCount() int64`
 
 GetProjectsCount returns the ProjectsCount field if non-nil, zero value otherwise.
 
 ### GetProjectsCountOk
 
-`func (o *GitHubProfile) GetProjectsCountOk() (*int32, bool)`
+`func (o *GitHubProfile) GetProjectsCountOk() (*int64, bool)`
 
 GetProjectsCountOk returns a tuple with the ProjectsCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetProjectsCount
 
-`func (o *GitHubProfile) SetProjectsCount(v int32)`
+`func (o *GitHubProfile) SetProjectsCount(v int64)`
 
 SetProjectsCount sets ProjectsCount field to given value.
 
@@ -1364,20 +1364,20 @@ HasProjectsCountApproximate returns a boolean if a field has been set.
 UnsetProjectsCountApproximate ensures that no value is present for ProjectsCountApproximate, not even an explicit nil
 ### GetPackagesCount
 
-`func (o *GitHubProfile) GetPackagesCount() int32`
+`func (o *GitHubProfile) GetPackagesCount() int64`
 
 GetPackagesCount returns the PackagesCount field if non-nil, zero value otherwise.
 
 ### GetPackagesCountOk
 
-`func (o *GitHubProfile) GetPackagesCountOk() (*int32, bool)`
+`func (o *GitHubProfile) GetPackagesCountOk() (*int64, bool)`
 
 GetPackagesCountOk returns a tuple with the PackagesCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPackagesCount
 
-`func (o *GitHubProfile) SetPackagesCount(v int32)`
+`func (o *GitHubProfile) SetPackagesCount(v int64)`
 
 SetPackagesCount sets PackagesCount field to given value.
 
@@ -1434,20 +1434,20 @@ HasPackagesCountApproximate returns a boolean if a field has been set.
 UnsetPackagesCountApproximate ensures that no value is present for PackagesCountApproximate, not even an explicit nil
 ### GetSponsoringCount
 
-`func (o *GitHubProfile) GetSponsoringCount() int32`
+`func (o *GitHubProfile) GetSponsoringCount() int64`
 
 GetSponsoringCount returns the SponsoringCount field if non-nil, zero value otherwise.
 
 ### GetSponsoringCountOk
 
-`func (o *GitHubProfile) GetSponsoringCountOk() (*int32, bool)`
+`func (o *GitHubProfile) GetSponsoringCountOk() (*int64, bool)`
 
 GetSponsoringCountOk returns a tuple with the SponsoringCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSponsoringCount
 
-`func (o *GitHubProfile) SetSponsoringCount(v int32)`
+`func (o *GitHubProfile) SetSponsoringCount(v int64)`
 
 SetSponsoringCount sets SponsoringCount field to given value.
 
@@ -1679,20 +1679,20 @@ HasHasRepositoryProjects returns a boolean if a field has been set.
 UnsetHasRepositoryProjects ensures that no value is present for HasRepositoryProjects, not even an explicit nil
 ### GetCreatedAt
 
-`func (o *GitHubProfile) GetCreatedAt() string`
+`func (o *GitHubProfile) GetCreatedAt() time.Time`
 
 GetCreatedAt returns the CreatedAt field if non-nil, zero value otherwise.
 
 ### GetCreatedAtOk
 
-`func (o *GitHubProfile) GetCreatedAtOk() (*string, bool)`
+`func (o *GitHubProfile) GetCreatedAtOk() (*time.Time, bool)`
 
 GetCreatedAtOk returns a tuple with the CreatedAt field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCreatedAt
 
-`func (o *GitHubProfile) SetCreatedAt(v string)`
+`func (o *GitHubProfile) SetCreatedAt(v time.Time)`
 
 SetCreatedAt sets CreatedAt field to given value.
 
@@ -1714,20 +1714,20 @@ HasCreatedAt returns a boolean if a field has been set.
 UnsetCreatedAt ensures that no value is present for CreatedAt, not even an explicit nil
 ### GetCreatedUtc
 
-`func (o *GitHubProfile) GetCreatedUtc() float32`
+`func (o *GitHubProfile) GetCreatedUtc() float64`
 
 GetCreatedUtc returns the CreatedUtc field if non-nil, zero value otherwise.
 
 ### GetCreatedUtcOk
 
-`func (o *GitHubProfile) GetCreatedUtcOk() (*float32, bool)`
+`func (o *GitHubProfile) GetCreatedUtcOk() (*float64, bool)`
 
 GetCreatedUtcOk returns a tuple with the CreatedUtc field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCreatedUtc
 
-`func (o *GitHubProfile) SetCreatedUtc(v float32)`
+`func (o *GitHubProfile) SetCreatedUtc(v float64)`
 
 SetCreatedUtc sets CreatedUtc field to given value.
 
@@ -1749,20 +1749,20 @@ HasCreatedUtc returns a boolean if a field has been set.
 UnsetCreatedUtc ensures that no value is present for CreatedUtc, not even an explicit nil
 ### GetUpdatedAt
 
-`func (o *GitHubProfile) GetUpdatedAt() string`
+`func (o *GitHubProfile) GetUpdatedAt() time.Time`
 
 GetUpdatedAt returns the UpdatedAt field if non-nil, zero value otherwise.
 
 ### GetUpdatedAtOk
 
-`func (o *GitHubProfile) GetUpdatedAtOk() (*string, bool)`
+`func (o *GitHubProfile) GetUpdatedAtOk() (*time.Time, bool)`
 
 GetUpdatedAtOk returns a tuple with the UpdatedAt field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetUpdatedAt
 
-`func (o *GitHubProfile) SetUpdatedAt(v string)`
+`func (o *GitHubProfile) SetUpdatedAt(v time.Time)`
 
 SetUpdatedAt sets UpdatedAt field to given value.
 
@@ -1784,20 +1784,20 @@ HasUpdatedAt returns a boolean if a field has been set.
 UnsetUpdatedAt ensures that no value is present for UpdatedAt, not even an explicit nil
 ### GetUpdatedUtc
 
-`func (o *GitHubProfile) GetUpdatedUtc() float32`
+`func (o *GitHubProfile) GetUpdatedUtc() float64`
 
 GetUpdatedUtc returns the UpdatedUtc field if non-nil, zero value otherwise.
 
 ### GetUpdatedUtcOk
 
-`func (o *GitHubProfile) GetUpdatedUtcOk() (*float32, bool)`
+`func (o *GitHubProfile) GetUpdatedUtcOk() (*float64, bool)`
 
 GetUpdatedUtcOk returns a tuple with the UpdatedUtc field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetUpdatedUtc
 
-`func (o *GitHubProfile) SetUpdatedUtc(v float32)`
+`func (o *GitHubProfile) SetUpdatedUtc(v float64)`
 
 SetUpdatedUtc sets UpdatedUtc field to given value.
 
@@ -1819,20 +1819,20 @@ HasUpdatedUtc returns a boolean if a field has been set.
 UnsetUpdatedUtc ensures that no value is present for UpdatedUtc, not even an explicit nil
 ### GetArchivedAt
 
-`func (o *GitHubProfile) GetArchivedAt() string`
+`func (o *GitHubProfile) GetArchivedAt() time.Time`
 
 GetArchivedAt returns the ArchivedAt field if non-nil, zero value otherwise.
 
 ### GetArchivedAtOk
 
-`func (o *GitHubProfile) GetArchivedAtOk() (*string, bool)`
+`func (o *GitHubProfile) GetArchivedAtOk() (*time.Time, bool)`
 
 GetArchivedAtOk returns a tuple with the ArchivedAt field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetArchivedAt
 
-`func (o *GitHubProfile) SetArchivedAt(v string)`
+`func (o *GitHubProfile) SetArchivedAt(v time.Time)`
 
 SetArchivedAt sets ArchivedAt field to given value.
 
@@ -1854,20 +1854,20 @@ HasArchivedAt returns a boolean if a field has been set.
 UnsetArchivedAt ensures that no value is present for ArchivedAt, not even an explicit nil
 ### GetArchivedUtc
 
-`func (o *GitHubProfile) GetArchivedUtc() float32`
+`func (o *GitHubProfile) GetArchivedUtc() float64`
 
 GetArchivedUtc returns the ArchivedUtc field if non-nil, zero value otherwise.
 
 ### GetArchivedUtcOk
 
-`func (o *GitHubProfile) GetArchivedUtcOk() (*float32, bool)`
+`func (o *GitHubProfile) GetArchivedUtcOk() (*float64, bool)`
 
 GetArchivedUtcOk returns a tuple with the ArchivedUtc field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetArchivedUtc
 
-`func (o *GitHubProfile) SetArchivedUtc(v float32)`
+`func (o *GitHubProfile) SetArchivedUtc(v float64)`
 
 SetArchivedUtc sets ArchivedUtc field to given value.
 

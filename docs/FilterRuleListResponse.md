@@ -5,15 +5,15 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Rules** | [**[]FilterRuleResponse**](FilterRuleResponse.md) |  | 
-**Total** | **int32** |  | 
-**Page** | **int32** |  | 
-**PageSize** | **int32** |  | 
+**Total** | **int64** |  | 
+**Page** | **int64** |  | 
+**PageSize** | **int64** |  | 
 
 ## Methods
 
 ### NewFilterRuleListResponse
 
-`func NewFilterRuleListResponse(rules []FilterRuleResponse, total int32, page int32, pageSize int32, ) *FilterRuleListResponse`
+`func NewFilterRuleListResponse(rules []FilterRuleResponse, total int64, page int64, pageSize int64, ) *FilterRuleListResponse`
 
 NewFilterRuleListResponse instantiates a new FilterRuleListResponse object
 This constructor will assign default values to properties that have it defined,
@@ -50,60 +50,60 @@ SetRules sets Rules field to given value.
 
 ### GetTotal
 
-`func (o *FilterRuleListResponse) GetTotal() int32`
+`func (o *FilterRuleListResponse) GetTotal() int64`
 
 GetTotal returns the Total field if non-nil, zero value otherwise.
 
 ### GetTotalOk
 
-`func (o *FilterRuleListResponse) GetTotalOk() (*int32, bool)`
+`func (o *FilterRuleListResponse) GetTotalOk() (*int64, bool)`
 
 GetTotalOk returns a tuple with the Total field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTotal
 
-`func (o *FilterRuleListResponse) SetTotal(v int32)`
+`func (o *FilterRuleListResponse) SetTotal(v int64)`
 
 SetTotal sets Total field to given value.
 
 
 ### GetPage
 
-`func (o *FilterRuleListResponse) GetPage() int32`
+`func (o *FilterRuleListResponse) GetPage() int64`
 
 GetPage returns the Page field if non-nil, zero value otherwise.
 
 ### GetPageOk
 
-`func (o *FilterRuleListResponse) GetPageOk() (*int32, bool)`
+`func (o *FilterRuleListResponse) GetPageOk() (*int64, bool)`
 
 GetPageOk returns a tuple with the Page field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPage
 
-`func (o *FilterRuleListResponse) SetPage(v int32)`
+`func (o *FilterRuleListResponse) SetPage(v int64)`
 
 SetPage sets Page field to given value.
 
 
 ### GetPageSize
 
-`func (o *FilterRuleListResponse) GetPageSize() int32`
+`func (o *FilterRuleListResponse) GetPageSize() int64`
 
 GetPageSize returns the PageSize field if non-nil, zero value otherwise.
 
 ### GetPageSizeOk
 
-`func (o *FilterRuleListResponse) GetPageSizeOk() (*int32, bool)`
+`func (o *FilterRuleListResponse) GetPageSizeOk() (*int64, bool)`
 
 GetPageSizeOk returns a tuple with the PageSize field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPageSize
 
-`func (o *FilterRuleListResponse) SetPageSize(v int32)`
+`func (o *FilterRuleListResponse) SetPageSize(v int64)`
 
 SetPageSize sets PageSize field to given value.
 

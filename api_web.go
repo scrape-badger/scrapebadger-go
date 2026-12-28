@@ -30,7 +30,7 @@ type ApiWebDetectAntiBotAndCaptchaSystemsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -60,7 +60,7 @@ func (r ApiWebDetectAntiBotAndCaptchaSystemsRequest) Async(async bool) ApiWebDet
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiWebDetectAntiBotAndCaptchaSystemsRequest) AsyncWait(asyncWait int32) ApiWebDetectAntiBotAndCaptchaSystemsRequest {
+func (r ApiWebDetectAntiBotAndCaptchaSystemsRequest) AsyncWait(asyncWait int64) ApiWebDetectAntiBotAndCaptchaSystemsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -218,7 +218,7 @@ type ApiWebExtractStructuredDataRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -253,7 +253,7 @@ func (r ApiWebExtractStructuredDataRequest) Async(async bool) ApiWebExtractStruc
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiWebExtractStructuredDataRequest) AsyncWait(asyncWait int32) ApiWebExtractStructuredDataRequest {
+func (r ApiWebExtractStructuredDataRequest) AsyncWait(asyncWait int64) ApiWebExtractStructuredDataRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -559,7 +559,7 @@ type ApiWebScrapeAUrlRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -589,7 +589,7 @@ func (r ApiWebScrapeAUrlRequest) Async(async bool) ApiWebScrapeAUrlRequest {
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiWebScrapeAUrlRequest) AsyncWait(asyncWait int32) ApiWebScrapeAUrlRequest {
+func (r ApiWebScrapeAUrlRequest) AsyncWait(asyncWait int64) ApiWebScrapeAUrlRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -762,7 +762,7 @@ type ApiWebTakeAScreenshotRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -797,7 +797,7 @@ func (r ApiWebTakeAScreenshotRequest) Async(async bool) ApiWebTakeAScreenshotReq
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiWebTakeAScreenshotRequest) AsyncWait(asyncWait int32) ApiWebTakeAScreenshotRequest {
+func (r ApiWebTakeAScreenshotRequest) AsyncWait(asyncWait int64) ApiWebTakeAScreenshotRequest {
 	r.asyncWait = &asyncWait
 	return r
 }

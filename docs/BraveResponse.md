@@ -8,18 +8,18 @@ Name | Type | Description | Notes
 **Country** | **string** |  | 
 **UiLanguage** | **string** |  | 
 **SafeSearch** | **string** |  | 
-**ResultCount** | **int32** |  | 
+**ResultCount** | **int64** |  | 
 **Results** | [**[]BraveResult**](BraveResult.md) |  | 
 **QueryInfo** | **map[string]interface{}** | How Brave read the query (original and altered query, spellcheck, related queries, operators, safesearch) and the &#x60;applied_preferences&#x60;. | 
 **SourceUrl** | **string** | The Brave Search results page for the same request. | 
 **FetchedAt** | **string** |  | 
-**FetchedUtc** | **float32** |  | 
+**FetchedUtc** | **float64** |  | 
 
 ## Methods
 
 ### NewBraveResponse
 
-`func NewBraveResponse(query string, country string, uiLanguage string, safeSearch string, resultCount int32, results []BraveResult, queryInfo map[string]interface{}, sourceUrl string, fetchedAt string, fetchedUtc float32, ) *BraveResponse`
+`func NewBraveResponse(query string, country string, uiLanguage string, safeSearch string, resultCount int64, results []BraveResult, queryInfo map[string]interface{}, sourceUrl string, fetchedAt string, fetchedUtc float64, ) *BraveResponse`
 
 NewBraveResponse instantiates a new BraveResponse object
 This constructor will assign default values to properties that have it defined,
@@ -116,20 +116,20 @@ SetSafeSearch sets SafeSearch field to given value.
 
 ### GetResultCount
 
-`func (o *BraveResponse) GetResultCount() int32`
+`func (o *BraveResponse) GetResultCount() int64`
 
 GetResultCount returns the ResultCount field if non-nil, zero value otherwise.
 
 ### GetResultCountOk
 
-`func (o *BraveResponse) GetResultCountOk() (*int32, bool)`
+`func (o *BraveResponse) GetResultCountOk() (*int64, bool)`
 
 GetResultCountOk returns a tuple with the ResultCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetResultCount
 
-`func (o *BraveResponse) SetResultCount(v int32)`
+`func (o *BraveResponse) SetResultCount(v int64)`
 
 SetResultCount sets ResultCount field to given value.
 
@@ -216,20 +216,20 @@ SetFetchedAt sets FetchedAt field to given value.
 
 ### GetFetchedUtc
 
-`func (o *BraveResponse) GetFetchedUtc() float32`
+`func (o *BraveResponse) GetFetchedUtc() float64`
 
 GetFetchedUtc returns the FetchedUtc field if non-nil, zero value otherwise.
 
 ### GetFetchedUtcOk
 
-`func (o *BraveResponse) GetFetchedUtcOk() (*float32, bool)`
+`func (o *BraveResponse) GetFetchedUtcOk() (*float64, bool)`
 
 GetFetchedUtcOk returns a tuple with the FetchedUtc field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetFetchedUtc
 
-`func (o *BraveResponse) SetFetchedUtc(v float32)`
+`func (o *BraveResponse) SetFetchedUtc(v float64)`
 
 SetFetchedUtc sets FetchedUtc field to given value.
 

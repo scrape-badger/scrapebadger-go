@@ -20,7 +20,7 @@ var _ MappedNullable = &StockProduct{}
 
 // StockProduct struct for StockProduct
 type StockProduct struct {
-	ProductId int32 `json:"productId"`
+	ProductId int64 `json:"productId"`
 	ProductPrice NullablePrice `json:"productPrice,omitempty"`
 	IsInStock bool `json:"isInStock"`
 	Variants []Variant `json:"variants,omitempty"`
@@ -33,7 +33,7 @@ type _StockProduct StockProduct
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewStockProduct(productId int32, isInStock bool) *StockProduct {
+func NewStockProduct(productId int64, isInStock bool) *StockProduct {
 	this := StockProduct{}
 	this.ProductId = productId
 	this.IsInStock = isInStock
@@ -49,9 +49,9 @@ func NewStockProductWithDefaults() *StockProduct {
 }
 
 // GetProductId returns the ProductId field value
-func (o *StockProduct) GetProductId() int32 {
+func (o *StockProduct) GetProductId() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -60,7 +60,7 @@ func (o *StockProduct) GetProductId() int32 {
 
 // GetProductIdOk returns a tuple with the ProductId field value
 // and a boolean to check if the value has been set.
-func (o *StockProduct) GetProductIdOk() (*int32, bool) {
+func (o *StockProduct) GetProductIdOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -68,7 +68,7 @@ func (o *StockProduct) GetProductIdOk() (*int32, bool) {
 }
 
 // SetProductId sets field value
-func (o *StockProduct) SetProductId(v int32) {
+func (o *StockProduct) SetProductId(v int64) {
 	o.ProductId = v
 }
 

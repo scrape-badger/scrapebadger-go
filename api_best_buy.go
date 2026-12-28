@@ -27,12 +27,12 @@ type ApiBestbuyBrowseACategoryRequest struct {
 	ctx context.Context
 	ApiService *BestBuyAPIService
 	categoryId *string
-	page *int32
+	page *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -42,7 +42,7 @@ func (r ApiBestbuyBrowseACategoryRequest) CategoryId(categoryId string) ApiBestb
 	return r
 }
 
-func (r ApiBestbuyBrowseACategoryRequest) Page(page int32) ApiBestbuyBrowseACategoryRequest {
+func (r ApiBestbuyBrowseACategoryRequest) Page(page int64) ApiBestbuyBrowseACategoryRequest {
 	r.page = &page
 	return r
 }
@@ -72,7 +72,7 @@ func (r ApiBestbuyBrowseACategoryRequest) Async(async bool) ApiBestbuyBrowseACat
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiBestbuyBrowseACategoryRequest) AsyncWait(asyncWait int32) ApiBestbuyBrowseACategoryRequest {
+func (r ApiBestbuyBrowseACategoryRequest) AsyncWait(asyncWait int64) ApiBestbuyBrowseACategoryRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -134,7 +134,7 @@ func (a *BestBuyAPIService) BestbuyBrowseACategoryExecute(r ApiBestbuyBrowseACat
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.async != nil {
@@ -245,7 +245,7 @@ type ApiBestbuyGetCategoriesRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -280,7 +280,7 @@ func (r ApiBestbuyGetCategoriesRequest) Async(async bool) ApiBestbuyGetCategorie
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiBestbuyGetCategoriesRequest) AsyncWait(asyncWait int32) ApiBestbuyGetCategoriesRequest {
+func (r ApiBestbuyGetCategoriesRequest) AsyncWait(asyncWait int64) ApiBestbuyGetCategoriesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -444,17 +444,17 @@ func (a *BestBuyAPIService) BestbuyGetCategoriesExecute(r ApiBestbuyGetCategorie
 type ApiBestbuyGetLaptopAndComputerDealsRequest struct {
 	ctx context.Context
 	ApiService *BestBuyAPIService
-	page *int32
+	page *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
 
-func (r ApiBestbuyGetLaptopAndComputerDealsRequest) Page(page int32) ApiBestbuyGetLaptopAndComputerDealsRequest {
+func (r ApiBestbuyGetLaptopAndComputerDealsRequest) Page(page int64) ApiBestbuyGetLaptopAndComputerDealsRequest {
 	r.page = &page
 	return r
 }
@@ -484,7 +484,7 @@ func (r ApiBestbuyGetLaptopAndComputerDealsRequest) Async(async bool) ApiBestbuy
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiBestbuyGetLaptopAndComputerDealsRequest) AsyncWait(asyncWait int32) ApiBestbuyGetLaptopAndComputerDealsRequest {
+func (r ApiBestbuyGetLaptopAndComputerDealsRequest) AsyncWait(asyncWait int64) ApiBestbuyGetLaptopAndComputerDealsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -542,7 +542,7 @@ func (a *BestBuyAPIService) BestbuyGetLaptopAndComputerDealsExecute(r ApiBestbuy
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.async != nil {
@@ -655,7 +655,7 @@ type ApiBestbuyGetProductAvailabilityRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -695,7 +695,7 @@ func (r ApiBestbuyGetProductAvailabilityRequest) Async(async bool) ApiBestbuyGet
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiBestbuyGetProductAvailabilityRequest) AsyncWait(asyncWait int32) ApiBestbuyGetProductAvailabilityRequest {
+func (r ApiBestbuyGetProductAvailabilityRequest) AsyncWait(asyncWait int64) ApiBestbuyGetProductAvailabilityRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -871,7 +871,7 @@ type ApiBestbuyGetProductDetailRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -901,7 +901,7 @@ func (r ApiBestbuyGetProductDetailRequest) Async(async bool) ApiBestbuyGetProduc
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiBestbuyGetProductDetailRequest) AsyncWait(asyncWait int32) ApiBestbuyGetProductDetailRequest {
+func (r ApiBestbuyGetProductDetailRequest) AsyncWait(asyncWait int64) ApiBestbuyGetProductDetailRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1063,24 +1063,24 @@ type ApiBestbuyGetProductQuestionsRequest struct {
 	ctx context.Context
 	ApiService *BestBuyAPIService
 	sku string
-	page *int32
-	pageSize *int32
+	page *int64
+	pageSize *int64
 	query *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
 
-func (r ApiBestbuyGetProductQuestionsRequest) Page(page int32) ApiBestbuyGetProductQuestionsRequest {
+func (r ApiBestbuyGetProductQuestionsRequest) Page(page int64) ApiBestbuyGetProductQuestionsRequest {
 	r.page = &page
 	return r
 }
 
-func (r ApiBestbuyGetProductQuestionsRequest) PageSize(pageSize int32) ApiBestbuyGetProductQuestionsRequest {
+func (r ApiBestbuyGetProductQuestionsRequest) PageSize(pageSize int64) ApiBestbuyGetProductQuestionsRequest {
 	r.pageSize = &pageSize
 	return r
 }
@@ -1115,7 +1115,7 @@ func (r ApiBestbuyGetProductQuestionsRequest) Async(async bool) ApiBestbuyGetPro
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiBestbuyGetProductQuestionsRequest) AsyncWait(asyncWait int32) ApiBestbuyGetProductQuestionsRequest {
+func (r ApiBestbuyGetProductQuestionsRequest) AsyncWait(asyncWait int64) ApiBestbuyGetProductQuestionsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1176,13 +1176,13 @@ func (a *BestBuyAPIService) BestbuyGetProductQuestionsExecute(r ApiBestbuyGetPro
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.pageSize != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page_size", r.pageSize, "form", "")
 	} else {
-		var defaultValue int32 = 10
+		var defaultValue int64 = 10
 		r.pageSize = &defaultValue
 	}
 	if r.query != nil {
@@ -1295,24 +1295,24 @@ type ApiBestbuyGetProductReviewsRequest struct {
 	ctx context.Context
 	ApiService *BestBuyAPIService
 	sku string
-	page *int32
-	pageSize *int32
+	page *int64
+	pageSize *int64
 	sort *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
 
-func (r ApiBestbuyGetProductReviewsRequest) Page(page int32) ApiBestbuyGetProductReviewsRequest {
+func (r ApiBestbuyGetProductReviewsRequest) Page(page int64) ApiBestbuyGetProductReviewsRequest {
 	r.page = &page
 	return r
 }
 
-func (r ApiBestbuyGetProductReviewsRequest) PageSize(pageSize int32) ApiBestbuyGetProductReviewsRequest {
+func (r ApiBestbuyGetProductReviewsRequest) PageSize(pageSize int64) ApiBestbuyGetProductReviewsRequest {
 	r.pageSize = &pageSize
 	return r
 }
@@ -1347,7 +1347,7 @@ func (r ApiBestbuyGetProductReviewsRequest) Async(async bool) ApiBestbuyGetProdu
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiBestbuyGetProductReviewsRequest) AsyncWait(asyncWait int32) ApiBestbuyGetProductReviewsRequest {
+func (r ApiBestbuyGetProductReviewsRequest) AsyncWait(asyncWait int64) ApiBestbuyGetProductReviewsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1408,13 +1408,13 @@ func (a *BestBuyAPIService) BestbuyGetProductReviewsExecute(r ApiBestbuyGetProdu
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.pageSize != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page_size", r.pageSize, "form", "")
 	} else {
-		var defaultValue int32 = 10
+		var defaultValue int64 = 10
 		r.pageSize = &defaultValue
 	}
 	if r.sort != nil {
@@ -1531,7 +1531,7 @@ type ApiBestbuyGetSearchSuggestionsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1566,7 +1566,7 @@ func (r ApiBestbuyGetSearchSuggestionsRequest) Async(async bool) ApiBestbuyGetSe
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiBestbuyGetSearchSuggestionsRequest) AsyncWait(asyncWait int32) ApiBestbuyGetSearchSuggestionsRequest {
+func (r ApiBestbuyGetSearchSuggestionsRequest) AsyncWait(asyncWait int64) ApiBestbuyGetSearchSuggestionsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1735,7 +1735,7 @@ type ApiBestbuyListSupportedMarketsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1765,7 +1765,7 @@ func (r ApiBestbuyListSupportedMarketsRequest) Async(async bool) ApiBestbuyListS
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiBestbuyListSupportedMarketsRequest) AsyncWait(asyncWait int32) ApiBestbuyListSupportedMarketsRequest {
+func (r ApiBestbuyListSupportedMarketsRequest) AsyncWait(asyncWait int64) ApiBestbuyListSupportedMarketsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1913,13 +1913,13 @@ type ApiBestbuySearchProductsRequest struct {
 	ctx context.Context
 	ApiService *BestBuyAPIService
 	query *string
-	page *int32
+	page *int64
 	sort *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1929,7 +1929,7 @@ func (r ApiBestbuySearchProductsRequest) Query(query string) ApiBestbuySearchPro
 	return r
 }
 
-func (r ApiBestbuySearchProductsRequest) Page(page int32) ApiBestbuySearchProductsRequest {
+func (r ApiBestbuySearchProductsRequest) Page(page int64) ApiBestbuySearchProductsRequest {
 	r.page = &page
 	return r
 }
@@ -1964,7 +1964,7 @@ func (r ApiBestbuySearchProductsRequest) Async(async bool) ApiBestbuySearchProdu
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiBestbuySearchProductsRequest) AsyncWait(asyncWait int32) ApiBestbuySearchProductsRequest {
+func (r ApiBestbuySearchProductsRequest) AsyncWait(asyncWait int64) ApiBestbuySearchProductsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2029,7 +2029,7 @@ func (a *BestBuyAPIService) BestbuySearchProductsExecute(r ApiBestbuySearchProdu
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.sort != nil {

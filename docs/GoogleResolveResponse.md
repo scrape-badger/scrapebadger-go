@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Results** | [**[]GoogleResolveRow**](GoogleResolveRow.md) | One row for each result sent, in the order sent. | 
-**RetryAfterSeconds** | Pointer to **NullableInt32** |  | [optional] 
+**RetryAfterSeconds** | Pointer to **NullableInt64** | The smallest &#x60;retry_after_seconds&#x60; among the rows that are not ready. Null when every row is resolved or failed. | [optional] 
 
 ## Methods
 
@@ -48,20 +48,20 @@ SetResults sets Results field to given value.
 
 ### GetRetryAfterSeconds
 
-`func (o *GoogleResolveResponse) GetRetryAfterSeconds() int32`
+`func (o *GoogleResolveResponse) GetRetryAfterSeconds() int64`
 
 GetRetryAfterSeconds returns the RetryAfterSeconds field if non-nil, zero value otherwise.
 
 ### GetRetryAfterSecondsOk
 
-`func (o *GoogleResolveResponse) GetRetryAfterSecondsOk() (*int32, bool)`
+`func (o *GoogleResolveResponse) GetRetryAfterSecondsOk() (*int64, bool)`
 
 GetRetryAfterSecondsOk returns a tuple with the RetryAfterSeconds field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRetryAfterSeconds
 
-`func (o *GoogleResolveResponse) SetRetryAfterSeconds(v int32)`
+`func (o *GoogleResolveResponse) SetRetryAfterSeconds(v int64)`
 
 SetRetryAfterSeconds sets RetryAfterSeconds field to given value.
 

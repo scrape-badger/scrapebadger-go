@@ -23,7 +23,7 @@ var _ MappedNullable = &BatchItem{}
 type BatchItem struct {
 	Method *string `json:"method,omitempty"`
 	Path string `json:"path"`
-	Query map[string]BatchItemQueryValue `json:"query,omitempty"`
+	Query map[string]interface{} `json:"query,omitempty"`
 }
 
 type _BatchItem BatchItem
@@ -107,9 +107,9 @@ func (o *BatchItem) SetPath(v string) {
 }
 
 // GetQuery returns the Query field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *BatchItem) GetQuery() map[string]BatchItemQueryValue {
+func (o *BatchItem) GetQuery() map[string]interface{} {
 	if o == nil {
-		var ret map[string]BatchItemQueryValue
+		var ret map[string]interface{}
 		return ret
 	}
 	return o.Query
@@ -118,9 +118,9 @@ func (o *BatchItem) GetQuery() map[string]BatchItemQueryValue {
 // GetQueryOk returns a tuple with the Query field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *BatchItem) GetQueryOk() (map[string]BatchItemQueryValue, bool) {
+func (o *BatchItem) GetQueryOk() (map[string]interface{}, bool) {
 	if o == nil || IsNil(o.Query) {
-		return map[string]BatchItemQueryValue{}, false
+		return map[string]interface{}{}, false
 	}
 	return o.Query, true
 }
@@ -134,8 +134,8 @@ func (o *BatchItem) HasQuery() bool {
 	return false
 }
 
-// SetQuery gets a reference to the given map[string]BatchItemQueryValue and assigns it to the Query field.
-func (o *BatchItem) SetQuery(v map[string]BatchItemQueryValue) {
+// SetQuery gets a reference to the given map[string]interface{} and assigns it to the Query field.
+func (o *BatchItem) SetQuery(v map[string]interface{}) {
 	o.Query = v
 }
 

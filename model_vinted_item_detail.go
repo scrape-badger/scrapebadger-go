@@ -21,7 +21,7 @@ var _ MappedNullable = &VintedItemDetail{}
 
 // VintedItemDetail A single listing with the fields only the detail endpoint carries.
 type VintedItemDetail struct {
-	Id int32 `json:"id"`
+	Id int64 `json:"id"`
 	Title string `json:"title"`
 	Price VintedPrice `json:"price"`
 	BrandTitle NullableString `json:"brand_title,omitempty"`
@@ -33,21 +33,23 @@ type VintedItemDetail struct {
 	Path NullableString `json:"path,omitempty"`
 	IsVisible *bool `json:"is_visible,omitempty"`
 	Promoted *bool `json:"promoted,omitempty"`
-	FavouriteCount *int32 `json:"favourite_count,omitempty"`
-	ViewCount *int32 `json:"view_count,omitempty"`
+	FavouriteCount *int64 `json:"favourite_count,omitempty"`
+	ViewCount *int64 `json:"view_count,omitempty"`
 	ServiceFee NullableString `json:"service_fee,omitempty"`
 	TotalItemPrice NullableString `json:"total_item_price,omitempty"`
 	ContentSource NullableString `json:"content_source,omitempty"`
+	// Physical country of the seller, ISO-2 upper-case. Populated only when a search requests seller-country enrichment via the seller_country filter.
 	SellerCountryCode NullableString `json:"seller_country_code,omitempty"`
-	SimilarityScore NullableFloat32 `json:"similarity_score,omitempty"`
+	// Visual similarity to the query image, on Vinted's own scale, which has no fixed range and can change without notice. Use it only to rank items within the same response, never against a fixed threshold or across responses. Set only by search_by_image, and only when Vinted ranks the call; null otherwise, which says nothing about the item.
+	SimilarityScore NullableFloat64 `json:"similarity_score,omitempty"`
 	User NullableVintedUserSummary `json:"user,omitempty"`
 	Photo NullableVintedPhoto `json:"photo,omitempty"`
 	Photos []VintedPhoto `json:"photos,omitempty"`
 	Description NullableString `json:"description,omitempty"`
-	CatalogId NullableInt32 `json:"catalog_id,omitempty"`
+	CatalogId NullableInt64 `json:"catalog_id,omitempty"`
 	Color1 NullableString `json:"color1,omitempty"`
 	Color2 NullableString `json:"color2,omitempty"`
-	PackageSizeId NullableInt32 `json:"package_size_id,omitempty"`
+	PackageSizeId NullableInt64 `json:"package_size_id,omitempty"`
 	IsFavourite *bool `json:"is_favourite,omitempty"`
 	CanBuy *bool `json:"can_buy,omitempty"`
 	CanBundle *bool `json:"can_bundle,omitempty"`
@@ -57,11 +59,13 @@ type VintedItemDetail struct {
 	IsReserved *bool `json:"is_reserved,omitempty"`
 	IsClosed *bool `json:"is_closed,omitempty"`
 	Seller NullableVintedSellerSummary `json:"seller,omitempty"`
-	SizeId NullableInt32 `json:"size_id,omitempty"`
-	StatusId NullableInt32 `json:"status_id,omitempty"`
-	BrandId NullableInt32 `json:"brand_id,omitempty"`
+	SizeId NullableInt64 `json:"size_id,omitempty"`
+	StatusId NullableInt64 `json:"status_id,omitempty"`
+	BrandId NullableInt64 `json:"brand_id,omitempty"`
 	Category []string `json:"category,omitempty"`
+	// Vinted's own 'listed' wording, localised and relative ('9 uur geleden', 'Il y a 2 heures'). Some markets render it with no number at all ('godziny'), so it cannot be parsed into a date -- use uploaded_at.
 	UploadDate NullableString `json:"upload_date,omitempty"`
+	// Approximate absolute upload time, ISO 8601 UTC (e.g. '2026-09-23T11:28:44Z'), derived from the earliest photo Vinted timestamps, since the listing itself carries no creation time. It is approximate in both directions: replacing a photo after listing moves it later, and a photo uploaded before publishing can predate the listing by about 30 minutes. Null when Vinted stamps no photo. Item detail only -- search and image search responses carry no photo timestamps.
 	UploadedAt NullableString `json:"uploaded_at,omitempty"`
 }
 
@@ -71,7 +75,7 @@ type _VintedItemDetail VintedItemDetail
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewVintedItemDetail(id int32, title string, price VintedPrice, url string) *VintedItemDetail {
+func NewVintedItemDetail(id int64, title string, price VintedPrice, url string) *VintedItemDetail {
 	this := VintedItemDetail{}
 	this.Id = id
 	this.Title = title
@@ -81,9 +85,9 @@ func NewVintedItemDetail(id int32, title string, price VintedPrice, url string) 
 	this.IsVisible = &isVisible
 	var promoted bool = false
 	this.Promoted = &promoted
-	var favouriteCount int32 = 0
+	var favouriteCount int64 = 0
 	this.FavouriteCount = &favouriteCount
-	var viewCount int32 = 0
+	var viewCount int64 = 0
 	this.ViewCount = &viewCount
 	var isFavourite bool = false
 	this.IsFavourite = &isFavourite
@@ -113,9 +117,9 @@ func NewVintedItemDetailWithDefaults() *VintedItemDetail {
 	this.IsVisible = &isVisible
 	var promoted bool = false
 	this.Promoted = &promoted
-	var favouriteCount int32 = 0
+	var favouriteCount int64 = 0
 	this.FavouriteCount = &favouriteCount
-	var viewCount int32 = 0
+	var viewCount int64 = 0
 	this.ViewCount = &viewCount
 	var isFavourite bool = false
 	this.IsFavourite = &isFavourite
@@ -137,9 +141,9 @@ func NewVintedItemDetailWithDefaults() *VintedItemDetail {
 }
 
 // GetId returns the Id field value
-func (o *VintedItemDetail) GetId() int32 {
+func (o *VintedItemDetail) GetId() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -148,7 +152,7 @@ func (o *VintedItemDetail) GetId() int32 {
 
 // GetIdOk returns a tuple with the Id field value
 // and a boolean to check if the value has been set.
-func (o *VintedItemDetail) GetIdOk() (*int32, bool) {
+func (o *VintedItemDetail) GetIdOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -156,7 +160,7 @@ func (o *VintedItemDetail) GetIdOk() (*int32, bool) {
 }
 
 // SetId sets field value
-func (o *VintedItemDetail) SetId(v int32) {
+func (o *VintedItemDetail) SetId(v int64) {
 	o.Id = v
 }
 
@@ -549,9 +553,9 @@ func (o *VintedItemDetail) SetPromoted(v bool) {
 }
 
 // GetFavouriteCount returns the FavouriteCount field value if set, zero value otherwise.
-func (o *VintedItemDetail) GetFavouriteCount() int32 {
+func (o *VintedItemDetail) GetFavouriteCount() int64 {
 	if o == nil || IsNil(o.FavouriteCount) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.FavouriteCount
@@ -559,7 +563,7 @@ func (o *VintedItemDetail) GetFavouriteCount() int32 {
 
 // GetFavouriteCountOk returns a tuple with the FavouriteCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *VintedItemDetail) GetFavouriteCountOk() (*int32, bool) {
+func (o *VintedItemDetail) GetFavouriteCountOk() (*int64, bool) {
 	if o == nil || IsNil(o.FavouriteCount) {
 		return nil, false
 	}
@@ -575,15 +579,15 @@ func (o *VintedItemDetail) HasFavouriteCount() bool {
 	return false
 }
 
-// SetFavouriteCount gets a reference to the given int32 and assigns it to the FavouriteCount field.
-func (o *VintedItemDetail) SetFavouriteCount(v int32) {
+// SetFavouriteCount gets a reference to the given int64 and assigns it to the FavouriteCount field.
+func (o *VintedItemDetail) SetFavouriteCount(v int64) {
 	o.FavouriteCount = &v
 }
 
 // GetViewCount returns the ViewCount field value if set, zero value otherwise.
-func (o *VintedItemDetail) GetViewCount() int32 {
+func (o *VintedItemDetail) GetViewCount() int64 {
 	if o == nil || IsNil(o.ViewCount) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.ViewCount
@@ -591,7 +595,7 @@ func (o *VintedItemDetail) GetViewCount() int32 {
 
 // GetViewCountOk returns a tuple with the ViewCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *VintedItemDetail) GetViewCountOk() (*int32, bool) {
+func (o *VintedItemDetail) GetViewCountOk() (*int64, bool) {
 	if o == nil || IsNil(o.ViewCount) {
 		return nil, false
 	}
@@ -607,8 +611,8 @@ func (o *VintedItemDetail) HasViewCount() bool {
 	return false
 }
 
-// SetViewCount gets a reference to the given int32 and assigns it to the ViewCount field.
-func (o *VintedItemDetail) SetViewCount(v int32) {
+// SetViewCount gets a reference to the given int64 and assigns it to the ViewCount field.
+func (o *VintedItemDetail) SetViewCount(v int64) {
 	o.ViewCount = &v
 }
 
@@ -781,9 +785,9 @@ func (o *VintedItemDetail) UnsetSellerCountryCode() {
 }
 
 // GetSimilarityScore returns the SimilarityScore field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *VintedItemDetail) GetSimilarityScore() float32 {
+func (o *VintedItemDetail) GetSimilarityScore() float64 {
 	if o == nil || IsNil(o.SimilarityScore.Get()) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.SimilarityScore.Get()
@@ -792,7 +796,7 @@ func (o *VintedItemDetail) GetSimilarityScore() float32 {
 // GetSimilarityScoreOk returns a tuple with the SimilarityScore field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *VintedItemDetail) GetSimilarityScoreOk() (*float32, bool) {
+func (o *VintedItemDetail) GetSimilarityScoreOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -808,8 +812,8 @@ func (o *VintedItemDetail) HasSimilarityScore() bool {
 	return false
 }
 
-// SetSimilarityScore gets a reference to the given NullableFloat32 and assigns it to the SimilarityScore field.
-func (o *VintedItemDetail) SetSimilarityScore(v float32) {
+// SetSimilarityScore gets a reference to the given NullableFloat64 and assigns it to the SimilarityScore field.
+func (o *VintedItemDetail) SetSimilarityScore(v float64) {
 	o.SimilarityScore.Set(&v)
 }
 // SetSimilarityScoreNil sets the value for SimilarityScore to be an explicit nil
@@ -981,9 +985,9 @@ func (o *VintedItemDetail) UnsetDescription() {
 }
 
 // GetCatalogId returns the CatalogId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *VintedItemDetail) GetCatalogId() int32 {
+func (o *VintedItemDetail) GetCatalogId() int64 {
 	if o == nil || IsNil(o.CatalogId.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.CatalogId.Get()
@@ -992,7 +996,7 @@ func (o *VintedItemDetail) GetCatalogId() int32 {
 // GetCatalogIdOk returns a tuple with the CatalogId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *VintedItemDetail) GetCatalogIdOk() (*int32, bool) {
+func (o *VintedItemDetail) GetCatalogIdOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1008,8 +1012,8 @@ func (o *VintedItemDetail) HasCatalogId() bool {
 	return false
 }
 
-// SetCatalogId gets a reference to the given NullableInt32 and assigns it to the CatalogId field.
-func (o *VintedItemDetail) SetCatalogId(v int32) {
+// SetCatalogId gets a reference to the given NullableInt64 and assigns it to the CatalogId field.
+func (o *VintedItemDetail) SetCatalogId(v int64) {
 	o.CatalogId.Set(&v)
 }
 // SetCatalogIdNil sets the value for CatalogId to be an explicit nil
@@ -1107,9 +1111,9 @@ func (o *VintedItemDetail) UnsetColor2() {
 }
 
 // GetPackageSizeId returns the PackageSizeId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *VintedItemDetail) GetPackageSizeId() int32 {
+func (o *VintedItemDetail) GetPackageSizeId() int64 {
 	if o == nil || IsNil(o.PackageSizeId.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.PackageSizeId.Get()
@@ -1118,7 +1122,7 @@ func (o *VintedItemDetail) GetPackageSizeId() int32 {
 // GetPackageSizeIdOk returns a tuple with the PackageSizeId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *VintedItemDetail) GetPackageSizeIdOk() (*int32, bool) {
+func (o *VintedItemDetail) GetPackageSizeIdOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1134,8 +1138,8 @@ func (o *VintedItemDetail) HasPackageSizeId() bool {
 	return false
 }
 
-// SetPackageSizeId gets a reference to the given NullableInt32 and assigns it to the PackageSizeId field.
-func (o *VintedItemDetail) SetPackageSizeId(v int32) {
+// SetPackageSizeId gets a reference to the given NullableInt64 and assigns it to the PackageSizeId field.
+func (o *VintedItemDetail) SetPackageSizeId(v int64) {
 	o.PackageSizeId.Set(&v)
 }
 // SetPackageSizeIdNil sets the value for PackageSizeId to be an explicit nil
@@ -1447,9 +1451,9 @@ func (o *VintedItemDetail) UnsetSeller() {
 }
 
 // GetSizeId returns the SizeId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *VintedItemDetail) GetSizeId() int32 {
+func (o *VintedItemDetail) GetSizeId() int64 {
 	if o == nil || IsNil(o.SizeId.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.SizeId.Get()
@@ -1458,7 +1462,7 @@ func (o *VintedItemDetail) GetSizeId() int32 {
 // GetSizeIdOk returns a tuple with the SizeId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *VintedItemDetail) GetSizeIdOk() (*int32, bool) {
+func (o *VintedItemDetail) GetSizeIdOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1474,8 +1478,8 @@ func (o *VintedItemDetail) HasSizeId() bool {
 	return false
 }
 
-// SetSizeId gets a reference to the given NullableInt32 and assigns it to the SizeId field.
-func (o *VintedItemDetail) SetSizeId(v int32) {
+// SetSizeId gets a reference to the given NullableInt64 and assigns it to the SizeId field.
+func (o *VintedItemDetail) SetSizeId(v int64) {
 	o.SizeId.Set(&v)
 }
 // SetSizeIdNil sets the value for SizeId to be an explicit nil
@@ -1489,9 +1493,9 @@ func (o *VintedItemDetail) UnsetSizeId() {
 }
 
 // GetStatusId returns the StatusId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *VintedItemDetail) GetStatusId() int32 {
+func (o *VintedItemDetail) GetStatusId() int64 {
 	if o == nil || IsNil(o.StatusId.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.StatusId.Get()
@@ -1500,7 +1504,7 @@ func (o *VintedItemDetail) GetStatusId() int32 {
 // GetStatusIdOk returns a tuple with the StatusId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *VintedItemDetail) GetStatusIdOk() (*int32, bool) {
+func (o *VintedItemDetail) GetStatusIdOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1516,8 +1520,8 @@ func (o *VintedItemDetail) HasStatusId() bool {
 	return false
 }
 
-// SetStatusId gets a reference to the given NullableInt32 and assigns it to the StatusId field.
-func (o *VintedItemDetail) SetStatusId(v int32) {
+// SetStatusId gets a reference to the given NullableInt64 and assigns it to the StatusId field.
+func (o *VintedItemDetail) SetStatusId(v int64) {
 	o.StatusId.Set(&v)
 }
 // SetStatusIdNil sets the value for StatusId to be an explicit nil
@@ -1531,9 +1535,9 @@ func (o *VintedItemDetail) UnsetStatusId() {
 }
 
 // GetBrandId returns the BrandId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *VintedItemDetail) GetBrandId() int32 {
+func (o *VintedItemDetail) GetBrandId() int64 {
 	if o == nil || IsNil(o.BrandId.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.BrandId.Get()
@@ -1542,7 +1546,7 @@ func (o *VintedItemDetail) GetBrandId() int32 {
 // GetBrandIdOk returns a tuple with the BrandId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *VintedItemDetail) GetBrandIdOk() (*int32, bool) {
+func (o *VintedItemDetail) GetBrandIdOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1558,8 +1562,8 @@ func (o *VintedItemDetail) HasBrandId() bool {
 	return false
 }
 
-// SetBrandId gets a reference to the given NullableInt32 and assigns it to the BrandId field.
-func (o *VintedItemDetail) SetBrandId(v int32) {
+// SetBrandId gets a reference to the given NullableInt64 and assigns it to the BrandId field.
+func (o *VintedItemDetail) SetBrandId(v int64) {
 	o.BrandId.Set(&v)
 }
 // SetBrandIdNil sets the value for BrandId to be an explicit nil

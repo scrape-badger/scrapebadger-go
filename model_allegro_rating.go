@@ -25,7 +25,7 @@ type AllegroRating struct {
 	TranslationLanguage *string `json:"translation_language,omitempty"`
 	SellerReply NullableAllegroSellerReply `json:"seller_reply,omitempty"`
 	EditedAt NullableString `json:"edited_at,omitempty"`
-	EditedUtc NullableFloat32 `json:"edited_utc,omitempty"`
+	EditedUtc NullableFloat64 `json:"edited_utc,omitempty"`
 	ExclusionCode *string `json:"exclusion_code,omitempty"`
 	ExclusionDescription *string `json:"exclusion_description,omitempty"`
 	Id string `json:"id"`
@@ -37,9 +37,9 @@ type AllegroRating struct {
 	Reasons []string `json:"reasons"`
 	Offers []AllegroRatedOffer `json:"offers"`
 	CreatedAt string `json:"created_at"`
-	CreatedUtc float32 `json:"created_utc"`
+	CreatedUtc float64 `json:"created_utc"`
 	UpdatedAt NullableString `json:"updated_at"`
-	UpdatedUtc NullableFloat32 `json:"updated_utc"`
+	UpdatedUtc NullableFloat64 `json:"updated_utc"`
 }
 
 type _AllegroRating AllegroRating
@@ -48,7 +48,7 @@ type _AllegroRating AllegroRating
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAllegroRating(id string, recommended bool, comment string, language string, ratedAgain bool, excluded bool, reasons []string, offers []AllegroRatedOffer, createdAt string, createdUtc float32, updatedAt NullableString, updatedUtc NullableFloat32) *AllegroRating {
+func NewAllegroRating(id string, recommended bool, comment string, language string, ratedAgain bool, excluded bool, reasons []string, offers []AllegroRatedOffer, createdAt string, createdUtc float64, updatedAt NullableString, updatedUtc NullableFloat64) *AllegroRating {
 	this := AllegroRating{}
 	var translatedComment string = ""
 	this.TranslatedComment = &translatedComment
@@ -238,9 +238,9 @@ func (o *AllegroRating) UnsetEditedAt() {
 }
 
 // GetEditedUtc returns the EditedUtc field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *AllegroRating) GetEditedUtc() float32 {
+func (o *AllegroRating) GetEditedUtc() float64 {
 	if o == nil || IsNil(o.EditedUtc.Get()) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.EditedUtc.Get()
@@ -249,7 +249,7 @@ func (o *AllegroRating) GetEditedUtc() float32 {
 // GetEditedUtcOk returns a tuple with the EditedUtc field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AllegroRating) GetEditedUtcOk() (*float32, bool) {
+func (o *AllegroRating) GetEditedUtcOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -265,8 +265,8 @@ func (o *AllegroRating) HasEditedUtc() bool {
 	return false
 }
 
-// SetEditedUtc gets a reference to the given NullableFloat32 and assigns it to the EditedUtc field.
-func (o *AllegroRating) SetEditedUtc(v float32) {
+// SetEditedUtc gets a reference to the given NullableFloat64 and assigns it to the EditedUtc field.
+func (o *AllegroRating) SetEditedUtc(v float64) {
 	o.EditedUtc.Set(&v)
 }
 // SetEditedUtcNil sets the value for EditedUtc to be an explicit nil
@@ -564,9 +564,9 @@ func (o *AllegroRating) SetCreatedAt(v string) {
 }
 
 // GetCreatedUtc returns the CreatedUtc field value
-func (o *AllegroRating) GetCreatedUtc() float32 {
+func (o *AllegroRating) GetCreatedUtc() float64 {
 	if o == nil {
-		var ret float32
+		var ret float64
 		return ret
 	}
 
@@ -575,7 +575,7 @@ func (o *AllegroRating) GetCreatedUtc() float32 {
 
 // GetCreatedUtcOk returns a tuple with the CreatedUtc field value
 // and a boolean to check if the value has been set.
-func (o *AllegroRating) GetCreatedUtcOk() (*float32, bool) {
+func (o *AllegroRating) GetCreatedUtcOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -583,7 +583,7 @@ func (o *AllegroRating) GetCreatedUtcOk() (*float32, bool) {
 }
 
 // SetCreatedUtc sets field value
-func (o *AllegroRating) SetCreatedUtc(v float32) {
+func (o *AllegroRating) SetCreatedUtc(v float64) {
 	o.CreatedUtc = v
 }
 
@@ -614,10 +614,10 @@ func (o *AllegroRating) SetUpdatedAt(v string) {
 }
 
 // GetUpdatedUtc returns the UpdatedUtc field value
-// If the value is explicit nil, the zero value for float32 will be returned
-func (o *AllegroRating) GetUpdatedUtc() float32 {
+// If the value is explicit nil, the zero value for float64 will be returned
+func (o *AllegroRating) GetUpdatedUtc() float64 {
 	if o == nil || o.UpdatedUtc.Get() == nil {
-		var ret float32
+		var ret float64
 		return ret
 	}
 
@@ -627,7 +627,7 @@ func (o *AllegroRating) GetUpdatedUtc() float32 {
 // GetUpdatedUtcOk returns a tuple with the UpdatedUtc field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AllegroRating) GetUpdatedUtcOk() (*float32, bool) {
+func (o *AllegroRating) GetUpdatedUtcOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -635,7 +635,7 @@ func (o *AllegroRating) GetUpdatedUtcOk() (*float32, bool) {
 }
 
 // SetUpdatedUtc sets field value
-func (o *AllegroRating) SetUpdatedUtc(v float32) {
+func (o *AllegroRating) SetUpdatedUtc(v float64) {
 	o.UpdatedUtc.Set(&v)
 }
 

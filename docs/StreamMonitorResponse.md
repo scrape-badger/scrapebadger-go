@@ -12,8 +12,8 @@ Name | Type | Description | Notes
 **WebhookUrl** | **NullableString** |  | 
 **WebhookSecretSet** | **bool** |  | 
 **FilterTypes** | **[]string** |  | 
-**CreditsPerAccountPerDay** | **float32** |  | 
-**EstimatedCreditsPerDay** | **float32** |  | 
+**CreditsPerAccountPerDay** | **float64** |  | 
+**EstimatedCreditsPerDay** | **float64** |  | 
 **PricingTier** | **string** |  | 
 **CreatedAt** | **time.Time** |  | 
 **UpdatedAt** | **time.Time** |  | 
@@ -22,7 +22,7 @@ Name | Type | Description | Notes
 
 ### NewStreamMonitorResponse
 
-`func NewStreamMonitorResponse(id string, name string, usernames []string, status string, statusReason NullableString, webhookUrl NullableString, webhookSecretSet bool, filterTypes []string, creditsPerAccountPerDay float32, estimatedCreditsPerDay float32, pricingTier string, createdAt time.Time, updatedAt time.Time, ) *StreamMonitorResponse`
+`func NewStreamMonitorResponse(id string, name string, usernames []string, status string, statusReason NullableString, webhookUrl NullableString, webhookSecretSet bool, filterTypes []string, creditsPerAccountPerDay float64, estimatedCreditsPerDay float64, pricingTier string, createdAt time.Time, updatedAt time.Time, ) *StreamMonitorResponse`
 
 NewStreamMonitorResponse instantiates a new StreamMonitorResponse object
 This constructor will assign default values to properties that have it defined,
@@ -229,40 +229,40 @@ SetFilterTypes sets FilterTypes field to given value.
 UnsetFilterTypes ensures that no value is present for FilterTypes, not even an explicit nil
 ### GetCreditsPerAccountPerDay
 
-`func (o *StreamMonitorResponse) GetCreditsPerAccountPerDay() float32`
+`func (o *StreamMonitorResponse) GetCreditsPerAccountPerDay() float64`
 
 GetCreditsPerAccountPerDay returns the CreditsPerAccountPerDay field if non-nil, zero value otherwise.
 
 ### GetCreditsPerAccountPerDayOk
 
-`func (o *StreamMonitorResponse) GetCreditsPerAccountPerDayOk() (*float32, bool)`
+`func (o *StreamMonitorResponse) GetCreditsPerAccountPerDayOk() (*float64, bool)`
 
 GetCreditsPerAccountPerDayOk returns a tuple with the CreditsPerAccountPerDay field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCreditsPerAccountPerDay
 
-`func (o *StreamMonitorResponse) SetCreditsPerAccountPerDay(v float32)`
+`func (o *StreamMonitorResponse) SetCreditsPerAccountPerDay(v float64)`
 
 SetCreditsPerAccountPerDay sets CreditsPerAccountPerDay field to given value.
 
 
 ### GetEstimatedCreditsPerDay
 
-`func (o *StreamMonitorResponse) GetEstimatedCreditsPerDay() float32`
+`func (o *StreamMonitorResponse) GetEstimatedCreditsPerDay() float64`
 
 GetEstimatedCreditsPerDay returns the EstimatedCreditsPerDay field if non-nil, zero value otherwise.
 
 ### GetEstimatedCreditsPerDayOk
 
-`func (o *StreamMonitorResponse) GetEstimatedCreditsPerDayOk() (*float32, bool)`
+`func (o *StreamMonitorResponse) GetEstimatedCreditsPerDayOk() (*float64, bool)`
 
 GetEstimatedCreditsPerDayOk returns a tuple with the EstimatedCreditsPerDay field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetEstimatedCreditsPerDay
 
-`func (o *StreamMonitorResponse) SetEstimatedCreditsPerDay(v float32)`
+`func (o *StreamMonitorResponse) SetEstimatedCreditsPerDay(v float64)`
 
 SetEstimatedCreditsPerDay sets EstimatedCreditsPerDay field to given value.
 

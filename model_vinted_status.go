@@ -21,7 +21,7 @@ var _ MappedNullable = &VintedStatus{}
 
 // VintedStatus A condition filter value.
 type VintedStatus struct {
-	Id int32 `json:"id"`
+	Id int64 `json:"id"`
 	Title string `json:"title"`
 }
 
@@ -31,7 +31,7 @@ type _VintedStatus VintedStatus
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewVintedStatus(id int32, title string) *VintedStatus {
+func NewVintedStatus(id int64, title string) *VintedStatus {
 	this := VintedStatus{}
 	this.Id = id
 	this.Title = title
@@ -47,9 +47,9 @@ func NewVintedStatusWithDefaults() *VintedStatus {
 }
 
 // GetId returns the Id field value
-func (o *VintedStatus) GetId() int32 {
+func (o *VintedStatus) GetId() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -58,7 +58,7 @@ func (o *VintedStatus) GetId() int32 {
 
 // GetIdOk returns a tuple with the Id field value
 // and a boolean to check if the value has been set.
-func (o *VintedStatus) GetIdOk() (*int32, bool) {
+func (o *VintedStatus) GetIdOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -66,7 +66,7 @@ func (o *VintedStatus) GetIdOk() (*int32, bool) {
 }
 
 // SetId sets field value
-func (o *VintedStatus) SetId(v int32) {
+func (o *VintedStatus) SetId(v int64) {
 	o.Id = v
 }
 

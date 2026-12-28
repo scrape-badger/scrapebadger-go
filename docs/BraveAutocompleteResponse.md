@@ -7,16 +7,16 @@ Name | Type | Description | Notes
 **Query** | **string** |  | 
 **Country** | **string** |  | 
 **Suggestions** | [**[]BraveSuggestion**](BraveSuggestion.md) |  | 
-**ResultCount** | **int32** |  | 
+**ResultCount** | **int64** |  | 
 **SourceUrl** | **string** |  | 
 **FetchedAt** | **string** |  | 
-**FetchedUtc** | **float32** |  | 
+**FetchedUtc** | **float64** |  | 
 
 ## Methods
 
 ### NewBraveAutocompleteResponse
 
-`func NewBraveAutocompleteResponse(query string, country string, suggestions []BraveSuggestion, resultCount int32, sourceUrl string, fetchedAt string, fetchedUtc float32, ) *BraveAutocompleteResponse`
+`func NewBraveAutocompleteResponse(query string, country string, suggestions []BraveSuggestion, resultCount int64, sourceUrl string, fetchedAt string, fetchedUtc float64, ) *BraveAutocompleteResponse`
 
 NewBraveAutocompleteResponse instantiates a new BraveAutocompleteResponse object
 This constructor will assign default values to properties that have it defined,
@@ -93,20 +93,20 @@ SetSuggestions sets Suggestions field to given value.
 
 ### GetResultCount
 
-`func (o *BraveAutocompleteResponse) GetResultCount() int32`
+`func (o *BraveAutocompleteResponse) GetResultCount() int64`
 
 GetResultCount returns the ResultCount field if non-nil, zero value otherwise.
 
 ### GetResultCountOk
 
-`func (o *BraveAutocompleteResponse) GetResultCountOk() (*int32, bool)`
+`func (o *BraveAutocompleteResponse) GetResultCountOk() (*int64, bool)`
 
 GetResultCountOk returns a tuple with the ResultCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetResultCount
 
-`func (o *BraveAutocompleteResponse) SetResultCount(v int32)`
+`func (o *BraveAutocompleteResponse) SetResultCount(v int64)`
 
 SetResultCount sets ResultCount field to given value.
 
@@ -153,20 +153,20 @@ SetFetchedAt sets FetchedAt field to given value.
 
 ### GetFetchedUtc
 
-`func (o *BraveAutocompleteResponse) GetFetchedUtc() float32`
+`func (o *BraveAutocompleteResponse) GetFetchedUtc() float64`
 
 GetFetchedUtc returns the FetchedUtc field if non-nil, zero value otherwise.
 
 ### GetFetchedUtcOk
 
-`func (o *BraveAutocompleteResponse) GetFetchedUtcOk() (*float32, bool)`
+`func (o *BraveAutocompleteResponse) GetFetchedUtcOk() (*float64, bool)`
 
 GetFetchedUtcOk returns a tuple with the FetchedUtc field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetFetchedUtc
 
-`func (o *BraveAutocompleteResponse) SetFetchedUtc(v float32)`
+`func (o *BraveAutocompleteResponse) SetFetchedUtc(v float64)`
 
 SetFetchedUtc sets FetchedUtc field to given value.
 

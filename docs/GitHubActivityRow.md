@@ -5,14 +5,14 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Text** | **string** |  | 
-**Count** | Pointer to **NullableInt32** |  | [optional] 
+**Count** | Pointer to **NullableInt64** |  | [optional] 
 **Title** | Pointer to **NullableString** |  | [optional] 
 **Link** | Pointer to **NullableString** |  | [optional] 
 **Repository** | Pointer to **NullableString** |  | [optional] 
 **RepositoryLink** | Pointer to **NullableString** |  | [optional] 
 **Links** | Pointer to [**[]GitHubTextLink**](GitHubTextLink.md) |  | [optional] 
-**CreatedAt** | Pointer to **NullableString** |  | [optional] 
-**CreatedUtc** | Pointer to **NullableFloat32** |  | [optional] 
+**CreatedAt** | Pointer to **NullableTime** |  | [optional] 
+**CreatedUtc** | Pointer to **NullableFloat64** |  | [optional] 
 
 ## Methods
 
@@ -55,20 +55,20 @@ SetText sets Text field to given value.
 
 ### GetCount
 
-`func (o *GitHubActivityRow) GetCount() int32`
+`func (o *GitHubActivityRow) GetCount() int64`
 
 GetCount returns the Count field if non-nil, zero value otherwise.
 
 ### GetCountOk
 
-`func (o *GitHubActivityRow) GetCountOk() (*int32, bool)`
+`func (o *GitHubActivityRow) GetCountOk() (*int64, bool)`
 
 GetCountOk returns a tuple with the Count field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCount
 
-`func (o *GitHubActivityRow) SetCount(v int32)`
+`func (o *GitHubActivityRow) SetCount(v int64)`
 
 SetCount sets Count field to given value.
 
@@ -265,20 +265,20 @@ HasLinks returns a boolean if a field has been set.
 UnsetLinks ensures that no value is present for Links, not even an explicit nil
 ### GetCreatedAt
 
-`func (o *GitHubActivityRow) GetCreatedAt() string`
+`func (o *GitHubActivityRow) GetCreatedAt() time.Time`
 
 GetCreatedAt returns the CreatedAt field if non-nil, zero value otherwise.
 
 ### GetCreatedAtOk
 
-`func (o *GitHubActivityRow) GetCreatedAtOk() (*string, bool)`
+`func (o *GitHubActivityRow) GetCreatedAtOk() (*time.Time, bool)`
 
 GetCreatedAtOk returns a tuple with the CreatedAt field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCreatedAt
 
-`func (o *GitHubActivityRow) SetCreatedAt(v string)`
+`func (o *GitHubActivityRow) SetCreatedAt(v time.Time)`
 
 SetCreatedAt sets CreatedAt field to given value.
 
@@ -300,20 +300,20 @@ HasCreatedAt returns a boolean if a field has been set.
 UnsetCreatedAt ensures that no value is present for CreatedAt, not even an explicit nil
 ### GetCreatedUtc
 
-`func (o *GitHubActivityRow) GetCreatedUtc() float32`
+`func (o *GitHubActivityRow) GetCreatedUtc() float64`
 
 GetCreatedUtc returns the CreatedUtc field if non-nil, zero value otherwise.
 
 ### GetCreatedUtcOk
 
-`func (o *GitHubActivityRow) GetCreatedUtcOk() (*float32, bool)`
+`func (o *GitHubActivityRow) GetCreatedUtcOk() (*float64, bool)`
 
 GetCreatedUtcOk returns a tuple with the CreatedUtc field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCreatedUtc
 
-`func (o *GitHubActivityRow) SetCreatedUtc(v float32)`
+`func (o *GitHubActivityRow) SetCreatedUtc(v float64)`
 
 SetCreatedUtc sets CreatedUtc field to given value.
 

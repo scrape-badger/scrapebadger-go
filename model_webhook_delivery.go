@@ -26,12 +26,12 @@ type WebhookDelivery struct {
 	Endpoint string `json:"endpoint"`
 	// `pending`: the call is still running. `delivering`: an attempt is under way or the next retry is due at `next_attempt_at`. `delivered`: the endpoint answered 2xx. `failed`: every attempt failed, a final status (not 408/429/5xx) came back, or a gateway restart interrupted the delivery (`last_error` \"interrupted (gateway restart)\").
 	State string `json:"state"`
-	Attempts int32 `json:"attempts"`
-	LastStatus NullableInt32 `json:"last_status,omitempty"`
+	Attempts int64 `json:"attempts"`
+	LastStatus NullableInt64 `json:"last_status,omitempty"`
 	LastError NullableString `json:"last_error,omitempty"`
 	// Unix time the call was submitted.
-	CreatedAt int32 `json:"created_at"`
-	DeliveredAt NullableInt32 `json:"delivered_at,omitempty"`
+	CreatedAt int64 `json:"created_at"`
+	DeliveredAt NullableInt64 `json:"delivered_at,omitempty"`
 	CallbackHost string `json:"callback_host"`
 }
 
@@ -41,7 +41,7 @@ type _WebhookDelivery WebhookDelivery
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewWebhookDelivery(requestId string, endpoint string, state string, attempts int32, createdAt int32, callbackHost string) *WebhookDelivery {
+func NewWebhookDelivery(requestId string, endpoint string, state string, attempts int64, createdAt int64, callbackHost string) *WebhookDelivery {
 	this := WebhookDelivery{}
 	this.RequestId = requestId
 	this.Endpoint = endpoint
@@ -133,9 +133,9 @@ func (o *WebhookDelivery) SetState(v string) {
 }
 
 // GetAttempts returns the Attempts field value
-func (o *WebhookDelivery) GetAttempts() int32 {
+func (o *WebhookDelivery) GetAttempts() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -144,7 +144,7 @@ func (o *WebhookDelivery) GetAttempts() int32 {
 
 // GetAttemptsOk returns a tuple with the Attempts field value
 // and a boolean to check if the value has been set.
-func (o *WebhookDelivery) GetAttemptsOk() (*int32, bool) {
+func (o *WebhookDelivery) GetAttemptsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -152,14 +152,14 @@ func (o *WebhookDelivery) GetAttemptsOk() (*int32, bool) {
 }
 
 // SetAttempts sets field value
-func (o *WebhookDelivery) SetAttempts(v int32) {
+func (o *WebhookDelivery) SetAttempts(v int64) {
 	o.Attempts = v
 }
 
 // GetLastStatus returns the LastStatus field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WebhookDelivery) GetLastStatus() int32 {
+func (o *WebhookDelivery) GetLastStatus() int64 {
 	if o == nil || IsNil(o.LastStatus.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.LastStatus.Get()
@@ -168,7 +168,7 @@ func (o *WebhookDelivery) GetLastStatus() int32 {
 // GetLastStatusOk returns a tuple with the LastStatus field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WebhookDelivery) GetLastStatusOk() (*int32, bool) {
+func (o *WebhookDelivery) GetLastStatusOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -184,8 +184,8 @@ func (o *WebhookDelivery) HasLastStatus() bool {
 	return false
 }
 
-// SetLastStatus gets a reference to the given NullableInt32 and assigns it to the LastStatus field.
-func (o *WebhookDelivery) SetLastStatus(v int32) {
+// SetLastStatus gets a reference to the given NullableInt64 and assigns it to the LastStatus field.
+func (o *WebhookDelivery) SetLastStatus(v int64) {
 	o.LastStatus.Set(&v)
 }
 // SetLastStatusNil sets the value for LastStatus to be an explicit nil
@@ -241,9 +241,9 @@ func (o *WebhookDelivery) UnsetLastError() {
 }
 
 // GetCreatedAt returns the CreatedAt field value
-func (o *WebhookDelivery) GetCreatedAt() int32 {
+func (o *WebhookDelivery) GetCreatedAt() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -252,7 +252,7 @@ func (o *WebhookDelivery) GetCreatedAt() int32 {
 
 // GetCreatedAtOk returns a tuple with the CreatedAt field value
 // and a boolean to check if the value has been set.
-func (o *WebhookDelivery) GetCreatedAtOk() (*int32, bool) {
+func (o *WebhookDelivery) GetCreatedAtOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -260,14 +260,14 @@ func (o *WebhookDelivery) GetCreatedAtOk() (*int32, bool) {
 }
 
 // SetCreatedAt sets field value
-func (o *WebhookDelivery) SetCreatedAt(v int32) {
+func (o *WebhookDelivery) SetCreatedAt(v int64) {
 	o.CreatedAt = v
 }
 
 // GetDeliveredAt returns the DeliveredAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WebhookDelivery) GetDeliveredAt() int32 {
+func (o *WebhookDelivery) GetDeliveredAt() int64 {
 	if o == nil || IsNil(o.DeliveredAt.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.DeliveredAt.Get()
@@ -276,7 +276,7 @@ func (o *WebhookDelivery) GetDeliveredAt() int32 {
 // GetDeliveredAtOk returns a tuple with the DeliveredAt field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WebhookDelivery) GetDeliveredAtOk() (*int32, bool) {
+func (o *WebhookDelivery) GetDeliveredAtOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -292,8 +292,8 @@ func (o *WebhookDelivery) HasDeliveredAt() bool {
 	return false
 }
 
-// SetDeliveredAt gets a reference to the given NullableInt32 and assigns it to the DeliveredAt field.
-func (o *WebhookDelivery) SetDeliveredAt(v int32) {
+// SetDeliveredAt gets a reference to the given NullableInt64 and assigns it to the DeliveredAt field.
+func (o *WebhookDelivery) SetDeliveredAt(v int64) {
 	o.DeliveredAt.Set(&v)
 }
 // SetDeliveredAtNil sets the value for DeliveredAt to be an explicit nil

@@ -10,10 +10,10 @@ Name | Type | Description | Notes
 **MessageHtml** | Pointer to **NullableString** |  | [optional] 
 **Body** | Pointer to **NullableString** |  | [optional] 
 **BodyHtml** | Pointer to **NullableString** |  | [optional] 
-**CommittedAt** | Pointer to **NullableString** |  | [optional] 
-**CommittedUtc** | Pointer to **NullableFloat32** |  | [optional] 
-**PushedAt** | Pointer to **NullableString** |  | [optional] 
-**PushedUtc** | Pointer to **NullableFloat32** |  | [optional] 
+**CommittedAt** | Pointer to **NullableTime** |  | [optional] 
+**CommittedUtc** | Pointer to **NullableFloat64** |  | [optional] 
+**PushedAt** | Pointer to **NullableTime** |  | [optional] 
+**PushedUtc** | Pointer to **NullableFloat64** |  | [optional] 
 **Authors** | Pointer to [**[]GitHubCommitActor**](GitHubCommitActor.md) |  | [optional] 
 **Committer** | Pointer to [**NullableGitHubCommitActor**](GitHubCommitActor.md) |  | [optional] 
 **Pusher** | Pointer to [**NullableGitHubCommitActor**](GitHubCommitActor.md) |  | [optional] 
@@ -206,20 +206,20 @@ HasBodyHtml returns a boolean if a field has been set.
 UnsetBodyHtml ensures that no value is present for BodyHtml, not even an explicit nil
 ### GetCommittedAt
 
-`func (o *GitHubLatestCommit) GetCommittedAt() string`
+`func (o *GitHubLatestCommit) GetCommittedAt() time.Time`
 
 GetCommittedAt returns the CommittedAt field if non-nil, zero value otherwise.
 
 ### GetCommittedAtOk
 
-`func (o *GitHubLatestCommit) GetCommittedAtOk() (*string, bool)`
+`func (o *GitHubLatestCommit) GetCommittedAtOk() (*time.Time, bool)`
 
 GetCommittedAtOk returns a tuple with the CommittedAt field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCommittedAt
 
-`func (o *GitHubLatestCommit) SetCommittedAt(v string)`
+`func (o *GitHubLatestCommit) SetCommittedAt(v time.Time)`
 
 SetCommittedAt sets CommittedAt field to given value.
 
@@ -241,20 +241,20 @@ HasCommittedAt returns a boolean if a field has been set.
 UnsetCommittedAt ensures that no value is present for CommittedAt, not even an explicit nil
 ### GetCommittedUtc
 
-`func (o *GitHubLatestCommit) GetCommittedUtc() float32`
+`func (o *GitHubLatestCommit) GetCommittedUtc() float64`
 
 GetCommittedUtc returns the CommittedUtc field if non-nil, zero value otherwise.
 
 ### GetCommittedUtcOk
 
-`func (o *GitHubLatestCommit) GetCommittedUtcOk() (*float32, bool)`
+`func (o *GitHubLatestCommit) GetCommittedUtcOk() (*float64, bool)`
 
 GetCommittedUtcOk returns a tuple with the CommittedUtc field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCommittedUtc
 
-`func (o *GitHubLatestCommit) SetCommittedUtc(v float32)`
+`func (o *GitHubLatestCommit) SetCommittedUtc(v float64)`
 
 SetCommittedUtc sets CommittedUtc field to given value.
 
@@ -276,20 +276,20 @@ HasCommittedUtc returns a boolean if a field has been set.
 UnsetCommittedUtc ensures that no value is present for CommittedUtc, not even an explicit nil
 ### GetPushedAt
 
-`func (o *GitHubLatestCommit) GetPushedAt() string`
+`func (o *GitHubLatestCommit) GetPushedAt() time.Time`
 
 GetPushedAt returns the PushedAt field if non-nil, zero value otherwise.
 
 ### GetPushedAtOk
 
-`func (o *GitHubLatestCommit) GetPushedAtOk() (*string, bool)`
+`func (o *GitHubLatestCommit) GetPushedAtOk() (*time.Time, bool)`
 
 GetPushedAtOk returns a tuple with the PushedAt field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPushedAt
 
-`func (o *GitHubLatestCommit) SetPushedAt(v string)`
+`func (o *GitHubLatestCommit) SetPushedAt(v time.Time)`
 
 SetPushedAt sets PushedAt field to given value.
 
@@ -311,20 +311,20 @@ HasPushedAt returns a boolean if a field has been set.
 UnsetPushedAt ensures that no value is present for PushedAt, not even an explicit nil
 ### GetPushedUtc
 
-`func (o *GitHubLatestCommit) GetPushedUtc() float32`
+`func (o *GitHubLatestCommit) GetPushedUtc() float64`
 
 GetPushedUtc returns the PushedUtc field if non-nil, zero value otherwise.
 
 ### GetPushedUtcOk
 
-`func (o *GitHubLatestCommit) GetPushedUtcOk() (*float32, bool)`
+`func (o *GitHubLatestCommit) GetPushedUtcOk() (*float64, bool)`
 
 GetPushedUtcOk returns a tuple with the PushedUtc field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPushedUtc
 
-`func (o *GitHubLatestCommit) SetPushedUtc(v float32)`
+`func (o *GitHubLatestCommit) SetPushedUtc(v float64)`
 
 SetPushedUtc sets PushedUtc field to given value.
 

@@ -5,12 +5,12 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Url** | **string** | The page to fetch. | 
-**WaitFor** | Pointer to **NullableString** |  | [optional] 
-**Country** | Pointer to **NullableString** |  | [optional] 
+**WaitFor** | Pointer to **NullableString** | CSS selector to wait for before capturing (browser render). | [optional] 
+**Country** | Pointer to **NullableString** | Proxy exit country (ISO code). | [optional] 
 **ProxyTier** | Pointer to **string** | Proxy pool: simple, premium or ultra. | [optional] [default to "simple"]
-**ExtractRules** | Pointer to [**map[string]ExtractRequestExtractRulesValue**](ExtractRequestExtractRulesValue.md) |  | [optional] 
-**AiExtractRules** | Pointer to **map[string]string** |  | [optional] 
-**AiQuery** | Pointer to **NullableString** |  | [optional] 
+**ExtractRules** | Pointer to **map[string]interface{}** | Field -&gt; CSS/XPath selector, e.g. {\&quot;title\&quot;: \&quot;h1\&quot;, \&quot;links\&quot;: {\&quot;selector\&quot;: \&quot;a::attr(href)\&quot;, \&quot;all\&quot;: true}}. A selector starting with \&quot;/\&quot; or \&quot;(\&quot; is XPath. | [optional] 
+**AiExtractRules** | Pointer to **map[string]string** | Field -&gt; description for the AI, e.g. {\&quot;price\&quot;: \&quot;product price\&quot;}. | [optional] 
+**AiQuery** | Pointer to **NullableString** | Freeform question about the page. | [optional] 
 **RenderJs** | Pointer to **bool** | Render the page in a browser first. | [optional] [default to false]
 
 ## Methods
@@ -149,20 +149,20 @@ HasProxyTier returns a boolean if a field has been set.
 
 ### GetExtractRules
 
-`func (o *ExtractRequest) GetExtractRules() map[string]ExtractRequestExtractRulesValue`
+`func (o *ExtractRequest) GetExtractRules() map[string]interface{}`
 
 GetExtractRules returns the ExtractRules field if non-nil, zero value otherwise.
 
 ### GetExtractRulesOk
 
-`func (o *ExtractRequest) GetExtractRulesOk() (*map[string]ExtractRequestExtractRulesValue, bool)`
+`func (o *ExtractRequest) GetExtractRulesOk() (*map[string]interface{}, bool)`
 
 GetExtractRulesOk returns a tuple with the ExtractRules field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetExtractRules
 
-`func (o *ExtractRequest) SetExtractRules(v map[string]ExtractRequestExtractRulesValue)`
+`func (o *ExtractRequest) SetExtractRules(v map[string]interface{})`
 
 SetExtractRules sets ExtractRules field to given value.
 

@@ -21,13 +21,13 @@ var _ MappedNullable = &VintedSellerSummary{}
 
 // VintedSellerSummary Richer seller block carried on item detail.
 type VintedSellerSummary struct {
-	Id int32 `json:"id"`
+	Id int64 `json:"id"`
 	Login *string `json:"login,omitempty"`
 	PhotoUrl NullableString `json:"photo_url,omitempty"`
 	Business *bool `json:"business,omitempty"`
-	FeedbackCount *int32 `json:"feedback_count,omitempty"`
-	FeedbackReputation *float32 `json:"feedback_reputation,omitempty"`
-	ItemCount *int32 `json:"item_count,omitempty"`
+	FeedbackCount *int64 `json:"feedback_count,omitempty"`
+	FeedbackReputation *float64 `json:"feedback_reputation,omitempty"`
+	ItemCount *int64 `json:"item_count,omitempty"`
 	Location NullableString `json:"location,omitempty"`
 	LastSeen NullableString `json:"last_seen,omitempty"`
 	Badges []string `json:"badges,omitempty"`
@@ -39,18 +39,18 @@ type _VintedSellerSummary VintedSellerSummary
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewVintedSellerSummary(id int32) *VintedSellerSummary {
+func NewVintedSellerSummary(id int64) *VintedSellerSummary {
 	this := VintedSellerSummary{}
 	this.Id = id
 	var login string = ""
 	this.Login = &login
 	var business bool = false
 	this.Business = &business
-	var feedbackCount int32 = 0
+	var feedbackCount int64 = 0
 	this.FeedbackCount = &feedbackCount
-	var feedbackReputation float32 = 0.0
+	var feedbackReputation float64 = 0.0
 	this.FeedbackReputation = &feedbackReputation
-	var itemCount int32 = 0
+	var itemCount int64 = 0
 	this.ItemCount = &itemCount
 	return &this
 }
@@ -64,19 +64,19 @@ func NewVintedSellerSummaryWithDefaults() *VintedSellerSummary {
 	this.Login = &login
 	var business bool = false
 	this.Business = &business
-	var feedbackCount int32 = 0
+	var feedbackCount int64 = 0
 	this.FeedbackCount = &feedbackCount
-	var feedbackReputation float32 = 0.0
+	var feedbackReputation float64 = 0.0
 	this.FeedbackReputation = &feedbackReputation
-	var itemCount int32 = 0
+	var itemCount int64 = 0
 	this.ItemCount = &itemCount
 	return &this
 }
 
 // GetId returns the Id field value
-func (o *VintedSellerSummary) GetId() int32 {
+func (o *VintedSellerSummary) GetId() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -85,7 +85,7 @@ func (o *VintedSellerSummary) GetId() int32 {
 
 // GetIdOk returns a tuple with the Id field value
 // and a boolean to check if the value has been set.
-func (o *VintedSellerSummary) GetIdOk() (*int32, bool) {
+func (o *VintedSellerSummary) GetIdOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -93,7 +93,7 @@ func (o *VintedSellerSummary) GetIdOk() (*int32, bool) {
 }
 
 // SetId sets field value
-func (o *VintedSellerSummary) SetId(v int32) {
+func (o *VintedSellerSummary) SetId(v int64) {
 	o.Id = v
 }
 
@@ -204,9 +204,9 @@ func (o *VintedSellerSummary) SetBusiness(v bool) {
 }
 
 // GetFeedbackCount returns the FeedbackCount field value if set, zero value otherwise.
-func (o *VintedSellerSummary) GetFeedbackCount() int32 {
+func (o *VintedSellerSummary) GetFeedbackCount() int64 {
 	if o == nil || IsNil(o.FeedbackCount) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.FeedbackCount
@@ -214,7 +214,7 @@ func (o *VintedSellerSummary) GetFeedbackCount() int32 {
 
 // GetFeedbackCountOk returns a tuple with the FeedbackCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *VintedSellerSummary) GetFeedbackCountOk() (*int32, bool) {
+func (o *VintedSellerSummary) GetFeedbackCountOk() (*int64, bool) {
 	if o == nil || IsNil(o.FeedbackCount) {
 		return nil, false
 	}
@@ -230,15 +230,15 @@ func (o *VintedSellerSummary) HasFeedbackCount() bool {
 	return false
 }
 
-// SetFeedbackCount gets a reference to the given int32 and assigns it to the FeedbackCount field.
-func (o *VintedSellerSummary) SetFeedbackCount(v int32) {
+// SetFeedbackCount gets a reference to the given int64 and assigns it to the FeedbackCount field.
+func (o *VintedSellerSummary) SetFeedbackCount(v int64) {
 	o.FeedbackCount = &v
 }
 
 // GetFeedbackReputation returns the FeedbackReputation field value if set, zero value otherwise.
-func (o *VintedSellerSummary) GetFeedbackReputation() float32 {
+func (o *VintedSellerSummary) GetFeedbackReputation() float64 {
 	if o == nil || IsNil(o.FeedbackReputation) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.FeedbackReputation
@@ -246,7 +246,7 @@ func (o *VintedSellerSummary) GetFeedbackReputation() float32 {
 
 // GetFeedbackReputationOk returns a tuple with the FeedbackReputation field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *VintedSellerSummary) GetFeedbackReputationOk() (*float32, bool) {
+func (o *VintedSellerSummary) GetFeedbackReputationOk() (*float64, bool) {
 	if o == nil || IsNil(o.FeedbackReputation) {
 		return nil, false
 	}
@@ -262,15 +262,15 @@ func (o *VintedSellerSummary) HasFeedbackReputation() bool {
 	return false
 }
 
-// SetFeedbackReputation gets a reference to the given float32 and assigns it to the FeedbackReputation field.
-func (o *VintedSellerSummary) SetFeedbackReputation(v float32) {
+// SetFeedbackReputation gets a reference to the given float64 and assigns it to the FeedbackReputation field.
+func (o *VintedSellerSummary) SetFeedbackReputation(v float64) {
 	o.FeedbackReputation = &v
 }
 
 // GetItemCount returns the ItemCount field value if set, zero value otherwise.
-func (o *VintedSellerSummary) GetItemCount() int32 {
+func (o *VintedSellerSummary) GetItemCount() int64 {
 	if o == nil || IsNil(o.ItemCount) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.ItemCount
@@ -278,7 +278,7 @@ func (o *VintedSellerSummary) GetItemCount() int32 {
 
 // GetItemCountOk returns a tuple with the ItemCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *VintedSellerSummary) GetItemCountOk() (*int32, bool) {
+func (o *VintedSellerSummary) GetItemCountOk() (*int64, bool) {
 	if o == nil || IsNil(o.ItemCount) {
 		return nil, false
 	}
@@ -294,8 +294,8 @@ func (o *VintedSellerSummary) HasItemCount() bool {
 	return false
 }
 
-// SetItemCount gets a reference to the given int32 and assigns it to the ItemCount field.
-func (o *VintedSellerSummary) SetItemCount(v int32) {
+// SetItemCount gets a reference to the given int64 and assigns it to the ItemCount field.
+func (o *VintedSellerSummary) SetItemCount(v int64) {
 	o.ItemCount = &v
 }
 

@@ -32,7 +32,7 @@ type ApiZillowGetAgentProfileListingsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -74,7 +74,7 @@ func (r ApiZillowGetAgentProfileListingsRequest) Async(async bool) ApiZillowGetA
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiZillowGetAgentProfileListingsRequest) AsyncWait(asyncWait int32) ApiZillowGetAgentProfileListingsRequest {
+func (r ApiZillowGetAgentProfileListingsRequest) AsyncWait(asyncWait int64) ApiZillowGetAgentProfileListingsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -245,7 +245,7 @@ type ApiZillowGetMultifamilyBuildingRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -281,7 +281,7 @@ func (r ApiZillowGetMultifamilyBuildingRequest) Async(async bool) ApiZillowGetMu
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiZillowGetMultifamilyBuildingRequest) AsyncWait(asyncWait int32) ApiZillowGetMultifamilyBuildingRequest {
+func (r ApiZillowGetMultifamilyBuildingRequest) AsyncWait(asyncWait int64) ApiZillowGetMultifamilyBuildingRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -454,7 +454,7 @@ type ApiZillowGetPropertyDetailRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -484,7 +484,7 @@ func (r ApiZillowGetPropertyDetailRequest) Async(async bool) ApiZillowGetPropert
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiZillowGetPropertyDetailRequest) AsyncWait(asyncWait int32) ApiZillowGetPropertyDetailRequest {
+func (r ApiZillowGetPropertyDetailRequest) AsyncWait(asyncWait int64) ApiZillowGetPropertyDetailRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -652,7 +652,7 @@ type ApiZillowGetPropertyDetailByUrlRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -688,7 +688,7 @@ func (r ApiZillowGetPropertyDetailByUrlRequest) Async(async bool) ApiZillowGetPr
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiZillowGetPropertyDetailByUrlRequest) AsyncWait(asyncWait int32) ApiZillowGetPropertyDetailByUrlRequest {
+func (r ApiZillowGetPropertyDetailByUrlRequest) AsyncWait(asyncWait int64) ApiZillowGetPropertyDetailByUrlRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -856,7 +856,7 @@ type ApiZillowListCoverageMarketsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -886,7 +886,7 @@ func (r ApiZillowListCoverageMarketsRequest) Async(async bool) ApiZillowListCove
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiZillowListCoverageMarketsRequest) AsyncWait(asyncWait int32) ApiZillowListCoverageMarketsRequest {
+func (r ApiZillowListCoverageMarketsRequest) AsyncWait(asyncWait int64) ApiZillowListCoverageMarketsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1040,7 +1040,7 @@ type ApiZillowRegionAddressSuggestionsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1076,7 +1076,7 @@ func (r ApiZillowRegionAddressSuggestionsRequest) Async(async bool) ApiZillowReg
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiZillowRegionAddressSuggestionsRequest) AsyncWait(asyncWait int32) ApiZillowRegionAddressSuggestionsRequest {
+func (r ApiZillowRegionAddressSuggestionsRequest) AsyncWait(asyncWait int64) ApiZillowRegionAddressSuggestionsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1242,31 +1242,31 @@ type ApiZillowSearchPropertiesRequest struct {
 	ApiService *ZillowAPIService
 	location *string
 	status *string
-	page *int32
+	page *int64
 	sort *string
-	priceMin *int32
-	priceMax *int32
-	bedsMin *int32
-	bathsMin *float32
+	priceMin *int64
+	priceMax *int64
+	bedsMin *int64
+	bathsMin *float64
 	homeType *string
-	sqftMin *int32
-	sqftMax *int32
-	lotMin *int32
-	lotMax *int32
-	yearBuiltMin *int32
-	yearBuiltMax *int32
-	hoaMax *int32
+	sqftMin *int64
+	sqftMax *int64
+	lotMin *int64
+	lotMax *int64
+	yearBuiltMin *int64
+	yearBuiltMax *int64
+	hoaMax *int64
 	keywords *string
 	daysOn *string
-	north *float32
-	south *float32
-	east *float32
-	west *float32
+	north *float64
+	south *float64
+	east *float64
+	west *float64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1283,7 +1283,7 @@ func (r ApiZillowSearchPropertiesRequest) Status(status string) ApiZillowSearchP
 	return r
 }
 
-func (r ApiZillowSearchPropertiesRequest) Page(page int32) ApiZillowSearchPropertiesRequest {
+func (r ApiZillowSearchPropertiesRequest) Page(page int64) ApiZillowSearchPropertiesRequest {
 	r.page = &page
 	return r
 }
@@ -1294,22 +1294,22 @@ func (r ApiZillowSearchPropertiesRequest) Sort(sort string) ApiZillowSearchPrope
 	return r
 }
 
-func (r ApiZillowSearchPropertiesRequest) PriceMin(priceMin int32) ApiZillowSearchPropertiesRequest {
+func (r ApiZillowSearchPropertiesRequest) PriceMin(priceMin int64) ApiZillowSearchPropertiesRequest {
 	r.priceMin = &priceMin
 	return r
 }
 
-func (r ApiZillowSearchPropertiesRequest) PriceMax(priceMax int32) ApiZillowSearchPropertiesRequest {
+func (r ApiZillowSearchPropertiesRequest) PriceMax(priceMax int64) ApiZillowSearchPropertiesRequest {
 	r.priceMax = &priceMax
 	return r
 }
 
-func (r ApiZillowSearchPropertiesRequest) BedsMin(bedsMin int32) ApiZillowSearchPropertiesRequest {
+func (r ApiZillowSearchPropertiesRequest) BedsMin(bedsMin int64) ApiZillowSearchPropertiesRequest {
 	r.bedsMin = &bedsMin
 	return r
 }
 
-func (r ApiZillowSearchPropertiesRequest) BathsMin(bathsMin float32) ApiZillowSearchPropertiesRequest {
+func (r ApiZillowSearchPropertiesRequest) BathsMin(bathsMin float64) ApiZillowSearchPropertiesRequest {
 	r.bathsMin = &bathsMin
 	return r
 }
@@ -1320,37 +1320,37 @@ func (r ApiZillowSearchPropertiesRequest) HomeType(homeType string) ApiZillowSea
 	return r
 }
 
-func (r ApiZillowSearchPropertiesRequest) SqftMin(sqftMin int32) ApiZillowSearchPropertiesRequest {
+func (r ApiZillowSearchPropertiesRequest) SqftMin(sqftMin int64) ApiZillowSearchPropertiesRequest {
 	r.sqftMin = &sqftMin
 	return r
 }
 
-func (r ApiZillowSearchPropertiesRequest) SqftMax(sqftMax int32) ApiZillowSearchPropertiesRequest {
+func (r ApiZillowSearchPropertiesRequest) SqftMax(sqftMax int64) ApiZillowSearchPropertiesRequest {
 	r.sqftMax = &sqftMax
 	return r
 }
 
-func (r ApiZillowSearchPropertiesRequest) LotMin(lotMin int32) ApiZillowSearchPropertiesRequest {
+func (r ApiZillowSearchPropertiesRequest) LotMin(lotMin int64) ApiZillowSearchPropertiesRequest {
 	r.lotMin = &lotMin
 	return r
 }
 
-func (r ApiZillowSearchPropertiesRequest) LotMax(lotMax int32) ApiZillowSearchPropertiesRequest {
+func (r ApiZillowSearchPropertiesRequest) LotMax(lotMax int64) ApiZillowSearchPropertiesRequest {
 	r.lotMax = &lotMax
 	return r
 }
 
-func (r ApiZillowSearchPropertiesRequest) YearBuiltMin(yearBuiltMin int32) ApiZillowSearchPropertiesRequest {
+func (r ApiZillowSearchPropertiesRequest) YearBuiltMin(yearBuiltMin int64) ApiZillowSearchPropertiesRequest {
 	r.yearBuiltMin = &yearBuiltMin
 	return r
 }
 
-func (r ApiZillowSearchPropertiesRequest) YearBuiltMax(yearBuiltMax int32) ApiZillowSearchPropertiesRequest {
+func (r ApiZillowSearchPropertiesRequest) YearBuiltMax(yearBuiltMax int64) ApiZillowSearchPropertiesRequest {
 	r.yearBuiltMax = &yearBuiltMax
 	return r
 }
 
-func (r ApiZillowSearchPropertiesRequest) HoaMax(hoaMax int32) ApiZillowSearchPropertiesRequest {
+func (r ApiZillowSearchPropertiesRequest) HoaMax(hoaMax int64) ApiZillowSearchPropertiesRequest {
 	r.hoaMax = &hoaMax
 	return r
 }
@@ -1366,22 +1366,22 @@ func (r ApiZillowSearchPropertiesRequest) DaysOn(daysOn string) ApiZillowSearchP
 }
 
 // Map bounds for tiling past the 820 cap
-func (r ApiZillowSearchPropertiesRequest) North(north float32) ApiZillowSearchPropertiesRequest {
+func (r ApiZillowSearchPropertiesRequest) North(north float64) ApiZillowSearchPropertiesRequest {
 	r.north = &north
 	return r
 }
 
-func (r ApiZillowSearchPropertiesRequest) South(south float32) ApiZillowSearchPropertiesRequest {
+func (r ApiZillowSearchPropertiesRequest) South(south float64) ApiZillowSearchPropertiesRequest {
 	r.south = &south
 	return r
 }
 
-func (r ApiZillowSearchPropertiesRequest) East(east float32) ApiZillowSearchPropertiesRequest {
+func (r ApiZillowSearchPropertiesRequest) East(east float64) ApiZillowSearchPropertiesRequest {
 	r.east = &east
 	return r
 }
 
-func (r ApiZillowSearchPropertiesRequest) West(west float32) ApiZillowSearchPropertiesRequest {
+func (r ApiZillowSearchPropertiesRequest) West(west float64) ApiZillowSearchPropertiesRequest {
 	r.west = &west
 	return r
 }
@@ -1411,7 +1411,7 @@ func (r ApiZillowSearchPropertiesRequest) Async(async bool) ApiZillowSearchPrope
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiZillowSearchPropertiesRequest) AsyncWait(asyncWait int32) ApiZillowSearchPropertiesRequest {
+func (r ApiZillowSearchPropertiesRequest) AsyncWait(asyncWait int64) ApiZillowSearchPropertiesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1481,7 +1481,7 @@ func (a *ZillowAPIService) ZillowSearchPropertiesExecute(r ApiZillowSearchProper
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.sort != nil {

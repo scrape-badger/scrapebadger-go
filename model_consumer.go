@@ -23,7 +23,7 @@ type Consumer struct {
 	Id string `json:"id"`
 	Name string `json:"name"`
 	CountryCode NullableString `json:"country_code,omitempty"`
-	ReviewCount NullableInt32 `json:"review_count,omitempty"`
+	ReviewCount NullableInt64 `json:"review_count,omitempty"`
 	ImageUrl NullableString `json:"image_url,omitempty"`
 	IsVerified bool `json:"is_verified"`
 	ProfileUrl string `json:"profile_url"`
@@ -144,9 +144,9 @@ func (o *Consumer) UnsetCountryCode() {
 }
 
 // GetReviewCount returns the ReviewCount field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *Consumer) GetReviewCount() int32 {
+func (o *Consumer) GetReviewCount() int64 {
 	if o == nil || IsNil(o.ReviewCount.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.ReviewCount.Get()
@@ -155,7 +155,7 @@ func (o *Consumer) GetReviewCount() int32 {
 // GetReviewCountOk returns a tuple with the ReviewCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *Consumer) GetReviewCountOk() (*int32, bool) {
+func (o *Consumer) GetReviewCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -171,8 +171,8 @@ func (o *Consumer) HasReviewCount() bool {
 	return false
 }
 
-// SetReviewCount gets a reference to the given NullableInt32 and assigns it to the ReviewCount field.
-func (o *Consumer) SetReviewCount(v int32) {
+// SetReviewCount gets a reference to the given NullableInt64 and assigns it to the ReviewCount field.
+func (o *Consumer) SetReviewCount(v int64) {
 	o.ReviewCount.Set(&v)
 }
 // SetReviewCountNil sets the value for ReviewCount to be an explicit nil

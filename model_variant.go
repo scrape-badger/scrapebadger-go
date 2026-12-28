@@ -19,13 +19,13 @@ var _ MappedNullable = &Variant{}
 
 // Variant struct for Variant
 type Variant struct {
-	VariantId NullableInt32 `json:"variantId,omitempty"`
-	Id NullableInt32 `json:"id,omitempty"`
+	VariantId NullableInt64 `json:"variantId,omitempty"`
+	Id NullableInt64 `json:"id,omitempty"`
 	Size NullableString `json:"size,omitempty"`
 	BrandSize NullableString `json:"brandSize,omitempty"`
-	SizeId NullableInt32 `json:"sizeId,omitempty"`
+	SizeId NullableInt64 `json:"sizeId,omitempty"`
 	Colour NullableString `json:"colour,omitempty"`
-	ColourWayId NullableInt32 `json:"colourWayId,omitempty"`
+	ColourWayId NullableInt64 `json:"colourWayId,omitempty"`
 	Sku NullableString `json:"sku,omitempty"`
 	IsAvailable NullableBool `json:"isAvailable,omitempty"`
 	IsInStock NullableBool `json:"isInStock,omitempty"`
@@ -55,9 +55,9 @@ func NewVariantWithDefaults() *Variant {
 }
 
 // GetVariantId returns the VariantId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *Variant) GetVariantId() int32 {
+func (o *Variant) GetVariantId() int64 {
 	if o == nil || IsNil(o.VariantId.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.VariantId.Get()
@@ -66,7 +66,7 @@ func (o *Variant) GetVariantId() int32 {
 // GetVariantIdOk returns a tuple with the VariantId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *Variant) GetVariantIdOk() (*int32, bool) {
+func (o *Variant) GetVariantIdOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -82,8 +82,8 @@ func (o *Variant) HasVariantId() bool {
 	return false
 }
 
-// SetVariantId gets a reference to the given NullableInt32 and assigns it to the VariantId field.
-func (o *Variant) SetVariantId(v int32) {
+// SetVariantId gets a reference to the given NullableInt64 and assigns it to the VariantId field.
+func (o *Variant) SetVariantId(v int64) {
 	o.VariantId.Set(&v)
 }
 // SetVariantIdNil sets the value for VariantId to be an explicit nil
@@ -97,9 +97,9 @@ func (o *Variant) UnsetVariantId() {
 }
 
 // GetId returns the Id field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *Variant) GetId() int32 {
+func (o *Variant) GetId() int64 {
 	if o == nil || IsNil(o.Id.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.Id.Get()
@@ -108,7 +108,7 @@ func (o *Variant) GetId() int32 {
 // GetIdOk returns a tuple with the Id field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *Variant) GetIdOk() (*int32, bool) {
+func (o *Variant) GetIdOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -124,8 +124,8 @@ func (o *Variant) HasId() bool {
 	return false
 }
 
-// SetId gets a reference to the given NullableInt32 and assigns it to the Id field.
-func (o *Variant) SetId(v int32) {
+// SetId gets a reference to the given NullableInt64 and assigns it to the Id field.
+func (o *Variant) SetId(v int64) {
 	o.Id.Set(&v)
 }
 // SetIdNil sets the value for Id to be an explicit nil
@@ -223,9 +223,9 @@ func (o *Variant) UnsetBrandSize() {
 }
 
 // GetSizeId returns the SizeId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *Variant) GetSizeId() int32 {
+func (o *Variant) GetSizeId() int64 {
 	if o == nil || IsNil(o.SizeId.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.SizeId.Get()
@@ -234,7 +234,7 @@ func (o *Variant) GetSizeId() int32 {
 // GetSizeIdOk returns a tuple with the SizeId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *Variant) GetSizeIdOk() (*int32, bool) {
+func (o *Variant) GetSizeIdOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -250,8 +250,8 @@ func (o *Variant) HasSizeId() bool {
 	return false
 }
 
-// SetSizeId gets a reference to the given NullableInt32 and assigns it to the SizeId field.
-func (o *Variant) SetSizeId(v int32) {
+// SetSizeId gets a reference to the given NullableInt64 and assigns it to the SizeId field.
+func (o *Variant) SetSizeId(v int64) {
 	o.SizeId.Set(&v)
 }
 // SetSizeIdNil sets the value for SizeId to be an explicit nil
@@ -307,9 +307,9 @@ func (o *Variant) UnsetColour() {
 }
 
 // GetColourWayId returns the ColourWayId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *Variant) GetColourWayId() int32 {
+func (o *Variant) GetColourWayId() int64 {
 	if o == nil || IsNil(o.ColourWayId.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.ColourWayId.Get()
@@ -318,7 +318,7 @@ func (o *Variant) GetColourWayId() int32 {
 // GetColourWayIdOk returns a tuple with the ColourWayId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *Variant) GetColourWayIdOk() (*int32, bool) {
+func (o *Variant) GetColourWayIdOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -334,8 +334,8 @@ func (o *Variant) HasColourWayId() bool {
 	return false
 }
 
-// SetColourWayId gets a reference to the given NullableInt32 and assigns it to the ColourWayId field.
-func (o *Variant) SetColourWayId(v int32) {
+// SetColourWayId gets a reference to the given NullableInt64 and assigns it to the ColourWayId field.
+func (o *Variant) SetColourWayId(v int64) {
 	o.ColourWayId.Set(&v)
 }
 // SetColourWayIdNil sets the value for ColourWayId to be an explicit nil

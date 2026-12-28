@@ -27,19 +27,19 @@ type ApiLinkedinGetACompanySJobPostingsRequest struct {
 	ctx context.Context
 	ApiService *LinkedInAPIService
 	companyId string
-	start *int32
+	start *int64
 	country *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
 
 // Result offset: LinkedIn returns pages of 10; the next page is &#x60;start&#x60; + &#x60;result_count&#x60; while &#x60;has_more&#x60; is true
-func (r ApiLinkedinGetACompanySJobPostingsRequest) Start(start int32) ApiLinkedinGetACompanySJobPostingsRequest {
+func (r ApiLinkedinGetACompanySJobPostingsRequest) Start(start int64) ApiLinkedinGetACompanySJobPostingsRequest {
 	r.start = &start
 	return r
 }
@@ -75,7 +75,7 @@ func (r ApiLinkedinGetACompanySJobPostingsRequest) Async(async bool) ApiLinkedin
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiLinkedinGetACompanySJobPostingsRequest) AsyncWait(asyncWait int32) ApiLinkedinGetACompanySJobPostingsRequest {
+func (r ApiLinkedinGetACompanySJobPostingsRequest) AsyncWait(asyncWait int64) ApiLinkedinGetACompanySJobPostingsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -138,7 +138,7 @@ func (a *LinkedInAPIService) LinkedinGetACompanySJobPostingsExecute(r ApiLinkedi
 	if r.start != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "start", r.start, "form", "")
 	} else {
-		var defaultValue int32 = 0
+		var defaultValue int64 = 0
 		r.start = &defaultValue
 	}
 	if r.country != nil {
@@ -256,7 +256,7 @@ type ApiLinkedinGetACourseRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -292,7 +292,7 @@ func (r ApiLinkedinGetACourseRequest) Async(async bool) ApiLinkedinGetACourseReq
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiLinkedinGetACourseRequest) AsyncWait(asyncWait int32) ApiLinkedinGetACourseRequest {
+func (r ApiLinkedinGetACourseRequest) AsyncWait(asyncWait int64) ApiLinkedinGetACourseRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -467,7 +467,7 @@ type ApiLinkedinGetAPublicArticleRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -503,7 +503,7 @@ func (r ApiLinkedinGetAPublicArticleRequest) Async(async bool) ApiLinkedinGetAPu
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiLinkedinGetAPublicArticleRequest) AsyncWait(asyncWait int32) ApiLinkedinGetAPublicArticleRequest {
+func (r ApiLinkedinGetAPublicArticleRequest) AsyncWait(asyncWait int64) ApiLinkedinGetAPublicArticleRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -679,7 +679,7 @@ type ApiLinkedinGetAPublicPostRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -715,7 +715,7 @@ func (r ApiLinkedinGetAPublicPostRequest) Async(async bool) ApiLinkedinGetAPubli
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiLinkedinGetAPublicPostRequest) AsyncWait(asyncWait int32) ApiLinkedinGetAPublicPostRequest {
+func (r ApiLinkedinGetAPublicPostRequest) AsyncWait(asyncWait int64) ApiLinkedinGetAPublicPostRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -890,7 +890,7 @@ type ApiLinkedinGetCompanyRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -926,7 +926,7 @@ func (r ApiLinkedinGetCompanyRequest) Async(async bool) ApiLinkedinGetCompanyReq
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiLinkedinGetCompanyRequest) AsyncWait(asyncWait int32) ApiLinkedinGetCompanyRequest {
+func (r ApiLinkedinGetCompanyRequest) AsyncWait(asyncWait int64) ApiLinkedinGetCompanyRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1101,7 +1101,7 @@ type ApiLinkedinGetJobDetailRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1137,7 +1137,7 @@ func (r ApiLinkedinGetJobDetailRequest) Async(async bool) ApiLinkedinGetJobDetai
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiLinkedinGetJobDetailRequest) AsyncWait(asyncWait int32) ApiLinkedinGetJobDetailRequest {
+func (r ApiLinkedinGetJobDetailRequest) AsyncWait(asyncWait int64) ApiLinkedinGetJobDetailRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1313,7 +1313,7 @@ type ApiLinkedinGetPublicProfileRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1349,7 +1349,7 @@ func (r ApiLinkedinGetPublicProfileRequest) Async(async bool) ApiLinkedinGetPubl
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiLinkedinGetPublicProfileRequest) AsyncWait(asyncWait int32) ApiLinkedinGetPublicProfileRequest {
+func (r ApiLinkedinGetPublicProfileRequest) AsyncWait(asyncWait int64) ApiLinkedinGetPublicProfileRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1525,7 +1525,7 @@ type ApiLinkedinGetSchoolRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1561,7 +1561,7 @@ func (r ApiLinkedinGetSchoolRequest) Async(async bool) ApiLinkedinGetSchoolReque
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiLinkedinGetSchoolRequest) AsyncWait(asyncWait int32) ApiLinkedinGetSchoolRequest {
+func (r ApiLinkedinGetSchoolRequest) AsyncWait(asyncWait int64) ApiLinkedinGetSchoolRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1965,13 +1965,13 @@ type ApiLinkedinSearchLinkedinJobsRequest struct {
 	jobType *string
 	workplace *string
 	sort *string
-	start *int32
+	start *int64
 	country *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2031,7 +2031,7 @@ func (r ApiLinkedinSearchLinkedinJobsRequest) Sort(sort string) ApiLinkedinSearc
 }
 
 // Result offset: LinkedIn returns pages of 10; the next page is &#x60;start&#x60; + &#x60;result_count&#x60; while &#x60;has_more&#x60; is true
-func (r ApiLinkedinSearchLinkedinJobsRequest) Start(start int32) ApiLinkedinSearchLinkedinJobsRequest {
+func (r ApiLinkedinSearchLinkedinJobsRequest) Start(start int64) ApiLinkedinSearchLinkedinJobsRequest {
 	r.start = &start
 	return r
 }
@@ -2067,7 +2067,7 @@ func (r ApiLinkedinSearchLinkedinJobsRequest) Async(async bool) ApiLinkedinSearc
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiLinkedinSearchLinkedinJobsRequest) AsyncWait(asyncWait int32) ApiLinkedinSearchLinkedinJobsRequest {
+func (r ApiLinkedinSearchLinkedinJobsRequest) AsyncWait(asyncWait int64) ApiLinkedinSearchLinkedinJobsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2154,7 +2154,7 @@ func (a *LinkedInAPIService) LinkedinSearchLinkedinJobsExecute(r ApiLinkedinSear
 	if r.start != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "start", r.start, "form", "")
 	} else {
-		var defaultValue int32 = 0
+		var defaultValue int64 = 0
 		r.start = &defaultValue
 	}
 	if r.country != nil {
@@ -2272,7 +2272,7 @@ type ApiLinkedinSuggestLocationGeoIdsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2314,7 +2314,7 @@ func (r ApiLinkedinSuggestLocationGeoIdsRequest) Async(async bool) ApiLinkedinSu
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiLinkedinSuggestLocationGeoIdsRequest) AsyncWait(asyncWait int32) ApiLinkedinSuggestLocationGeoIdsRequest {
+func (r ApiLinkedinSuggestLocationGeoIdsRequest) AsyncWait(asyncWait int64) ApiLinkedinSuggestLocationGeoIdsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }

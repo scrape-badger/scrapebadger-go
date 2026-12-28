@@ -8,16 +8,16 @@ Name | Type | Description | Notes
 **MonitorId** | **string** |  | 
 **MonitorName** | **string** |  | 
 **BilledAt** | **time.Time** |  | 
-**NumAccounts** | **int32** |  | 
-**CreditsDeducted** | **float32** |  | 
+**NumAccounts** | **int64** |  | 
+**CreditsDeducted** | **float64** |  | 
 **TierLabel** | **string** |  | 
-**RateApplied** | **float32** |  | 
+**RateApplied** | **float64** |  | 
 
 ## Methods
 
 ### NewBillingLogResponse
 
-`func NewBillingLogResponse(id string, monitorId string, monitorName string, billedAt time.Time, numAccounts int32, creditsDeducted float32, tierLabel string, rateApplied float32, ) *BillingLogResponse`
+`func NewBillingLogResponse(id string, monitorId string, monitorName string, billedAt time.Time, numAccounts int64, creditsDeducted float64, tierLabel string, rateApplied float64, ) *BillingLogResponse`
 
 NewBillingLogResponse instantiates a new BillingLogResponse object
 This constructor will assign default values to properties that have it defined,
@@ -114,40 +114,40 @@ SetBilledAt sets BilledAt field to given value.
 
 ### GetNumAccounts
 
-`func (o *BillingLogResponse) GetNumAccounts() int32`
+`func (o *BillingLogResponse) GetNumAccounts() int64`
 
 GetNumAccounts returns the NumAccounts field if non-nil, zero value otherwise.
 
 ### GetNumAccountsOk
 
-`func (o *BillingLogResponse) GetNumAccountsOk() (*int32, bool)`
+`func (o *BillingLogResponse) GetNumAccountsOk() (*int64, bool)`
 
 GetNumAccountsOk returns a tuple with the NumAccounts field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetNumAccounts
 
-`func (o *BillingLogResponse) SetNumAccounts(v int32)`
+`func (o *BillingLogResponse) SetNumAccounts(v int64)`
 
 SetNumAccounts sets NumAccounts field to given value.
 
 
 ### GetCreditsDeducted
 
-`func (o *BillingLogResponse) GetCreditsDeducted() float32`
+`func (o *BillingLogResponse) GetCreditsDeducted() float64`
 
 GetCreditsDeducted returns the CreditsDeducted field if non-nil, zero value otherwise.
 
 ### GetCreditsDeductedOk
 
-`func (o *BillingLogResponse) GetCreditsDeductedOk() (*float32, bool)`
+`func (o *BillingLogResponse) GetCreditsDeductedOk() (*float64, bool)`
 
 GetCreditsDeductedOk returns a tuple with the CreditsDeducted field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCreditsDeducted
 
-`func (o *BillingLogResponse) SetCreditsDeducted(v float32)`
+`func (o *BillingLogResponse) SetCreditsDeducted(v float64)`
 
 SetCreditsDeducted sets CreditsDeducted field to given value.
 
@@ -174,20 +174,20 @@ SetTierLabel sets TierLabel field to given value.
 
 ### GetRateApplied
 
-`func (o *BillingLogResponse) GetRateApplied() float32`
+`func (o *BillingLogResponse) GetRateApplied() float64`
 
 GetRateApplied returns the RateApplied field if non-nil, zero value otherwise.
 
 ### GetRateAppliedOk
 
-`func (o *BillingLogResponse) GetRateAppliedOk() (*float32, bool)`
+`func (o *BillingLogResponse) GetRateAppliedOk() (*float64, bool)`
 
 GetRateAppliedOk returns a tuple with the RateApplied field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRateApplied
 
-`func (o *BillingLogResponse) SetRateApplied(v float32)`
+`func (o *BillingLogResponse) SetRateApplied(v float64)`
 
 SetRateApplied sets RateApplied field to given value.
 

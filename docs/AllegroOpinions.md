@@ -5,10 +5,10 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Market** | **string** |  | 
-**TotalResults** | **int32** |  | 
-**TotalPages** | **int32** |  | 
-**Page** | **int32** |  | 
-**NextPage** | **NullableInt32** |  | 
+**TotalResults** | **int64** |  | 
+**TotalPages** | **int64** |  | 
+**Page** | **int64** |  | 
+**NextPage** | **NullableInt64** |  | 
 **ProductId** | **string** |  | 
 **Reviews** | [**[]AllegroOpinion**](AllegroOpinion.md) |  | 
 **Features** | [**[]AllegroFeature**](AllegroFeature.md) |  | 
@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 
 ### NewAllegroOpinions
 
-`func NewAllegroOpinions(market string, totalResults int32, totalPages int32, page int32, nextPage NullableInt32, productId string, reviews []AllegroOpinion, features []AllegroFeature, ) *AllegroOpinions`
+`func NewAllegroOpinions(market string, totalResults int64, totalPages int64, page int64, nextPage NullableInt64, productId string, reviews []AllegroOpinion, features []AllegroFeature, ) *AllegroOpinions`
 
 NewAllegroOpinions instantiates a new AllegroOpinions object
 This constructor will assign default values to properties that have it defined,
@@ -54,80 +54,80 @@ SetMarket sets Market field to given value.
 
 ### GetTotalResults
 
-`func (o *AllegroOpinions) GetTotalResults() int32`
+`func (o *AllegroOpinions) GetTotalResults() int64`
 
 GetTotalResults returns the TotalResults field if non-nil, zero value otherwise.
 
 ### GetTotalResultsOk
 
-`func (o *AllegroOpinions) GetTotalResultsOk() (*int32, bool)`
+`func (o *AllegroOpinions) GetTotalResultsOk() (*int64, bool)`
 
 GetTotalResultsOk returns a tuple with the TotalResults field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTotalResults
 
-`func (o *AllegroOpinions) SetTotalResults(v int32)`
+`func (o *AllegroOpinions) SetTotalResults(v int64)`
 
 SetTotalResults sets TotalResults field to given value.
 
 
 ### GetTotalPages
 
-`func (o *AllegroOpinions) GetTotalPages() int32`
+`func (o *AllegroOpinions) GetTotalPages() int64`
 
 GetTotalPages returns the TotalPages field if non-nil, zero value otherwise.
 
 ### GetTotalPagesOk
 
-`func (o *AllegroOpinions) GetTotalPagesOk() (*int32, bool)`
+`func (o *AllegroOpinions) GetTotalPagesOk() (*int64, bool)`
 
 GetTotalPagesOk returns a tuple with the TotalPages field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTotalPages
 
-`func (o *AllegroOpinions) SetTotalPages(v int32)`
+`func (o *AllegroOpinions) SetTotalPages(v int64)`
 
 SetTotalPages sets TotalPages field to given value.
 
 
 ### GetPage
 
-`func (o *AllegroOpinions) GetPage() int32`
+`func (o *AllegroOpinions) GetPage() int64`
 
 GetPage returns the Page field if non-nil, zero value otherwise.
 
 ### GetPageOk
 
-`func (o *AllegroOpinions) GetPageOk() (*int32, bool)`
+`func (o *AllegroOpinions) GetPageOk() (*int64, bool)`
 
 GetPageOk returns a tuple with the Page field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPage
 
-`func (o *AllegroOpinions) SetPage(v int32)`
+`func (o *AllegroOpinions) SetPage(v int64)`
 
 SetPage sets Page field to given value.
 
 
 ### GetNextPage
 
-`func (o *AllegroOpinions) GetNextPage() int32`
+`func (o *AllegroOpinions) GetNextPage() int64`
 
 GetNextPage returns the NextPage field if non-nil, zero value otherwise.
 
 ### GetNextPageOk
 
-`func (o *AllegroOpinions) GetNextPageOk() (*int32, bool)`
+`func (o *AllegroOpinions) GetNextPageOk() (*int64, bool)`
 
 GetNextPageOk returns a tuple with the NextPage field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetNextPage
 
-`func (o *AllegroOpinions) SetNextPage(v int32)`
+`func (o *AllegroOpinions) SetNextPage(v int64)`
 
 SetNextPage sets NextPage field to given value.
 

@@ -22,7 +22,8 @@ var _ MappedNullable = &GitHubNamedLink{}
 type GitHubNamedLink struct {
 	Name string `json:"name"`
 	Link string `json:"link"`
-	RepositoryCount NullableInt32 `json:"repository_count,omitempty"`
+	// Star lists only: how many repositories the list holds.
+	RepositoryCount NullableInt64 `json:"repository_count,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -96,9 +97,9 @@ func (o *GitHubNamedLink) SetLink(v string) {
 }
 
 // GetRepositoryCount returns the RepositoryCount field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubNamedLink) GetRepositoryCount() int32 {
+func (o *GitHubNamedLink) GetRepositoryCount() int64 {
 	if o == nil || IsNil(o.RepositoryCount.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.RepositoryCount.Get()
@@ -107,7 +108,7 @@ func (o *GitHubNamedLink) GetRepositoryCount() int32 {
 // GetRepositoryCountOk returns a tuple with the RepositoryCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubNamedLink) GetRepositoryCountOk() (*int32, bool) {
+func (o *GitHubNamedLink) GetRepositoryCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -123,8 +124,8 @@ func (o *GitHubNamedLink) HasRepositoryCount() bool {
 	return false
 }
 
-// SetRepositoryCount gets a reference to the given NullableInt32 and assigns it to the RepositoryCount field.
-func (o *GitHubNamedLink) SetRepositoryCount(v int32) {
+// SetRepositoryCount gets a reference to the given NullableInt64 and assigns it to the RepositoryCount field.
+func (o *GitHubNamedLink) SetRepositoryCount(v int64) {
 	o.RepositoryCount.Set(&v)
 }
 // SetRepositoryCountNil sets the value for RepositoryCount to be an explicit nil

@@ -5,13 +5,13 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Webhooks** | [**[]WebhookListItem**](WebhookListItem.md) |  | 
-**Total** | **int32** |  | 
+**Total** | **int64** |  | 
 
 ## Methods
 
 ### NewWebhookListResponse
 
-`func NewWebhookListResponse(webhooks []WebhookListItem, total int32, ) *WebhookListResponse`
+`func NewWebhookListResponse(webhooks []WebhookListItem, total int64, ) *WebhookListResponse`
 
 NewWebhookListResponse instantiates a new WebhookListResponse object
 This constructor will assign default values to properties that have it defined,
@@ -48,20 +48,20 @@ SetWebhooks sets Webhooks field to given value.
 
 ### GetTotal
 
-`func (o *WebhookListResponse) GetTotal() int32`
+`func (o *WebhookListResponse) GetTotal() int64`
 
 GetTotal returns the Total field if non-nil, zero value otherwise.
 
 ### GetTotalOk
 
-`func (o *WebhookListResponse) GetTotalOk() (*int32, bool)`
+`func (o *WebhookListResponse) GetTotalOk() (*int64, bool)`
 
 GetTotalOk returns a tuple with the Total field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTotal
 
-`func (o *WebhookListResponse) SetTotal(v int32)`
+`func (o *WebhookListResponse) SetTotal(v int64)`
 
 SetTotal sets Total field to given value.
 

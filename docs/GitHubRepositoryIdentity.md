@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **Link** | **string** |  | 
 **Owner** | [**GitHubRepositoryAccount**](GitHubRepositoryAccount.md) |  | 
 **IsEmpty** | **bool** |  | 
-**Id** | Pointer to **NullableInt32** |  | [optional] 
+**Id** | Pointer to **NullableInt64** |  | [optional] 
 **NodeId** | Pointer to **NullableString** |  | [optional] 
 **Description** | Pointer to **NullableString** |  | [optional] 
 **Website** | Pointer to **NullableString** |  | [optional] 
@@ -30,32 +30,32 @@ Name | Type | Description | Notes
 **LanguageColor** | Pointer to **NullableString** |  | [optional] 
 **License** | Pointer to [**NullableGitHubRepositoryLicense**](GitHubRepositoryLicense.md) |  | [optional] 
 **Topics** | Pointer to **[]string** |  | [optional] 
-**Stars** | Pointer to **NullableInt32** |  | [optional] 
-**Watchers** | Pointer to **NullableInt32** |  | [optional] 
-**Forks** | Pointer to **NullableInt32** |  | [optional] 
-**NetworkCount** | Pointer to **NullableInt32** |  | [optional] 
-**OpenIssuesCount** | Pointer to **NullableInt32** |  | [optional] 
-**OpenPullRequestsCount** | Pointer to **NullableInt32** |  | [optional] 
+**Stars** | Pointer to **NullableInt64** |  | [optional] 
+**Watchers** | Pointer to **NullableInt64** | Actual subscribers, not REST watchers_count&#39;s star alias. | [optional] 
+**Forks** | Pointer to **NullableInt64** |  | [optional] 
+**NetworkCount** | Pointer to **NullableInt64** |  | [optional] 
+**OpenIssuesCount** | Pointer to **NullableInt64** | Website issue badge, excluding pull requests. | [optional] 
+**OpenPullRequestsCount** | Pointer to **NullableInt64** |  | [optional] 
 **OpenIssuesCountApproximate** | Pointer to **NullableBool** |  | [optional] 
 **OpenPullRequestsCountApproximate** | Pointer to **NullableBool** |  | [optional] 
 **OpenIssuesDisplay** | Pointer to **NullableString** |  | [optional] 
 **OpenPullRequestsDisplay** | Pointer to **NullableString** |  | [optional] 
 **IsOpenIssuesCountCapped** | Pointer to **NullableBool** |  | [optional] 
 **IsOpenPullRequestsCountCapped** | Pointer to **NullableBool** |  | [optional] 
-**OpenIssuesAndPullRequestsCount** | Pointer to **NullableInt32** |  | [optional] 
-**CommitsCount** | Pointer to **NullableInt32** |  | [optional] 
+**OpenIssuesAndPullRequestsCount** | Pointer to **NullableInt64** | Combined public REST count, when available. | [optional] 
+**CommitsCount** | Pointer to **NullableInt64** |  | [optional] 
 **CommitsDisplay** | Pointer to **NullableString** |  | [optional] 
 **CommitsCountApproximate** | Pointer to **NullableBool** |  | [optional] 
-**BranchesCount** | Pointer to **NullableInt32** |  | [optional] 
+**BranchesCount** | Pointer to **NullableInt64** |  | [optional] 
 **BranchesCountApproximate** | Pointer to **NullableBool** |  | [optional] 
-**TagsCount** | Pointer to **NullableInt32** |  | [optional] 
-**ReleasesCount** | Pointer to **NullableInt32** |  | [optional] 
-**ContributorsCount** | Pointer to **NullableInt32** |  | [optional] 
+**TagsCount** | Pointer to **NullableInt64** |  | [optional] 
+**ReleasesCount** | Pointer to **NullableInt64** |  | [optional] 
+**ContributorsCount** | Pointer to **NullableInt64** |  | [optional] 
 **ContributorsCountApproximate** | Pointer to **NullableBool** |  | [optional] 
-**UsedByCount** | Pointer to **NullableInt32** |  | [optional] 
+**UsedByCount** | Pointer to **NullableInt64** |  | [optional] 
 **UsedByCountApproximate** | Pointer to **NullableBool** |  | [optional] 
-**SecurityAdvisoriesCount** | Pointer to **NullableInt32** |  | [optional] 
-**FilesCount** | Pointer to **NullableInt32** |  | [optional] 
+**SecurityAdvisoriesCount** | Pointer to **NullableInt64** |  | [optional] 
+**FilesCount** | Pointer to **NullableInt64** | Root entries, including directories; not a recursive file count. | [optional] 
 **FilesTruncated** | Pointer to **NullableBool** |  | [optional] 
 **HasIssues** | Pointer to **NullableBool** |  | [optional] 
 **HasPullRequests** | Pointer to **NullableBool** |  | [optional] 
@@ -71,19 +71,19 @@ Name | Type | Description | Notes
 **AllowForking** | Pointer to **NullableBool** |  | [optional] 
 **WebCommitSignoffRequired** | Pointer to **NullableBool** |  | [optional] 
 **PullRequestCreationPolicy** | Pointer to **NullableString** |  | [optional] 
-**SizeKb** | Pointer to **NullableInt32** |  | [optional] 
+**SizeKb** | Pointer to **NullableInt64** |  | [optional] 
 **CloneUrl** | Pointer to **NullableString** |  | [optional] 
 **SshUrl** | Pointer to **NullableString** |  | [optional] 
 **GitUrl** | Pointer to **NullableString** |  | [optional] 
 **SvnUrl** | Pointer to **NullableString** |  | [optional] 
 **ArchiveUrl** | Pointer to **NullableString** |  | [optional] 
 **MirrorUrl** | Pointer to **NullableString** |  | [optional] 
-**CreatedAt** | Pointer to **NullableString** |  | [optional] 
-**CreatedUtc** | Pointer to **NullableFloat32** |  | [optional] 
-**UpdatedAt** | Pointer to **NullableString** |  | [optional] 
-**UpdatedUtc** | Pointer to **NullableFloat32** |  | [optional] 
-**PushedAt** | Pointer to **NullableString** |  | [optional] 
-**PushedUtc** | Pointer to **NullableFloat32** |  | [optional] 
+**CreatedAt** | Pointer to **NullableTime** |  | [optional] 
+**CreatedUtc** | Pointer to **NullableFloat64** |  | [optional] 
+**UpdatedAt** | Pointer to **NullableTime** |  | [optional] 
+**UpdatedUtc** | Pointer to **NullableFloat64** |  | [optional] 
+**PushedAt** | Pointer to **NullableTime** |  | [optional] 
+**PushedUtc** | Pointer to **NullableFloat64** |  | [optional] 
 
 ## Methods
 
@@ -206,20 +206,20 @@ SetIsEmpty sets IsEmpty field to given value.
 
 ### GetId
 
-`func (o *GitHubRepositoryIdentity) GetId() int32`
+`func (o *GitHubRepositoryIdentity) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *GitHubRepositoryIdentity) GetIdOk() (*int32, bool)`
+`func (o *GitHubRepositoryIdentity) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *GitHubRepositoryIdentity) SetId(v int32)`
+`func (o *GitHubRepositoryIdentity) SetId(v int64)`
 
 SetId sets Id field to given value.
 
@@ -941,20 +941,20 @@ HasTopics returns a boolean if a field has been set.
 UnsetTopics ensures that no value is present for Topics, not even an explicit nil
 ### GetStars
 
-`func (o *GitHubRepositoryIdentity) GetStars() int32`
+`func (o *GitHubRepositoryIdentity) GetStars() int64`
 
 GetStars returns the Stars field if non-nil, zero value otherwise.
 
 ### GetStarsOk
 
-`func (o *GitHubRepositoryIdentity) GetStarsOk() (*int32, bool)`
+`func (o *GitHubRepositoryIdentity) GetStarsOk() (*int64, bool)`
 
 GetStarsOk returns a tuple with the Stars field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetStars
 
-`func (o *GitHubRepositoryIdentity) SetStars(v int32)`
+`func (o *GitHubRepositoryIdentity) SetStars(v int64)`
 
 SetStars sets Stars field to given value.
 
@@ -976,20 +976,20 @@ HasStars returns a boolean if a field has been set.
 UnsetStars ensures that no value is present for Stars, not even an explicit nil
 ### GetWatchers
 
-`func (o *GitHubRepositoryIdentity) GetWatchers() int32`
+`func (o *GitHubRepositoryIdentity) GetWatchers() int64`
 
 GetWatchers returns the Watchers field if non-nil, zero value otherwise.
 
 ### GetWatchersOk
 
-`func (o *GitHubRepositoryIdentity) GetWatchersOk() (*int32, bool)`
+`func (o *GitHubRepositoryIdentity) GetWatchersOk() (*int64, bool)`
 
 GetWatchersOk returns a tuple with the Watchers field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetWatchers
 
-`func (o *GitHubRepositoryIdentity) SetWatchers(v int32)`
+`func (o *GitHubRepositoryIdentity) SetWatchers(v int64)`
 
 SetWatchers sets Watchers field to given value.
 
@@ -1011,20 +1011,20 @@ HasWatchers returns a boolean if a field has been set.
 UnsetWatchers ensures that no value is present for Watchers, not even an explicit nil
 ### GetForks
 
-`func (o *GitHubRepositoryIdentity) GetForks() int32`
+`func (o *GitHubRepositoryIdentity) GetForks() int64`
 
 GetForks returns the Forks field if non-nil, zero value otherwise.
 
 ### GetForksOk
 
-`func (o *GitHubRepositoryIdentity) GetForksOk() (*int32, bool)`
+`func (o *GitHubRepositoryIdentity) GetForksOk() (*int64, bool)`
 
 GetForksOk returns a tuple with the Forks field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetForks
 
-`func (o *GitHubRepositoryIdentity) SetForks(v int32)`
+`func (o *GitHubRepositoryIdentity) SetForks(v int64)`
 
 SetForks sets Forks field to given value.
 
@@ -1046,20 +1046,20 @@ HasForks returns a boolean if a field has been set.
 UnsetForks ensures that no value is present for Forks, not even an explicit nil
 ### GetNetworkCount
 
-`func (o *GitHubRepositoryIdentity) GetNetworkCount() int32`
+`func (o *GitHubRepositoryIdentity) GetNetworkCount() int64`
 
 GetNetworkCount returns the NetworkCount field if non-nil, zero value otherwise.
 
 ### GetNetworkCountOk
 
-`func (o *GitHubRepositoryIdentity) GetNetworkCountOk() (*int32, bool)`
+`func (o *GitHubRepositoryIdentity) GetNetworkCountOk() (*int64, bool)`
 
 GetNetworkCountOk returns a tuple with the NetworkCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetNetworkCount
 
-`func (o *GitHubRepositoryIdentity) SetNetworkCount(v int32)`
+`func (o *GitHubRepositoryIdentity) SetNetworkCount(v int64)`
 
 SetNetworkCount sets NetworkCount field to given value.
 
@@ -1081,20 +1081,20 @@ HasNetworkCount returns a boolean if a field has been set.
 UnsetNetworkCount ensures that no value is present for NetworkCount, not even an explicit nil
 ### GetOpenIssuesCount
 
-`func (o *GitHubRepositoryIdentity) GetOpenIssuesCount() int32`
+`func (o *GitHubRepositoryIdentity) GetOpenIssuesCount() int64`
 
 GetOpenIssuesCount returns the OpenIssuesCount field if non-nil, zero value otherwise.
 
 ### GetOpenIssuesCountOk
 
-`func (o *GitHubRepositoryIdentity) GetOpenIssuesCountOk() (*int32, bool)`
+`func (o *GitHubRepositoryIdentity) GetOpenIssuesCountOk() (*int64, bool)`
 
 GetOpenIssuesCountOk returns a tuple with the OpenIssuesCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetOpenIssuesCount
 
-`func (o *GitHubRepositoryIdentity) SetOpenIssuesCount(v int32)`
+`func (o *GitHubRepositoryIdentity) SetOpenIssuesCount(v int64)`
 
 SetOpenIssuesCount sets OpenIssuesCount field to given value.
 
@@ -1116,20 +1116,20 @@ HasOpenIssuesCount returns a boolean if a field has been set.
 UnsetOpenIssuesCount ensures that no value is present for OpenIssuesCount, not even an explicit nil
 ### GetOpenPullRequestsCount
 
-`func (o *GitHubRepositoryIdentity) GetOpenPullRequestsCount() int32`
+`func (o *GitHubRepositoryIdentity) GetOpenPullRequestsCount() int64`
 
 GetOpenPullRequestsCount returns the OpenPullRequestsCount field if non-nil, zero value otherwise.
 
 ### GetOpenPullRequestsCountOk
 
-`func (o *GitHubRepositoryIdentity) GetOpenPullRequestsCountOk() (*int32, bool)`
+`func (o *GitHubRepositoryIdentity) GetOpenPullRequestsCountOk() (*int64, bool)`
 
 GetOpenPullRequestsCountOk returns a tuple with the OpenPullRequestsCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetOpenPullRequestsCount
 
-`func (o *GitHubRepositoryIdentity) SetOpenPullRequestsCount(v int32)`
+`func (o *GitHubRepositoryIdentity) SetOpenPullRequestsCount(v int64)`
 
 SetOpenPullRequestsCount sets OpenPullRequestsCount field to given value.
 
@@ -1361,20 +1361,20 @@ HasIsOpenPullRequestsCountCapped returns a boolean if a field has been set.
 UnsetIsOpenPullRequestsCountCapped ensures that no value is present for IsOpenPullRequestsCountCapped, not even an explicit nil
 ### GetOpenIssuesAndPullRequestsCount
 
-`func (o *GitHubRepositoryIdentity) GetOpenIssuesAndPullRequestsCount() int32`
+`func (o *GitHubRepositoryIdentity) GetOpenIssuesAndPullRequestsCount() int64`
 
 GetOpenIssuesAndPullRequestsCount returns the OpenIssuesAndPullRequestsCount field if non-nil, zero value otherwise.
 
 ### GetOpenIssuesAndPullRequestsCountOk
 
-`func (o *GitHubRepositoryIdentity) GetOpenIssuesAndPullRequestsCountOk() (*int32, bool)`
+`func (o *GitHubRepositoryIdentity) GetOpenIssuesAndPullRequestsCountOk() (*int64, bool)`
 
 GetOpenIssuesAndPullRequestsCountOk returns a tuple with the OpenIssuesAndPullRequestsCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetOpenIssuesAndPullRequestsCount
 
-`func (o *GitHubRepositoryIdentity) SetOpenIssuesAndPullRequestsCount(v int32)`
+`func (o *GitHubRepositoryIdentity) SetOpenIssuesAndPullRequestsCount(v int64)`
 
 SetOpenIssuesAndPullRequestsCount sets OpenIssuesAndPullRequestsCount field to given value.
 
@@ -1396,20 +1396,20 @@ HasOpenIssuesAndPullRequestsCount returns a boolean if a field has been set.
 UnsetOpenIssuesAndPullRequestsCount ensures that no value is present for OpenIssuesAndPullRequestsCount, not even an explicit nil
 ### GetCommitsCount
 
-`func (o *GitHubRepositoryIdentity) GetCommitsCount() int32`
+`func (o *GitHubRepositoryIdentity) GetCommitsCount() int64`
 
 GetCommitsCount returns the CommitsCount field if non-nil, zero value otherwise.
 
 ### GetCommitsCountOk
 
-`func (o *GitHubRepositoryIdentity) GetCommitsCountOk() (*int32, bool)`
+`func (o *GitHubRepositoryIdentity) GetCommitsCountOk() (*int64, bool)`
 
 GetCommitsCountOk returns a tuple with the CommitsCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCommitsCount
 
-`func (o *GitHubRepositoryIdentity) SetCommitsCount(v int32)`
+`func (o *GitHubRepositoryIdentity) SetCommitsCount(v int64)`
 
 SetCommitsCount sets CommitsCount field to given value.
 
@@ -1501,20 +1501,20 @@ HasCommitsCountApproximate returns a boolean if a field has been set.
 UnsetCommitsCountApproximate ensures that no value is present for CommitsCountApproximate, not even an explicit nil
 ### GetBranchesCount
 
-`func (o *GitHubRepositoryIdentity) GetBranchesCount() int32`
+`func (o *GitHubRepositoryIdentity) GetBranchesCount() int64`
 
 GetBranchesCount returns the BranchesCount field if non-nil, zero value otherwise.
 
 ### GetBranchesCountOk
 
-`func (o *GitHubRepositoryIdentity) GetBranchesCountOk() (*int32, bool)`
+`func (o *GitHubRepositoryIdentity) GetBranchesCountOk() (*int64, bool)`
 
 GetBranchesCountOk returns a tuple with the BranchesCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetBranchesCount
 
-`func (o *GitHubRepositoryIdentity) SetBranchesCount(v int32)`
+`func (o *GitHubRepositoryIdentity) SetBranchesCount(v int64)`
 
 SetBranchesCount sets BranchesCount field to given value.
 
@@ -1571,20 +1571,20 @@ HasBranchesCountApproximate returns a boolean if a field has been set.
 UnsetBranchesCountApproximate ensures that no value is present for BranchesCountApproximate, not even an explicit nil
 ### GetTagsCount
 
-`func (o *GitHubRepositoryIdentity) GetTagsCount() int32`
+`func (o *GitHubRepositoryIdentity) GetTagsCount() int64`
 
 GetTagsCount returns the TagsCount field if non-nil, zero value otherwise.
 
 ### GetTagsCountOk
 
-`func (o *GitHubRepositoryIdentity) GetTagsCountOk() (*int32, bool)`
+`func (o *GitHubRepositoryIdentity) GetTagsCountOk() (*int64, bool)`
 
 GetTagsCountOk returns a tuple with the TagsCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTagsCount
 
-`func (o *GitHubRepositoryIdentity) SetTagsCount(v int32)`
+`func (o *GitHubRepositoryIdentity) SetTagsCount(v int64)`
 
 SetTagsCount sets TagsCount field to given value.
 
@@ -1606,20 +1606,20 @@ HasTagsCount returns a boolean if a field has been set.
 UnsetTagsCount ensures that no value is present for TagsCount, not even an explicit nil
 ### GetReleasesCount
 
-`func (o *GitHubRepositoryIdentity) GetReleasesCount() int32`
+`func (o *GitHubRepositoryIdentity) GetReleasesCount() int64`
 
 GetReleasesCount returns the ReleasesCount field if non-nil, zero value otherwise.
 
 ### GetReleasesCountOk
 
-`func (o *GitHubRepositoryIdentity) GetReleasesCountOk() (*int32, bool)`
+`func (o *GitHubRepositoryIdentity) GetReleasesCountOk() (*int64, bool)`
 
 GetReleasesCountOk returns a tuple with the ReleasesCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetReleasesCount
 
-`func (o *GitHubRepositoryIdentity) SetReleasesCount(v int32)`
+`func (o *GitHubRepositoryIdentity) SetReleasesCount(v int64)`
 
 SetReleasesCount sets ReleasesCount field to given value.
 
@@ -1641,20 +1641,20 @@ HasReleasesCount returns a boolean if a field has been set.
 UnsetReleasesCount ensures that no value is present for ReleasesCount, not even an explicit nil
 ### GetContributorsCount
 
-`func (o *GitHubRepositoryIdentity) GetContributorsCount() int32`
+`func (o *GitHubRepositoryIdentity) GetContributorsCount() int64`
 
 GetContributorsCount returns the ContributorsCount field if non-nil, zero value otherwise.
 
 ### GetContributorsCountOk
 
-`func (o *GitHubRepositoryIdentity) GetContributorsCountOk() (*int32, bool)`
+`func (o *GitHubRepositoryIdentity) GetContributorsCountOk() (*int64, bool)`
 
 GetContributorsCountOk returns a tuple with the ContributorsCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetContributorsCount
 
-`func (o *GitHubRepositoryIdentity) SetContributorsCount(v int32)`
+`func (o *GitHubRepositoryIdentity) SetContributorsCount(v int64)`
 
 SetContributorsCount sets ContributorsCount field to given value.
 
@@ -1711,20 +1711,20 @@ HasContributorsCountApproximate returns a boolean if a field has been set.
 UnsetContributorsCountApproximate ensures that no value is present for ContributorsCountApproximate, not even an explicit nil
 ### GetUsedByCount
 
-`func (o *GitHubRepositoryIdentity) GetUsedByCount() int32`
+`func (o *GitHubRepositoryIdentity) GetUsedByCount() int64`
 
 GetUsedByCount returns the UsedByCount field if non-nil, zero value otherwise.
 
 ### GetUsedByCountOk
 
-`func (o *GitHubRepositoryIdentity) GetUsedByCountOk() (*int32, bool)`
+`func (o *GitHubRepositoryIdentity) GetUsedByCountOk() (*int64, bool)`
 
 GetUsedByCountOk returns a tuple with the UsedByCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetUsedByCount
 
-`func (o *GitHubRepositoryIdentity) SetUsedByCount(v int32)`
+`func (o *GitHubRepositoryIdentity) SetUsedByCount(v int64)`
 
 SetUsedByCount sets UsedByCount field to given value.
 
@@ -1781,20 +1781,20 @@ HasUsedByCountApproximate returns a boolean if a field has been set.
 UnsetUsedByCountApproximate ensures that no value is present for UsedByCountApproximate, not even an explicit nil
 ### GetSecurityAdvisoriesCount
 
-`func (o *GitHubRepositoryIdentity) GetSecurityAdvisoriesCount() int32`
+`func (o *GitHubRepositoryIdentity) GetSecurityAdvisoriesCount() int64`
 
 GetSecurityAdvisoriesCount returns the SecurityAdvisoriesCount field if non-nil, zero value otherwise.
 
 ### GetSecurityAdvisoriesCountOk
 
-`func (o *GitHubRepositoryIdentity) GetSecurityAdvisoriesCountOk() (*int32, bool)`
+`func (o *GitHubRepositoryIdentity) GetSecurityAdvisoriesCountOk() (*int64, bool)`
 
 GetSecurityAdvisoriesCountOk returns a tuple with the SecurityAdvisoriesCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSecurityAdvisoriesCount
 
-`func (o *GitHubRepositoryIdentity) SetSecurityAdvisoriesCount(v int32)`
+`func (o *GitHubRepositoryIdentity) SetSecurityAdvisoriesCount(v int64)`
 
 SetSecurityAdvisoriesCount sets SecurityAdvisoriesCount field to given value.
 
@@ -1816,20 +1816,20 @@ HasSecurityAdvisoriesCount returns a boolean if a field has been set.
 UnsetSecurityAdvisoriesCount ensures that no value is present for SecurityAdvisoriesCount, not even an explicit nil
 ### GetFilesCount
 
-`func (o *GitHubRepositoryIdentity) GetFilesCount() int32`
+`func (o *GitHubRepositoryIdentity) GetFilesCount() int64`
 
 GetFilesCount returns the FilesCount field if non-nil, zero value otherwise.
 
 ### GetFilesCountOk
 
-`func (o *GitHubRepositoryIdentity) GetFilesCountOk() (*int32, bool)`
+`func (o *GitHubRepositoryIdentity) GetFilesCountOk() (*int64, bool)`
 
 GetFilesCountOk returns a tuple with the FilesCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetFilesCount
 
-`func (o *GitHubRepositoryIdentity) SetFilesCount(v int32)`
+`func (o *GitHubRepositoryIdentity) SetFilesCount(v int64)`
 
 SetFilesCount sets FilesCount field to given value.
 
@@ -2376,20 +2376,20 @@ HasPullRequestCreationPolicy returns a boolean if a field has been set.
 UnsetPullRequestCreationPolicy ensures that no value is present for PullRequestCreationPolicy, not even an explicit nil
 ### GetSizeKb
 
-`func (o *GitHubRepositoryIdentity) GetSizeKb() int32`
+`func (o *GitHubRepositoryIdentity) GetSizeKb() int64`
 
 GetSizeKb returns the SizeKb field if non-nil, zero value otherwise.
 
 ### GetSizeKbOk
 
-`func (o *GitHubRepositoryIdentity) GetSizeKbOk() (*int32, bool)`
+`func (o *GitHubRepositoryIdentity) GetSizeKbOk() (*int64, bool)`
 
 GetSizeKbOk returns a tuple with the SizeKb field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSizeKb
 
-`func (o *GitHubRepositoryIdentity) SetSizeKb(v int32)`
+`func (o *GitHubRepositoryIdentity) SetSizeKb(v int64)`
 
 SetSizeKb sets SizeKb field to given value.
 
@@ -2621,20 +2621,20 @@ HasMirrorUrl returns a boolean if a field has been set.
 UnsetMirrorUrl ensures that no value is present for MirrorUrl, not even an explicit nil
 ### GetCreatedAt
 
-`func (o *GitHubRepositoryIdentity) GetCreatedAt() string`
+`func (o *GitHubRepositoryIdentity) GetCreatedAt() time.Time`
 
 GetCreatedAt returns the CreatedAt field if non-nil, zero value otherwise.
 
 ### GetCreatedAtOk
 
-`func (o *GitHubRepositoryIdentity) GetCreatedAtOk() (*string, bool)`
+`func (o *GitHubRepositoryIdentity) GetCreatedAtOk() (*time.Time, bool)`
 
 GetCreatedAtOk returns a tuple with the CreatedAt field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCreatedAt
 
-`func (o *GitHubRepositoryIdentity) SetCreatedAt(v string)`
+`func (o *GitHubRepositoryIdentity) SetCreatedAt(v time.Time)`
 
 SetCreatedAt sets CreatedAt field to given value.
 
@@ -2656,20 +2656,20 @@ HasCreatedAt returns a boolean if a field has been set.
 UnsetCreatedAt ensures that no value is present for CreatedAt, not even an explicit nil
 ### GetCreatedUtc
 
-`func (o *GitHubRepositoryIdentity) GetCreatedUtc() float32`
+`func (o *GitHubRepositoryIdentity) GetCreatedUtc() float64`
 
 GetCreatedUtc returns the CreatedUtc field if non-nil, zero value otherwise.
 
 ### GetCreatedUtcOk
 
-`func (o *GitHubRepositoryIdentity) GetCreatedUtcOk() (*float32, bool)`
+`func (o *GitHubRepositoryIdentity) GetCreatedUtcOk() (*float64, bool)`
 
 GetCreatedUtcOk returns a tuple with the CreatedUtc field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCreatedUtc
 
-`func (o *GitHubRepositoryIdentity) SetCreatedUtc(v float32)`
+`func (o *GitHubRepositoryIdentity) SetCreatedUtc(v float64)`
 
 SetCreatedUtc sets CreatedUtc field to given value.
 
@@ -2691,20 +2691,20 @@ HasCreatedUtc returns a boolean if a field has been set.
 UnsetCreatedUtc ensures that no value is present for CreatedUtc, not even an explicit nil
 ### GetUpdatedAt
 
-`func (o *GitHubRepositoryIdentity) GetUpdatedAt() string`
+`func (o *GitHubRepositoryIdentity) GetUpdatedAt() time.Time`
 
 GetUpdatedAt returns the UpdatedAt field if non-nil, zero value otherwise.
 
 ### GetUpdatedAtOk
 
-`func (o *GitHubRepositoryIdentity) GetUpdatedAtOk() (*string, bool)`
+`func (o *GitHubRepositoryIdentity) GetUpdatedAtOk() (*time.Time, bool)`
 
 GetUpdatedAtOk returns a tuple with the UpdatedAt field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetUpdatedAt
 
-`func (o *GitHubRepositoryIdentity) SetUpdatedAt(v string)`
+`func (o *GitHubRepositoryIdentity) SetUpdatedAt(v time.Time)`
 
 SetUpdatedAt sets UpdatedAt field to given value.
 
@@ -2726,20 +2726,20 @@ HasUpdatedAt returns a boolean if a field has been set.
 UnsetUpdatedAt ensures that no value is present for UpdatedAt, not even an explicit nil
 ### GetUpdatedUtc
 
-`func (o *GitHubRepositoryIdentity) GetUpdatedUtc() float32`
+`func (o *GitHubRepositoryIdentity) GetUpdatedUtc() float64`
 
 GetUpdatedUtc returns the UpdatedUtc field if non-nil, zero value otherwise.
 
 ### GetUpdatedUtcOk
 
-`func (o *GitHubRepositoryIdentity) GetUpdatedUtcOk() (*float32, bool)`
+`func (o *GitHubRepositoryIdentity) GetUpdatedUtcOk() (*float64, bool)`
 
 GetUpdatedUtcOk returns a tuple with the UpdatedUtc field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetUpdatedUtc
 
-`func (o *GitHubRepositoryIdentity) SetUpdatedUtc(v float32)`
+`func (o *GitHubRepositoryIdentity) SetUpdatedUtc(v float64)`
 
 SetUpdatedUtc sets UpdatedUtc field to given value.
 
@@ -2761,20 +2761,20 @@ HasUpdatedUtc returns a boolean if a field has been set.
 UnsetUpdatedUtc ensures that no value is present for UpdatedUtc, not even an explicit nil
 ### GetPushedAt
 
-`func (o *GitHubRepositoryIdentity) GetPushedAt() string`
+`func (o *GitHubRepositoryIdentity) GetPushedAt() time.Time`
 
 GetPushedAt returns the PushedAt field if non-nil, zero value otherwise.
 
 ### GetPushedAtOk
 
-`func (o *GitHubRepositoryIdentity) GetPushedAtOk() (*string, bool)`
+`func (o *GitHubRepositoryIdentity) GetPushedAtOk() (*time.Time, bool)`
 
 GetPushedAtOk returns a tuple with the PushedAt field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPushedAt
 
-`func (o *GitHubRepositoryIdentity) SetPushedAt(v string)`
+`func (o *GitHubRepositoryIdentity) SetPushedAt(v time.Time)`
 
 SetPushedAt sets PushedAt field to given value.
 
@@ -2796,20 +2796,20 @@ HasPushedAt returns a boolean if a field has been set.
 UnsetPushedAt ensures that no value is present for PushedAt, not even an explicit nil
 ### GetPushedUtc
 
-`func (o *GitHubRepositoryIdentity) GetPushedUtc() float32`
+`func (o *GitHubRepositoryIdentity) GetPushedUtc() float64`
 
 GetPushedUtc returns the PushedUtc field if non-nil, zero value otherwise.
 
 ### GetPushedUtcOk
 
-`func (o *GitHubRepositoryIdentity) GetPushedUtcOk() (*float32, bool)`
+`func (o *GitHubRepositoryIdentity) GetPushedUtcOk() (*float64, bool)`
 
 GetPushedUtcOk returns a tuple with the PushedUtc field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPushedUtc
 
-`func (o *GitHubRepositoryIdentity) SetPushedUtc(v float32)`
+`func (o *GitHubRepositoryIdentity) SetPushedUtc(v float64)`
 
 SetPushedUtc sets PushedUtc field to given value.
 

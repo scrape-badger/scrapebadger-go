@@ -22,9 +22,9 @@ var _ MappedNullable = &CategoryResponse{}
 type CategoryResponse struct {
 	Category CategoryInfo `json:"category"`
 	Country string `json:"country"`
-	Page int32 `json:"page"`
-	TotalPages int32 `json:"total_pages"`
-	TotalResults int32 `json:"total_results"`
+	Page int64 `json:"page"`
+	TotalPages int64 `json:"total_pages"`
+	TotalResults int64 `json:"total_results"`
 	HasMore bool `json:"has_more"`
 	Businesses []CategoryBusiness `json:"businesses"`
 	AdditionalProperties map[string]interface{}
@@ -36,7 +36,7 @@ type _CategoryResponse CategoryResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCategoryResponse(category CategoryInfo, country string, page int32, totalPages int32, totalResults int32, hasMore bool, businesses []CategoryBusiness) *CategoryResponse {
+func NewCategoryResponse(category CategoryInfo, country string, page int64, totalPages int64, totalResults int64, hasMore bool, businesses []CategoryBusiness) *CategoryResponse {
 	this := CategoryResponse{}
 	this.Category = category
 	this.Country = country
@@ -105,9 +105,9 @@ func (o *CategoryResponse) SetCountry(v string) {
 }
 
 // GetPage returns the Page field value
-func (o *CategoryResponse) GetPage() int32 {
+func (o *CategoryResponse) GetPage() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -116,7 +116,7 @@ func (o *CategoryResponse) GetPage() int32 {
 
 // GetPageOk returns a tuple with the Page field value
 // and a boolean to check if the value has been set.
-func (o *CategoryResponse) GetPageOk() (*int32, bool) {
+func (o *CategoryResponse) GetPageOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -124,14 +124,14 @@ func (o *CategoryResponse) GetPageOk() (*int32, bool) {
 }
 
 // SetPage sets field value
-func (o *CategoryResponse) SetPage(v int32) {
+func (o *CategoryResponse) SetPage(v int64) {
 	o.Page = v
 }
 
 // GetTotalPages returns the TotalPages field value
-func (o *CategoryResponse) GetTotalPages() int32 {
+func (o *CategoryResponse) GetTotalPages() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -140,7 +140,7 @@ func (o *CategoryResponse) GetTotalPages() int32 {
 
 // GetTotalPagesOk returns a tuple with the TotalPages field value
 // and a boolean to check if the value has been set.
-func (o *CategoryResponse) GetTotalPagesOk() (*int32, bool) {
+func (o *CategoryResponse) GetTotalPagesOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -148,14 +148,14 @@ func (o *CategoryResponse) GetTotalPagesOk() (*int32, bool) {
 }
 
 // SetTotalPages sets field value
-func (o *CategoryResponse) SetTotalPages(v int32) {
+func (o *CategoryResponse) SetTotalPages(v int64) {
 	o.TotalPages = v
 }
 
 // GetTotalResults returns the TotalResults field value
-func (o *CategoryResponse) GetTotalResults() int32 {
+func (o *CategoryResponse) GetTotalResults() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -164,7 +164,7 @@ func (o *CategoryResponse) GetTotalResults() int32 {
 
 // GetTotalResultsOk returns a tuple with the TotalResults field value
 // and a boolean to check if the value has been set.
-func (o *CategoryResponse) GetTotalResultsOk() (*int32, bool) {
+func (o *CategoryResponse) GetTotalResultsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -172,7 +172,7 @@ func (o *CategoryResponse) GetTotalResultsOk() (*int32, bool) {
 }
 
 // SetTotalResults sets field value
-func (o *CategoryResponse) SetTotalResults(v int32) {
+func (o *CategoryResponse) SetTotalResults(v int64) {
 	o.TotalResults = v
 }
 

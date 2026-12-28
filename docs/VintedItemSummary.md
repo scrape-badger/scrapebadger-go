@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int32** |  | 
+**Id** | **int64** |  | 
 **Title** | **string** |  | 
 **Price** | [**VintedPrice**](VintedPrice.md) |  | 
 **BrandTitle** | Pointer to **NullableString** |  | [optional] 
@@ -16,13 +16,13 @@ Name | Type | Description | Notes
 **Path** | Pointer to **NullableString** |  | [optional] 
 **IsVisible** | Pointer to **bool** |  | [optional] [default to true]
 **Promoted** | Pointer to **bool** |  | [optional] [default to false]
-**FavouriteCount** | Pointer to **int32** |  | [optional] [default to 0]
-**ViewCount** | Pointer to **int32** |  | [optional] [default to 0]
+**FavouriteCount** | Pointer to **int64** |  | [optional] [default to 0]
+**ViewCount** | Pointer to **int64** |  | [optional] [default to 0]
 **ServiceFee** | Pointer to **NullableString** |  | [optional] 
 **TotalItemPrice** | Pointer to **NullableString** |  | [optional] 
 **ContentSource** | Pointer to **NullableString** |  | [optional] 
-**SellerCountryCode** | Pointer to **NullableString** |  | [optional] 
-**SimilarityScore** | Pointer to **NullableFloat32** |  | [optional] 
+**SellerCountryCode** | Pointer to **NullableString** | Physical country of the seller, ISO-2 upper-case. Populated only when a search requests seller-country enrichment via the seller_country filter. | [optional] 
+**SimilarityScore** | Pointer to **NullableFloat64** | Visual similarity to the query image, on Vinted&#39;s own scale, which has no fixed range and can change without notice. Use it only to rank items within the same response, never against a fixed threshold or across responses. Set only by search_by_image, and only when Vinted ranks the call; null otherwise, which says nothing about the item. | [optional] 
 **User** | Pointer to [**NullableVintedUserSummary**](VintedUserSummary.md) |  | [optional] 
 **Photo** | Pointer to [**NullableVintedPhoto**](VintedPhoto.md) |  | [optional] 
 **Photos** | Pointer to [**[]VintedPhoto**](VintedPhoto.md) |  | [optional] 
@@ -31,7 +31,7 @@ Name | Type | Description | Notes
 
 ### NewVintedItemSummary
 
-`func NewVintedItemSummary(id int32, title string, price VintedPrice, url string, ) *VintedItemSummary`
+`func NewVintedItemSummary(id int64, title string, price VintedPrice, url string, ) *VintedItemSummary`
 
 NewVintedItemSummary instantiates a new VintedItemSummary object
 This constructor will assign default values to properties that have it defined,
@@ -48,20 +48,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *VintedItemSummary) GetId() int32`
+`func (o *VintedItemSummary) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *VintedItemSummary) GetIdOk() (*int32, bool)`
+`func (o *VintedItemSummary) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *VintedItemSummary) SetId(v int32)`
+`func (o *VintedItemSummary) SetId(v int64)`
 
 SetId sets Id field to given value.
 
@@ -388,20 +388,20 @@ HasPromoted returns a boolean if a field has been set.
 
 ### GetFavouriteCount
 
-`func (o *VintedItemSummary) GetFavouriteCount() int32`
+`func (o *VintedItemSummary) GetFavouriteCount() int64`
 
 GetFavouriteCount returns the FavouriteCount field if non-nil, zero value otherwise.
 
 ### GetFavouriteCountOk
 
-`func (o *VintedItemSummary) GetFavouriteCountOk() (*int32, bool)`
+`func (o *VintedItemSummary) GetFavouriteCountOk() (*int64, bool)`
 
 GetFavouriteCountOk returns a tuple with the FavouriteCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetFavouriteCount
 
-`func (o *VintedItemSummary) SetFavouriteCount(v int32)`
+`func (o *VintedItemSummary) SetFavouriteCount(v int64)`
 
 SetFavouriteCount sets FavouriteCount field to given value.
 
@@ -413,20 +413,20 @@ HasFavouriteCount returns a boolean if a field has been set.
 
 ### GetViewCount
 
-`func (o *VintedItemSummary) GetViewCount() int32`
+`func (o *VintedItemSummary) GetViewCount() int64`
 
 GetViewCount returns the ViewCount field if non-nil, zero value otherwise.
 
 ### GetViewCountOk
 
-`func (o *VintedItemSummary) GetViewCountOk() (*int32, bool)`
+`func (o *VintedItemSummary) GetViewCountOk() (*int64, bool)`
 
 GetViewCountOk returns a tuple with the ViewCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetViewCount
 
-`func (o *VintedItemSummary) SetViewCount(v int32)`
+`func (o *VintedItemSummary) SetViewCount(v int64)`
 
 SetViewCount sets ViewCount field to given value.
 
@@ -578,20 +578,20 @@ HasSellerCountryCode returns a boolean if a field has been set.
 UnsetSellerCountryCode ensures that no value is present for SellerCountryCode, not even an explicit nil
 ### GetSimilarityScore
 
-`func (o *VintedItemSummary) GetSimilarityScore() float32`
+`func (o *VintedItemSummary) GetSimilarityScore() float64`
 
 GetSimilarityScore returns the SimilarityScore field if non-nil, zero value otherwise.
 
 ### GetSimilarityScoreOk
 
-`func (o *VintedItemSummary) GetSimilarityScoreOk() (*float32, bool)`
+`func (o *VintedItemSummary) GetSimilarityScoreOk() (*float64, bool)`
 
 GetSimilarityScoreOk returns a tuple with the SimilarityScore field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSimilarityScore
 
-`func (o *VintedItemSummary) SetSimilarityScore(v float32)`
+`func (o *VintedItemSummary) SetSimilarityScore(v float64)`
 
 SetSimilarityScore sets SimilarityScore field to given value.
 

@@ -25,7 +25,7 @@ type Price struct {
 	Currency NullableString `json:"currency,omitempty"`
 	IsMarkedDown *bool `json:"isMarkedDown,omitempty"`
 	IsOutletPrice *bool `json:"isOutletPrice,omitempty"`
-	DiscountPercentage NullableFloat32 `json:"discountPercentage,omitempty"`
+	DiscountPercentage NullableFloat64 `json:"discountPercentage,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -289,9 +289,9 @@ func (o *Price) SetIsOutletPrice(v bool) {
 }
 
 // GetDiscountPercentage returns the DiscountPercentage field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *Price) GetDiscountPercentage() float32 {
+func (o *Price) GetDiscountPercentage() float64 {
 	if o == nil || IsNil(o.DiscountPercentage.Get()) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.DiscountPercentage.Get()
@@ -300,7 +300,7 @@ func (o *Price) GetDiscountPercentage() float32 {
 // GetDiscountPercentageOk returns a tuple with the DiscountPercentage field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *Price) GetDiscountPercentageOk() (*float32, bool) {
+func (o *Price) GetDiscountPercentageOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -316,8 +316,8 @@ func (o *Price) HasDiscountPercentage() bool {
 	return false
 }
 
-// SetDiscountPercentage gets a reference to the given NullableFloat32 and assigns it to the DiscountPercentage field.
-func (o *Price) SetDiscountPercentage(v float32) {
+// SetDiscountPercentage gets a reference to the given NullableFloat64 and assigns it to the DiscountPercentage field.
+func (o *Price) SetDiscountPercentage(v float64) {
 	o.DiscountPercentage.Set(&v)
 }
 // SetDiscountPercentageNil sets the value for DiscountPercentage to be an explicit nil

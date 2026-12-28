@@ -32,7 +32,7 @@ type ApiRealtorGetFullPropertyDetailRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -68,7 +68,7 @@ func (r ApiRealtorGetFullPropertyDetailRequest) Async(async bool) ApiRealtorGetF
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiRealtorGetFullPropertyDetailRequest) AsyncWait(asyncWait int32) ApiRealtorGetFullPropertyDetailRequest {
+func (r ApiRealtorGetFullPropertyDetailRequest) AsyncWait(asyncWait int64) ApiRealtorGetFullPropertyDetailRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -241,7 +241,7 @@ type ApiRealtorListMarketsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -271,7 +271,7 @@ func (r ApiRealtorListMarketsRequest) Async(async bool) ApiRealtorListMarketsReq
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiRealtorListMarketsRequest) AsyncWait(asyncWait int32) ApiRealtorListMarketsRequest {
+func (r ApiRealtorListMarketsRequest) AsyncWait(asyncWait int64) ApiRealtorListMarketsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -422,12 +422,12 @@ type ApiRealtorLocationAutocompleteRequest struct {
 	ApiService *RealtorAPIService
 	query *string
 	market *string
-	limit *int32
+	limit *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -444,7 +444,7 @@ func (r ApiRealtorLocationAutocompleteRequest) Market(market string) ApiRealtorL
 	return r
 }
 
-func (r ApiRealtorLocationAutocompleteRequest) Limit(limit int32) ApiRealtorLocationAutocompleteRequest {
+func (r ApiRealtorLocationAutocompleteRequest) Limit(limit int64) ApiRealtorLocationAutocompleteRequest {
 	r.limit = &limit
 	return r
 }
@@ -474,7 +474,7 @@ func (r ApiRealtorLocationAutocompleteRequest) Async(async bool) ApiRealtorLocat
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiRealtorLocationAutocompleteRequest) AsyncWait(asyncWait int32) ApiRealtorLocationAutocompleteRequest {
+func (r ApiRealtorLocationAutocompleteRequest) AsyncWait(asyncWait int64) ApiRealtorLocationAutocompleteRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -544,7 +544,7 @@ func (a *RealtorAPIService) RealtorLocationAutocompleteExecute(r ApiRealtorLocat
 	if r.limit != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
 	} else {
-		var defaultValue int32 = 10
+		var defaultValue int64 = 10
 		r.limit = &defaultValue
 	}
 	if r.async != nil {
@@ -879,25 +879,25 @@ type ApiRealtorSearchPropertyListingsRequest struct {
 	location *string
 	market *string
 	status *string
-	priceMin *float32
-	priceMax *float32
-	bedsMin *int32
-	bathsMin *int32
-	sqftMin *int32
-	sqftMax *int32
+	priceMin *float64
+	priceMax *float64
+	bedsMin *int64
+	bathsMin *int64
+	sqftMin *int64
+	sqftMax *int64
 	propertyType *string
 	sort *string
-	page *int32
-	limit *int32
-	latMin *float32
-	latMax *float32
-	lngMin *float32
-	lngMax *float32
+	page *int64
+	limit *int64
+	latMin *float64
+	latMax *float64
+	lngMin *float64
+	lngMax *float64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -920,34 +920,34 @@ func (r ApiRealtorSearchPropertyListingsRequest) Status(status string) ApiRealto
 	return r
 }
 
-func (r ApiRealtorSearchPropertyListingsRequest) PriceMin(priceMin float32) ApiRealtorSearchPropertyListingsRequest {
+func (r ApiRealtorSearchPropertyListingsRequest) PriceMin(priceMin float64) ApiRealtorSearchPropertyListingsRequest {
 	r.priceMin = &priceMin
 	return r
 }
 
-func (r ApiRealtorSearchPropertyListingsRequest) PriceMax(priceMax float32) ApiRealtorSearchPropertyListingsRequest {
+func (r ApiRealtorSearchPropertyListingsRequest) PriceMax(priceMax float64) ApiRealtorSearchPropertyListingsRequest {
 	r.priceMax = &priceMax
 	return r
 }
 
-func (r ApiRealtorSearchPropertyListingsRequest) BedsMin(bedsMin int32) ApiRealtorSearchPropertyListingsRequest {
+func (r ApiRealtorSearchPropertyListingsRequest) BedsMin(bedsMin int64) ApiRealtorSearchPropertyListingsRequest {
 	r.bedsMin = &bedsMin
 	return r
 }
 
-func (r ApiRealtorSearchPropertyListingsRequest) BathsMin(bathsMin int32) ApiRealtorSearchPropertyListingsRequest {
+func (r ApiRealtorSearchPropertyListingsRequest) BathsMin(bathsMin int64) ApiRealtorSearchPropertyListingsRequest {
 	r.bathsMin = &bathsMin
 	return r
 }
 
 // US only
-func (r ApiRealtorSearchPropertyListingsRequest) SqftMin(sqftMin int32) ApiRealtorSearchPropertyListingsRequest {
+func (r ApiRealtorSearchPropertyListingsRequest) SqftMin(sqftMin int64) ApiRealtorSearchPropertyListingsRequest {
 	r.sqftMin = &sqftMin
 	return r
 }
 
 // US only
-func (r ApiRealtorSearchPropertyListingsRequest) SqftMax(sqftMax int32) ApiRealtorSearchPropertyListingsRequest {
+func (r ApiRealtorSearchPropertyListingsRequest) SqftMax(sqftMax int64) ApiRealtorSearchPropertyListingsRequest {
 	r.sqftMax = &sqftMax
 	return r
 }
@@ -964,36 +964,36 @@ func (r ApiRealtorSearchPropertyListingsRequest) Sort(sort string) ApiRealtorSea
 	return r
 }
 
-func (r ApiRealtorSearchPropertyListingsRequest) Page(page int32) ApiRealtorSearchPropertyListingsRequest {
+func (r ApiRealtorSearchPropertyListingsRequest) Page(page int64) ApiRealtorSearchPropertyListingsRequest {
 	r.page = &page
 	return r
 }
 
-func (r ApiRealtorSearchPropertyListingsRequest) Limit(limit int32) ApiRealtorSearchPropertyListingsRequest {
+func (r ApiRealtorSearchPropertyListingsRequest) Limit(limit int64) ApiRealtorSearchPropertyListingsRequest {
 	r.limit = &limit
 	return r
 }
 
 // CA bbox south
-func (r ApiRealtorSearchPropertyListingsRequest) LatMin(latMin float32) ApiRealtorSearchPropertyListingsRequest {
+func (r ApiRealtorSearchPropertyListingsRequest) LatMin(latMin float64) ApiRealtorSearchPropertyListingsRequest {
 	r.latMin = &latMin
 	return r
 }
 
 // CA bbox north
-func (r ApiRealtorSearchPropertyListingsRequest) LatMax(latMax float32) ApiRealtorSearchPropertyListingsRequest {
+func (r ApiRealtorSearchPropertyListingsRequest) LatMax(latMax float64) ApiRealtorSearchPropertyListingsRequest {
 	r.latMax = &latMax
 	return r
 }
 
 // CA bbox west
-func (r ApiRealtorSearchPropertyListingsRequest) LngMin(lngMin float32) ApiRealtorSearchPropertyListingsRequest {
+func (r ApiRealtorSearchPropertyListingsRequest) LngMin(lngMin float64) ApiRealtorSearchPropertyListingsRequest {
 	r.lngMin = &lngMin
 	return r
 }
 
 // CA bbox east
-func (r ApiRealtorSearchPropertyListingsRequest) LngMax(lngMax float32) ApiRealtorSearchPropertyListingsRequest {
+func (r ApiRealtorSearchPropertyListingsRequest) LngMax(lngMax float64) ApiRealtorSearchPropertyListingsRequest {
 	r.lngMax = &lngMax
 	return r
 }
@@ -1023,7 +1023,7 @@ func (r ApiRealtorSearchPropertyListingsRequest) Async(async bool) ApiRealtorSea
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiRealtorSearchPropertyListingsRequest) AsyncWait(asyncWait int32) ApiRealtorSearchPropertyListingsRequest {
+func (r ApiRealtorSearchPropertyListingsRequest) AsyncWait(asyncWait int64) ApiRealtorSearchPropertyListingsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1125,7 +1125,7 @@ func (a *RealtorAPIService) RealtorSearchPropertyListingsExecute(r ApiRealtorSea
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.limit != nil {

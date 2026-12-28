@@ -33,7 +33,7 @@ type ApiGeminiAskGeminiAQuestionRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -87,7 +87,7 @@ func (r ApiGeminiAskGeminiAQuestionRequest) Async(async bool) ApiGeminiAskGemini
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGeminiAskGeminiAQuestionRequest) AsyncWait(asyncWait int32) ApiGeminiAskGeminiAQuestionRequest {
+func (r ApiGeminiAskGeminiAQuestionRequest) AsyncWait(asyncWait int64) ApiGeminiAskGeminiAQuestionRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -267,7 +267,7 @@ type ApiGeminiAskGeminiAQuestionPostRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -297,7 +297,7 @@ func (r ApiGeminiAskGeminiAQuestionPostRequest) Async(async bool) ApiGeminiAskGe
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGeminiAskGeminiAQuestionPostRequest) AsyncWait(asyncWait int32) ApiGeminiAskGeminiAQuestionPostRequest {
+func (r ApiGeminiAskGeminiAQuestionPostRequest) AsyncWait(asyncWait int64) ApiGeminiAskGeminiAQuestionPostRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -683,7 +683,7 @@ type ApiGeminiMeasureABrandSVisibilityInAGeminiAnswerRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -755,7 +755,7 @@ func (r ApiGeminiMeasureABrandSVisibilityInAGeminiAnswerRequest) Async(async boo
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGeminiMeasureABrandSVisibilityInAGeminiAnswerRequest) AsyncWait(asyncWait int32) ApiGeminiMeasureABrandSVisibilityInAGeminiAnswerRequest {
+func (r ApiGeminiMeasureABrandSVisibilityInAGeminiAnswerRequest) AsyncWait(asyncWait int64) ApiGeminiMeasureABrandSVisibilityInAGeminiAnswerRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -945,7 +945,7 @@ type ApiGeminiMeasureABrandSVisibilityInAGeminiAnswerPostRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -975,7 +975,7 @@ func (r ApiGeminiMeasureABrandSVisibilityInAGeminiAnswerPostRequest) Async(async
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGeminiMeasureABrandSVisibilityInAGeminiAnswerPostRequest) AsyncWait(asyncWait int32) ApiGeminiMeasureABrandSVisibilityInAGeminiAnswerPostRequest {
+func (r ApiGeminiMeasureABrandSVisibilityInAGeminiAnswerPostRequest) AsyncWait(asyncWait int64) ApiGeminiMeasureABrandSVisibilityInAGeminiAnswerPostRequest {
 	r.asyncWait = &asyncWait
 	return r
 }

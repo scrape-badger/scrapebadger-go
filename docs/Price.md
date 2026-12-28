@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **Currency** | Pointer to **NullableString** |  | [optional] 
 **IsMarkedDown** | Pointer to **bool** |  | [optional] [default to false]
 **IsOutletPrice** | Pointer to **bool** |  | [optional] [default to false]
-**DiscountPercentage** | Pointer to **NullableFloat32** |  | [optional] 
+**DiscountPercentage** | Pointer to **NullableFloat64** |  | [optional] 
 
 ## Methods
 
@@ -223,20 +223,20 @@ HasIsOutletPrice returns a boolean if a field has been set.
 
 ### GetDiscountPercentage
 
-`func (o *Price) GetDiscountPercentage() float32`
+`func (o *Price) GetDiscountPercentage() float64`
 
 GetDiscountPercentage returns the DiscountPercentage field if non-nil, zero value otherwise.
 
 ### GetDiscountPercentageOk
 
-`func (o *Price) GetDiscountPercentageOk() (*float32, bool)`
+`func (o *Price) GetDiscountPercentageOk() (*float64, bool)`
 
 GetDiscountPercentageOk returns a tuple with the DiscountPercentage field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDiscountPercentage
 
-`func (o *Price) SetDiscountPercentage(v float32)`
+`func (o *Price) SetDiscountPercentage(v float64)`
 
 SetDiscountPercentage sets DiscountPercentage field to given value.
 

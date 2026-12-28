@@ -21,11 +21,11 @@ var _ MappedNullable = &VintedPagination{}
 
 // VintedPagination Page metadata. Resend `time` to page a search deterministically.
 type VintedPagination struct {
-	CurrentPage int32 `json:"current_page"`
-	TotalPages int32 `json:"total_pages"`
-	TotalEntries int32 `json:"total_entries"`
-	PerPage int32 `json:"per_page"`
-	Time NullableInt32 `json:"time,omitempty"`
+	CurrentPage int64 `json:"current_page"`
+	TotalPages int64 `json:"total_pages"`
+	TotalEntries int64 `json:"total_entries"`
+	PerPage int64 `json:"per_page"`
+	Time NullableInt64 `json:"time,omitempty"`
 }
 
 type _VintedPagination VintedPagination
@@ -34,7 +34,7 @@ type _VintedPagination VintedPagination
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewVintedPagination(currentPage int32, totalPages int32, totalEntries int32, perPage int32) *VintedPagination {
+func NewVintedPagination(currentPage int64, totalPages int64, totalEntries int64, perPage int64) *VintedPagination {
 	this := VintedPagination{}
 	this.CurrentPage = currentPage
 	this.TotalPages = totalPages
@@ -52,9 +52,9 @@ func NewVintedPaginationWithDefaults() *VintedPagination {
 }
 
 // GetCurrentPage returns the CurrentPage field value
-func (o *VintedPagination) GetCurrentPage() int32 {
+func (o *VintedPagination) GetCurrentPage() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -63,7 +63,7 @@ func (o *VintedPagination) GetCurrentPage() int32 {
 
 // GetCurrentPageOk returns a tuple with the CurrentPage field value
 // and a boolean to check if the value has been set.
-func (o *VintedPagination) GetCurrentPageOk() (*int32, bool) {
+func (o *VintedPagination) GetCurrentPageOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -71,14 +71,14 @@ func (o *VintedPagination) GetCurrentPageOk() (*int32, bool) {
 }
 
 // SetCurrentPage sets field value
-func (o *VintedPagination) SetCurrentPage(v int32) {
+func (o *VintedPagination) SetCurrentPage(v int64) {
 	o.CurrentPage = v
 }
 
 // GetTotalPages returns the TotalPages field value
-func (o *VintedPagination) GetTotalPages() int32 {
+func (o *VintedPagination) GetTotalPages() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -87,7 +87,7 @@ func (o *VintedPagination) GetTotalPages() int32 {
 
 // GetTotalPagesOk returns a tuple with the TotalPages field value
 // and a boolean to check if the value has been set.
-func (o *VintedPagination) GetTotalPagesOk() (*int32, bool) {
+func (o *VintedPagination) GetTotalPagesOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -95,14 +95,14 @@ func (o *VintedPagination) GetTotalPagesOk() (*int32, bool) {
 }
 
 // SetTotalPages sets field value
-func (o *VintedPagination) SetTotalPages(v int32) {
+func (o *VintedPagination) SetTotalPages(v int64) {
 	o.TotalPages = v
 }
 
 // GetTotalEntries returns the TotalEntries field value
-func (o *VintedPagination) GetTotalEntries() int32 {
+func (o *VintedPagination) GetTotalEntries() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -111,7 +111,7 @@ func (o *VintedPagination) GetTotalEntries() int32 {
 
 // GetTotalEntriesOk returns a tuple with the TotalEntries field value
 // and a boolean to check if the value has been set.
-func (o *VintedPagination) GetTotalEntriesOk() (*int32, bool) {
+func (o *VintedPagination) GetTotalEntriesOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -119,14 +119,14 @@ func (o *VintedPagination) GetTotalEntriesOk() (*int32, bool) {
 }
 
 // SetTotalEntries sets field value
-func (o *VintedPagination) SetTotalEntries(v int32) {
+func (o *VintedPagination) SetTotalEntries(v int64) {
 	o.TotalEntries = v
 }
 
 // GetPerPage returns the PerPage field value
-func (o *VintedPagination) GetPerPage() int32 {
+func (o *VintedPagination) GetPerPage() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -135,7 +135,7 @@ func (o *VintedPagination) GetPerPage() int32 {
 
 // GetPerPageOk returns a tuple with the PerPage field value
 // and a boolean to check if the value has been set.
-func (o *VintedPagination) GetPerPageOk() (*int32, bool) {
+func (o *VintedPagination) GetPerPageOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -143,14 +143,14 @@ func (o *VintedPagination) GetPerPageOk() (*int32, bool) {
 }
 
 // SetPerPage sets field value
-func (o *VintedPagination) SetPerPage(v int32) {
+func (o *VintedPagination) SetPerPage(v int64) {
 	o.PerPage = v
 }
 
 // GetTime returns the Time field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *VintedPagination) GetTime() int32 {
+func (o *VintedPagination) GetTime() int64 {
 	if o == nil || IsNil(o.Time.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.Time.Get()
@@ -159,7 +159,7 @@ func (o *VintedPagination) GetTime() int32 {
 // GetTimeOk returns a tuple with the Time field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *VintedPagination) GetTimeOk() (*int32, bool) {
+func (o *VintedPagination) GetTimeOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -175,8 +175,8 @@ func (o *VintedPagination) HasTime() bool {
 	return false
 }
 
-// SetTime gets a reference to the given NullableInt32 and assigns it to the Time field.
-func (o *VintedPagination) SetTime(v int32) {
+// SetTime gets a reference to the given NullableInt64 and assigns it to the Time field.
+func (o *VintedPagination) SetTime(v int64) {
 	o.Time.Set(&v)
 }
 // SetTimeNil sets the value for Time to be an explicit nil

@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Level** | **int32** |  | 
+**Level** | **int64** |  | 
 **Text** | **string** |  | 
 **Anchor** | **string** |  | 
 
@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 
 ### NewGitHubReadmeHeading
 
-`func NewGitHubReadmeHeading(level int32, text string, anchor string, ) *GitHubReadmeHeading`
+`func NewGitHubReadmeHeading(level int64, text string, anchor string, ) *GitHubReadmeHeading`
 
 NewGitHubReadmeHeading instantiates a new GitHubReadmeHeading object
 This constructor will assign default values to properties that have it defined,
@@ -29,20 +29,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetLevel
 
-`func (o *GitHubReadmeHeading) GetLevel() int32`
+`func (o *GitHubReadmeHeading) GetLevel() int64`
 
 GetLevel returns the Level field if non-nil, zero value otherwise.
 
 ### GetLevelOk
 
-`func (o *GitHubReadmeHeading) GetLevelOk() (*int32, bool)`
+`func (o *GitHubReadmeHeading) GetLevelOk() (*int64, bool)`
 
 GetLevelOk returns a tuple with the Level field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLevel
 
-`func (o *GitHubReadmeHeading) SetLevel(v int32)`
+`func (o *GitHubReadmeHeading) SetLevel(v int64)`
 
 SetLevel sets Level field to given value.
 

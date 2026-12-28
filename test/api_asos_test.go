@@ -26,7 +26,7 @@ func Test_scrapebadger_ASOSAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var productId int32
+		var productId int64
 
 		resp, httpRes, err := apiClient.ASOSAPI.AsosGetProductDetail(context.Background(), productId).Execute()
 

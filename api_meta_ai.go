@@ -31,7 +31,7 @@ type ApiMetaAiAskMetaAiAQuestionRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -73,7 +73,7 @@ func (r ApiMetaAiAskMetaAiAQuestionRequest) Async(async bool) ApiMetaAiAskMetaAi
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiMetaAiAskMetaAiAQuestionRequest) AsyncWait(asyncWait int32) ApiMetaAiAskMetaAiAQuestionRequest {
+func (r ApiMetaAiAskMetaAiAQuestionRequest) AsyncWait(asyncWait int64) ApiMetaAiAskMetaAiAQuestionRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -244,7 +244,7 @@ type ApiMetaAiAskMetaAiAQuestionPostRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -274,7 +274,7 @@ func (r ApiMetaAiAskMetaAiAQuestionPostRequest) Async(async bool) ApiMetaAiAskMe
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiMetaAiAskMetaAiAQuestionPostRequest) AsyncWait(asyncWait int32) ApiMetaAiAskMetaAiAQuestionPostRequest {
+func (r ApiMetaAiAskMetaAiAQuestionPostRequest) AsyncWait(asyncWait int64) ApiMetaAiAskMetaAiAQuestionPostRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -428,7 +428,7 @@ type ApiMetaAiListMetaAiAssistantModesRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -464,7 +464,7 @@ func (r ApiMetaAiListMetaAiAssistantModesRequest) Async(async bool) ApiMetaAiLis
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiMetaAiListMetaAiAssistantModesRequest) AsyncWait(asyncWait int32) ApiMetaAiListMetaAiAssistantModesRequest {
+func (r ApiMetaAiListMetaAiAssistantModesRequest) AsyncWait(asyncWait int64) ApiMetaAiListMetaAiAssistantModesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }

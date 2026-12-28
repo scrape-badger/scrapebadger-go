@@ -10,9 +10,9 @@ Name | Type | Description | Notes
 **TrustpilotUrl** | **string** |  | 
 **WebsiteUrl** | Pointer to **NullableString** |  | [optional] 
 **LogoUrl** | Pointer to **NullableString** |  | [optional] 
-**TrustScore** | Pointer to **NullableFloat32** |  | [optional] 
-**Stars** | Pointer to **NullableFloat32** |  | [optional] 
-**ReviewCount** | **int32** |  | 
+**TrustScore** | Pointer to **NullableFloat64** |  | [optional] 
+**Stars** | Pointer to **NullableFloat64** |  | [optional] 
+**ReviewCount** | **int64** |  | 
 **Location** | [**Location**](Location.md) |  | 
 **Phone** | Pointer to **NullableString** |  | [optional] 
 **Email** | Pointer to **NullableString** |  | [optional] 
@@ -23,7 +23,7 @@ Name | Type | Description | Notes
 
 ### NewCategoryBusiness
 
-`func NewCategoryBusiness(id string, name string, domain string, trustpilotUrl string, reviewCount int32, location Location, categories []Category, recentReviews []RecentReview, ) *CategoryBusiness`
+`func NewCategoryBusiness(id string, name string, domain string, trustpilotUrl string, reviewCount int64, location Location, categories []Category, recentReviews []RecentReview, ) *CategoryBusiness`
 
 NewCategoryBusiness instantiates a new CategoryBusiness object
 This constructor will assign default values to properties that have it defined,
@@ -190,20 +190,20 @@ HasLogoUrl returns a boolean if a field has been set.
 UnsetLogoUrl ensures that no value is present for LogoUrl, not even an explicit nil
 ### GetTrustScore
 
-`func (o *CategoryBusiness) GetTrustScore() float32`
+`func (o *CategoryBusiness) GetTrustScore() float64`
 
 GetTrustScore returns the TrustScore field if non-nil, zero value otherwise.
 
 ### GetTrustScoreOk
 
-`func (o *CategoryBusiness) GetTrustScoreOk() (*float32, bool)`
+`func (o *CategoryBusiness) GetTrustScoreOk() (*float64, bool)`
 
 GetTrustScoreOk returns a tuple with the TrustScore field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTrustScore
 
-`func (o *CategoryBusiness) SetTrustScore(v float32)`
+`func (o *CategoryBusiness) SetTrustScore(v float64)`
 
 SetTrustScore sets TrustScore field to given value.
 
@@ -225,20 +225,20 @@ HasTrustScore returns a boolean if a field has been set.
 UnsetTrustScore ensures that no value is present for TrustScore, not even an explicit nil
 ### GetStars
 
-`func (o *CategoryBusiness) GetStars() float32`
+`func (o *CategoryBusiness) GetStars() float64`
 
 GetStars returns the Stars field if non-nil, zero value otherwise.
 
 ### GetStarsOk
 
-`func (o *CategoryBusiness) GetStarsOk() (*float32, bool)`
+`func (o *CategoryBusiness) GetStarsOk() (*float64, bool)`
 
 GetStarsOk returns a tuple with the Stars field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetStars
 
-`func (o *CategoryBusiness) SetStars(v float32)`
+`func (o *CategoryBusiness) SetStars(v float64)`
 
 SetStars sets Stars field to given value.
 
@@ -260,20 +260,20 @@ HasStars returns a boolean if a field has been set.
 UnsetStars ensures that no value is present for Stars, not even an explicit nil
 ### GetReviewCount
 
-`func (o *CategoryBusiness) GetReviewCount() int32`
+`func (o *CategoryBusiness) GetReviewCount() int64`
 
 GetReviewCount returns the ReviewCount field if non-nil, zero value otherwise.
 
 ### GetReviewCountOk
 
-`func (o *CategoryBusiness) GetReviewCountOk() (*int32, bool)`
+`func (o *CategoryBusiness) GetReviewCountOk() (*int64, bool)`
 
 GetReviewCountOk returns a tuple with the ReviewCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetReviewCount
 
-`func (o *CategoryBusiness) SetReviewCount(v int32)`
+`func (o *CategoryBusiness) SetReviewCount(v int64)`
 
 SetReviewCount sets ReviewCount field to given value.
 

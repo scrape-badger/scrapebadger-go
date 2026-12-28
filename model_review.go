@@ -24,17 +24,20 @@ type Review struct {
 	Url string `json:"url"`
 	Title NullableString `json:"title,omitempty"`
 	Text string `json:"text"`
-	Rating int32 `json:"rating"`
+	Rating int64 `json:"rating"`
 	Language NullableString `json:"language,omitempty"`
 	PublishedAt NullableString `json:"published_at,omitempty"`
+	// Date of the experience.
 	ExperiencedAt NullableString `json:"experienced_at,omitempty"`
 	UpdatedAt NullableString `json:"updated_at,omitempty"`
-	Likes int32 `json:"likes"`
+	Likes int64 `json:"likes"`
+	// How the review was collected, e.g. Organic, Invitation.
 	Source NullableString `json:"source,omitempty"`
 	IsVerified bool `json:"is_verified"`
 	VerificationLevel NullableString `json:"verification_level,omitempty"`
 	VerificationSource NullableString `json:"verification_source,omitempty"`
 	Consumer Consumer `json:"consumer"`
+	// The business's public reply.
 	Reply NullableReply `json:"reply,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
@@ -45,7 +48,7 @@ type _Review Review
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewReview(id string, url string, text string, rating int32, likes int32, isVerified bool, consumer Consumer) *Review {
+func NewReview(id string, url string, text string, rating int64, likes int64, isVerified bool, consumer Consumer) *Review {
 	this := Review{}
 	this.Id = id
 	this.Url = url
@@ -180,9 +183,9 @@ func (o *Review) SetText(v string) {
 }
 
 // GetRating returns the Rating field value
-func (o *Review) GetRating() int32 {
+func (o *Review) GetRating() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -191,7 +194,7 @@ func (o *Review) GetRating() int32 {
 
 // GetRatingOk returns a tuple with the Rating field value
 // and a boolean to check if the value has been set.
-func (o *Review) GetRatingOk() (*int32, bool) {
+func (o *Review) GetRatingOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -199,7 +202,7 @@ func (o *Review) GetRatingOk() (*int32, bool) {
 }
 
 // SetRating sets field value
-func (o *Review) SetRating(v int32) {
+func (o *Review) SetRating(v int64) {
 	o.Rating = v
 }
 
@@ -372,9 +375,9 @@ func (o *Review) UnsetUpdatedAt() {
 }
 
 // GetLikes returns the Likes field value
-func (o *Review) GetLikes() int32 {
+func (o *Review) GetLikes() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -383,7 +386,7 @@ func (o *Review) GetLikes() int32 {
 
 // GetLikesOk returns a tuple with the Likes field value
 // and a boolean to check if the value has been set.
-func (o *Review) GetLikesOk() (*int32, bool) {
+func (o *Review) GetLikesOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -391,7 +394,7 @@ func (o *Review) GetLikesOk() (*int32, bool) {
 }
 
 // SetLikes sets field value
-func (o *Review) SetLikes(v int32) {
+func (o *Review) SetLikes(v int64) {
 	o.Likes = v
 }
 

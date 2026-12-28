@@ -4,13 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**VariantId** | Pointer to **NullableInt32** |  | [optional] 
-**Id** | Pointer to **NullableInt32** |  | [optional] 
+**VariantId** | Pointer to **NullableInt64** |  | [optional] 
+**Id** | Pointer to **NullableInt64** |  | [optional] 
 **Size** | Pointer to **NullableString** |  | [optional] 
 **BrandSize** | Pointer to **NullableString** |  | [optional] 
-**SizeId** | Pointer to **NullableInt32** |  | [optional] 
+**SizeId** | Pointer to **NullableInt64** |  | [optional] 
 **Colour** | Pointer to **NullableString** |  | [optional] 
-**ColourWayId** | Pointer to **NullableInt32** |  | [optional] 
+**ColourWayId** | Pointer to **NullableInt64** |  | [optional] 
 **Sku** | Pointer to **NullableString** |  | [optional] 
 **IsAvailable** | Pointer to **NullableBool** |  | [optional] 
 **IsInStock** | Pointer to **NullableBool** |  | [optional] 
@@ -39,20 +39,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetVariantId
 
-`func (o *Variant) GetVariantId() int32`
+`func (o *Variant) GetVariantId() int64`
 
 GetVariantId returns the VariantId field if non-nil, zero value otherwise.
 
 ### GetVariantIdOk
 
-`func (o *Variant) GetVariantIdOk() (*int32, bool)`
+`func (o *Variant) GetVariantIdOk() (*int64, bool)`
 
 GetVariantIdOk returns a tuple with the VariantId field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetVariantId
 
-`func (o *Variant) SetVariantId(v int32)`
+`func (o *Variant) SetVariantId(v int64)`
 
 SetVariantId sets VariantId field to given value.
 
@@ -74,20 +74,20 @@ HasVariantId returns a boolean if a field has been set.
 UnsetVariantId ensures that no value is present for VariantId, not even an explicit nil
 ### GetId
 
-`func (o *Variant) GetId() int32`
+`func (o *Variant) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *Variant) GetIdOk() (*int32, bool)`
+`func (o *Variant) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *Variant) SetId(v int32)`
+`func (o *Variant) SetId(v int64)`
 
 SetId sets Id field to given value.
 
@@ -179,20 +179,20 @@ HasBrandSize returns a boolean if a field has been set.
 UnsetBrandSize ensures that no value is present for BrandSize, not even an explicit nil
 ### GetSizeId
 
-`func (o *Variant) GetSizeId() int32`
+`func (o *Variant) GetSizeId() int64`
 
 GetSizeId returns the SizeId field if non-nil, zero value otherwise.
 
 ### GetSizeIdOk
 
-`func (o *Variant) GetSizeIdOk() (*int32, bool)`
+`func (o *Variant) GetSizeIdOk() (*int64, bool)`
 
 GetSizeIdOk returns a tuple with the SizeId field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSizeId
 
-`func (o *Variant) SetSizeId(v int32)`
+`func (o *Variant) SetSizeId(v int64)`
 
 SetSizeId sets SizeId field to given value.
 
@@ -249,20 +249,20 @@ HasColour returns a boolean if a field has been set.
 UnsetColour ensures that no value is present for Colour, not even an explicit nil
 ### GetColourWayId
 
-`func (o *Variant) GetColourWayId() int32`
+`func (o *Variant) GetColourWayId() int64`
 
 GetColourWayId returns the ColourWayId field if non-nil, zero value otherwise.
 
 ### GetColourWayIdOk
 
-`func (o *Variant) GetColourWayIdOk() (*int32, bool)`
+`func (o *Variant) GetColourWayIdOk() (*int64, bool)`
 
 GetColourWayIdOk returns a tuple with the ColourWayId field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetColourWayId
 
-`func (o *Variant) SetColourWayId(v int32)`
+`func (o *Variant) SetColourWayId(v int64)`
 
 SetColourWayId sets ColourWayId field to given value.
 

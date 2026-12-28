@@ -254,26 +254,26 @@ type ApiBookingGetPropertyDetailRequest struct {
 	ApiService *BookingAPIService
 	countryCode string
 	slug string
-	photos *int32
-	questions *int32
+	photos *int64
+	questions *int64
 	language *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
 
 // Gallery photos to return
-func (r ApiBookingGetPropertyDetailRequest) Photos(photos int32) ApiBookingGetPropertyDetailRequest {
+func (r ApiBookingGetPropertyDetailRequest) Photos(photos int64) ApiBookingGetPropertyDetailRequest {
 	r.photos = &photos
 	return r
 }
 
 // Guest Q&amp;A pairs to return
-func (r ApiBookingGetPropertyDetailRequest) Questions(questions int32) ApiBookingGetPropertyDetailRequest {
+func (r ApiBookingGetPropertyDetailRequest) Questions(questions int64) ApiBookingGetPropertyDetailRequest {
 	r.questions = &questions
 	return r
 }
@@ -309,7 +309,7 @@ func (r ApiBookingGetPropertyDetailRequest) Async(async bool) ApiBookingGetPrope
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiBookingGetPropertyDetailRequest) AsyncWait(asyncWait int32) ApiBookingGetPropertyDetailRequest {
+func (r ApiBookingGetPropertyDetailRequest) AsyncWait(asyncWait int64) ApiBookingGetPropertyDetailRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -386,13 +386,13 @@ func (a *BookingAPIService) BookingGetPropertyDetailExecute(r ApiBookingGetPrope
 	if r.photos != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "photos", r.photos, "form", "")
 	} else {
-		var defaultValue int32 = 40
+		var defaultValue int64 = 40
 		r.photos = &defaultValue
 	}
 	if r.questions != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "questions", r.questions, "form", "")
 	} else {
-		var defaultValue int32 = 10
+		var defaultValue int64 = 10
 		r.questions = &defaultValue
 	}
 	if r.language != nil {
@@ -503,8 +503,8 @@ type ApiBookingGetPropertyReviewsRequest struct {
 	ApiService *BookingAPIService
 	countryCode string
 	slug string
-	limit *int32
-	offset *int32
+	limit *int64
+	offset *int64
 	sort *string
 	reviewLanguage *string
 	guestType *string
@@ -513,17 +513,17 @@ type ApiBookingGetPropertyReviewsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
 
-func (r ApiBookingGetPropertyReviewsRequest) Limit(limit int32) ApiBookingGetPropertyReviewsRequest {
+func (r ApiBookingGetPropertyReviewsRequest) Limit(limit int64) ApiBookingGetPropertyReviewsRequest {
 	r.limit = &limit
 	return r
 }
 
-func (r ApiBookingGetPropertyReviewsRequest) Offset(offset int32) ApiBookingGetPropertyReviewsRequest {
+func (r ApiBookingGetPropertyReviewsRequest) Offset(offset int64) ApiBookingGetPropertyReviewsRequest {
 	r.offset = &offset
 	return r
 }
@@ -577,7 +577,7 @@ func (r ApiBookingGetPropertyReviewsRequest) Async(async bool) ApiBookingGetProp
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiBookingGetPropertyReviewsRequest) AsyncWait(asyncWait int32) ApiBookingGetPropertyReviewsRequest {
+func (r ApiBookingGetPropertyReviewsRequest) AsyncWait(asyncWait int64) ApiBookingGetPropertyReviewsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -653,13 +653,13 @@ func (a *BookingAPIService) BookingGetPropertyReviewsExecute(r ApiBookingGetProp
 	if r.limit != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
 	} else {
-		var defaultValue int32 = 25
+		var defaultValue int64 = 25
 		r.limit = &defaultValue
 	}
 	if r.offset != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "offset", r.offset, "form", "")
 	} else {
-		var defaultValue int32 = 0
+		var defaultValue int64 = 0
 		r.offset = &defaultValue
 	}
 	if r.sort != nil {
@@ -784,16 +784,16 @@ type ApiBookingGetRoomTypesAndLiveRatesRequest struct {
 	slug string
 	checkin *string
 	checkout *string
-	adults *int32
+	adults *int64
 	children *string
-	rooms *int32
+	rooms *int64
 	currency *string
 	language *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -810,7 +810,7 @@ func (r ApiBookingGetRoomTypesAndLiveRatesRequest) Checkout(checkout string) Api
 	return r
 }
 
-func (r ApiBookingGetRoomTypesAndLiveRatesRequest) Adults(adults int32) ApiBookingGetRoomTypesAndLiveRatesRequest {
+func (r ApiBookingGetRoomTypesAndLiveRatesRequest) Adults(adults int64) ApiBookingGetRoomTypesAndLiveRatesRequest {
 	r.adults = &adults
 	return r
 }
@@ -821,7 +821,7 @@ func (r ApiBookingGetRoomTypesAndLiveRatesRequest) Children(children string) Api
 	return r
 }
 
-func (r ApiBookingGetRoomTypesAndLiveRatesRequest) Rooms(rooms int32) ApiBookingGetRoomTypesAndLiveRatesRequest {
+func (r ApiBookingGetRoomTypesAndLiveRatesRequest) Rooms(rooms int64) ApiBookingGetRoomTypesAndLiveRatesRequest {
 	r.rooms = &rooms
 	return r
 }
@@ -863,7 +863,7 @@ func (r ApiBookingGetRoomTypesAndLiveRatesRequest) Async(async bool) ApiBookingG
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiBookingGetRoomTypesAndLiveRatesRequest) AsyncWait(asyncWait int32) ApiBookingGetRoomTypesAndLiveRatesRequest {
+func (r ApiBookingGetRoomTypesAndLiveRatesRequest) AsyncWait(asyncWait int64) ApiBookingGetRoomTypesAndLiveRatesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -950,7 +950,7 @@ func (a *BookingAPIService) BookingGetRoomTypesAndLiveRatesExecute(r ApiBookingG
 	if r.adults != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "adults", r.adults, "form", "")
 	} else {
-		var defaultValue int32 = 2
+		var defaultValue int64 = 2
 		r.adults = &defaultValue
 	}
 	if r.children != nil {
@@ -959,7 +959,7 @@ func (a *BookingAPIService) BookingGetRoomTypesAndLiveRatesExecute(r ApiBookingG
 	if r.rooms != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "rooms", r.rooms, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.rooms = &defaultValue
 	}
 	if r.currency != nil {
@@ -1072,13 +1072,13 @@ type ApiBookingSearchDestinationsRequest struct {
 	ctx context.Context
 	ApiService *BookingAPIService
 	query *string
-	limit *int32
+	limit *int64
 	language *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1089,7 +1089,7 @@ func (r ApiBookingSearchDestinationsRequest) Query(query string) ApiBookingSearc
 	return r
 }
 
-func (r ApiBookingSearchDestinationsRequest) Limit(limit int32) ApiBookingSearchDestinationsRequest {
+func (r ApiBookingSearchDestinationsRequest) Limit(limit int64) ApiBookingSearchDestinationsRequest {
 	r.limit = &limit
 	return r
 }
@@ -1125,7 +1125,7 @@ func (r ApiBookingSearchDestinationsRequest) Async(async bool) ApiBookingSearchD
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiBookingSearchDestinationsRequest) AsyncWait(asyncWait int32) ApiBookingSearchDestinationsRequest {
+func (r ApiBookingSearchDestinationsRequest) AsyncWait(asyncWait int64) ApiBookingSearchDestinationsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1190,7 +1190,7 @@ func (a *BookingAPIService) BookingSearchDestinationsExecute(r ApiBookingSearchD
 	if r.limit != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
 	} else {
-		var defaultValue int32 = 8
+		var defaultValue int64 = 8
 		r.limit = &defaultValue
 	}
 	if r.language != nil {
@@ -1300,15 +1300,15 @@ type ApiBookingSearchPropertiesRequest struct {
 	ctx context.Context
 	ApiService *BookingAPIService
 	location *string
-	destId *int32
+	destId *int64
 	destType *string
 	checkin *string
 	checkout *string
-	adults *int32
+	adults *int64
 	children *string
-	rooms *int32
-	offset *int32
-	limit *int32
+	rooms *int64
+	offset *int64
+	limit *int64
 	sort *string
 	filters *string
 	currency *string
@@ -1317,7 +1317,7 @@ type ApiBookingSearchPropertiesRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1329,7 +1329,7 @@ func (r ApiBookingSearchPropertiesRequest) Location(location string) ApiBookingS
 }
 
 // Exact destination id (ufi) from /destinations
-func (r ApiBookingSearchPropertiesRequest) DestId(destId int32) ApiBookingSearchPropertiesRequest {
+func (r ApiBookingSearchPropertiesRequest) DestId(destId int64) ApiBookingSearchPropertiesRequest {
 	r.destId = &destId
 	return r
 }
@@ -1352,7 +1352,7 @@ func (r ApiBookingSearchPropertiesRequest) Checkout(checkout string) ApiBookingS
 	return r
 }
 
-func (r ApiBookingSearchPropertiesRequest) Adults(adults int32) ApiBookingSearchPropertiesRequest {
+func (r ApiBookingSearchPropertiesRequest) Adults(adults int64) ApiBookingSearchPropertiesRequest {
 	r.adults = &adults
 	return r
 }
@@ -1363,18 +1363,18 @@ func (r ApiBookingSearchPropertiesRequest) Children(children string) ApiBookingS
 	return r
 }
 
-func (r ApiBookingSearchPropertiesRequest) Rooms(rooms int32) ApiBookingSearchPropertiesRequest {
+func (r ApiBookingSearchPropertiesRequest) Rooms(rooms int64) ApiBookingSearchPropertiesRequest {
 	r.rooms = &rooms
 	return r
 }
 
 // Result offset for pagination, 0 to 1000. Booking serves a search&#39;s first 1,000 results plus one page; a larger offset is a 400
-func (r ApiBookingSearchPropertiesRequest) Offset(offset int32) ApiBookingSearchPropertiesRequest {
+func (r ApiBookingSearchPropertiesRequest) Offset(offset int64) ApiBookingSearchPropertiesRequest {
 	r.offset = &offset
 	return r
 }
 
-func (r ApiBookingSearchPropertiesRequest) Limit(limit int32) ApiBookingSearchPropertiesRequest {
+func (r ApiBookingSearchPropertiesRequest) Limit(limit int64) ApiBookingSearchPropertiesRequest {
 	r.limit = &limit
 	return r
 }
@@ -1428,7 +1428,7 @@ func (r ApiBookingSearchPropertiesRequest) Async(async bool) ApiBookingSearchPro
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiBookingSearchPropertiesRequest) AsyncWait(asyncWait int32) ApiBookingSearchPropertiesRequest {
+func (r ApiBookingSearchPropertiesRequest) AsyncWait(asyncWait int64) ApiBookingSearchPropertiesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1510,7 +1510,7 @@ func (a *BookingAPIService) BookingSearchPropertiesExecute(r ApiBookingSearchPro
 	if r.adults != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "adults", r.adults, "form", "")
 	} else {
-		var defaultValue int32 = 2
+		var defaultValue int64 = 2
 		r.adults = &defaultValue
 	}
 	if r.children != nil {
@@ -1519,19 +1519,19 @@ func (a *BookingAPIService) BookingSearchPropertiesExecute(r ApiBookingSearchPro
 	if r.rooms != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "rooms", r.rooms, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.rooms = &defaultValue
 	}
 	if r.offset != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "offset", r.offset, "form", "")
 	} else {
-		var defaultValue int32 = 0
+		var defaultValue int64 = 0
 		r.offset = &defaultValue
 	}
 	if r.limit != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
 	} else {
-		var defaultValue int32 = 25
+		var defaultValue int64 = 25
 		r.limit = &defaultValue
 	}
 	if r.sort != nil {

@@ -23,8 +23,8 @@ var _ MappedNullable = &FilterRuleCreate{}
 type FilterRuleCreate struct {
 	Tag string `json:"tag"`
 	Query string `json:"query"`
-	IntervalSeconds float32 `json:"interval_seconds"`
-	MaxResultsPerPoll *int32 `json:"max_results_per_poll,omitempty"`
+	IntervalSeconds float64 `json:"interval_seconds"`
+	MaxResultsPerPoll *int64 `json:"max_results_per_poll,omitempty"`
 	WebhookUrl NullableString `json:"webhook_url,omitempty"`
 	WebhookSecret NullableString `json:"webhook_secret,omitempty"`
 }
@@ -35,12 +35,12 @@ type _FilterRuleCreate FilterRuleCreate
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewFilterRuleCreate(tag string, query string, intervalSeconds float32) *FilterRuleCreate {
+func NewFilterRuleCreate(tag string, query string, intervalSeconds float64) *FilterRuleCreate {
 	this := FilterRuleCreate{}
 	this.Tag = tag
 	this.Query = query
 	this.IntervalSeconds = intervalSeconds
-	var maxResultsPerPoll int32 = 20
+	var maxResultsPerPoll int64 = 20
 	this.MaxResultsPerPoll = &maxResultsPerPoll
 	return &this
 }
@@ -50,7 +50,7 @@ func NewFilterRuleCreate(tag string, query string, intervalSeconds float32) *Fil
 // but it doesn't guarantee that properties required by API are set
 func NewFilterRuleCreateWithDefaults() *FilterRuleCreate {
 	this := FilterRuleCreate{}
-	var maxResultsPerPoll int32 = 20
+	var maxResultsPerPoll int64 = 20
 	this.MaxResultsPerPoll = &maxResultsPerPoll
 	return &this
 }
@@ -104,9 +104,9 @@ func (o *FilterRuleCreate) SetQuery(v string) {
 }
 
 // GetIntervalSeconds returns the IntervalSeconds field value
-func (o *FilterRuleCreate) GetIntervalSeconds() float32 {
+func (o *FilterRuleCreate) GetIntervalSeconds() float64 {
 	if o == nil {
-		var ret float32
+		var ret float64
 		return ret
 	}
 
@@ -115,7 +115,7 @@ func (o *FilterRuleCreate) GetIntervalSeconds() float32 {
 
 // GetIntervalSecondsOk returns a tuple with the IntervalSeconds field value
 // and a boolean to check if the value has been set.
-func (o *FilterRuleCreate) GetIntervalSecondsOk() (*float32, bool) {
+func (o *FilterRuleCreate) GetIntervalSecondsOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -123,14 +123,14 @@ func (o *FilterRuleCreate) GetIntervalSecondsOk() (*float32, bool) {
 }
 
 // SetIntervalSeconds sets field value
-func (o *FilterRuleCreate) SetIntervalSeconds(v float32) {
+func (o *FilterRuleCreate) SetIntervalSeconds(v float64) {
 	o.IntervalSeconds = v
 }
 
 // GetMaxResultsPerPoll returns the MaxResultsPerPoll field value if set, zero value otherwise.
-func (o *FilterRuleCreate) GetMaxResultsPerPoll() int32 {
+func (o *FilterRuleCreate) GetMaxResultsPerPoll() int64 {
 	if o == nil || IsNil(o.MaxResultsPerPoll) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.MaxResultsPerPoll
@@ -138,7 +138,7 @@ func (o *FilterRuleCreate) GetMaxResultsPerPoll() int32 {
 
 // GetMaxResultsPerPollOk returns a tuple with the MaxResultsPerPoll field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *FilterRuleCreate) GetMaxResultsPerPollOk() (*int32, bool) {
+func (o *FilterRuleCreate) GetMaxResultsPerPollOk() (*int64, bool) {
 	if o == nil || IsNil(o.MaxResultsPerPoll) {
 		return nil, false
 	}
@@ -154,8 +154,8 @@ func (o *FilterRuleCreate) HasMaxResultsPerPoll() bool {
 	return false
 }
 
-// SetMaxResultsPerPoll gets a reference to the given int32 and assigns it to the MaxResultsPerPoll field.
-func (o *FilterRuleCreate) SetMaxResultsPerPoll(v int32) {
+// SetMaxResultsPerPoll gets a reference to the given int64 and assigns it to the MaxResultsPerPoll field.
+func (o *FilterRuleCreate) SetMaxResultsPerPoll(v int64) {
 	o.MaxResultsPerPoll = &v
 }
 

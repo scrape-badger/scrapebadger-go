@@ -28,19 +28,19 @@ type YelpSearchResponse struct {
 	// False when Yelp could not place the query; results are then Yelp's broader ranking for the location, as Yelp shows them.
 	QueryMatched bool `json:"query_matched"`
 	// Yelp's reported total; at most 110 are browsable.
-	TotalResults int32 `json:"total_results"`
-	Page int32 `json:"page"`
-	PageSize int32 `json:"page_size"`
-	TotalPages int32 `json:"total_pages"`
-	HasNextPage bool `json:"has_next_page"`
-	NextPage NullableInt32 `json:"next_page,omitempty"`
+	TotalResults int64 `json:"total_results"`
+	Page int64 `json:"page"`
+	PageSize int64 `json:"page_size"`
+	TotalPages int64 `json:"total_pages"`
+	NextPageAvailable bool `json:"has_next_page"`
+	NextPage NullableInt64 `json:"next_page,omitempty"`
 	Results []YelpBusiness `json:"results"`
 	Ads []YelpBusiness `json:"ads"`
 	Filters map[string]YelpFilterGroup `json:"filters"`
 	RelatedSearches []YelpLink `json:"related_searches"`
 	SourceUrl string `json:"source_url"`
 	FetchedAt string `json:"fetched_at"`
-	FetchedUtc float32 `json:"fetched_utc"`
+	FetchedUtc float64 `json:"fetched_utc"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -50,7 +50,7 @@ type _YelpSearchResponse YelpSearchResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewYelpSearchResponse(market string, query NullableString, location string, locationResolved YelpResolvedLocation, queryMatched bool, totalResults int32, page int32, pageSize int32, totalPages int32, hasNextPage bool, results []YelpBusiness, ads []YelpBusiness, filters map[string]YelpFilterGroup, relatedSearches []YelpLink, sourceUrl string, fetchedAt string, fetchedUtc float32) *YelpSearchResponse {
+func NewYelpSearchResponse(market string, query NullableString, location string, locationResolved YelpResolvedLocation, queryMatched bool, totalResults int64, page int64, pageSize int64, totalPages int64, nextPageAvailable bool, results []YelpBusiness, ads []YelpBusiness, filters map[string]YelpFilterGroup, relatedSearches []YelpLink, sourceUrl string, fetchedAt string, fetchedUtc float64) *YelpSearchResponse {
 	this := YelpSearchResponse{}
 	this.Market = market
 	this.Query = query
@@ -61,7 +61,7 @@ func NewYelpSearchResponse(market string, query NullableString, location string,
 	this.Page = page
 	this.PageSize = pageSize
 	this.TotalPages = totalPages
-	this.HasNextPage = hasNextPage
+	this.NextPageAvailable = nextPageAvailable
 	this.Results = results
 	this.Ads = ads
 	this.Filters = filters
@@ -245,9 +245,9 @@ func (o *YelpSearchResponse) SetQueryMatched(v bool) {
 }
 
 // GetTotalResults returns the TotalResults field value
-func (o *YelpSearchResponse) GetTotalResults() int32 {
+func (o *YelpSearchResponse) GetTotalResults() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -256,7 +256,7 @@ func (o *YelpSearchResponse) GetTotalResults() int32 {
 
 // GetTotalResultsOk returns a tuple with the TotalResults field value
 // and a boolean to check if the value has been set.
-func (o *YelpSearchResponse) GetTotalResultsOk() (*int32, bool) {
+func (o *YelpSearchResponse) GetTotalResultsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -264,14 +264,14 @@ func (o *YelpSearchResponse) GetTotalResultsOk() (*int32, bool) {
 }
 
 // SetTotalResults sets field value
-func (o *YelpSearchResponse) SetTotalResults(v int32) {
+func (o *YelpSearchResponse) SetTotalResults(v int64) {
 	o.TotalResults = v
 }
 
 // GetPage returns the Page field value
-func (o *YelpSearchResponse) GetPage() int32 {
+func (o *YelpSearchResponse) GetPage() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -280,7 +280,7 @@ func (o *YelpSearchResponse) GetPage() int32 {
 
 // GetPageOk returns a tuple with the Page field value
 // and a boolean to check if the value has been set.
-func (o *YelpSearchResponse) GetPageOk() (*int32, bool) {
+func (o *YelpSearchResponse) GetPageOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -288,14 +288,14 @@ func (o *YelpSearchResponse) GetPageOk() (*int32, bool) {
 }
 
 // SetPage sets field value
-func (o *YelpSearchResponse) SetPage(v int32) {
+func (o *YelpSearchResponse) SetPage(v int64) {
 	o.Page = v
 }
 
 // GetPageSize returns the PageSize field value
-func (o *YelpSearchResponse) GetPageSize() int32 {
+func (o *YelpSearchResponse) GetPageSize() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -304,7 +304,7 @@ func (o *YelpSearchResponse) GetPageSize() int32 {
 
 // GetPageSizeOk returns a tuple with the PageSize field value
 // and a boolean to check if the value has been set.
-func (o *YelpSearchResponse) GetPageSizeOk() (*int32, bool) {
+func (o *YelpSearchResponse) GetPageSizeOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -312,14 +312,14 @@ func (o *YelpSearchResponse) GetPageSizeOk() (*int32, bool) {
 }
 
 // SetPageSize sets field value
-func (o *YelpSearchResponse) SetPageSize(v int32) {
+func (o *YelpSearchResponse) SetPageSize(v int64) {
 	o.PageSize = v
 }
 
 // GetTotalPages returns the TotalPages field value
-func (o *YelpSearchResponse) GetTotalPages() int32 {
+func (o *YelpSearchResponse) GetTotalPages() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -328,7 +328,7 @@ func (o *YelpSearchResponse) GetTotalPages() int32 {
 
 // GetTotalPagesOk returns a tuple with the TotalPages field value
 // and a boolean to check if the value has been set.
-func (o *YelpSearchResponse) GetTotalPagesOk() (*int32, bool) {
+func (o *YelpSearchResponse) GetTotalPagesOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -336,38 +336,38 @@ func (o *YelpSearchResponse) GetTotalPagesOk() (*int32, bool) {
 }
 
 // SetTotalPages sets field value
-func (o *YelpSearchResponse) SetTotalPages(v int32) {
+func (o *YelpSearchResponse) SetTotalPages(v int64) {
 	o.TotalPages = v
 }
 
-// GetHasNextPage returns the HasNextPage field value
-func (o *YelpSearchResponse) GetHasNextPage() bool {
+// GetNextPageAvailable returns the NextPageAvailable field value
+func (o *YelpSearchResponse) GetNextPageAvailable() bool {
 	if o == nil {
 		var ret bool
 		return ret
 	}
 
-	return o.HasNextPage
+	return o.NextPageAvailable
 }
 
-// GetHasNextPageOk returns a tuple with the HasNextPage field value
+// GetNextPageAvailableOk returns a tuple with the NextPageAvailable field value
 // and a boolean to check if the value has been set.
-func (o *YelpSearchResponse) GetHasNextPageOk() (*bool, bool) {
+func (o *YelpSearchResponse) GetNextPageAvailableOk() (*bool, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.HasNextPage, true
+	return &o.NextPageAvailable, true
 }
 
-// SetHasNextPage sets field value
-func (o *YelpSearchResponse) SetHasNextPage(v bool) {
-	o.HasNextPage = v
+// SetNextPageAvailable sets field value
+func (o *YelpSearchResponse) SetNextPageAvailable(v bool) {
+	o.NextPageAvailable = v
 }
 
 // GetNextPage returns the NextPage field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *YelpSearchResponse) GetNextPage() int32 {
+func (o *YelpSearchResponse) GetNextPage() int64 {
 	if o == nil || IsNil(o.NextPage.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.NextPage.Get()
@@ -376,7 +376,7 @@ func (o *YelpSearchResponse) GetNextPage() int32 {
 // GetNextPageOk returns a tuple with the NextPage field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *YelpSearchResponse) GetNextPageOk() (*int32, bool) {
+func (o *YelpSearchResponse) GetNextPageOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -392,8 +392,8 @@ func (o *YelpSearchResponse) HasNextPage() bool {
 	return false
 }
 
-// SetNextPage gets a reference to the given NullableInt32 and assigns it to the NextPage field.
-func (o *YelpSearchResponse) SetNextPage(v int32) {
+// SetNextPage gets a reference to the given NullableInt64 and assigns it to the NextPage field.
+func (o *YelpSearchResponse) SetNextPage(v int64) {
 	o.NextPage.Set(&v)
 }
 // SetNextPageNil sets the value for NextPage to be an explicit nil
@@ -466,11 +466,11 @@ func (o *YelpSearchResponse) GetFilters() map[string]YelpFilterGroup {
 
 // GetFiltersOk returns a tuple with the Filters field value
 // and a boolean to check if the value has been set.
-func (o *YelpSearchResponse) GetFiltersOk() (map[string]YelpFilterGroup, bool) {
+func (o *YelpSearchResponse) GetFiltersOk() (*map[string]YelpFilterGroup, bool) {
 	if o == nil {
-		return map[string]YelpFilterGroup{}, false
+		return nil, false
 	}
-	return o.Filters, true
+	return &o.Filters, true
 }
 
 // SetFilters sets field value
@@ -551,9 +551,9 @@ func (o *YelpSearchResponse) SetFetchedAt(v string) {
 }
 
 // GetFetchedUtc returns the FetchedUtc field value
-func (o *YelpSearchResponse) GetFetchedUtc() float32 {
+func (o *YelpSearchResponse) GetFetchedUtc() float64 {
 	if o == nil {
-		var ret float32
+		var ret float64
 		return ret
 	}
 
@@ -562,7 +562,7 @@ func (o *YelpSearchResponse) GetFetchedUtc() float32 {
 
 // GetFetchedUtcOk returns a tuple with the FetchedUtc field value
 // and a boolean to check if the value has been set.
-func (o *YelpSearchResponse) GetFetchedUtcOk() (*float32, bool) {
+func (o *YelpSearchResponse) GetFetchedUtcOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -570,7 +570,7 @@ func (o *YelpSearchResponse) GetFetchedUtcOk() (*float32, bool) {
 }
 
 // SetFetchedUtc sets field value
-func (o *YelpSearchResponse) SetFetchedUtc(v float32) {
+func (o *YelpSearchResponse) SetFetchedUtc(v float64) {
 	o.FetchedUtc = v
 }
 
@@ -596,7 +596,7 @@ func (o YelpSearchResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize["page"] = o.Page
 	toSerialize["page_size"] = o.PageSize
 	toSerialize["total_pages"] = o.TotalPages
-	toSerialize["has_next_page"] = o.HasNextPage
+	toSerialize["has_next_page"] = o.NextPageAvailable
 	if o.NextPage.IsSet() {
 		toSerialize["next_page"] = o.NextPage.Get()
 	}

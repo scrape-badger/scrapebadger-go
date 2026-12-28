@@ -4,32 +4,32 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Rating** | **float32** |  | 
+**Rating** | **float64** |  | 
 **Body** | **string** |  | 
 **PublishedAt** | **string** |  | 
-**PublishedUtc** | **float32** |  | 
+**PublishedUtc** | **float64** |  | 
 **FeatureMentions** | Pointer to [**[]AllegroFeatureMention**](AllegroFeatureMention.md) |  | [optional] 
-**HelpfulPercent** | Pointer to **NullableFloat32** |  | [optional] 
-**UnhelpfulPercent** | Pointer to **NullableFloat32** |  | [optional] 
+**HelpfulPercent** | Pointer to **NullableFloat64** |  | [optional] 
+**UnhelpfulPercent** | Pointer to **NullableFloat64** |  | [optional] 
 **Flags** | **[]string** |  | 
 **TranslatedBody** | **string** |  | 
 **TranslatedPros** | **string** |  | 
 **TranslatedCons** | **string** |  | 
 **Id** | **string** |  | 
-**RatingPercent** | **int32** |  | 
+**RatingPercent** | **int64** |  | 
 **Pros** | **string** |  | 
 **Cons** | **string** |  | 
 **Language** | **string** |  | 
 **Source** | **string** |  | 
 **Seller** | **string** |  | 
-**Helpful** | **int32** |  | 
-**Unhelpful** | **int32** |  | 
+**Helpful** | **int64** |  | 
+**Unhelpful** | **int64** |  | 
 
 ## Methods
 
 ### NewAllegroOpinion
 
-`func NewAllegroOpinion(rating float32, body string, publishedAt string, publishedUtc float32, flags []string, translatedBody string, translatedPros string, translatedCons string, id string, ratingPercent int32, pros string, cons string, language string, source string, seller string, helpful int32, unhelpful int32, ) *AllegroOpinion`
+`func NewAllegroOpinion(rating float64, body string, publishedAt string, publishedUtc float64, flags []string, translatedBody string, translatedPros string, translatedCons string, id string, ratingPercent int64, pros string, cons string, language string, source string, seller string, helpful int64, unhelpful int64, ) *AllegroOpinion`
 
 NewAllegroOpinion instantiates a new AllegroOpinion object
 This constructor will assign default values to properties that have it defined,
@@ -46,20 +46,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetRating
 
-`func (o *AllegroOpinion) GetRating() float32`
+`func (o *AllegroOpinion) GetRating() float64`
 
 GetRating returns the Rating field if non-nil, zero value otherwise.
 
 ### GetRatingOk
 
-`func (o *AllegroOpinion) GetRatingOk() (*float32, bool)`
+`func (o *AllegroOpinion) GetRatingOk() (*float64, bool)`
 
 GetRatingOk returns a tuple with the Rating field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRating
 
-`func (o *AllegroOpinion) SetRating(v float32)`
+`func (o *AllegroOpinion) SetRating(v float64)`
 
 SetRating sets Rating field to given value.
 
@@ -106,20 +106,20 @@ SetPublishedAt sets PublishedAt field to given value.
 
 ### GetPublishedUtc
 
-`func (o *AllegroOpinion) GetPublishedUtc() float32`
+`func (o *AllegroOpinion) GetPublishedUtc() float64`
 
 GetPublishedUtc returns the PublishedUtc field if non-nil, zero value otherwise.
 
 ### GetPublishedUtcOk
 
-`func (o *AllegroOpinion) GetPublishedUtcOk() (*float32, bool)`
+`func (o *AllegroOpinion) GetPublishedUtcOk() (*float64, bool)`
 
 GetPublishedUtcOk returns a tuple with the PublishedUtc field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPublishedUtc
 
-`func (o *AllegroOpinion) SetPublishedUtc(v float32)`
+`func (o *AllegroOpinion) SetPublishedUtc(v float64)`
 
 SetPublishedUtc sets PublishedUtc field to given value.
 
@@ -151,20 +151,20 @@ HasFeatureMentions returns a boolean if a field has been set.
 
 ### GetHelpfulPercent
 
-`func (o *AllegroOpinion) GetHelpfulPercent() float32`
+`func (o *AllegroOpinion) GetHelpfulPercent() float64`
 
 GetHelpfulPercent returns the HelpfulPercent field if non-nil, zero value otherwise.
 
 ### GetHelpfulPercentOk
 
-`func (o *AllegroOpinion) GetHelpfulPercentOk() (*float32, bool)`
+`func (o *AllegroOpinion) GetHelpfulPercentOk() (*float64, bool)`
 
 GetHelpfulPercentOk returns a tuple with the HelpfulPercent field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetHelpfulPercent
 
-`func (o *AllegroOpinion) SetHelpfulPercent(v float32)`
+`func (o *AllegroOpinion) SetHelpfulPercent(v float64)`
 
 SetHelpfulPercent sets HelpfulPercent field to given value.
 
@@ -186,20 +186,20 @@ HasHelpfulPercent returns a boolean if a field has been set.
 UnsetHelpfulPercent ensures that no value is present for HelpfulPercent, not even an explicit nil
 ### GetUnhelpfulPercent
 
-`func (o *AllegroOpinion) GetUnhelpfulPercent() float32`
+`func (o *AllegroOpinion) GetUnhelpfulPercent() float64`
 
 GetUnhelpfulPercent returns the UnhelpfulPercent field if non-nil, zero value otherwise.
 
 ### GetUnhelpfulPercentOk
 
-`func (o *AllegroOpinion) GetUnhelpfulPercentOk() (*float32, bool)`
+`func (o *AllegroOpinion) GetUnhelpfulPercentOk() (*float64, bool)`
 
 GetUnhelpfulPercentOk returns a tuple with the UnhelpfulPercent field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetUnhelpfulPercent
 
-`func (o *AllegroOpinion) SetUnhelpfulPercent(v float32)`
+`func (o *AllegroOpinion) SetUnhelpfulPercent(v float64)`
 
 SetUnhelpfulPercent sets UnhelpfulPercent field to given value.
 
@@ -321,20 +321,20 @@ SetId sets Id field to given value.
 
 ### GetRatingPercent
 
-`func (o *AllegroOpinion) GetRatingPercent() int32`
+`func (o *AllegroOpinion) GetRatingPercent() int64`
 
 GetRatingPercent returns the RatingPercent field if non-nil, zero value otherwise.
 
 ### GetRatingPercentOk
 
-`func (o *AllegroOpinion) GetRatingPercentOk() (*int32, bool)`
+`func (o *AllegroOpinion) GetRatingPercentOk() (*int64, bool)`
 
 GetRatingPercentOk returns a tuple with the RatingPercent field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRatingPercent
 
-`func (o *AllegroOpinion) SetRatingPercent(v int32)`
+`func (o *AllegroOpinion) SetRatingPercent(v int64)`
 
 SetRatingPercent sets RatingPercent field to given value.
 
@@ -441,40 +441,40 @@ SetSeller sets Seller field to given value.
 
 ### GetHelpful
 
-`func (o *AllegroOpinion) GetHelpful() int32`
+`func (o *AllegroOpinion) GetHelpful() int64`
 
 GetHelpful returns the Helpful field if non-nil, zero value otherwise.
 
 ### GetHelpfulOk
 
-`func (o *AllegroOpinion) GetHelpfulOk() (*int32, bool)`
+`func (o *AllegroOpinion) GetHelpfulOk() (*int64, bool)`
 
 GetHelpfulOk returns a tuple with the Helpful field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetHelpful
 
-`func (o *AllegroOpinion) SetHelpful(v int32)`
+`func (o *AllegroOpinion) SetHelpful(v int64)`
 
 SetHelpful sets Helpful field to given value.
 
 
 ### GetUnhelpful
 
-`func (o *AllegroOpinion) GetUnhelpful() int32`
+`func (o *AllegroOpinion) GetUnhelpful() int64`
 
 GetUnhelpful returns the Unhelpful field if non-nil, zero value otherwise.
 
 ### GetUnhelpfulOk
 
-`func (o *AllegroOpinion) GetUnhelpfulOk() (*int32, bool)`
+`func (o *AllegroOpinion) GetUnhelpfulOk() (*int64, bool)`
 
 GetUnhelpfulOk returns a tuple with the Unhelpful field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetUnhelpful
 
-`func (o *AllegroOpinion) SetUnhelpful(v int32)`
+`func (o *AllegroOpinion) SetUnhelpful(v int64)`
 
 SetUnhelpful sets Unhelpful field to given value.
 

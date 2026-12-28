@@ -25,16 +25,16 @@ type AllegroPage struct {
 	SuggestedCategoryPath []AllegroCategoryNode `json:"suggested_category_path,omitempty"`
 	SearchPhrase string `json:"search_phrase"`
 	Order string `json:"order"`
-	AvailableCount NullableInt32 `json:"available_count"`
-	ProductsCount NullableInt32 `json:"products_count"`
-	AppliedFiltersCount NullableInt32 `json:"applied_filters_count"`
+	AvailableCount NullableInt64 `json:"available_count"`
+	ProductsCount NullableInt64 `json:"products_count"`
+	AppliedFiltersCount NullableInt64 `json:"applied_filters_count"`
 	ProductsListing NullableBool `json:"products_listing"`
 	ResultSetTooLarge NullableBool `json:"result_set_too_large"`
 	Market string `json:"market"`
-	Page int32 `json:"page"`
-	TotalResults int32 `json:"total_results"`
-	TotalPages int32 `json:"total_pages"`
-	NextPage NullableInt32 `json:"next_page"`
+	Page int64 `json:"page"`
+	TotalResults int64 `json:"total_results"`
+	TotalPages int64 `json:"total_pages"`
+	NextPage NullableInt64 `json:"next_page"`
 	Items []AllegroItem `json:"items"`
 }
 
@@ -44,7 +44,7 @@ type _AllegroPage AllegroPage
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAllegroPage(searchPhrase string, order string, availableCount NullableInt32, productsCount NullableInt32, appliedFiltersCount NullableInt32, productsListing NullableBool, resultSetTooLarge NullableBool, market string, page int32, totalResults int32, totalPages int32, nextPage NullableInt32, items []AllegroItem) *AllegroPage {
+func NewAllegroPage(searchPhrase string, order string, availableCount NullableInt64, productsCount NullableInt64, appliedFiltersCount NullableInt64, productsListing NullableBool, resultSetTooLarge NullableBool, market string, page int64, totalResults int64, totalPages int64, nextPage NullableInt64, items []AllegroItem) *AllegroPage {
 	this := AllegroPage{}
 	this.SearchPhrase = searchPhrase
 	this.Order = order
@@ -151,10 +151,10 @@ func (o *AllegroPage) SetOrder(v string) {
 }
 
 // GetAvailableCount returns the AvailableCount field value
-// If the value is explicit nil, the zero value for int32 will be returned
-func (o *AllegroPage) GetAvailableCount() int32 {
+// If the value is explicit nil, the zero value for int64 will be returned
+func (o *AllegroPage) GetAvailableCount() int64 {
 	if o == nil || o.AvailableCount.Get() == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -164,7 +164,7 @@ func (o *AllegroPage) GetAvailableCount() int32 {
 // GetAvailableCountOk returns a tuple with the AvailableCount field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AllegroPage) GetAvailableCountOk() (*int32, bool) {
+func (o *AllegroPage) GetAvailableCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -172,15 +172,15 @@ func (o *AllegroPage) GetAvailableCountOk() (*int32, bool) {
 }
 
 // SetAvailableCount sets field value
-func (o *AllegroPage) SetAvailableCount(v int32) {
+func (o *AllegroPage) SetAvailableCount(v int64) {
 	o.AvailableCount.Set(&v)
 }
 
 // GetProductsCount returns the ProductsCount field value
-// If the value is explicit nil, the zero value for int32 will be returned
-func (o *AllegroPage) GetProductsCount() int32 {
+// If the value is explicit nil, the zero value for int64 will be returned
+func (o *AllegroPage) GetProductsCount() int64 {
 	if o == nil || o.ProductsCount.Get() == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -190,7 +190,7 @@ func (o *AllegroPage) GetProductsCount() int32 {
 // GetProductsCountOk returns a tuple with the ProductsCount field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AllegroPage) GetProductsCountOk() (*int32, bool) {
+func (o *AllegroPage) GetProductsCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -198,15 +198,15 @@ func (o *AllegroPage) GetProductsCountOk() (*int32, bool) {
 }
 
 // SetProductsCount sets field value
-func (o *AllegroPage) SetProductsCount(v int32) {
+func (o *AllegroPage) SetProductsCount(v int64) {
 	o.ProductsCount.Set(&v)
 }
 
 // GetAppliedFiltersCount returns the AppliedFiltersCount field value
-// If the value is explicit nil, the zero value for int32 will be returned
-func (o *AllegroPage) GetAppliedFiltersCount() int32 {
+// If the value is explicit nil, the zero value for int64 will be returned
+func (o *AllegroPage) GetAppliedFiltersCount() int64 {
 	if o == nil || o.AppliedFiltersCount.Get() == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -216,7 +216,7 @@ func (o *AllegroPage) GetAppliedFiltersCount() int32 {
 // GetAppliedFiltersCountOk returns a tuple with the AppliedFiltersCount field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AllegroPage) GetAppliedFiltersCountOk() (*int32, bool) {
+func (o *AllegroPage) GetAppliedFiltersCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -224,7 +224,7 @@ func (o *AllegroPage) GetAppliedFiltersCountOk() (*int32, bool) {
 }
 
 // SetAppliedFiltersCount sets field value
-func (o *AllegroPage) SetAppliedFiltersCount(v int32) {
+func (o *AllegroPage) SetAppliedFiltersCount(v int64) {
 	o.AppliedFiltersCount.Set(&v)
 }
 
@@ -305,9 +305,9 @@ func (o *AllegroPage) SetMarket(v string) {
 }
 
 // GetPage returns the Page field value
-func (o *AllegroPage) GetPage() int32 {
+func (o *AllegroPage) GetPage() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -316,7 +316,7 @@ func (o *AllegroPage) GetPage() int32 {
 
 // GetPageOk returns a tuple with the Page field value
 // and a boolean to check if the value has been set.
-func (o *AllegroPage) GetPageOk() (*int32, bool) {
+func (o *AllegroPage) GetPageOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -324,14 +324,14 @@ func (o *AllegroPage) GetPageOk() (*int32, bool) {
 }
 
 // SetPage sets field value
-func (o *AllegroPage) SetPage(v int32) {
+func (o *AllegroPage) SetPage(v int64) {
 	o.Page = v
 }
 
 // GetTotalResults returns the TotalResults field value
-func (o *AllegroPage) GetTotalResults() int32 {
+func (o *AllegroPage) GetTotalResults() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -340,7 +340,7 @@ func (o *AllegroPage) GetTotalResults() int32 {
 
 // GetTotalResultsOk returns a tuple with the TotalResults field value
 // and a boolean to check if the value has been set.
-func (o *AllegroPage) GetTotalResultsOk() (*int32, bool) {
+func (o *AllegroPage) GetTotalResultsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -348,14 +348,14 @@ func (o *AllegroPage) GetTotalResultsOk() (*int32, bool) {
 }
 
 // SetTotalResults sets field value
-func (o *AllegroPage) SetTotalResults(v int32) {
+func (o *AllegroPage) SetTotalResults(v int64) {
 	o.TotalResults = v
 }
 
 // GetTotalPages returns the TotalPages field value
-func (o *AllegroPage) GetTotalPages() int32 {
+func (o *AllegroPage) GetTotalPages() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -364,7 +364,7 @@ func (o *AllegroPage) GetTotalPages() int32 {
 
 // GetTotalPagesOk returns a tuple with the TotalPages field value
 // and a boolean to check if the value has been set.
-func (o *AllegroPage) GetTotalPagesOk() (*int32, bool) {
+func (o *AllegroPage) GetTotalPagesOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -372,15 +372,15 @@ func (o *AllegroPage) GetTotalPagesOk() (*int32, bool) {
 }
 
 // SetTotalPages sets field value
-func (o *AllegroPage) SetTotalPages(v int32) {
+func (o *AllegroPage) SetTotalPages(v int64) {
 	o.TotalPages = v
 }
 
 // GetNextPage returns the NextPage field value
-// If the value is explicit nil, the zero value for int32 will be returned
-func (o *AllegroPage) GetNextPage() int32 {
+// If the value is explicit nil, the zero value for int64 will be returned
+func (o *AllegroPage) GetNextPage() int64 {
 	if o == nil || o.NextPage.Get() == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -390,7 +390,7 @@ func (o *AllegroPage) GetNextPage() int32 {
 // GetNextPageOk returns a tuple with the NextPage field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AllegroPage) GetNextPageOk() (*int32, bool) {
+func (o *AllegroPage) GetNextPageOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -398,7 +398,7 @@ func (o *AllegroPage) GetNextPageOk() (*int32, bool) {
 }
 
 // SetNextPage sets field value
-func (o *AllegroPage) SetNextPage(v int32) {
+func (o *AllegroPage) SetNextPage(v int64) {
 	o.NextPage.Set(&v)
 }
 

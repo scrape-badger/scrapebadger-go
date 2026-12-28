@@ -31,7 +31,7 @@ type ApiBraveAutocompleteRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -71,7 +71,7 @@ func (r ApiBraveAutocompleteRequest) Async(async bool) ApiBraveAutocompleteReque
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiBraveAutocompleteRequest) AsyncWait(asyncWait int32) ApiBraveAutocompleteRequest {
+func (r ApiBraveAutocompleteRequest) AsyncWait(asyncWait int64) ApiBraveAutocompleteRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -251,12 +251,12 @@ type ApiBraveImageSearchRequest struct {
 	country *string
 	uiLanguage *string
 	safeSearch *string
-	count *int32
+	count *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -285,7 +285,7 @@ func (r ApiBraveImageSearchRequest) SafeSearch(safeSearch string) ApiBraveImageS
 }
 
 // Slice the initial native image batch
-func (r ApiBraveImageSearchRequest) Count(count int32) ApiBraveImageSearchRequest {
+func (r ApiBraveImageSearchRequest) Count(count int64) ApiBraveImageSearchRequest {
 	r.count = &count
 	return r
 }
@@ -315,7 +315,7 @@ func (r ApiBraveImageSearchRequest) Async(async bool) ApiBraveImageSearchRequest
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiBraveImageSearchRequest) AsyncWait(asyncWait int32) ApiBraveImageSearchRequest {
+func (r ApiBraveImageSearchRequest) AsyncWait(asyncWait int64) ApiBraveImageSearchRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -403,7 +403,7 @@ func (a *BraveAPIService) BraveImageSearchExecute(r ApiBraveImageSearchRequest) 
 	if r.count != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "count", r.count, "form", "")
 	} else {
-		var defaultValue int32 = 50
+		var defaultValue int64 = 50
 		r.count = &defaultValue
 	}
 	if r.async != nil {
@@ -513,7 +513,7 @@ type ApiBraveListSupportedLocalesRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -543,7 +543,7 @@ func (r ApiBraveListSupportedLocalesRequest) Async(async bool) ApiBraveListSuppo
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiBraveListSupportedLocalesRequest) AsyncWait(asyncWait int32) ApiBraveListSupportedLocalesRequest {
+func (r ApiBraveListSupportedLocalesRequest) AsyncWait(asyncWait int64) ApiBraveListSupportedLocalesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -696,12 +696,12 @@ type ApiBraveNewsSearchRequest struct {
 	country *string
 	uiLanguage *string
 	safeSearch *string
-	count *int32
+	count *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -730,7 +730,7 @@ func (r ApiBraveNewsSearchRequest) SafeSearch(safeSearch string) ApiBraveNewsSea
 }
 
 // Slice the initial native news batch
-func (r ApiBraveNewsSearchRequest) Count(count int32) ApiBraveNewsSearchRequest {
+func (r ApiBraveNewsSearchRequest) Count(count int64) ApiBraveNewsSearchRequest {
 	r.count = &count
 	return r
 }
@@ -760,7 +760,7 @@ func (r ApiBraveNewsSearchRequest) Async(async bool) ApiBraveNewsSearchRequest {
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiBraveNewsSearchRequest) AsyncWait(asyncWait int32) ApiBraveNewsSearchRequest {
+func (r ApiBraveNewsSearchRequest) AsyncWait(asyncWait int64) ApiBraveNewsSearchRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -848,7 +848,7 @@ func (a *BraveAPIService) BraveNewsSearchExecute(r ApiBraveNewsSearchRequest) (*
 	if r.count != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "count", r.count, "form", "")
 	} else {
-		var defaultValue int32 = 35
+		var defaultValue int64 = 35
 		r.count = &defaultValue
 	}
 	if r.async != nil {
@@ -958,13 +958,13 @@ type ApiBraveVideoSearchRequest struct {
 	country *string
 	uiLanguage *string
 	safeSearch *string
-	page *int32
-	count *int32
+	page *int64
+	count *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -993,12 +993,12 @@ func (r ApiBraveVideoSearchRequest) SafeSearch(safeSearch string) ApiBraveVideoS
 }
 
 // 1-based native page ordinal
-func (r ApiBraveVideoSearchRequest) Page(page int32) ApiBraveVideoSearchRequest {
+func (r ApiBraveVideoSearchRequest) Page(page int64) ApiBraveVideoSearchRequest {
 	r.page = &page
 	return r
 }
 
-func (r ApiBraveVideoSearchRequest) Count(count int32) ApiBraveVideoSearchRequest {
+func (r ApiBraveVideoSearchRequest) Count(count int64) ApiBraveVideoSearchRequest {
 	r.count = &count
 	return r
 }
@@ -1028,7 +1028,7 @@ func (r ApiBraveVideoSearchRequest) Async(async bool) ApiBraveVideoSearchRequest
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiBraveVideoSearchRequest) AsyncWait(asyncWait int32) ApiBraveVideoSearchRequest {
+func (r ApiBraveVideoSearchRequest) AsyncWait(asyncWait int64) ApiBraveVideoSearchRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1116,13 +1116,13 @@ func (a *BraveAPIService) BraveVideoSearchExecute(r ApiBraveVideoSearchRequest) 
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.count != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "count", r.count, "form", "")
 	} else {
-		var defaultValue int32 = 50
+		var defaultValue int64 = 50
 		r.count = &defaultValue
 	}
 	if r.async != nil {
@@ -1232,15 +1232,15 @@ type ApiBraveWebSearchRequest struct {
 	country *string
 	uiLanguage *string
 	safeSearch *string
-	page *int32
-	count *int32
+	page *int64
+	count *int64
 	freshness *string
 	spellcheck *bool
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1269,13 +1269,13 @@ func (r ApiBraveWebSearchRequest) SafeSearch(safeSearch string) ApiBraveWebSearc
 }
 
 // 1-based native page ordinal
-func (r ApiBraveWebSearchRequest) Page(page int32) ApiBraveWebSearchRequest {
+func (r ApiBraveWebSearchRequest) Page(page int64) ApiBraveWebSearchRequest {
 	r.page = &page
 	return r
 }
 
 // Slice one native page; does not change native page boundaries
-func (r ApiBraveWebSearchRequest) Count(count int32) ApiBraveWebSearchRequest {
+func (r ApiBraveWebSearchRequest) Count(count int64) ApiBraveWebSearchRequest {
 	r.count = &count
 	return r
 }
@@ -1316,7 +1316,7 @@ func (r ApiBraveWebSearchRequest) Async(async bool) ApiBraveWebSearchRequest {
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiBraveWebSearchRequest) AsyncWait(asyncWait int32) ApiBraveWebSearchRequest {
+func (r ApiBraveWebSearchRequest) AsyncWait(asyncWait int64) ApiBraveWebSearchRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1404,13 +1404,13 @@ func (a *BraveAPIService) BraveWebSearchExecute(r ApiBraveWebSearchRequest) (*Br
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.count != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "count", r.count, "form", "")
 	} else {
-		var defaultValue int32 = 20
+		var defaultValue int64 = 20
 		r.count = &defaultValue
 	}
 	if r.freshness != nil {

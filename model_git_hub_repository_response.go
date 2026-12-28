@@ -28,10 +28,12 @@ type GitHubRepositoryResponse struct {
 	LatestRelease NullableGitHubRepositoryRelease `json:"latest_release,omitempty"`
 	Contributors []GitHubRepositoryAccount `json:"contributors,omitempty"`
 	ContributorsTruncated NullableBool `json:"contributors_truncated,omitempty"`
+	// Dependent owner account preview; not a repository or dependency tree.
 	Dependents []GitHubRepositoryAccount `json:"dependents,omitempty"`
 	DependentsTruncated NullableBool `json:"dependents_truncated,omitempty"`
 	Funding NullableGitHubRepositoryFunding `json:"funding,omitempty"`
 	CommunityFiles []GitHubCommunityFile `json:"community_files,omitempty"`
+	// Whether supplemental public REST metadata was available.
 	MetadataAvailable NullableBool `json:"metadata_available,omitempty"`
 	AdditionalProperties map[string]interface{}
 }

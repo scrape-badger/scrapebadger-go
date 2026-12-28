@@ -10,10 +10,10 @@ Name | Type | Description | Notes
 **TrustpilotUrl** | **string** |  | 
 **WebsiteUrl** | Pointer to **NullableString** |  | [optional] 
 **LogoUrl** | Pointer to **NullableString** |  | [optional] 
-**TrustScore** | Pointer to **NullableFloat32** |  | [optional] 
-**Stars** | Pointer to **NullableFloat32** |  | [optional] 
-**ReviewCount** | **int32** |  | 
-**ReviewCountLast12Months** | Pointer to **NullableInt32** |  | [optional] 
+**TrustScore** | Pointer to **NullableFloat64** | TrustScore, 1.0-5.0. | [optional] 
+**Stars** | Pointer to **NullableFloat64** | Star rating shown, in half stars. | [optional] 
+**ReviewCount** | **int64** |  | 
+**ReviewCountLast12Months** | Pointer to **NullableInt64** |  | [optional] 
 **RatingDistribution** | Pointer to [**NullableRatingDistribution**](RatingDistribution.md) |  | [optional] 
 **Categories** | [**[]Category**](Category.md) |  | 
 **CategoryPath** | [**[]CategoryLevel**](CategoryLevel.md) | The primary category&#39;s path, top level first. | 
@@ -31,7 +31,7 @@ Name | Type | Description | Notes
 
 ### NewBusiness
 
-`func NewBusiness(id string, name string, domain string, trustpilotUrl string, reviewCount int32, categories []Category, categoryPath []CategoryLevel, isClaimed bool, isClosed bool, isTemporarilyClosed bool, isCollectingReviews bool, verification Verification, contact Contact, ) *Business`
+`func NewBusiness(id string, name string, domain string, trustpilotUrl string, reviewCount int64, categories []Category, categoryPath []CategoryLevel, isClaimed bool, isClosed bool, isTemporarilyClosed bool, isCollectingReviews bool, verification Verification, contact Contact, ) *Business`
 
 NewBusiness instantiates a new Business object
 This constructor will assign default values to properties that have it defined,
@@ -198,20 +198,20 @@ HasLogoUrl returns a boolean if a field has been set.
 UnsetLogoUrl ensures that no value is present for LogoUrl, not even an explicit nil
 ### GetTrustScore
 
-`func (o *Business) GetTrustScore() float32`
+`func (o *Business) GetTrustScore() float64`
 
 GetTrustScore returns the TrustScore field if non-nil, zero value otherwise.
 
 ### GetTrustScoreOk
 
-`func (o *Business) GetTrustScoreOk() (*float32, bool)`
+`func (o *Business) GetTrustScoreOk() (*float64, bool)`
 
 GetTrustScoreOk returns a tuple with the TrustScore field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTrustScore
 
-`func (o *Business) SetTrustScore(v float32)`
+`func (o *Business) SetTrustScore(v float64)`
 
 SetTrustScore sets TrustScore field to given value.
 
@@ -233,20 +233,20 @@ HasTrustScore returns a boolean if a field has been set.
 UnsetTrustScore ensures that no value is present for TrustScore, not even an explicit nil
 ### GetStars
 
-`func (o *Business) GetStars() float32`
+`func (o *Business) GetStars() float64`
 
 GetStars returns the Stars field if non-nil, zero value otherwise.
 
 ### GetStarsOk
 
-`func (o *Business) GetStarsOk() (*float32, bool)`
+`func (o *Business) GetStarsOk() (*float64, bool)`
 
 GetStarsOk returns a tuple with the Stars field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetStars
 
-`func (o *Business) SetStars(v float32)`
+`func (o *Business) SetStars(v float64)`
 
 SetStars sets Stars field to given value.
 
@@ -268,40 +268,40 @@ HasStars returns a boolean if a field has been set.
 UnsetStars ensures that no value is present for Stars, not even an explicit nil
 ### GetReviewCount
 
-`func (o *Business) GetReviewCount() int32`
+`func (o *Business) GetReviewCount() int64`
 
 GetReviewCount returns the ReviewCount field if non-nil, zero value otherwise.
 
 ### GetReviewCountOk
 
-`func (o *Business) GetReviewCountOk() (*int32, bool)`
+`func (o *Business) GetReviewCountOk() (*int64, bool)`
 
 GetReviewCountOk returns a tuple with the ReviewCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetReviewCount
 
-`func (o *Business) SetReviewCount(v int32)`
+`func (o *Business) SetReviewCount(v int64)`
 
 SetReviewCount sets ReviewCount field to given value.
 
 
 ### GetReviewCountLast12Months
 
-`func (o *Business) GetReviewCountLast12Months() int32`
+`func (o *Business) GetReviewCountLast12Months() int64`
 
 GetReviewCountLast12Months returns the ReviewCountLast12Months field if non-nil, zero value otherwise.
 
 ### GetReviewCountLast12MonthsOk
 
-`func (o *Business) GetReviewCountLast12MonthsOk() (*int32, bool)`
+`func (o *Business) GetReviewCountLast12MonthsOk() (*int64, bool)`
 
 GetReviewCountLast12MonthsOk returns a tuple with the ReviewCountLast12Months field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetReviewCountLast12Months
 
-`func (o *Business) SetReviewCountLast12Months(v int32)`
+`func (o *Business) SetReviewCountLast12Months(v int64)`
 
 SetReviewCountLast12Months sets ReviewCountLast12Months field to given value.
 

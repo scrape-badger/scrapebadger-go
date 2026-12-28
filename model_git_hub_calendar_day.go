@@ -21,8 +21,8 @@ var _ MappedNullable = &GitHubCalendarDay{}
 // GitHubCalendarDay struct for GitHubCalendarDay
 type GitHubCalendarDay struct {
 	Date string `json:"date"`
-	Count int32 `json:"count"`
-	Level int32 `json:"level"`
+	Count int64 `json:"count"`
+	Level int64 `json:"level"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -32,7 +32,7 @@ type _GitHubCalendarDay GitHubCalendarDay
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGitHubCalendarDay(date string, count int32, level int32) *GitHubCalendarDay {
+func NewGitHubCalendarDay(date string, count int64, level int64) *GitHubCalendarDay {
 	this := GitHubCalendarDay{}
 	this.Date = date
 	this.Count = count
@@ -73,9 +73,9 @@ func (o *GitHubCalendarDay) SetDate(v string) {
 }
 
 // GetCount returns the Count field value
-func (o *GitHubCalendarDay) GetCount() int32 {
+func (o *GitHubCalendarDay) GetCount() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -84,7 +84,7 @@ func (o *GitHubCalendarDay) GetCount() int32 {
 
 // GetCountOk returns a tuple with the Count field value
 // and a boolean to check if the value has been set.
-func (o *GitHubCalendarDay) GetCountOk() (*int32, bool) {
+func (o *GitHubCalendarDay) GetCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -92,14 +92,14 @@ func (o *GitHubCalendarDay) GetCountOk() (*int32, bool) {
 }
 
 // SetCount sets field value
-func (o *GitHubCalendarDay) SetCount(v int32) {
+func (o *GitHubCalendarDay) SetCount(v int64) {
 	o.Count = v
 }
 
 // GetLevel returns the Level field value
-func (o *GitHubCalendarDay) GetLevel() int32 {
+func (o *GitHubCalendarDay) GetLevel() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -108,7 +108,7 @@ func (o *GitHubCalendarDay) GetLevel() int32 {
 
 // GetLevelOk returns a tuple with the Level field value
 // and a boolean to check if the value has been set.
-func (o *GitHubCalendarDay) GetLevelOk() (*int32, bool) {
+func (o *GitHubCalendarDay) GetLevelOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -116,7 +116,7 @@ func (o *GitHubCalendarDay) GetLevelOk() (*int32, bool) {
 }
 
 // SetLevel sets field value
-func (o *GitHubCalendarDay) SetLevel(v int32) {
+func (o *GitHubCalendarDay) SetLevel(v int64) {
 	o.Level = v
 }
 

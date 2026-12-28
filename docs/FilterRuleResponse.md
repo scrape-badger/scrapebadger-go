@@ -7,13 +7,13 @@ Name | Type | Description | Notes
 **Id** | **string** |  | 
 **Tag** | **string** |  | 
 **Query** | **string** |  | 
-**IntervalSeconds** | **float32** |  | 
-**MaxResultsPerPoll** | **int32** |  | 
+**IntervalSeconds** | **float64** |  | 
+**MaxResultsPerPoll** | **int64** |  | 
 **Status** | **string** |  | 
 **StatusReason** | **NullableString** |  | 
 **WebhookUrl** | **NullableString** |  | 
 **WebhookSecretSet** | **bool** |  | 
-**TotalCreditsBurned** | **float32** |  | 
+**TotalCreditsBurned** | **float64** |  | 
 **CreatedAt** | **time.Time** |  | 
 **UpdatedAt** | **time.Time** |  | 
 
@@ -21,7 +21,7 @@ Name | Type | Description | Notes
 
 ### NewFilterRuleResponse
 
-`func NewFilterRuleResponse(id string, tag string, query string, intervalSeconds float32, maxResultsPerPoll int32, status string, statusReason NullableString, webhookUrl NullableString, webhookSecretSet bool, totalCreditsBurned float32, createdAt time.Time, updatedAt time.Time, ) *FilterRuleResponse`
+`func NewFilterRuleResponse(id string, tag string, query string, intervalSeconds float64, maxResultsPerPoll int64, status string, statusReason NullableString, webhookUrl NullableString, webhookSecretSet bool, totalCreditsBurned float64, createdAt time.Time, updatedAt time.Time, ) *FilterRuleResponse`
 
 NewFilterRuleResponse instantiates a new FilterRuleResponse object
 This constructor will assign default values to properties that have it defined,
@@ -98,40 +98,40 @@ SetQuery sets Query field to given value.
 
 ### GetIntervalSeconds
 
-`func (o *FilterRuleResponse) GetIntervalSeconds() float32`
+`func (o *FilterRuleResponse) GetIntervalSeconds() float64`
 
 GetIntervalSeconds returns the IntervalSeconds field if non-nil, zero value otherwise.
 
 ### GetIntervalSecondsOk
 
-`func (o *FilterRuleResponse) GetIntervalSecondsOk() (*float32, bool)`
+`func (o *FilterRuleResponse) GetIntervalSecondsOk() (*float64, bool)`
 
 GetIntervalSecondsOk returns a tuple with the IntervalSeconds field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetIntervalSeconds
 
-`func (o *FilterRuleResponse) SetIntervalSeconds(v float32)`
+`func (o *FilterRuleResponse) SetIntervalSeconds(v float64)`
 
 SetIntervalSeconds sets IntervalSeconds field to given value.
 
 
 ### GetMaxResultsPerPoll
 
-`func (o *FilterRuleResponse) GetMaxResultsPerPoll() int32`
+`func (o *FilterRuleResponse) GetMaxResultsPerPoll() int64`
 
 GetMaxResultsPerPoll returns the MaxResultsPerPoll field if non-nil, zero value otherwise.
 
 ### GetMaxResultsPerPollOk
 
-`func (o *FilterRuleResponse) GetMaxResultsPerPollOk() (*int32, bool)`
+`func (o *FilterRuleResponse) GetMaxResultsPerPollOk() (*int64, bool)`
 
 GetMaxResultsPerPollOk returns a tuple with the MaxResultsPerPoll field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetMaxResultsPerPoll
 
-`func (o *FilterRuleResponse) SetMaxResultsPerPoll(v int32)`
+`func (o *FilterRuleResponse) SetMaxResultsPerPoll(v int64)`
 
 SetMaxResultsPerPoll sets MaxResultsPerPoll field to given value.
 
@@ -238,20 +238,20 @@ SetWebhookSecretSet sets WebhookSecretSet field to given value.
 
 ### GetTotalCreditsBurned
 
-`func (o *FilterRuleResponse) GetTotalCreditsBurned() float32`
+`func (o *FilterRuleResponse) GetTotalCreditsBurned() float64`
 
 GetTotalCreditsBurned returns the TotalCreditsBurned field if non-nil, zero value otherwise.
 
 ### GetTotalCreditsBurnedOk
 
-`func (o *FilterRuleResponse) GetTotalCreditsBurnedOk() (*float32, bool)`
+`func (o *FilterRuleResponse) GetTotalCreditsBurnedOk() (*float64, bool)`
 
 GetTotalCreditsBurnedOk returns a tuple with the TotalCreditsBurned field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTotalCreditsBurned
 
-`func (o *FilterRuleResponse) SetTotalCreditsBurned(v float32)`
+`func (o *FilterRuleResponse) SetTotalCreditsBurned(v float64)`
 
 SetTotalCreditsBurned sets TotalCreditsBurned field to given value.
 

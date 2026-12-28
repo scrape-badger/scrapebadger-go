@@ -21,21 +21,21 @@ var _ MappedNullable = &VintedUserProfile{}
 
 // VintedUserProfile A seller's public profile.
 type VintedUserProfile struct {
-	Id int32 `json:"id"`
+	Id int64 `json:"id"`
 	Login string `json:"login"`
 	PhotoUrl NullableString `json:"photo_url,omitempty"`
 	Business *bool `json:"business,omitempty"`
 	CountryCode NullableString `json:"country_code,omitempty"`
 	City NullableString `json:"city,omitempty"`
-	FeedbackCount *int32 `json:"feedback_count,omitempty"`
-	FeedbackReputation *float32 `json:"feedback_reputation,omitempty"`
-	PositiveFeedbackCount *int32 `json:"positive_feedback_count,omitempty"`
-	NeutralFeedbackCount *int32 `json:"neutral_feedback_count,omitempty"`
-	NegativeFeedbackCount *int32 `json:"negative_feedback_count,omitempty"`
-	ItemCount *int32 `json:"item_count,omitempty"`
-	TotalItemsCount *int32 `json:"total_items_count,omitempty"`
-	FollowersCount *int32 `json:"followers_count,omitempty"`
-	FollowingCount *int32 `json:"following_count,omitempty"`
+	FeedbackCount *int64 `json:"feedback_count,omitempty"`
+	FeedbackReputation *float64 `json:"feedback_reputation,omitempty"`
+	PositiveFeedbackCount *int64 `json:"positive_feedback_count,omitempty"`
+	NeutralFeedbackCount *int64 `json:"neutral_feedback_count,omitempty"`
+	NegativeFeedbackCount *int64 `json:"negative_feedback_count,omitempty"`
+	ItemCount *int64 `json:"item_count,omitempty"`
+	TotalItemsCount *int64 `json:"total_items_count,omitempty"`
+	FollowersCount *int64 `json:"followers_count,omitempty"`
+	FollowingCount *int64 `json:"following_count,omitempty"`
 	IsOnline *bool `json:"is_online,omitempty"`
 	IsOnHoliday *bool `json:"is_on_holiday,omitempty"`
 	LastLogedOnTs NullableString `json:"last_loged_on_ts,omitempty"`
@@ -49,29 +49,29 @@ type _VintedUserProfile VintedUserProfile
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewVintedUserProfile(id int32, login string) *VintedUserProfile {
+func NewVintedUserProfile(id int64, login string) *VintedUserProfile {
 	this := VintedUserProfile{}
 	this.Id = id
 	this.Login = login
 	var business bool = false
 	this.Business = &business
-	var feedbackCount int32 = 0
+	var feedbackCount int64 = 0
 	this.FeedbackCount = &feedbackCount
-	var feedbackReputation float32 = 0.0
+	var feedbackReputation float64 = 0.0
 	this.FeedbackReputation = &feedbackReputation
-	var positiveFeedbackCount int32 = 0
+	var positiveFeedbackCount int64 = 0
 	this.PositiveFeedbackCount = &positiveFeedbackCount
-	var neutralFeedbackCount int32 = 0
+	var neutralFeedbackCount int64 = 0
 	this.NeutralFeedbackCount = &neutralFeedbackCount
-	var negativeFeedbackCount int32 = 0
+	var negativeFeedbackCount int64 = 0
 	this.NegativeFeedbackCount = &negativeFeedbackCount
-	var itemCount int32 = 0
+	var itemCount int64 = 0
 	this.ItemCount = &itemCount
-	var totalItemsCount int32 = 0
+	var totalItemsCount int64 = 0
 	this.TotalItemsCount = &totalItemsCount
-	var followersCount int32 = 0
+	var followersCount int64 = 0
 	this.FollowersCount = &followersCount
-	var followingCount int32 = 0
+	var followingCount int64 = 0
 	this.FollowingCount = &followingCount
 	var isOnline bool = false
 	this.IsOnline = &isOnline
@@ -87,23 +87,23 @@ func NewVintedUserProfileWithDefaults() *VintedUserProfile {
 	this := VintedUserProfile{}
 	var business bool = false
 	this.Business = &business
-	var feedbackCount int32 = 0
+	var feedbackCount int64 = 0
 	this.FeedbackCount = &feedbackCount
-	var feedbackReputation float32 = 0.0
+	var feedbackReputation float64 = 0.0
 	this.FeedbackReputation = &feedbackReputation
-	var positiveFeedbackCount int32 = 0
+	var positiveFeedbackCount int64 = 0
 	this.PositiveFeedbackCount = &positiveFeedbackCount
-	var neutralFeedbackCount int32 = 0
+	var neutralFeedbackCount int64 = 0
 	this.NeutralFeedbackCount = &neutralFeedbackCount
-	var negativeFeedbackCount int32 = 0
+	var negativeFeedbackCount int64 = 0
 	this.NegativeFeedbackCount = &negativeFeedbackCount
-	var itemCount int32 = 0
+	var itemCount int64 = 0
 	this.ItemCount = &itemCount
-	var totalItemsCount int32 = 0
+	var totalItemsCount int64 = 0
 	this.TotalItemsCount = &totalItemsCount
-	var followersCount int32 = 0
+	var followersCount int64 = 0
 	this.FollowersCount = &followersCount
-	var followingCount int32 = 0
+	var followingCount int64 = 0
 	this.FollowingCount = &followingCount
 	var isOnline bool = false
 	this.IsOnline = &isOnline
@@ -113,9 +113,9 @@ func NewVintedUserProfileWithDefaults() *VintedUserProfile {
 }
 
 // GetId returns the Id field value
-func (o *VintedUserProfile) GetId() int32 {
+func (o *VintedUserProfile) GetId() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -124,7 +124,7 @@ func (o *VintedUserProfile) GetId() int32 {
 
 // GetIdOk returns a tuple with the Id field value
 // and a boolean to check if the value has been set.
-func (o *VintedUserProfile) GetIdOk() (*int32, bool) {
+func (o *VintedUserProfile) GetIdOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -132,7 +132,7 @@ func (o *VintedUserProfile) GetIdOk() (*int32, bool) {
 }
 
 // SetId sets field value
-func (o *VintedUserProfile) SetId(v int32) {
+func (o *VintedUserProfile) SetId(v int64) {
 	o.Id = v
 }
 
@@ -319,9 +319,9 @@ func (o *VintedUserProfile) UnsetCity() {
 }
 
 // GetFeedbackCount returns the FeedbackCount field value if set, zero value otherwise.
-func (o *VintedUserProfile) GetFeedbackCount() int32 {
+func (o *VintedUserProfile) GetFeedbackCount() int64 {
 	if o == nil || IsNil(o.FeedbackCount) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.FeedbackCount
@@ -329,7 +329,7 @@ func (o *VintedUserProfile) GetFeedbackCount() int32 {
 
 // GetFeedbackCountOk returns a tuple with the FeedbackCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *VintedUserProfile) GetFeedbackCountOk() (*int32, bool) {
+func (o *VintedUserProfile) GetFeedbackCountOk() (*int64, bool) {
 	if o == nil || IsNil(o.FeedbackCount) {
 		return nil, false
 	}
@@ -345,15 +345,15 @@ func (o *VintedUserProfile) HasFeedbackCount() bool {
 	return false
 }
 
-// SetFeedbackCount gets a reference to the given int32 and assigns it to the FeedbackCount field.
-func (o *VintedUserProfile) SetFeedbackCount(v int32) {
+// SetFeedbackCount gets a reference to the given int64 and assigns it to the FeedbackCount field.
+func (o *VintedUserProfile) SetFeedbackCount(v int64) {
 	o.FeedbackCount = &v
 }
 
 // GetFeedbackReputation returns the FeedbackReputation field value if set, zero value otherwise.
-func (o *VintedUserProfile) GetFeedbackReputation() float32 {
+func (o *VintedUserProfile) GetFeedbackReputation() float64 {
 	if o == nil || IsNil(o.FeedbackReputation) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.FeedbackReputation
@@ -361,7 +361,7 @@ func (o *VintedUserProfile) GetFeedbackReputation() float32 {
 
 // GetFeedbackReputationOk returns a tuple with the FeedbackReputation field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *VintedUserProfile) GetFeedbackReputationOk() (*float32, bool) {
+func (o *VintedUserProfile) GetFeedbackReputationOk() (*float64, bool) {
 	if o == nil || IsNil(o.FeedbackReputation) {
 		return nil, false
 	}
@@ -377,15 +377,15 @@ func (o *VintedUserProfile) HasFeedbackReputation() bool {
 	return false
 }
 
-// SetFeedbackReputation gets a reference to the given float32 and assigns it to the FeedbackReputation field.
-func (o *VintedUserProfile) SetFeedbackReputation(v float32) {
+// SetFeedbackReputation gets a reference to the given float64 and assigns it to the FeedbackReputation field.
+func (o *VintedUserProfile) SetFeedbackReputation(v float64) {
 	o.FeedbackReputation = &v
 }
 
 // GetPositiveFeedbackCount returns the PositiveFeedbackCount field value if set, zero value otherwise.
-func (o *VintedUserProfile) GetPositiveFeedbackCount() int32 {
+func (o *VintedUserProfile) GetPositiveFeedbackCount() int64 {
 	if o == nil || IsNil(o.PositiveFeedbackCount) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.PositiveFeedbackCount
@@ -393,7 +393,7 @@ func (o *VintedUserProfile) GetPositiveFeedbackCount() int32 {
 
 // GetPositiveFeedbackCountOk returns a tuple with the PositiveFeedbackCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *VintedUserProfile) GetPositiveFeedbackCountOk() (*int32, bool) {
+func (o *VintedUserProfile) GetPositiveFeedbackCountOk() (*int64, bool) {
 	if o == nil || IsNil(o.PositiveFeedbackCount) {
 		return nil, false
 	}
@@ -409,15 +409,15 @@ func (o *VintedUserProfile) HasPositiveFeedbackCount() bool {
 	return false
 }
 
-// SetPositiveFeedbackCount gets a reference to the given int32 and assigns it to the PositiveFeedbackCount field.
-func (o *VintedUserProfile) SetPositiveFeedbackCount(v int32) {
+// SetPositiveFeedbackCount gets a reference to the given int64 and assigns it to the PositiveFeedbackCount field.
+func (o *VintedUserProfile) SetPositiveFeedbackCount(v int64) {
 	o.PositiveFeedbackCount = &v
 }
 
 // GetNeutralFeedbackCount returns the NeutralFeedbackCount field value if set, zero value otherwise.
-func (o *VintedUserProfile) GetNeutralFeedbackCount() int32 {
+func (o *VintedUserProfile) GetNeutralFeedbackCount() int64 {
 	if o == nil || IsNil(o.NeutralFeedbackCount) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.NeutralFeedbackCount
@@ -425,7 +425,7 @@ func (o *VintedUserProfile) GetNeutralFeedbackCount() int32 {
 
 // GetNeutralFeedbackCountOk returns a tuple with the NeutralFeedbackCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *VintedUserProfile) GetNeutralFeedbackCountOk() (*int32, bool) {
+func (o *VintedUserProfile) GetNeutralFeedbackCountOk() (*int64, bool) {
 	if o == nil || IsNil(o.NeutralFeedbackCount) {
 		return nil, false
 	}
@@ -441,15 +441,15 @@ func (o *VintedUserProfile) HasNeutralFeedbackCount() bool {
 	return false
 }
 
-// SetNeutralFeedbackCount gets a reference to the given int32 and assigns it to the NeutralFeedbackCount field.
-func (o *VintedUserProfile) SetNeutralFeedbackCount(v int32) {
+// SetNeutralFeedbackCount gets a reference to the given int64 and assigns it to the NeutralFeedbackCount field.
+func (o *VintedUserProfile) SetNeutralFeedbackCount(v int64) {
 	o.NeutralFeedbackCount = &v
 }
 
 // GetNegativeFeedbackCount returns the NegativeFeedbackCount field value if set, zero value otherwise.
-func (o *VintedUserProfile) GetNegativeFeedbackCount() int32 {
+func (o *VintedUserProfile) GetNegativeFeedbackCount() int64 {
 	if o == nil || IsNil(o.NegativeFeedbackCount) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.NegativeFeedbackCount
@@ -457,7 +457,7 @@ func (o *VintedUserProfile) GetNegativeFeedbackCount() int32 {
 
 // GetNegativeFeedbackCountOk returns a tuple with the NegativeFeedbackCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *VintedUserProfile) GetNegativeFeedbackCountOk() (*int32, bool) {
+func (o *VintedUserProfile) GetNegativeFeedbackCountOk() (*int64, bool) {
 	if o == nil || IsNil(o.NegativeFeedbackCount) {
 		return nil, false
 	}
@@ -473,15 +473,15 @@ func (o *VintedUserProfile) HasNegativeFeedbackCount() bool {
 	return false
 }
 
-// SetNegativeFeedbackCount gets a reference to the given int32 and assigns it to the NegativeFeedbackCount field.
-func (o *VintedUserProfile) SetNegativeFeedbackCount(v int32) {
+// SetNegativeFeedbackCount gets a reference to the given int64 and assigns it to the NegativeFeedbackCount field.
+func (o *VintedUserProfile) SetNegativeFeedbackCount(v int64) {
 	o.NegativeFeedbackCount = &v
 }
 
 // GetItemCount returns the ItemCount field value if set, zero value otherwise.
-func (o *VintedUserProfile) GetItemCount() int32 {
+func (o *VintedUserProfile) GetItemCount() int64 {
 	if o == nil || IsNil(o.ItemCount) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.ItemCount
@@ -489,7 +489,7 @@ func (o *VintedUserProfile) GetItemCount() int32 {
 
 // GetItemCountOk returns a tuple with the ItemCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *VintedUserProfile) GetItemCountOk() (*int32, bool) {
+func (o *VintedUserProfile) GetItemCountOk() (*int64, bool) {
 	if o == nil || IsNil(o.ItemCount) {
 		return nil, false
 	}
@@ -505,15 +505,15 @@ func (o *VintedUserProfile) HasItemCount() bool {
 	return false
 }
 
-// SetItemCount gets a reference to the given int32 and assigns it to the ItemCount field.
-func (o *VintedUserProfile) SetItemCount(v int32) {
+// SetItemCount gets a reference to the given int64 and assigns it to the ItemCount field.
+func (o *VintedUserProfile) SetItemCount(v int64) {
 	o.ItemCount = &v
 }
 
 // GetTotalItemsCount returns the TotalItemsCount field value if set, zero value otherwise.
-func (o *VintedUserProfile) GetTotalItemsCount() int32 {
+func (o *VintedUserProfile) GetTotalItemsCount() int64 {
 	if o == nil || IsNil(o.TotalItemsCount) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.TotalItemsCount
@@ -521,7 +521,7 @@ func (o *VintedUserProfile) GetTotalItemsCount() int32 {
 
 // GetTotalItemsCountOk returns a tuple with the TotalItemsCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *VintedUserProfile) GetTotalItemsCountOk() (*int32, bool) {
+func (o *VintedUserProfile) GetTotalItemsCountOk() (*int64, bool) {
 	if o == nil || IsNil(o.TotalItemsCount) {
 		return nil, false
 	}
@@ -537,15 +537,15 @@ func (o *VintedUserProfile) HasTotalItemsCount() bool {
 	return false
 }
 
-// SetTotalItemsCount gets a reference to the given int32 and assigns it to the TotalItemsCount field.
-func (o *VintedUserProfile) SetTotalItemsCount(v int32) {
+// SetTotalItemsCount gets a reference to the given int64 and assigns it to the TotalItemsCount field.
+func (o *VintedUserProfile) SetTotalItemsCount(v int64) {
 	o.TotalItemsCount = &v
 }
 
 // GetFollowersCount returns the FollowersCount field value if set, zero value otherwise.
-func (o *VintedUserProfile) GetFollowersCount() int32 {
+func (o *VintedUserProfile) GetFollowersCount() int64 {
 	if o == nil || IsNil(o.FollowersCount) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.FollowersCount
@@ -553,7 +553,7 @@ func (o *VintedUserProfile) GetFollowersCount() int32 {
 
 // GetFollowersCountOk returns a tuple with the FollowersCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *VintedUserProfile) GetFollowersCountOk() (*int32, bool) {
+func (o *VintedUserProfile) GetFollowersCountOk() (*int64, bool) {
 	if o == nil || IsNil(o.FollowersCount) {
 		return nil, false
 	}
@@ -569,15 +569,15 @@ func (o *VintedUserProfile) HasFollowersCount() bool {
 	return false
 }
 
-// SetFollowersCount gets a reference to the given int32 and assigns it to the FollowersCount field.
-func (o *VintedUserProfile) SetFollowersCount(v int32) {
+// SetFollowersCount gets a reference to the given int64 and assigns it to the FollowersCount field.
+func (o *VintedUserProfile) SetFollowersCount(v int64) {
 	o.FollowersCount = &v
 }
 
 // GetFollowingCount returns the FollowingCount field value if set, zero value otherwise.
-func (o *VintedUserProfile) GetFollowingCount() int32 {
+func (o *VintedUserProfile) GetFollowingCount() int64 {
 	if o == nil || IsNil(o.FollowingCount) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.FollowingCount
@@ -585,7 +585,7 @@ func (o *VintedUserProfile) GetFollowingCount() int32 {
 
 // GetFollowingCountOk returns a tuple with the FollowingCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *VintedUserProfile) GetFollowingCountOk() (*int32, bool) {
+func (o *VintedUserProfile) GetFollowingCountOk() (*int64, bool) {
 	if o == nil || IsNil(o.FollowingCount) {
 		return nil, false
 	}
@@ -601,8 +601,8 @@ func (o *VintedUserProfile) HasFollowingCount() bool {
 	return false
 }
 
-// SetFollowingCount gets a reference to the given int32 and assigns it to the FollowingCount field.
-func (o *VintedUserProfile) SetFollowingCount(v int32) {
+// SetFollowingCount gets a reference to the given int64 and assigns it to the FollowingCount field.
+func (o *VintedUserProfile) SetFollowingCount(v int64) {
 	o.FollowingCount = &v
 }
 

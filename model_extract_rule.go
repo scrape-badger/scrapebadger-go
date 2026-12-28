@@ -12,6 +12,7 @@ package scrapebadger
 
 import (
 	"encoding/json"
+	"bytes"
 	"fmt"
 )
 
@@ -22,12 +23,12 @@ var _ MappedNullable = &ExtractRule{}
 type ExtractRule struct {
 	// CSS or XPath selector.
 	Selector string `json:"selector"`
+	// Selector language; inferred from the selector when unset.
 	Type NullableString `json:"type,omitempty"`
 	// Return every match as a list, not just the first.
 	All *bool `json:"all,omitempty"`
 	// An element's text content, or its outer HTML.
 	Output *string `json:"output,omitempty"`
-	AdditionalProperties map[string]interface{}
 }
 
 type _ExtractRule ExtractRule
@@ -208,11 +209,6 @@ func (o ExtractRule) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Output) {
 		toSerialize["output"] = o.Output
 	}
-
-	for key, value := range o.AdditionalProperties {
-		toSerialize[key] = value
-	}
-
 	return toSerialize, nil
 }
 
@@ -240,23 +236,15 @@ func (o *ExtractRule) UnmarshalJSON(data []byte) (err error) {
 
 	varExtractRule := _ExtractRule{}
 
-	err = json.Unmarshal(data, &varExtractRule)
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varExtractRule)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ExtractRule(varExtractRule)
-
-	additionalProperties := make(map[string]interface{})
-
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
-		delete(additionalProperties, "selector")
-		delete(additionalProperties, "type")
-		delete(additionalProperties, "all")
-		delete(additionalProperties, "output")
-		o.AdditionalProperties = additionalProperties
-	}
 
 	return err
 }

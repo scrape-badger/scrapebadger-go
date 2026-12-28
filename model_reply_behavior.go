@@ -21,10 +21,10 @@ var _ MappedNullable = &ReplyBehavior{}
 // ReplyBehavior struct for ReplyBehavior
 type ReplyBehavior struct {
 	// Share of negative reviews replied to, 0-100.
-	ReplyPercentage float32 `json:"reply_percentage"`
-	AverageDaysToReply float32 `json:"average_days_to_reply"`
-	NegativeReviewsCount int32 `json:"negative_reviews_count"`
-	NegativeReviewsWithRepliesCount int32 `json:"negative_reviews_with_replies_count"`
+	ReplyPercentage float64 `json:"reply_percentage"`
+	AverageDaysToReply float64 `json:"average_days_to_reply"`
+	NegativeReviewsCount int64 `json:"negative_reviews_count"`
+	NegativeReviewsWithRepliesCount int64 `json:"negative_reviews_with_replies_count"`
 	LastReplyToNegativeReviewAt NullableString `json:"last_reply_to_negative_review_at,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
@@ -35,7 +35,7 @@ type _ReplyBehavior ReplyBehavior
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewReplyBehavior(replyPercentage float32, averageDaysToReply float32, negativeReviewsCount int32, negativeReviewsWithRepliesCount int32) *ReplyBehavior {
+func NewReplyBehavior(replyPercentage float64, averageDaysToReply float64, negativeReviewsCount int64, negativeReviewsWithRepliesCount int64) *ReplyBehavior {
 	this := ReplyBehavior{}
 	this.ReplyPercentage = replyPercentage
 	this.AverageDaysToReply = averageDaysToReply
@@ -53,9 +53,9 @@ func NewReplyBehaviorWithDefaults() *ReplyBehavior {
 }
 
 // GetReplyPercentage returns the ReplyPercentage field value
-func (o *ReplyBehavior) GetReplyPercentage() float32 {
+func (o *ReplyBehavior) GetReplyPercentage() float64 {
 	if o == nil {
-		var ret float32
+		var ret float64
 		return ret
 	}
 
@@ -64,7 +64,7 @@ func (o *ReplyBehavior) GetReplyPercentage() float32 {
 
 // GetReplyPercentageOk returns a tuple with the ReplyPercentage field value
 // and a boolean to check if the value has been set.
-func (o *ReplyBehavior) GetReplyPercentageOk() (*float32, bool) {
+func (o *ReplyBehavior) GetReplyPercentageOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -72,14 +72,14 @@ func (o *ReplyBehavior) GetReplyPercentageOk() (*float32, bool) {
 }
 
 // SetReplyPercentage sets field value
-func (o *ReplyBehavior) SetReplyPercentage(v float32) {
+func (o *ReplyBehavior) SetReplyPercentage(v float64) {
 	o.ReplyPercentage = v
 }
 
 // GetAverageDaysToReply returns the AverageDaysToReply field value
-func (o *ReplyBehavior) GetAverageDaysToReply() float32 {
+func (o *ReplyBehavior) GetAverageDaysToReply() float64 {
 	if o == nil {
-		var ret float32
+		var ret float64
 		return ret
 	}
 
@@ -88,7 +88,7 @@ func (o *ReplyBehavior) GetAverageDaysToReply() float32 {
 
 // GetAverageDaysToReplyOk returns a tuple with the AverageDaysToReply field value
 // and a boolean to check if the value has been set.
-func (o *ReplyBehavior) GetAverageDaysToReplyOk() (*float32, bool) {
+func (o *ReplyBehavior) GetAverageDaysToReplyOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -96,14 +96,14 @@ func (o *ReplyBehavior) GetAverageDaysToReplyOk() (*float32, bool) {
 }
 
 // SetAverageDaysToReply sets field value
-func (o *ReplyBehavior) SetAverageDaysToReply(v float32) {
+func (o *ReplyBehavior) SetAverageDaysToReply(v float64) {
 	o.AverageDaysToReply = v
 }
 
 // GetNegativeReviewsCount returns the NegativeReviewsCount field value
-func (o *ReplyBehavior) GetNegativeReviewsCount() int32 {
+func (o *ReplyBehavior) GetNegativeReviewsCount() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -112,7 +112,7 @@ func (o *ReplyBehavior) GetNegativeReviewsCount() int32 {
 
 // GetNegativeReviewsCountOk returns a tuple with the NegativeReviewsCount field value
 // and a boolean to check if the value has been set.
-func (o *ReplyBehavior) GetNegativeReviewsCountOk() (*int32, bool) {
+func (o *ReplyBehavior) GetNegativeReviewsCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -120,14 +120,14 @@ func (o *ReplyBehavior) GetNegativeReviewsCountOk() (*int32, bool) {
 }
 
 // SetNegativeReviewsCount sets field value
-func (o *ReplyBehavior) SetNegativeReviewsCount(v int32) {
+func (o *ReplyBehavior) SetNegativeReviewsCount(v int64) {
 	o.NegativeReviewsCount = v
 }
 
 // GetNegativeReviewsWithRepliesCount returns the NegativeReviewsWithRepliesCount field value
-func (o *ReplyBehavior) GetNegativeReviewsWithRepliesCount() int32 {
+func (o *ReplyBehavior) GetNegativeReviewsWithRepliesCount() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -136,7 +136,7 @@ func (o *ReplyBehavior) GetNegativeReviewsWithRepliesCount() int32 {
 
 // GetNegativeReviewsWithRepliesCountOk returns a tuple with the NegativeReviewsWithRepliesCount field value
 // and a boolean to check if the value has been set.
-func (o *ReplyBehavior) GetNegativeReviewsWithRepliesCountOk() (*int32, bool) {
+func (o *ReplyBehavior) GetNegativeReviewsWithRepliesCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -144,7 +144,7 @@ func (o *ReplyBehavior) GetNegativeReviewsWithRepliesCountOk() (*int32, bool) {
 }
 
 // SetNegativeReviewsWithRepliesCount sets field value
-func (o *ReplyBehavior) SetNegativeReviewsWithRepliesCount(v int32) {
+func (o *ReplyBehavior) SetNegativeReviewsWithRepliesCount(v int64) {
 	o.NegativeReviewsWithRepliesCount = v
 }
 

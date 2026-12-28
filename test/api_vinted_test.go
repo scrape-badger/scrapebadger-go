@@ -26,7 +26,7 @@ func Test_scrapebadger_VintedAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var itemId int32
+		var itemId int64
 
 		resp, httpRes, err := apiClient.VintedAPI.VintedGetItemDetails(context.Background(), itemId).Execute()
 
@@ -40,7 +40,7 @@ func Test_scrapebadger_VintedAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var userId int32
+		var userId int64
 
 		resp, httpRes, err := apiClient.VintedAPI.VintedGetUserProfile(context.Background(), userId).Execute()
 
@@ -54,7 +54,7 @@ func Test_scrapebadger_VintedAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var userId int32
+		var userId int64
 
 		resp, httpRes, err := apiClient.VintedAPI.VintedGetUserSListedItems(context.Background(), userId).Execute()
 

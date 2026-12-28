@@ -20,11 +20,11 @@ var _ MappedNullable = &RatingDistribution{}
 
 // RatingDistribution struct for RatingDistribution
 type RatingDistribution struct {
-	One int32 `json:"one"`
-	Two int32 `json:"two"`
-	Three int32 `json:"three"`
-	Four int32 `json:"four"`
-	Five int32 `json:"five"`
+	One int64 `json:"one"`
+	Two int64 `json:"two"`
+	Three int64 `json:"three"`
+	Four int64 `json:"four"`
+	Five int64 `json:"five"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -34,7 +34,7 @@ type _RatingDistribution RatingDistribution
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewRatingDistribution(one int32, two int32, three int32, four int32, five int32) *RatingDistribution {
+func NewRatingDistribution(one int64, two int64, three int64, four int64, five int64) *RatingDistribution {
 	this := RatingDistribution{}
 	this.One = one
 	this.Two = two
@@ -53,9 +53,9 @@ func NewRatingDistributionWithDefaults() *RatingDistribution {
 }
 
 // GetOne returns the One field value
-func (o *RatingDistribution) GetOne() int32 {
+func (o *RatingDistribution) GetOne() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -64,7 +64,7 @@ func (o *RatingDistribution) GetOne() int32 {
 
 // GetOneOk returns a tuple with the One field value
 // and a boolean to check if the value has been set.
-func (o *RatingDistribution) GetOneOk() (*int32, bool) {
+func (o *RatingDistribution) GetOneOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -72,14 +72,14 @@ func (o *RatingDistribution) GetOneOk() (*int32, bool) {
 }
 
 // SetOne sets field value
-func (o *RatingDistribution) SetOne(v int32) {
+func (o *RatingDistribution) SetOne(v int64) {
 	o.One = v
 }
 
 // GetTwo returns the Two field value
-func (o *RatingDistribution) GetTwo() int32 {
+func (o *RatingDistribution) GetTwo() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -88,7 +88,7 @@ func (o *RatingDistribution) GetTwo() int32 {
 
 // GetTwoOk returns a tuple with the Two field value
 // and a boolean to check if the value has been set.
-func (o *RatingDistribution) GetTwoOk() (*int32, bool) {
+func (o *RatingDistribution) GetTwoOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -96,14 +96,14 @@ func (o *RatingDistribution) GetTwoOk() (*int32, bool) {
 }
 
 // SetTwo sets field value
-func (o *RatingDistribution) SetTwo(v int32) {
+func (o *RatingDistribution) SetTwo(v int64) {
 	o.Two = v
 }
 
 // GetThree returns the Three field value
-func (o *RatingDistribution) GetThree() int32 {
+func (o *RatingDistribution) GetThree() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -112,7 +112,7 @@ func (o *RatingDistribution) GetThree() int32 {
 
 // GetThreeOk returns a tuple with the Three field value
 // and a boolean to check if the value has been set.
-func (o *RatingDistribution) GetThreeOk() (*int32, bool) {
+func (o *RatingDistribution) GetThreeOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -120,14 +120,14 @@ func (o *RatingDistribution) GetThreeOk() (*int32, bool) {
 }
 
 // SetThree sets field value
-func (o *RatingDistribution) SetThree(v int32) {
+func (o *RatingDistribution) SetThree(v int64) {
 	o.Three = v
 }
 
 // GetFour returns the Four field value
-func (o *RatingDistribution) GetFour() int32 {
+func (o *RatingDistribution) GetFour() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -136,7 +136,7 @@ func (o *RatingDistribution) GetFour() int32 {
 
 // GetFourOk returns a tuple with the Four field value
 // and a boolean to check if the value has been set.
-func (o *RatingDistribution) GetFourOk() (*int32, bool) {
+func (o *RatingDistribution) GetFourOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -144,14 +144,14 @@ func (o *RatingDistribution) GetFourOk() (*int32, bool) {
 }
 
 // SetFour sets field value
-func (o *RatingDistribution) SetFour(v int32) {
+func (o *RatingDistribution) SetFour(v int64) {
 	o.Four = v
 }
 
 // GetFive returns the Five field value
-func (o *RatingDistribution) GetFive() int32 {
+func (o *RatingDistribution) GetFive() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -160,7 +160,7 @@ func (o *RatingDistribution) GetFive() int32 {
 
 // GetFiveOk returns a tuple with the Five field value
 // and a boolean to check if the value has been set.
-func (o *RatingDistribution) GetFiveOk() (*int32, bool) {
+func (o *RatingDistribution) GetFiveOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -168,7 +168,7 @@ func (o *RatingDistribution) GetFiveOk() (*int32, bool) {
 }
 
 // SetFive sets field value
-func (o *RatingDistribution) SetFive(v int32) {
+func (o *RatingDistribution) SetFive(v int64) {
 	o.Five = v
 }
 

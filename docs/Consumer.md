@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **Id** | **string** |  | 
 **Name** | **string** |  | 
 **CountryCode** | Pointer to **NullableString** |  | [optional] 
-**ReviewCount** | Pointer to **NullableInt32** |  | [optional] 
+**ReviewCount** | Pointer to **NullableInt64** |  | [optional] 
 **ImageUrl** | Pointer to **NullableString** |  | [optional] 
 **IsVerified** | **bool** |  | 
 **ProfileUrl** | **string** |  | 
@@ -108,20 +108,20 @@ HasCountryCode returns a boolean if a field has been set.
 UnsetCountryCode ensures that no value is present for CountryCode, not even an explicit nil
 ### GetReviewCount
 
-`func (o *Consumer) GetReviewCount() int32`
+`func (o *Consumer) GetReviewCount() int64`
 
 GetReviewCount returns the ReviewCount field if non-nil, zero value otherwise.
 
 ### GetReviewCountOk
 
-`func (o *Consumer) GetReviewCountOk() (*int32, bool)`
+`func (o *Consumer) GetReviewCountOk() (*int64, bool)`
 
 GetReviewCountOk returns a tuple with the ReviewCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetReviewCount
 
-`func (o *Consumer) SetReviewCount(v int32)`
+`func (o *Consumer) SetReviewCount(v int64)`
 
 SetReviewCount sets ReviewCount field to given value.
 

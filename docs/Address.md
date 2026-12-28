@@ -8,8 +8,8 @@ Name | Type | Description | Notes
 **City** | Pointer to **NullableString** |  | [optional] 
 **ZipCode** | Pointer to **NullableString** |  | [optional] 
 **Country** | Pointer to **NullableString** |  | [optional] 
-**Latitude** | Pointer to **NullableFloat32** |  | [optional] 
-**Longitude** | Pointer to **NullableFloat32** |  | [optional] 
+**Latitude** | Pointer to **NullableFloat64** |  | [optional] 
+**Longitude** | Pointer to **NullableFloat64** |  | [optional] 
 
 ## Methods
 
@@ -172,20 +172,20 @@ HasCountry returns a boolean if a field has been set.
 UnsetCountry ensures that no value is present for Country, not even an explicit nil
 ### GetLatitude
 
-`func (o *Address) GetLatitude() float32`
+`func (o *Address) GetLatitude() float64`
 
 GetLatitude returns the Latitude field if non-nil, zero value otherwise.
 
 ### GetLatitudeOk
 
-`func (o *Address) GetLatitudeOk() (*float32, bool)`
+`func (o *Address) GetLatitudeOk() (*float64, bool)`
 
 GetLatitudeOk returns a tuple with the Latitude field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLatitude
 
-`func (o *Address) SetLatitude(v float32)`
+`func (o *Address) SetLatitude(v float64)`
 
 SetLatitude sets Latitude field to given value.
 
@@ -207,20 +207,20 @@ HasLatitude returns a boolean if a field has been set.
 UnsetLatitude ensures that no value is present for Latitude, not even an explicit nil
 ### GetLongitude
 
-`func (o *Address) GetLongitude() float32`
+`func (o *Address) GetLongitude() float64`
 
 GetLongitude returns the Longitude field if non-nil, zero value otherwise.
 
 ### GetLongitudeOk
 
-`func (o *Address) GetLongitudeOk() (*float32, bool)`
+`func (o *Address) GetLongitudeOk() (*float64, bool)`
 
 GetLongitudeOk returns a tuple with the Longitude field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLongitude
 
-`func (o *Address) SetLongitude(v float32)`
+`func (o *Address) SetLongitude(v float64)`
 
 SetLongitude sets Longitude field to given value.
 

@@ -27,15 +27,15 @@ type ApiWalmartBrowseACategoryRequest struct {
 	ctx context.Context
 	ApiService *WalmartAPIService
 	path *string
-	page *int32
-	minPrice *float32
-	maxPrice *float32
+	page *int64
+	minPrice *float64
+	maxPrice *float64
 	facet *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -46,17 +46,17 @@ func (r ApiWalmartBrowseACategoryRequest) Path(path string) ApiWalmartBrowseACat
 	return r
 }
 
-func (r ApiWalmartBrowseACategoryRequest) Page(page int32) ApiWalmartBrowseACategoryRequest {
+func (r ApiWalmartBrowseACategoryRequest) Page(page int64) ApiWalmartBrowseACategoryRequest {
 	r.page = &page
 	return r
 }
 
-func (r ApiWalmartBrowseACategoryRequest) MinPrice(minPrice float32) ApiWalmartBrowseACategoryRequest {
+func (r ApiWalmartBrowseACategoryRequest) MinPrice(minPrice float64) ApiWalmartBrowseACategoryRequest {
 	r.minPrice = &minPrice
 	return r
 }
 
-func (r ApiWalmartBrowseACategoryRequest) MaxPrice(maxPrice float32) ApiWalmartBrowseACategoryRequest {
+func (r ApiWalmartBrowseACategoryRequest) MaxPrice(maxPrice float64) ApiWalmartBrowseACategoryRequest {
 	r.maxPrice = &maxPrice
 	return r
 }
@@ -91,7 +91,7 @@ func (r ApiWalmartBrowseACategoryRequest) Async(async bool) ApiWalmartBrowseACat
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiWalmartBrowseACategoryRequest) AsyncWait(asyncWait int32) ApiWalmartBrowseACategoryRequest {
+func (r ApiWalmartBrowseACategoryRequest) AsyncWait(asyncWait int64) ApiWalmartBrowseACategoryRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -157,7 +157,7 @@ func (a *WalmartAPIService) WalmartBrowseACategoryExecute(r ApiWalmartBrowseACat
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.minPrice != nil {
@@ -272,29 +272,29 @@ func (a *WalmartAPIService) WalmartBrowseACategoryExecute(r ApiWalmartBrowseACat
 type ApiWalmartDealsRollbacksAndClearanceRequest struct {
 	ctx context.Context
 	ApiService *WalmartAPIService
-	page *int32
-	minPrice *float32
-	maxPrice *float32
+	page *int64
+	minPrice *float64
+	maxPrice *float64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
 
-func (r ApiWalmartDealsRollbacksAndClearanceRequest) Page(page int32) ApiWalmartDealsRollbacksAndClearanceRequest {
+func (r ApiWalmartDealsRollbacksAndClearanceRequest) Page(page int64) ApiWalmartDealsRollbacksAndClearanceRequest {
 	r.page = &page
 	return r
 }
 
-func (r ApiWalmartDealsRollbacksAndClearanceRequest) MinPrice(minPrice float32) ApiWalmartDealsRollbacksAndClearanceRequest {
+func (r ApiWalmartDealsRollbacksAndClearanceRequest) MinPrice(minPrice float64) ApiWalmartDealsRollbacksAndClearanceRequest {
 	r.minPrice = &minPrice
 	return r
 }
 
-func (r ApiWalmartDealsRollbacksAndClearanceRequest) MaxPrice(maxPrice float32) ApiWalmartDealsRollbacksAndClearanceRequest {
+func (r ApiWalmartDealsRollbacksAndClearanceRequest) MaxPrice(maxPrice float64) ApiWalmartDealsRollbacksAndClearanceRequest {
 	r.maxPrice = &maxPrice
 	return r
 }
@@ -324,7 +324,7 @@ func (r ApiWalmartDealsRollbacksAndClearanceRequest) Async(async bool) ApiWalmar
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiWalmartDealsRollbacksAndClearanceRequest) AsyncWait(asyncWait int32) ApiWalmartDealsRollbacksAndClearanceRequest {
+func (r ApiWalmartDealsRollbacksAndClearanceRequest) AsyncWait(asyncWait int64) ApiWalmartDealsRollbacksAndClearanceRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -384,7 +384,7 @@ func (a *WalmartAPIService) WalmartDealsRollbacksAndClearanceExecute(r ApiWalmar
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.minPrice != nil {
@@ -498,13 +498,13 @@ type ApiWalmartGetASellerSCatalogueRequest struct {
 	ApiService *WalmartAPIService
 	sellerId string
 	query *string
-	page *int32
+	page *int64
 	sort *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -515,7 +515,7 @@ func (r ApiWalmartGetASellerSCatalogueRequest) Query(query string) ApiWalmartGet
 	return r
 }
 
-func (r ApiWalmartGetASellerSCatalogueRequest) Page(page int32) ApiWalmartGetASellerSCatalogueRequest {
+func (r ApiWalmartGetASellerSCatalogueRequest) Page(page int64) ApiWalmartGetASellerSCatalogueRequest {
 	r.page = &page
 	return r
 }
@@ -550,7 +550,7 @@ func (r ApiWalmartGetASellerSCatalogueRequest) Async(async bool) ApiWalmartGetAS
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiWalmartGetASellerSCatalogueRequest) AsyncWait(asyncWait int32) ApiWalmartGetASellerSCatalogueRequest {
+func (r ApiWalmartGetASellerSCatalogueRequest) AsyncWait(asyncWait int64) ApiWalmartGetASellerSCatalogueRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -617,7 +617,7 @@ func (a *WalmartAPIService) WalmartGetASellerSCatalogueExecute(r ApiWalmartGetAS
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.sort != nil {
@@ -731,7 +731,7 @@ type ApiWalmartGetProductDetailRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -761,7 +761,7 @@ func (r ApiWalmartGetProductDetailRequest) Async(async bool) ApiWalmartGetProduc
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiWalmartGetProductDetailRequest) AsyncWait(asyncWait int32) ApiWalmartGetProductDetailRequest {
+func (r ApiWalmartGetProductDetailRequest) AsyncWait(asyncWait int64) ApiWalmartGetProductDetailRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -925,18 +925,18 @@ type ApiWalmartGetProductReviewsRequest struct {
 	ctx context.Context
 	ApiService *WalmartAPIService
 	itemId string
-	page *int32
+	page *int64
 	sort *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
 
-func (r ApiWalmartGetProductReviewsRequest) Page(page int32) ApiWalmartGetProductReviewsRequest {
+func (r ApiWalmartGetProductReviewsRequest) Page(page int64) ApiWalmartGetProductReviewsRequest {
 	r.page = &page
 	return r
 }
@@ -972,7 +972,7 @@ func (r ApiWalmartGetProductReviewsRequest) Async(async bool) ApiWalmartGetProdu
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiWalmartGetProductReviewsRequest) AsyncWait(asyncWait int32) ApiWalmartGetProductReviewsRequest {
+func (r ApiWalmartGetProductReviewsRequest) AsyncWait(asyncWait int64) ApiWalmartGetProductReviewsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1035,7 +1035,7 @@ func (a *WalmartAPIService) WalmartGetProductReviewsExecute(r ApiWalmartGetProdu
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.sort != nil {
@@ -1149,7 +1149,7 @@ type ApiWalmartGetSellerProfileRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1179,7 +1179,7 @@ func (r ApiWalmartGetSellerProfileRequest) Async(async bool) ApiWalmartGetSeller
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiWalmartGetSellerProfileRequest) AsyncWait(asyncWait int32) ApiWalmartGetSellerProfileRequest {
+func (r ApiWalmartGetSellerProfileRequest) AsyncWait(asyncWait int64) ApiWalmartGetSellerProfileRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1350,7 +1350,7 @@ type ApiWalmartGetStoreNearbyStoresRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1380,7 +1380,7 @@ func (r ApiWalmartGetStoreNearbyStoresRequest) Async(async bool) ApiWalmartGetSt
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiWalmartGetStoreNearbyStoresRequest) AsyncWait(asyncWait int32) ApiWalmartGetStoreNearbyStoresRequest {
+func (r ApiWalmartGetStoreNearbyStoresRequest) AsyncWait(asyncWait int64) ApiWalmartGetStoreNearbyStoresRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1547,7 +1547,7 @@ type ApiWalmartListSupportedMarketsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1577,7 +1577,7 @@ func (r ApiWalmartListSupportedMarketsRequest) Async(async bool) ApiWalmartListS
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiWalmartListSupportedMarketsRequest) AsyncWait(asyncWait int32) ApiWalmartListSupportedMarketsRequest {
+func (r ApiWalmartListSupportedMarketsRequest) AsyncWait(asyncWait int64) ApiWalmartListSupportedMarketsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1727,16 +1727,16 @@ type ApiWalmartSearchProductsRequest struct {
 	ctx context.Context
 	ApiService *WalmartAPIService
 	query *string
-	page *int32
+	page *int64
 	sort *string
-	minPrice *float32
-	maxPrice *float32
+	minPrice *float64
+	maxPrice *float64
 	facet *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1748,7 +1748,7 @@ func (r ApiWalmartSearchProductsRequest) Query(query string) ApiWalmartSearchPro
 }
 
 // Results dry up after page 10
-func (r ApiWalmartSearchProductsRequest) Page(page int32) ApiWalmartSearchProductsRequest {
+func (r ApiWalmartSearchProductsRequest) Page(page int64) ApiWalmartSearchProductsRequest {
 	r.page = &page
 	return r
 }
@@ -1759,12 +1759,12 @@ func (r ApiWalmartSearchProductsRequest) Sort(sort string) ApiWalmartSearchProdu
 	return r
 }
 
-func (r ApiWalmartSearchProductsRequest) MinPrice(minPrice float32) ApiWalmartSearchProductsRequest {
+func (r ApiWalmartSearchProductsRequest) MinPrice(minPrice float64) ApiWalmartSearchProductsRequest {
 	r.minPrice = &minPrice
 	return r
 }
 
-func (r ApiWalmartSearchProductsRequest) MaxPrice(maxPrice float32) ApiWalmartSearchProductsRequest {
+func (r ApiWalmartSearchProductsRequest) MaxPrice(maxPrice float64) ApiWalmartSearchProductsRequest {
 	r.maxPrice = &maxPrice
 	return r
 }
@@ -1800,7 +1800,7 @@ func (r ApiWalmartSearchProductsRequest) Async(async bool) ApiWalmartSearchProdu
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiWalmartSearchProductsRequest) AsyncWait(asyncWait int32) ApiWalmartSearchProductsRequest {
+func (r ApiWalmartSearchProductsRequest) AsyncWait(asyncWait int64) ApiWalmartSearchProductsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1864,7 +1864,7 @@ func (a *WalmartAPIService) WalmartSearchProductsExecute(r ApiWalmartSearchProdu
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.sort != nil {
@@ -1987,7 +1987,7 @@ type ApiWalmartSearchSuggestionsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2023,7 +2023,7 @@ func (r ApiWalmartSearchSuggestionsRequest) Async(async bool) ApiWalmartSearchSu
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiWalmartSearchSuggestionsRequest) AsyncWait(asyncWait int32) ApiWalmartSearchSuggestionsRequest {
+func (r ApiWalmartSearchSuggestionsRequest) AsyncWait(asyncWait int64) ApiWalmartSearchSuggestionsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }

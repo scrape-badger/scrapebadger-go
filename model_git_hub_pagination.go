@@ -21,11 +21,12 @@ var _ MappedNullable = &GitHubPagination{}
 // GitHubPagination struct for GitHubPagination
 type GitHubPagination struct {
 	HasNext bool `json:"has_next"`
-	Page NullableInt32 `json:"page,omitempty"`
-	NextPage NullableInt32 `json:"next_page,omitempty"`
+	Page NullableInt64 `json:"page,omitempty"`
+	NextPage NullableInt64 `json:"next_page,omitempty"`
+	// Opaque cursor for the stars tab only.
 	NextPageToken NullableString `json:"next_page_token,omitempty"`
-	Total NullableInt32 `json:"total,omitempty"`
-	PageCount NullableInt32 `json:"page_count,omitempty"`
+	Total NullableInt64 `json:"total,omitempty"`
+	PageCount NullableInt64 `json:"page_count,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -74,9 +75,9 @@ func (o *GitHubPagination) SetHasNext(v bool) {
 }
 
 // GetPage returns the Page field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubPagination) GetPage() int32 {
+func (o *GitHubPagination) GetPage() int64 {
 	if o == nil || IsNil(o.Page.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.Page.Get()
@@ -85,7 +86,7 @@ func (o *GitHubPagination) GetPage() int32 {
 // GetPageOk returns a tuple with the Page field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubPagination) GetPageOk() (*int32, bool) {
+func (o *GitHubPagination) GetPageOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -101,8 +102,8 @@ func (o *GitHubPagination) HasPage() bool {
 	return false
 }
 
-// SetPage gets a reference to the given NullableInt32 and assigns it to the Page field.
-func (o *GitHubPagination) SetPage(v int32) {
+// SetPage gets a reference to the given NullableInt64 and assigns it to the Page field.
+func (o *GitHubPagination) SetPage(v int64) {
 	o.Page.Set(&v)
 }
 // SetPageNil sets the value for Page to be an explicit nil
@@ -116,9 +117,9 @@ func (o *GitHubPagination) UnsetPage() {
 }
 
 // GetNextPage returns the NextPage field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubPagination) GetNextPage() int32 {
+func (o *GitHubPagination) GetNextPage() int64 {
 	if o == nil || IsNil(o.NextPage.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.NextPage.Get()
@@ -127,7 +128,7 @@ func (o *GitHubPagination) GetNextPage() int32 {
 // GetNextPageOk returns a tuple with the NextPage field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubPagination) GetNextPageOk() (*int32, bool) {
+func (o *GitHubPagination) GetNextPageOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -143,8 +144,8 @@ func (o *GitHubPagination) HasNextPage() bool {
 	return false
 }
 
-// SetNextPage gets a reference to the given NullableInt32 and assigns it to the NextPage field.
-func (o *GitHubPagination) SetNextPage(v int32) {
+// SetNextPage gets a reference to the given NullableInt64 and assigns it to the NextPage field.
+func (o *GitHubPagination) SetNextPage(v int64) {
 	o.NextPage.Set(&v)
 }
 // SetNextPageNil sets the value for NextPage to be an explicit nil
@@ -200,9 +201,9 @@ func (o *GitHubPagination) UnsetNextPageToken() {
 }
 
 // GetTotal returns the Total field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubPagination) GetTotal() int32 {
+func (o *GitHubPagination) GetTotal() int64 {
 	if o == nil || IsNil(o.Total.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.Total.Get()
@@ -211,7 +212,7 @@ func (o *GitHubPagination) GetTotal() int32 {
 // GetTotalOk returns a tuple with the Total field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubPagination) GetTotalOk() (*int32, bool) {
+func (o *GitHubPagination) GetTotalOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -227,8 +228,8 @@ func (o *GitHubPagination) HasTotal() bool {
 	return false
 }
 
-// SetTotal gets a reference to the given NullableInt32 and assigns it to the Total field.
-func (o *GitHubPagination) SetTotal(v int32) {
+// SetTotal gets a reference to the given NullableInt64 and assigns it to the Total field.
+func (o *GitHubPagination) SetTotal(v int64) {
 	o.Total.Set(&v)
 }
 // SetTotalNil sets the value for Total to be an explicit nil
@@ -242,9 +243,9 @@ func (o *GitHubPagination) UnsetTotal() {
 }
 
 // GetPageCount returns the PageCount field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubPagination) GetPageCount() int32 {
+func (o *GitHubPagination) GetPageCount() int64 {
 	if o == nil || IsNil(o.PageCount.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.PageCount.Get()
@@ -253,7 +254,7 @@ func (o *GitHubPagination) GetPageCount() int32 {
 // GetPageCountOk returns a tuple with the PageCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubPagination) GetPageCountOk() (*int32, bool) {
+func (o *GitHubPagination) GetPageCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -269,8 +270,8 @@ func (o *GitHubPagination) HasPageCount() bool {
 	return false
 }
 
-// SetPageCount gets a reference to the given NullableInt32 and assigns it to the PageCount field.
-func (o *GitHubPagination) SetPageCount(v int32) {
+// SetPageCount gets a reference to the given NullableInt64 and assigns it to the PageCount field.
+func (o *GitHubPagination) SetPageCount(v int64) {
 	o.PageCount.Set(&v)
 }
 // SetPageCountNil sets the value for PageCount to be an explicit nil

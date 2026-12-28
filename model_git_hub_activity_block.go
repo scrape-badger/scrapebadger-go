@@ -22,7 +22,7 @@ var _ MappedNullable = &GitHubActivityBlock{}
 type GitHubActivityBlock struct {
 	Type string `json:"type"`
 	Summary string `json:"summary"`
-	Count NullableInt32 `json:"count,omitempty"`
+	Count NullableInt64 `json:"count,omitempty"`
 	Rows []GitHubActivityRow `json:"rows"`
 	AdditionalProperties map[string]interface{}
 }
@@ -98,9 +98,9 @@ func (o *GitHubActivityBlock) SetSummary(v string) {
 }
 
 // GetCount returns the Count field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubActivityBlock) GetCount() int32 {
+func (o *GitHubActivityBlock) GetCount() int64 {
 	if o == nil || IsNil(o.Count.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.Count.Get()
@@ -109,7 +109,7 @@ func (o *GitHubActivityBlock) GetCount() int32 {
 // GetCountOk returns a tuple with the Count field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubActivityBlock) GetCountOk() (*int32, bool) {
+func (o *GitHubActivityBlock) GetCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -125,8 +125,8 @@ func (o *GitHubActivityBlock) HasCount() bool {
 	return false
 }
 
-// SetCount gets a reference to the given NullableInt32 and assigns it to the Count field.
-func (o *GitHubActivityBlock) SetCount(v int32) {
+// SetCount gets a reference to the given NullableInt64 and assigns it to the Count field.
+func (o *GitHubActivityBlock) SetCount(v int64) {
 	o.Count.Set(&v)
 }
 // SetCountNil sets the value for Count to be an explicit nil

@@ -24,18 +24,18 @@ type BraveSearchResponse struct {
 	Country string `json:"country"`
 	UiLanguage string `json:"ui_language"`
 	SafeSearch string `json:"safe_search"`
-	ResultCount int32 `json:"result_count"`
+	ResultCount int64 `json:"result_count"`
 	Results []BraveResult `json:"results"`
 	// How Brave read the query (original and altered query, spellcheck, related queries, operators, safesearch) and the `applied_preferences`.
 	QueryInfo map[string]interface{} `json:"query_info"`
 	// The Brave Search results page for the same request.
 	SourceUrl string `json:"source_url"`
 	FetchedAt string `json:"fetched_at"`
-	FetchedUtc float32 `json:"fetched_utc"`
-	Page int32 `json:"page"`
+	FetchedUtc float64 `json:"fetched_utc"`
+	Page int64 `json:"page"`
 	HasNext bool `json:"has_next"`
-	NextPage NullableNextPage `json:"next_page,omitempty"`
-	Faq []*map[string]interface{} `json:"faq,omitempty"`
+	NextPage NullableInt64 `json:"next_page,omitempty"`
+	Faq []map[string]interface{} `json:"faq,omitempty"`
 	Discussions []BraveResult `json:"discussions,omitempty"`
 	Videos []BraveResult `json:"videos,omitempty"`
 	News []BraveResult `json:"news,omitempty"`
@@ -51,7 +51,7 @@ type _BraveSearchResponse BraveSearchResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewBraveSearchResponse(query string, country string, uiLanguage string, safeSearch string, resultCount int32, results []BraveResult, queryInfo map[string]interface{}, sourceUrl string, fetchedAt string, fetchedUtc float32, page int32, hasNext bool) *BraveSearchResponse {
+func NewBraveSearchResponse(query string, country string, uiLanguage string, safeSearch string, resultCount int64, results []BraveResult, queryInfo map[string]interface{}, sourceUrl string, fetchedAt string, fetchedUtc float64, page int64, hasNext bool) *BraveSearchResponse {
 	this := BraveSearchResponse{}
 	this.Query = query
 	this.Country = country
@@ -173,9 +173,9 @@ func (o *BraveSearchResponse) SetSafeSearch(v string) {
 }
 
 // GetResultCount returns the ResultCount field value
-func (o *BraveSearchResponse) GetResultCount() int32 {
+func (o *BraveSearchResponse) GetResultCount() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -184,7 +184,7 @@ func (o *BraveSearchResponse) GetResultCount() int32 {
 
 // GetResultCountOk returns a tuple with the ResultCount field value
 // and a boolean to check if the value has been set.
-func (o *BraveSearchResponse) GetResultCountOk() (*int32, bool) {
+func (o *BraveSearchResponse) GetResultCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -192,7 +192,7 @@ func (o *BraveSearchResponse) GetResultCountOk() (*int32, bool) {
 }
 
 // SetResultCount sets field value
-func (o *BraveSearchResponse) SetResultCount(v int32) {
+func (o *BraveSearchResponse) SetResultCount(v int64) {
 	o.ResultCount = v
 }
 
@@ -293,9 +293,9 @@ func (o *BraveSearchResponse) SetFetchedAt(v string) {
 }
 
 // GetFetchedUtc returns the FetchedUtc field value
-func (o *BraveSearchResponse) GetFetchedUtc() float32 {
+func (o *BraveSearchResponse) GetFetchedUtc() float64 {
 	if o == nil {
-		var ret float32
+		var ret float64
 		return ret
 	}
 
@@ -304,7 +304,7 @@ func (o *BraveSearchResponse) GetFetchedUtc() float32 {
 
 // GetFetchedUtcOk returns a tuple with the FetchedUtc field value
 // and a boolean to check if the value has been set.
-func (o *BraveSearchResponse) GetFetchedUtcOk() (*float32, bool) {
+func (o *BraveSearchResponse) GetFetchedUtcOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -312,14 +312,14 @@ func (o *BraveSearchResponse) GetFetchedUtcOk() (*float32, bool) {
 }
 
 // SetFetchedUtc sets field value
-func (o *BraveSearchResponse) SetFetchedUtc(v float32) {
+func (o *BraveSearchResponse) SetFetchedUtc(v float64) {
 	o.FetchedUtc = v
 }
 
 // GetPage returns the Page field value
-func (o *BraveSearchResponse) GetPage() int32 {
+func (o *BraveSearchResponse) GetPage() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -328,7 +328,7 @@ func (o *BraveSearchResponse) GetPage() int32 {
 
 // GetPageOk returns a tuple with the Page field value
 // and a boolean to check if the value has been set.
-func (o *BraveSearchResponse) GetPageOk() (*int32, bool) {
+func (o *BraveSearchResponse) GetPageOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -336,7 +336,7 @@ func (o *BraveSearchResponse) GetPageOk() (*int32, bool) {
 }
 
 // SetPage sets field value
-func (o *BraveSearchResponse) SetPage(v int32) {
+func (o *BraveSearchResponse) SetPage(v int64) {
 	o.Page = v
 }
 
@@ -365,9 +365,9 @@ func (o *BraveSearchResponse) SetHasNext(v bool) {
 }
 
 // GetNextPage returns the NextPage field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *BraveSearchResponse) GetNextPage() NextPage {
+func (o *BraveSearchResponse) GetNextPage() int64 {
 	if o == nil || IsNil(o.NextPage.Get()) {
-		var ret NextPage
+		var ret int64
 		return ret
 	}
 	return *o.NextPage.Get()
@@ -376,7 +376,7 @@ func (o *BraveSearchResponse) GetNextPage() NextPage {
 // GetNextPageOk returns a tuple with the NextPage field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *BraveSearchResponse) GetNextPageOk() (*NextPage, bool) {
+func (o *BraveSearchResponse) GetNextPageOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -392,8 +392,8 @@ func (o *BraveSearchResponse) HasNextPage() bool {
 	return false
 }
 
-// SetNextPage gets a reference to the given NullableNextPage and assigns it to the NextPage field.
-func (o *BraveSearchResponse) SetNextPage(v NextPage) {
+// SetNextPage gets a reference to the given NullableInt64 and assigns it to the NextPage field.
+func (o *BraveSearchResponse) SetNextPage(v int64) {
 	o.NextPage.Set(&v)
 }
 // SetNextPageNil sets the value for NextPage to be an explicit nil
@@ -407,9 +407,9 @@ func (o *BraveSearchResponse) UnsetNextPage() {
 }
 
 // GetFaq returns the Faq field value if set, zero value otherwise.
-func (o *BraveSearchResponse) GetFaq() []*map[string]interface{} {
+func (o *BraveSearchResponse) GetFaq() []map[string]interface{} {
 	if o == nil || IsNil(o.Faq) {
-		var ret []*map[string]interface{}
+		var ret []map[string]interface{}
 		return ret
 	}
 	return o.Faq
@@ -417,7 +417,7 @@ func (o *BraveSearchResponse) GetFaq() []*map[string]interface{} {
 
 // GetFaqOk returns a tuple with the Faq field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BraveSearchResponse) GetFaqOk() ([]*map[string]interface{}, bool) {
+func (o *BraveSearchResponse) GetFaqOk() ([]map[string]interface{}, bool) {
 	if o == nil || IsNil(o.Faq) {
 		return nil, false
 	}
@@ -433,8 +433,8 @@ func (o *BraveSearchResponse) HasFaq() bool {
 	return false
 }
 
-// SetFaq gets a reference to the given []*map[string]interface{} and assigns it to the Faq field.
-func (o *BraveSearchResponse) SetFaq(v []*map[string]interface{}) {
+// SetFaq gets a reference to the given []map[string]interface{} and assigns it to the Faq field.
+func (o *BraveSearchResponse) SetFaq(v []map[string]interface{}) {
 	o.Faq = v
 }
 

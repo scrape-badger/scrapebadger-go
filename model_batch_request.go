@@ -22,6 +22,7 @@ var _ MappedNullable = &BatchRequest{}
 // BatchRequest struct for BatchRequest
 type BatchRequest struct {
 	Requests []BatchItem `json:"requests"`
+	// Webhook for every item.
 	CallbackUrl NullableString `json:"callback_url,omitempty"`
 }
 

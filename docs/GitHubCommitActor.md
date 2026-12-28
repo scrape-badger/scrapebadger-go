@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **ProfileName** | Pointer to **NullableString** |  | [optional] 
 **Link** | Pointer to **NullableString** |  | [optional] 
 **AvatarUrl** | Pointer to **NullableString** |  | [optional] 
-**Id** | Pointer to **NullableInt32** |  | [optional] 
+**Id** | Pointer to **NullableInt64** |  | [optional] 
 **IsGithub** | Pointer to **NullableBool** |  | [optional] 
 
 ## Methods
@@ -208,20 +208,20 @@ HasAvatarUrl returns a boolean if a field has been set.
 UnsetAvatarUrl ensures that no value is present for AvatarUrl, not even an explicit nil
 ### GetId
 
-`func (o *GitHubCommitActor) GetId() int32`
+`func (o *GitHubCommitActor) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *GitHubCommitActor) GetIdOk() (*int32, bool)`
+`func (o *GitHubCommitActor) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *GitHubCommitActor) SetId(v int32)`
+`func (o *GitHubCommitActor) SetId(v int64)`
 
 SetId sets Id field to given value.
 

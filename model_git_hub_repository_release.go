@@ -12,6 +12,7 @@ package scrapebadger
 
 import (
 	"encoding/json"
+	"time"
 	"fmt"
 )
 
@@ -23,8 +24,8 @@ type GitHubRepositoryRelease struct {
 	Name string `json:"name"`
 	Link string `json:"link"`
 	Tag NullableString `json:"tag,omitempty"`
-	PublishedAt NullableString `json:"published_at,omitempty"`
-	PublishedUtc NullableFloat32 `json:"published_utc,omitempty"`
+	PublishedAt NullableTime `json:"published_at,omitempty"`
+	PublishedUtc NullableFloat64 `json:"published_utc,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -140,9 +141,9 @@ func (o *GitHubRepositoryRelease) UnsetTag() {
 }
 
 // GetPublishedAt returns the PublishedAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubRepositoryRelease) GetPublishedAt() string {
+func (o *GitHubRepositoryRelease) GetPublishedAt() time.Time {
 	if o == nil || IsNil(o.PublishedAt.Get()) {
-		var ret string
+		var ret time.Time
 		return ret
 	}
 	return *o.PublishedAt.Get()
@@ -151,7 +152,7 @@ func (o *GitHubRepositoryRelease) GetPublishedAt() string {
 // GetPublishedAtOk returns a tuple with the PublishedAt field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubRepositoryRelease) GetPublishedAtOk() (*string, bool) {
+func (o *GitHubRepositoryRelease) GetPublishedAtOk() (*time.Time, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -167,8 +168,8 @@ func (o *GitHubRepositoryRelease) HasPublishedAt() bool {
 	return false
 }
 
-// SetPublishedAt gets a reference to the given NullableString and assigns it to the PublishedAt field.
-func (o *GitHubRepositoryRelease) SetPublishedAt(v string) {
+// SetPublishedAt gets a reference to the given NullableTime and assigns it to the PublishedAt field.
+func (o *GitHubRepositoryRelease) SetPublishedAt(v time.Time) {
 	o.PublishedAt.Set(&v)
 }
 // SetPublishedAtNil sets the value for PublishedAt to be an explicit nil
@@ -182,9 +183,9 @@ func (o *GitHubRepositoryRelease) UnsetPublishedAt() {
 }
 
 // GetPublishedUtc returns the PublishedUtc field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubRepositoryRelease) GetPublishedUtc() float32 {
+func (o *GitHubRepositoryRelease) GetPublishedUtc() float64 {
 	if o == nil || IsNil(o.PublishedUtc.Get()) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.PublishedUtc.Get()
@@ -193,7 +194,7 @@ func (o *GitHubRepositoryRelease) GetPublishedUtc() float32 {
 // GetPublishedUtcOk returns a tuple with the PublishedUtc field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubRepositoryRelease) GetPublishedUtcOk() (*float32, bool) {
+func (o *GitHubRepositoryRelease) GetPublishedUtcOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -209,8 +210,8 @@ func (o *GitHubRepositoryRelease) HasPublishedUtc() bool {
 	return false
 }
 
-// SetPublishedUtc gets a reference to the given NullableFloat32 and assigns it to the PublishedUtc field.
-func (o *GitHubRepositoryRelease) SetPublishedUtc(v float32) {
+// SetPublishedUtc gets a reference to the given NullableFloat64 and assigns it to the PublishedUtc field.
+func (o *GitHubRepositoryRelease) SetPublishedUtc(v float64) {
 	o.PublishedUtc.Set(&v)
 }
 // SetPublishedUtcNil sets the value for PublishedUtc to be an explicit nil

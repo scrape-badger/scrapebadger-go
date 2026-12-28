@@ -21,26 +21,26 @@ var _ MappedNullable = &AllegroOpinion{}
 
 // AllegroOpinion struct for AllegroOpinion
 type AllegroOpinion struct {
-	Rating float32 `json:"rating"`
+	Rating float64 `json:"rating"`
 	Body string `json:"body"`
 	PublishedAt string `json:"published_at"`
-	PublishedUtc float32 `json:"published_utc"`
+	PublishedUtc float64 `json:"published_utc"`
 	FeatureMentions []AllegroFeatureMention `json:"feature_mentions,omitempty"`
-	HelpfulPercent NullableFloat32 `json:"helpful_percent,omitempty"`
-	UnhelpfulPercent NullableFloat32 `json:"unhelpful_percent,omitempty"`
+	HelpfulPercent NullableFloat64 `json:"helpful_percent,omitempty"`
+	UnhelpfulPercent NullableFloat64 `json:"unhelpful_percent,omitempty"`
 	Flags []string `json:"flags"`
 	TranslatedBody string `json:"translated_body"`
 	TranslatedPros string `json:"translated_pros"`
 	TranslatedCons string `json:"translated_cons"`
 	Id string `json:"id"`
-	RatingPercent int32 `json:"rating_percent"`
+	RatingPercent int64 `json:"rating_percent"`
 	Pros string `json:"pros"`
 	Cons string `json:"cons"`
 	Language string `json:"language"`
 	Source string `json:"source"`
 	Seller string `json:"seller"`
-	Helpful int32 `json:"helpful"`
-	Unhelpful int32 `json:"unhelpful"`
+	Helpful int64 `json:"helpful"`
+	Unhelpful int64 `json:"unhelpful"`
 }
 
 type _AllegroOpinion AllegroOpinion
@@ -49,7 +49,7 @@ type _AllegroOpinion AllegroOpinion
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAllegroOpinion(rating float32, body string, publishedAt string, publishedUtc float32, flags []string, translatedBody string, translatedPros string, translatedCons string, id string, ratingPercent int32, pros string, cons string, language string, source string, seller string, helpful int32, unhelpful int32) *AllegroOpinion {
+func NewAllegroOpinion(rating float64, body string, publishedAt string, publishedUtc float64, flags []string, translatedBody string, translatedPros string, translatedCons string, id string, ratingPercent int64, pros string, cons string, language string, source string, seller string, helpful int64, unhelpful int64) *AllegroOpinion {
 	this := AllegroOpinion{}
 	this.Rating = rating
 	this.Body = body
@@ -80,9 +80,9 @@ func NewAllegroOpinionWithDefaults() *AllegroOpinion {
 }
 
 // GetRating returns the Rating field value
-func (o *AllegroOpinion) GetRating() float32 {
+func (o *AllegroOpinion) GetRating() float64 {
 	if o == nil {
-		var ret float32
+		var ret float64
 		return ret
 	}
 
@@ -91,7 +91,7 @@ func (o *AllegroOpinion) GetRating() float32 {
 
 // GetRatingOk returns a tuple with the Rating field value
 // and a boolean to check if the value has been set.
-func (o *AllegroOpinion) GetRatingOk() (*float32, bool) {
+func (o *AllegroOpinion) GetRatingOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -99,7 +99,7 @@ func (o *AllegroOpinion) GetRatingOk() (*float32, bool) {
 }
 
 // SetRating sets field value
-func (o *AllegroOpinion) SetRating(v float32) {
+func (o *AllegroOpinion) SetRating(v float64) {
 	o.Rating = v
 }
 
@@ -152,9 +152,9 @@ func (o *AllegroOpinion) SetPublishedAt(v string) {
 }
 
 // GetPublishedUtc returns the PublishedUtc field value
-func (o *AllegroOpinion) GetPublishedUtc() float32 {
+func (o *AllegroOpinion) GetPublishedUtc() float64 {
 	if o == nil {
-		var ret float32
+		var ret float64
 		return ret
 	}
 
@@ -163,7 +163,7 @@ func (o *AllegroOpinion) GetPublishedUtc() float32 {
 
 // GetPublishedUtcOk returns a tuple with the PublishedUtc field value
 // and a boolean to check if the value has been set.
-func (o *AllegroOpinion) GetPublishedUtcOk() (*float32, bool) {
+func (o *AllegroOpinion) GetPublishedUtcOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -171,7 +171,7 @@ func (o *AllegroOpinion) GetPublishedUtcOk() (*float32, bool) {
 }
 
 // SetPublishedUtc sets field value
-func (o *AllegroOpinion) SetPublishedUtc(v float32) {
+func (o *AllegroOpinion) SetPublishedUtc(v float64) {
 	o.PublishedUtc = v
 }
 
@@ -208,9 +208,9 @@ func (o *AllegroOpinion) SetFeatureMentions(v []AllegroFeatureMention) {
 }
 
 // GetHelpfulPercent returns the HelpfulPercent field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *AllegroOpinion) GetHelpfulPercent() float32 {
+func (o *AllegroOpinion) GetHelpfulPercent() float64 {
 	if o == nil || IsNil(o.HelpfulPercent.Get()) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.HelpfulPercent.Get()
@@ -219,7 +219,7 @@ func (o *AllegroOpinion) GetHelpfulPercent() float32 {
 // GetHelpfulPercentOk returns a tuple with the HelpfulPercent field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AllegroOpinion) GetHelpfulPercentOk() (*float32, bool) {
+func (o *AllegroOpinion) GetHelpfulPercentOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -235,8 +235,8 @@ func (o *AllegroOpinion) HasHelpfulPercent() bool {
 	return false
 }
 
-// SetHelpfulPercent gets a reference to the given NullableFloat32 and assigns it to the HelpfulPercent field.
-func (o *AllegroOpinion) SetHelpfulPercent(v float32) {
+// SetHelpfulPercent gets a reference to the given NullableFloat64 and assigns it to the HelpfulPercent field.
+func (o *AllegroOpinion) SetHelpfulPercent(v float64) {
 	o.HelpfulPercent.Set(&v)
 }
 // SetHelpfulPercentNil sets the value for HelpfulPercent to be an explicit nil
@@ -250,9 +250,9 @@ func (o *AllegroOpinion) UnsetHelpfulPercent() {
 }
 
 // GetUnhelpfulPercent returns the UnhelpfulPercent field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *AllegroOpinion) GetUnhelpfulPercent() float32 {
+func (o *AllegroOpinion) GetUnhelpfulPercent() float64 {
 	if o == nil || IsNil(o.UnhelpfulPercent.Get()) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.UnhelpfulPercent.Get()
@@ -261,7 +261,7 @@ func (o *AllegroOpinion) GetUnhelpfulPercent() float32 {
 // GetUnhelpfulPercentOk returns a tuple with the UnhelpfulPercent field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AllegroOpinion) GetUnhelpfulPercentOk() (*float32, bool) {
+func (o *AllegroOpinion) GetUnhelpfulPercentOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -277,8 +277,8 @@ func (o *AllegroOpinion) HasUnhelpfulPercent() bool {
 	return false
 }
 
-// SetUnhelpfulPercent gets a reference to the given NullableFloat32 and assigns it to the UnhelpfulPercent field.
-func (o *AllegroOpinion) SetUnhelpfulPercent(v float32) {
+// SetUnhelpfulPercent gets a reference to the given NullableFloat64 and assigns it to the UnhelpfulPercent field.
+func (o *AllegroOpinion) SetUnhelpfulPercent(v float64) {
 	o.UnhelpfulPercent.Set(&v)
 }
 // SetUnhelpfulPercentNil sets the value for UnhelpfulPercent to be an explicit nil
@@ -412,9 +412,9 @@ func (o *AllegroOpinion) SetId(v string) {
 }
 
 // GetRatingPercent returns the RatingPercent field value
-func (o *AllegroOpinion) GetRatingPercent() int32 {
+func (o *AllegroOpinion) GetRatingPercent() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -423,7 +423,7 @@ func (o *AllegroOpinion) GetRatingPercent() int32 {
 
 // GetRatingPercentOk returns a tuple with the RatingPercent field value
 // and a boolean to check if the value has been set.
-func (o *AllegroOpinion) GetRatingPercentOk() (*int32, bool) {
+func (o *AllegroOpinion) GetRatingPercentOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -431,7 +431,7 @@ func (o *AllegroOpinion) GetRatingPercentOk() (*int32, bool) {
 }
 
 // SetRatingPercent sets field value
-func (o *AllegroOpinion) SetRatingPercent(v int32) {
+func (o *AllegroOpinion) SetRatingPercent(v int64) {
 	o.RatingPercent = v
 }
 
@@ -556,9 +556,9 @@ func (o *AllegroOpinion) SetSeller(v string) {
 }
 
 // GetHelpful returns the Helpful field value
-func (o *AllegroOpinion) GetHelpful() int32 {
+func (o *AllegroOpinion) GetHelpful() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -567,7 +567,7 @@ func (o *AllegroOpinion) GetHelpful() int32 {
 
 // GetHelpfulOk returns a tuple with the Helpful field value
 // and a boolean to check if the value has been set.
-func (o *AllegroOpinion) GetHelpfulOk() (*int32, bool) {
+func (o *AllegroOpinion) GetHelpfulOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -575,14 +575,14 @@ func (o *AllegroOpinion) GetHelpfulOk() (*int32, bool) {
 }
 
 // SetHelpful sets field value
-func (o *AllegroOpinion) SetHelpful(v int32) {
+func (o *AllegroOpinion) SetHelpful(v int64) {
 	o.Helpful = v
 }
 
 // GetUnhelpful returns the Unhelpful field value
-func (o *AllegroOpinion) GetUnhelpful() int32 {
+func (o *AllegroOpinion) GetUnhelpful() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -591,7 +591,7 @@ func (o *AllegroOpinion) GetUnhelpful() int32 {
 
 // GetUnhelpfulOk returns a tuple with the Unhelpful field value
 // and a boolean to check if the value has been set.
-func (o *AllegroOpinion) GetUnhelpfulOk() (*int32, bool) {
+func (o *AllegroOpinion) GetUnhelpfulOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -599,7 +599,7 @@ func (o *AllegroOpinion) GetUnhelpfulOk() (*int32, bool) {
 }
 
 // SetUnhelpful sets field value
-func (o *AllegroOpinion) SetUnhelpful(v int32) {
+func (o *AllegroOpinion) SetUnhelpful(v int64) {
 	o.Unhelpful = v
 }
 

@@ -7,13 +7,13 @@ Name | Type | Description | Notes
 **Market** | **string** |  | 
 **SourceUrl** | **string** |  | 
 **Listing** | [**AutoScout24ListingDetail**](AutoScout24ListingDetail.md) |  | 
-**LatencyMs** | **int32** |  | 
+**LatencyMs** | **int64** |  | 
 
 ## Methods
 
 ### NewAutoScout24ListingResponse
 
-`func NewAutoScout24ListingResponse(market string, sourceUrl string, listing AutoScout24ListingDetail, latencyMs int32, ) *AutoScout24ListingResponse`
+`func NewAutoScout24ListingResponse(market string, sourceUrl string, listing AutoScout24ListingDetail, latencyMs int64, ) *AutoScout24ListingResponse`
 
 NewAutoScout24ListingResponse instantiates a new AutoScout24ListingResponse object
 This constructor will assign default values to properties that have it defined,
@@ -90,20 +90,20 @@ SetListing sets Listing field to given value.
 
 ### GetLatencyMs
 
-`func (o *AutoScout24ListingResponse) GetLatencyMs() int32`
+`func (o *AutoScout24ListingResponse) GetLatencyMs() int64`
 
 GetLatencyMs returns the LatencyMs field if non-nil, zero value otherwise.
 
 ### GetLatencyMsOk
 
-`func (o *AutoScout24ListingResponse) GetLatencyMsOk() (*int32, bool)`
+`func (o *AutoScout24ListingResponse) GetLatencyMsOk() (*int64, bool)`
 
 GetLatencyMsOk returns a tuple with the LatencyMs field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLatencyMs
 
-`func (o *AutoScout24ListingResponse) SetLatencyMs(v int32)`
+`func (o *AutoScout24ListingResponse) SetLatencyMs(v int64)`
 
 SetLatencyMs sets LatencyMs field to given value.
 

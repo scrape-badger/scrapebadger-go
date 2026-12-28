@@ -24,14 +24,14 @@ type BraveResponse struct {
 	Country string `json:"country"`
 	UiLanguage string `json:"ui_language"`
 	SafeSearch string `json:"safe_search"`
-	ResultCount int32 `json:"result_count"`
+	ResultCount int64 `json:"result_count"`
 	Results []BraveResult `json:"results"`
 	// How Brave read the query (original and altered query, spellcheck, related queries, operators, safesearch) and the `applied_preferences`.
 	QueryInfo map[string]interface{} `json:"query_info"`
 	// The Brave Search results page for the same request.
 	SourceUrl string `json:"source_url"`
 	FetchedAt string `json:"fetched_at"`
-	FetchedUtc float32 `json:"fetched_utc"`
+	FetchedUtc float64 `json:"fetched_utc"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -41,7 +41,7 @@ type _BraveResponse BraveResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewBraveResponse(query string, country string, uiLanguage string, safeSearch string, resultCount int32, results []BraveResult, queryInfo map[string]interface{}, sourceUrl string, fetchedAt string, fetchedUtc float32) *BraveResponse {
+func NewBraveResponse(query string, country string, uiLanguage string, safeSearch string, resultCount int64, results []BraveResult, queryInfo map[string]interface{}, sourceUrl string, fetchedAt string, fetchedUtc float64) *BraveResponse {
 	this := BraveResponse{}
 	this.Query = query
 	this.Country = country
@@ -161,9 +161,9 @@ func (o *BraveResponse) SetSafeSearch(v string) {
 }
 
 // GetResultCount returns the ResultCount field value
-func (o *BraveResponse) GetResultCount() int32 {
+func (o *BraveResponse) GetResultCount() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -172,7 +172,7 @@ func (o *BraveResponse) GetResultCount() int32 {
 
 // GetResultCountOk returns a tuple with the ResultCount field value
 // and a boolean to check if the value has been set.
-func (o *BraveResponse) GetResultCountOk() (*int32, bool) {
+func (o *BraveResponse) GetResultCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -180,7 +180,7 @@ func (o *BraveResponse) GetResultCountOk() (*int32, bool) {
 }
 
 // SetResultCount sets field value
-func (o *BraveResponse) SetResultCount(v int32) {
+func (o *BraveResponse) SetResultCount(v int64) {
 	o.ResultCount = v
 }
 
@@ -281,9 +281,9 @@ func (o *BraveResponse) SetFetchedAt(v string) {
 }
 
 // GetFetchedUtc returns the FetchedUtc field value
-func (o *BraveResponse) GetFetchedUtc() float32 {
+func (o *BraveResponse) GetFetchedUtc() float64 {
 	if o == nil {
-		var ret float32
+		var ret float64
 		return ret
 	}
 
@@ -292,7 +292,7 @@ func (o *BraveResponse) GetFetchedUtc() float32 {
 
 // GetFetchedUtcOk returns a tuple with the FetchedUtc field value
 // and a boolean to check if the value has been set.
-func (o *BraveResponse) GetFetchedUtcOk() (*float32, bool) {
+func (o *BraveResponse) GetFetchedUtcOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -300,7 +300,7 @@ func (o *BraveResponse) GetFetchedUtcOk() (*float32, bool) {
 }
 
 // SetFetchedUtc sets field value
-func (o *BraveResponse) SetFetchedUtc(v float32) {
+func (o *BraveResponse) SetFetchedUtc(v float64) {
 	o.FetchedUtc = v
 }
 

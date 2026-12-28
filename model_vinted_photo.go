@@ -21,12 +21,12 @@ var _ MappedNullable = &VintedPhoto{}
 
 // VintedPhoto One item photo.
 type VintedPhoto struct {
-	Id int32 `json:"id"`
+	Id int64 `json:"id"`
 	Url string `json:"url"`
 	DominantColor NullableString `json:"dominant_color,omitempty"`
 	IsMain *bool `json:"is_main,omitempty"`
-	Width NullableInt32 `json:"width,omitempty"`
-	Height NullableInt32 `json:"height,omitempty"`
+	Width NullableInt64 `json:"width,omitempty"`
+	Height NullableInt64 `json:"height,omitempty"`
 	FullSizeUrl NullableString `json:"full_size_url,omitempty"`
 }
 
@@ -36,7 +36,7 @@ type _VintedPhoto VintedPhoto
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewVintedPhoto(id int32, url string) *VintedPhoto {
+func NewVintedPhoto(id int64, url string) *VintedPhoto {
 	this := VintedPhoto{}
 	this.Id = id
 	this.Url = url
@@ -56,9 +56,9 @@ func NewVintedPhotoWithDefaults() *VintedPhoto {
 }
 
 // GetId returns the Id field value
-func (o *VintedPhoto) GetId() int32 {
+func (o *VintedPhoto) GetId() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -67,7 +67,7 @@ func (o *VintedPhoto) GetId() int32 {
 
 // GetIdOk returns a tuple with the Id field value
 // and a boolean to check if the value has been set.
-func (o *VintedPhoto) GetIdOk() (*int32, bool) {
+func (o *VintedPhoto) GetIdOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -75,7 +75,7 @@ func (o *VintedPhoto) GetIdOk() (*int32, bool) {
 }
 
 // SetId sets field value
-func (o *VintedPhoto) SetId(v int32) {
+func (o *VintedPhoto) SetId(v int64) {
 	o.Id = v
 }
 
@@ -178,9 +178,9 @@ func (o *VintedPhoto) SetIsMain(v bool) {
 }
 
 // GetWidth returns the Width field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *VintedPhoto) GetWidth() int32 {
+func (o *VintedPhoto) GetWidth() int64 {
 	if o == nil || IsNil(o.Width.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.Width.Get()
@@ -189,7 +189,7 @@ func (o *VintedPhoto) GetWidth() int32 {
 // GetWidthOk returns a tuple with the Width field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *VintedPhoto) GetWidthOk() (*int32, bool) {
+func (o *VintedPhoto) GetWidthOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -205,8 +205,8 @@ func (o *VintedPhoto) HasWidth() bool {
 	return false
 }
 
-// SetWidth gets a reference to the given NullableInt32 and assigns it to the Width field.
-func (o *VintedPhoto) SetWidth(v int32) {
+// SetWidth gets a reference to the given NullableInt64 and assigns it to the Width field.
+func (o *VintedPhoto) SetWidth(v int64) {
 	o.Width.Set(&v)
 }
 // SetWidthNil sets the value for Width to be an explicit nil
@@ -220,9 +220,9 @@ func (o *VintedPhoto) UnsetWidth() {
 }
 
 // GetHeight returns the Height field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *VintedPhoto) GetHeight() int32 {
+func (o *VintedPhoto) GetHeight() int64 {
 	if o == nil || IsNil(o.Height.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.Height.Get()
@@ -231,7 +231,7 @@ func (o *VintedPhoto) GetHeight() int32 {
 // GetHeightOk returns a tuple with the Height field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *VintedPhoto) GetHeightOk() (*int32, bool) {
+func (o *VintedPhoto) GetHeightOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -247,8 +247,8 @@ func (o *VintedPhoto) HasHeight() bool {
 	return false
 }
 
-// SetHeight gets a reference to the given NullableInt32 and assigns it to the Height field.
-func (o *VintedPhoto) SetHeight(v int32) {
+// SetHeight gets a reference to the given NullableInt64 and assigns it to the Height field.
+func (o *VintedPhoto) SetHeight(v int64) {
 	o.Height.Set(&v)
 }
 // SetHeightNil sets the value for Height to be an explicit nil

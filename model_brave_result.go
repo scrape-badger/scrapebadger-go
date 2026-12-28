@@ -20,48 +20,48 @@ var _ MappedNullable = &BraveResult{}
 
 // BraveResult struct for BraveResult
 type BraveResult struct {
-	Position int32 `json:"position"`
+	Position int64 `json:"position"`
 	Title string `json:"title"`
 	Url string `json:"url"`
-	Snippet *Snippet `json:"snippet,omitempty"`
-	Description NullableDescription `json:"description,omitempty"`
-	DisplayUrl *DisplayUrl `json:"display_url,omitempty"`
-	SiteName *SiteName `json:"site_name,omitempty"`
-	Language *Language1 `json:"language,omitempty"`
-	Type *Type `json:"type,omitempty"`
-	Subtype *Subtype `json:"subtype,omitempty"`
-	IsLive *IsLive `json:"is_live,omitempty"`
-	Profile *Profile `json:"profile,omitempty"`
-	MetaUrl *MetaUrl `json:"meta_url,omitempty"`
-	Thumbnail *Thumbnail `json:"thumbnail,omitempty"`
-	Age *Age `json:"age,omitempty"`
-	PageAge *PageAge `json:"page_age,omitempty"`
-	PublishedAt *PublishedAt `json:"published_at,omitempty"`
-	PublishedUtc *PublishedUtc `json:"published_utc,omitempty"`
-	PageFetched *PageFetched `json:"page_fetched,omitempty"`
-	PageFetchedAt *PageFetchedAt `json:"page_fetched_at,omitempty"`
-	PageFetchedUtc *PageFetchedUtc `json:"page_fetched_utc,omitempty"`
-	Sitelinks []*map[string]interface{} `json:"sitelinks,omitempty"`
-	Article *Article `json:"article,omitempty"`
-	Book *Book `json:"book,omitempty"`
-	Organization *Organization `json:"organization,omitempty"`
-	Location *Location1 `json:"location,omitempty"`
-	Product *Product1 `json:"product,omitempty"`
-	ProductCluster *ProductCluster `json:"product_cluster,omitempty"`
-	Rating *Rating `json:"rating,omitempty"`
-	Recipe *Recipe `json:"recipe,omitempty"`
-	Review *Review1 `json:"review,omitempty"`
-	Software *Software `json:"software,omitempty"`
-	Faq *Faq `json:"faq,omitempty"`
-	Qa *Qa `json:"qa,omitempty"`
-	DeepResults *DeepResults `json:"deep_results,omitempty"`
-	Cluster *Cluster `json:"cluster,omitempty"`
-	Video *Video `json:"video,omitempty"`
-	Properties *Properties `json:"properties,omitempty"`
-	Data *Data `json:"data,omitempty"`
-	FamilyFriendly *FamilyFriendly `json:"family_friendly,omitempty"`
-	Confidence *Confidence `json:"confidence,omitempty"`
-	Source *Source `json:"source,omitempty"`
+	Snippet NullableString `json:"snippet,omitempty"`
+	Description NullableString `json:"description,omitempty"`
+	DisplayUrl NullableString `json:"display_url,omitempty"`
+	SiteName NullableString `json:"site_name,omitempty"`
+	Language NullableString `json:"language,omitempty"`
+	Type NullableString `json:"type,omitempty"`
+	Subtype NullableString `json:"subtype,omitempty"`
+	IsLive NullableBool `json:"is_live,omitempty"`
+	Profile map[string]interface{} `json:"profile,omitempty"`
+	MetaUrl map[string]interface{} `json:"meta_url,omitempty"`
+	Thumbnail map[string]interface{} `json:"thumbnail,omitempty"`
+	Age NullableString `json:"age,omitempty"`
+	PageAge NullableString `json:"page_age,omitempty"`
+	PublishedAt NullableString `json:"published_at,omitempty"`
+	PublishedUtc NullableFloat64 `json:"published_utc,omitempty"`
+	PageFetched NullableString `json:"page_fetched,omitempty"`
+	PageFetchedAt NullableString `json:"page_fetched_at,omitempty"`
+	PageFetchedUtc NullableFloat64 `json:"page_fetched_utc,omitempty"`
+	Sitelinks []map[string]interface{} `json:"sitelinks,omitempty"`
+	Article map[string]interface{} `json:"article,omitempty"`
+	Book map[string]interface{} `json:"book,omitempty"`
+	Organization map[string]interface{} `json:"organization,omitempty"`
+	Location map[string]interface{} `json:"location,omitempty"`
+	Product map[string]interface{} `json:"product,omitempty"`
+	ProductCluster []map[string]interface{} `json:"product_cluster,omitempty"`
+	Rating map[string]interface{} `json:"rating,omitempty"`
+	Recipe map[string]interface{} `json:"recipe,omitempty"`
+	Review map[string]interface{} `json:"review,omitempty"`
+	Software map[string]interface{} `json:"software,omitempty"`
+	Faq interface{} `json:"faq,omitempty"`
+	Qa map[string]interface{} `json:"qa,omitempty"`
+	DeepResults map[string]interface{} `json:"deep_results,omitempty"`
+	Cluster []map[string]interface{} `json:"cluster,omitempty"`
+	Video map[string]interface{} `json:"video,omitempty"`
+	Properties map[string]interface{} `json:"properties,omitempty"`
+	Data map[string]interface{} `json:"data,omitempty"`
+	FamilyFriendly NullableBool `json:"family_friendly,omitempty"`
+	Confidence NullableString `json:"confidence,omitempty"`
+	Source NullableString `json:"source,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -71,7 +71,7 @@ type _BraveResult BraveResult
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewBraveResult(position int32, title string, url string) *BraveResult {
+func NewBraveResult(position int64, title string, url string) *BraveResult {
 	this := BraveResult{}
 	this.Position = position
 	this.Title = title
@@ -88,9 +88,9 @@ func NewBraveResultWithDefaults() *BraveResult {
 }
 
 // GetPosition returns the Position field value
-func (o *BraveResult) GetPosition() int32 {
+func (o *BraveResult) GetPosition() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -99,7 +99,7 @@ func (o *BraveResult) GetPosition() int32 {
 
 // GetPositionOk returns a tuple with the Position field value
 // and a boolean to check if the value has been set.
-func (o *BraveResult) GetPositionOk() (*int32, bool) {
+func (o *BraveResult) GetPositionOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -107,7 +107,7 @@ func (o *BraveResult) GetPositionOk() (*int32, bool) {
 }
 
 // SetPosition sets field value
-func (o *BraveResult) SetPosition(v int32) {
+func (o *BraveResult) SetPosition(v int64) {
 	o.Position = v
 }
 
@@ -159,42 +159,52 @@ func (o *BraveResult) SetUrl(v string) {
 	o.Url = v
 }
 
-// GetSnippet returns the Snippet field value if set, zero value otherwise.
-func (o *BraveResult) GetSnippet() Snippet {
-	if o == nil || IsNil(o.Snippet) {
-		var ret Snippet
+// GetSnippet returns the Snippet field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *BraveResult) GetSnippet() string {
+	if o == nil || IsNil(o.Snippet.Get()) {
+		var ret string
 		return ret
 	}
-	return *o.Snippet
+	return *o.Snippet.Get()
 }
 
 // GetSnippetOk returns a tuple with the Snippet field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BraveResult) GetSnippetOk() (*Snippet, bool) {
-	if o == nil || IsNil(o.Snippet) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *BraveResult) GetSnippetOk() (*string, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Snippet, true
+	return o.Snippet.Get(), o.Snippet.IsSet()
 }
 
 // HasSnippet returns a boolean if a field has been set.
 func (o *BraveResult) HasSnippet() bool {
-	if o != nil && !IsNil(o.Snippet) {
+	if o != nil && o.Snippet.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetSnippet gets a reference to the given Snippet and assigns it to the Snippet field.
-func (o *BraveResult) SetSnippet(v Snippet) {
-	o.Snippet = &v
+// SetSnippet gets a reference to the given NullableString and assigns it to the Snippet field.
+func (o *BraveResult) SetSnippet(v string) {
+	o.Snippet.Set(&v)
+}
+// SetSnippetNil sets the value for Snippet to be an explicit nil
+func (o *BraveResult) SetSnippetNil() {
+	o.Snippet.Set(nil)
+}
+
+// UnsetSnippet ensures that no value is present for Snippet, not even an explicit nil
+func (o *BraveResult) UnsetSnippet() {
+	o.Snippet.Unset()
 }
 
 // GetDescription returns the Description field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *BraveResult) GetDescription() Description {
+func (o *BraveResult) GetDescription() string {
 	if o == nil || IsNil(o.Description.Get()) {
-		var ret Description
+		var ret string
 		return ret
 	}
 	return *o.Description.Get()
@@ -203,7 +213,7 @@ func (o *BraveResult) GetDescription() Description {
 // GetDescriptionOk returns a tuple with the Description field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *BraveResult) GetDescriptionOk() (*Description, bool) {
+func (o *BraveResult) GetDescriptionOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -219,8 +229,8 @@ func (o *BraveResult) HasDescription() bool {
 	return false
 }
 
-// SetDescription gets a reference to the given NullableDescription and assigns it to the Description field.
-func (o *BraveResult) SetDescription(v Description) {
+// SetDescription gets a reference to the given NullableString and assigns it to the Description field.
+func (o *BraveResult) SetDescription(v string) {
 	o.Description.Set(&v)
 }
 // SetDescriptionNil sets the value for Description to be an explicit nil
@@ -233,212 +243,273 @@ func (o *BraveResult) UnsetDescription() {
 	o.Description.Unset()
 }
 
-// GetDisplayUrl returns the DisplayUrl field value if set, zero value otherwise.
-func (o *BraveResult) GetDisplayUrl() DisplayUrl {
-	if o == nil || IsNil(o.DisplayUrl) {
-		var ret DisplayUrl
+// GetDisplayUrl returns the DisplayUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *BraveResult) GetDisplayUrl() string {
+	if o == nil || IsNil(o.DisplayUrl.Get()) {
+		var ret string
 		return ret
 	}
-	return *o.DisplayUrl
+	return *o.DisplayUrl.Get()
 }
 
 // GetDisplayUrlOk returns a tuple with the DisplayUrl field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BraveResult) GetDisplayUrlOk() (*DisplayUrl, bool) {
-	if o == nil || IsNil(o.DisplayUrl) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *BraveResult) GetDisplayUrlOk() (*string, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.DisplayUrl, true
+	return o.DisplayUrl.Get(), o.DisplayUrl.IsSet()
 }
 
 // HasDisplayUrl returns a boolean if a field has been set.
 func (o *BraveResult) HasDisplayUrl() bool {
-	if o != nil && !IsNil(o.DisplayUrl) {
+	if o != nil && o.DisplayUrl.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetDisplayUrl gets a reference to the given DisplayUrl and assigns it to the DisplayUrl field.
-func (o *BraveResult) SetDisplayUrl(v DisplayUrl) {
-	o.DisplayUrl = &v
+// SetDisplayUrl gets a reference to the given NullableString and assigns it to the DisplayUrl field.
+func (o *BraveResult) SetDisplayUrl(v string) {
+	o.DisplayUrl.Set(&v)
+}
+// SetDisplayUrlNil sets the value for DisplayUrl to be an explicit nil
+func (o *BraveResult) SetDisplayUrlNil() {
+	o.DisplayUrl.Set(nil)
 }
 
-// GetSiteName returns the SiteName field value if set, zero value otherwise.
-func (o *BraveResult) GetSiteName() SiteName {
-	if o == nil || IsNil(o.SiteName) {
-		var ret SiteName
+// UnsetDisplayUrl ensures that no value is present for DisplayUrl, not even an explicit nil
+func (o *BraveResult) UnsetDisplayUrl() {
+	o.DisplayUrl.Unset()
+}
+
+// GetSiteName returns the SiteName field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *BraveResult) GetSiteName() string {
+	if o == nil || IsNil(o.SiteName.Get()) {
+		var ret string
 		return ret
 	}
-	return *o.SiteName
+	return *o.SiteName.Get()
 }
 
 // GetSiteNameOk returns a tuple with the SiteName field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BraveResult) GetSiteNameOk() (*SiteName, bool) {
-	if o == nil || IsNil(o.SiteName) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *BraveResult) GetSiteNameOk() (*string, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.SiteName, true
+	return o.SiteName.Get(), o.SiteName.IsSet()
 }
 
 // HasSiteName returns a boolean if a field has been set.
 func (o *BraveResult) HasSiteName() bool {
-	if o != nil && !IsNil(o.SiteName) {
+	if o != nil && o.SiteName.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetSiteName gets a reference to the given SiteName and assigns it to the SiteName field.
-func (o *BraveResult) SetSiteName(v SiteName) {
-	o.SiteName = &v
+// SetSiteName gets a reference to the given NullableString and assigns it to the SiteName field.
+func (o *BraveResult) SetSiteName(v string) {
+	o.SiteName.Set(&v)
+}
+// SetSiteNameNil sets the value for SiteName to be an explicit nil
+func (o *BraveResult) SetSiteNameNil() {
+	o.SiteName.Set(nil)
 }
 
-// GetLanguage returns the Language field value if set, zero value otherwise.
-func (o *BraveResult) GetLanguage() Language1 {
-	if o == nil || IsNil(o.Language) {
-		var ret Language1
+// UnsetSiteName ensures that no value is present for SiteName, not even an explicit nil
+func (o *BraveResult) UnsetSiteName() {
+	o.SiteName.Unset()
+}
+
+// GetLanguage returns the Language field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *BraveResult) GetLanguage() string {
+	if o == nil || IsNil(o.Language.Get()) {
+		var ret string
 		return ret
 	}
-	return *o.Language
+	return *o.Language.Get()
 }
 
 // GetLanguageOk returns a tuple with the Language field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BraveResult) GetLanguageOk() (*Language1, bool) {
-	if o == nil || IsNil(o.Language) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *BraveResult) GetLanguageOk() (*string, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Language, true
+	return o.Language.Get(), o.Language.IsSet()
 }
 
 // HasLanguage returns a boolean if a field has been set.
 func (o *BraveResult) HasLanguage() bool {
-	if o != nil && !IsNil(o.Language) {
+	if o != nil && o.Language.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetLanguage gets a reference to the given Language1 and assigns it to the Language field.
-func (o *BraveResult) SetLanguage(v Language1) {
-	o.Language = &v
+// SetLanguage gets a reference to the given NullableString and assigns it to the Language field.
+func (o *BraveResult) SetLanguage(v string) {
+	o.Language.Set(&v)
+}
+// SetLanguageNil sets the value for Language to be an explicit nil
+func (o *BraveResult) SetLanguageNil() {
+	o.Language.Set(nil)
 }
 
-// GetType returns the Type field value if set, zero value otherwise.
-func (o *BraveResult) GetType() Type {
-	if o == nil || IsNil(o.Type) {
-		var ret Type
+// UnsetLanguage ensures that no value is present for Language, not even an explicit nil
+func (o *BraveResult) UnsetLanguage() {
+	o.Language.Unset()
+}
+
+// GetType returns the Type field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *BraveResult) GetType() string {
+	if o == nil || IsNil(o.Type.Get()) {
+		var ret string
 		return ret
 	}
-	return *o.Type
+	return *o.Type.Get()
 }
 
 // GetTypeOk returns a tuple with the Type field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BraveResult) GetTypeOk() (*Type, bool) {
-	if o == nil || IsNil(o.Type) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *BraveResult) GetTypeOk() (*string, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Type, true
+	return o.Type.Get(), o.Type.IsSet()
 }
 
 // HasType returns a boolean if a field has been set.
 func (o *BraveResult) HasType() bool {
-	if o != nil && !IsNil(o.Type) {
+	if o != nil && o.Type.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetType gets a reference to the given Type and assigns it to the Type field.
-func (o *BraveResult) SetType(v Type) {
-	o.Type = &v
+// SetType gets a reference to the given NullableString and assigns it to the Type field.
+func (o *BraveResult) SetType(v string) {
+	o.Type.Set(&v)
+}
+// SetTypeNil sets the value for Type to be an explicit nil
+func (o *BraveResult) SetTypeNil() {
+	o.Type.Set(nil)
 }
 
-// GetSubtype returns the Subtype field value if set, zero value otherwise.
-func (o *BraveResult) GetSubtype() Subtype {
-	if o == nil || IsNil(o.Subtype) {
-		var ret Subtype
+// UnsetType ensures that no value is present for Type, not even an explicit nil
+func (o *BraveResult) UnsetType() {
+	o.Type.Unset()
+}
+
+// GetSubtype returns the Subtype field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *BraveResult) GetSubtype() string {
+	if o == nil || IsNil(o.Subtype.Get()) {
+		var ret string
 		return ret
 	}
-	return *o.Subtype
+	return *o.Subtype.Get()
 }
 
 // GetSubtypeOk returns a tuple with the Subtype field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BraveResult) GetSubtypeOk() (*Subtype, bool) {
-	if o == nil || IsNil(o.Subtype) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *BraveResult) GetSubtypeOk() (*string, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Subtype, true
+	return o.Subtype.Get(), o.Subtype.IsSet()
 }
 
 // HasSubtype returns a boolean if a field has been set.
 func (o *BraveResult) HasSubtype() bool {
-	if o != nil && !IsNil(o.Subtype) {
+	if o != nil && o.Subtype.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetSubtype gets a reference to the given Subtype and assigns it to the Subtype field.
-func (o *BraveResult) SetSubtype(v Subtype) {
-	o.Subtype = &v
+// SetSubtype gets a reference to the given NullableString and assigns it to the Subtype field.
+func (o *BraveResult) SetSubtype(v string) {
+	o.Subtype.Set(&v)
+}
+// SetSubtypeNil sets the value for Subtype to be an explicit nil
+func (o *BraveResult) SetSubtypeNil() {
+	o.Subtype.Set(nil)
 }
 
-// GetIsLive returns the IsLive field value if set, zero value otherwise.
-func (o *BraveResult) GetIsLive() IsLive {
-	if o == nil || IsNil(o.IsLive) {
-		var ret IsLive
+// UnsetSubtype ensures that no value is present for Subtype, not even an explicit nil
+func (o *BraveResult) UnsetSubtype() {
+	o.Subtype.Unset()
+}
+
+// GetIsLive returns the IsLive field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *BraveResult) GetIsLive() bool {
+	if o == nil || IsNil(o.IsLive.Get()) {
+		var ret bool
 		return ret
 	}
-	return *o.IsLive
+	return *o.IsLive.Get()
 }
 
 // GetIsLiveOk returns a tuple with the IsLive field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BraveResult) GetIsLiveOk() (*IsLive, bool) {
-	if o == nil || IsNil(o.IsLive) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *BraveResult) GetIsLiveOk() (*bool, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.IsLive, true
+	return o.IsLive.Get(), o.IsLive.IsSet()
 }
 
 // HasIsLive returns a boolean if a field has been set.
 func (o *BraveResult) HasIsLive() bool {
-	if o != nil && !IsNil(o.IsLive) {
+	if o != nil && o.IsLive.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetIsLive gets a reference to the given IsLive and assigns it to the IsLive field.
-func (o *BraveResult) SetIsLive(v IsLive) {
-	o.IsLive = &v
+// SetIsLive gets a reference to the given NullableBool and assigns it to the IsLive field.
+func (o *BraveResult) SetIsLive(v bool) {
+	o.IsLive.Set(&v)
+}
+// SetIsLiveNil sets the value for IsLive to be an explicit nil
+func (o *BraveResult) SetIsLiveNil() {
+	o.IsLive.Set(nil)
 }
 
-// GetProfile returns the Profile field value if set, zero value otherwise.
-func (o *BraveResult) GetProfile() Profile {
-	if o == nil || IsNil(o.Profile) {
-		var ret Profile
+// UnsetIsLive ensures that no value is present for IsLive, not even an explicit nil
+func (o *BraveResult) UnsetIsLive() {
+	o.IsLive.Unset()
+}
+
+// GetProfile returns the Profile field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *BraveResult) GetProfile() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
 		return ret
 	}
-	return *o.Profile
+	return o.Profile
 }
 
 // GetProfileOk returns a tuple with the Profile field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BraveResult) GetProfileOk() (*Profile, bool) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *BraveResult) GetProfileOk() (map[string]interface{}, bool) {
 	if o == nil || IsNil(o.Profile) {
-		return nil, false
+		return map[string]interface{}{}, false
 	}
 	return o.Profile, true
 }
@@ -452,25 +523,26 @@ func (o *BraveResult) HasProfile() bool {
 	return false
 }
 
-// SetProfile gets a reference to the given Profile and assigns it to the Profile field.
-func (o *BraveResult) SetProfile(v Profile) {
-	o.Profile = &v
+// SetProfile gets a reference to the given map[string]interface{} and assigns it to the Profile field.
+func (o *BraveResult) SetProfile(v map[string]interface{}) {
+	o.Profile = v
 }
 
-// GetMetaUrl returns the MetaUrl field value if set, zero value otherwise.
-func (o *BraveResult) GetMetaUrl() MetaUrl {
-	if o == nil || IsNil(o.MetaUrl) {
-		var ret MetaUrl
+// GetMetaUrl returns the MetaUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *BraveResult) GetMetaUrl() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
 		return ret
 	}
-	return *o.MetaUrl
+	return o.MetaUrl
 }
 
 // GetMetaUrlOk returns a tuple with the MetaUrl field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BraveResult) GetMetaUrlOk() (*MetaUrl, bool) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *BraveResult) GetMetaUrlOk() (map[string]interface{}, bool) {
 	if o == nil || IsNil(o.MetaUrl) {
-		return nil, false
+		return map[string]interface{}{}, false
 	}
 	return o.MetaUrl, true
 }
@@ -484,25 +556,26 @@ func (o *BraveResult) HasMetaUrl() bool {
 	return false
 }
 
-// SetMetaUrl gets a reference to the given MetaUrl and assigns it to the MetaUrl field.
-func (o *BraveResult) SetMetaUrl(v MetaUrl) {
-	o.MetaUrl = &v
+// SetMetaUrl gets a reference to the given map[string]interface{} and assigns it to the MetaUrl field.
+func (o *BraveResult) SetMetaUrl(v map[string]interface{}) {
+	o.MetaUrl = v
 }
 
-// GetThumbnail returns the Thumbnail field value if set, zero value otherwise.
-func (o *BraveResult) GetThumbnail() Thumbnail {
-	if o == nil || IsNil(o.Thumbnail) {
-		var ret Thumbnail
+// GetThumbnail returns the Thumbnail field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *BraveResult) GetThumbnail() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
 		return ret
 	}
-	return *o.Thumbnail
+	return o.Thumbnail
 }
 
 // GetThumbnailOk returns a tuple with the Thumbnail field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BraveResult) GetThumbnailOk() (*Thumbnail, bool) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *BraveResult) GetThumbnailOk() (map[string]interface{}, bool) {
 	if o == nil || IsNil(o.Thumbnail) {
-		return nil, false
+		return map[string]interface{}{}, false
 	}
 	return o.Thumbnail, true
 }
@@ -516,239 +589,309 @@ func (o *BraveResult) HasThumbnail() bool {
 	return false
 }
 
-// SetThumbnail gets a reference to the given Thumbnail and assigns it to the Thumbnail field.
-func (o *BraveResult) SetThumbnail(v Thumbnail) {
-	o.Thumbnail = &v
+// SetThumbnail gets a reference to the given map[string]interface{} and assigns it to the Thumbnail field.
+func (o *BraveResult) SetThumbnail(v map[string]interface{}) {
+	o.Thumbnail = v
 }
 
-// GetAge returns the Age field value if set, zero value otherwise.
-func (o *BraveResult) GetAge() Age {
-	if o == nil || IsNil(o.Age) {
-		var ret Age
+// GetAge returns the Age field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *BraveResult) GetAge() string {
+	if o == nil || IsNil(o.Age.Get()) {
+		var ret string
 		return ret
 	}
-	return *o.Age
+	return *o.Age.Get()
 }
 
 // GetAgeOk returns a tuple with the Age field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BraveResult) GetAgeOk() (*Age, bool) {
-	if o == nil || IsNil(o.Age) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *BraveResult) GetAgeOk() (*string, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Age, true
+	return o.Age.Get(), o.Age.IsSet()
 }
 
 // HasAge returns a boolean if a field has been set.
 func (o *BraveResult) HasAge() bool {
-	if o != nil && !IsNil(o.Age) {
+	if o != nil && o.Age.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetAge gets a reference to the given Age and assigns it to the Age field.
-func (o *BraveResult) SetAge(v Age) {
-	o.Age = &v
+// SetAge gets a reference to the given NullableString and assigns it to the Age field.
+func (o *BraveResult) SetAge(v string) {
+	o.Age.Set(&v)
+}
+// SetAgeNil sets the value for Age to be an explicit nil
+func (o *BraveResult) SetAgeNil() {
+	o.Age.Set(nil)
 }
 
-// GetPageAge returns the PageAge field value if set, zero value otherwise.
-func (o *BraveResult) GetPageAge() PageAge {
-	if o == nil || IsNil(o.PageAge) {
-		var ret PageAge
+// UnsetAge ensures that no value is present for Age, not even an explicit nil
+func (o *BraveResult) UnsetAge() {
+	o.Age.Unset()
+}
+
+// GetPageAge returns the PageAge field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *BraveResult) GetPageAge() string {
+	if o == nil || IsNil(o.PageAge.Get()) {
+		var ret string
 		return ret
 	}
-	return *o.PageAge
+	return *o.PageAge.Get()
 }
 
 // GetPageAgeOk returns a tuple with the PageAge field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BraveResult) GetPageAgeOk() (*PageAge, bool) {
-	if o == nil || IsNil(o.PageAge) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *BraveResult) GetPageAgeOk() (*string, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.PageAge, true
+	return o.PageAge.Get(), o.PageAge.IsSet()
 }
 
 // HasPageAge returns a boolean if a field has been set.
 func (o *BraveResult) HasPageAge() bool {
-	if o != nil && !IsNil(o.PageAge) {
+	if o != nil && o.PageAge.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetPageAge gets a reference to the given PageAge and assigns it to the PageAge field.
-func (o *BraveResult) SetPageAge(v PageAge) {
-	o.PageAge = &v
+// SetPageAge gets a reference to the given NullableString and assigns it to the PageAge field.
+func (o *BraveResult) SetPageAge(v string) {
+	o.PageAge.Set(&v)
+}
+// SetPageAgeNil sets the value for PageAge to be an explicit nil
+func (o *BraveResult) SetPageAgeNil() {
+	o.PageAge.Set(nil)
 }
 
-// GetPublishedAt returns the PublishedAt field value if set, zero value otherwise.
-func (o *BraveResult) GetPublishedAt() PublishedAt {
-	if o == nil || IsNil(o.PublishedAt) {
-		var ret PublishedAt
+// UnsetPageAge ensures that no value is present for PageAge, not even an explicit nil
+func (o *BraveResult) UnsetPageAge() {
+	o.PageAge.Unset()
+}
+
+// GetPublishedAt returns the PublishedAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *BraveResult) GetPublishedAt() string {
+	if o == nil || IsNil(o.PublishedAt.Get()) {
+		var ret string
 		return ret
 	}
-	return *o.PublishedAt
+	return *o.PublishedAt.Get()
 }
 
 // GetPublishedAtOk returns a tuple with the PublishedAt field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BraveResult) GetPublishedAtOk() (*PublishedAt, bool) {
-	if o == nil || IsNil(o.PublishedAt) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *BraveResult) GetPublishedAtOk() (*string, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.PublishedAt, true
+	return o.PublishedAt.Get(), o.PublishedAt.IsSet()
 }
 
 // HasPublishedAt returns a boolean if a field has been set.
 func (o *BraveResult) HasPublishedAt() bool {
-	if o != nil && !IsNil(o.PublishedAt) {
+	if o != nil && o.PublishedAt.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetPublishedAt gets a reference to the given PublishedAt and assigns it to the PublishedAt field.
-func (o *BraveResult) SetPublishedAt(v PublishedAt) {
-	o.PublishedAt = &v
+// SetPublishedAt gets a reference to the given NullableString and assigns it to the PublishedAt field.
+func (o *BraveResult) SetPublishedAt(v string) {
+	o.PublishedAt.Set(&v)
+}
+// SetPublishedAtNil sets the value for PublishedAt to be an explicit nil
+func (o *BraveResult) SetPublishedAtNil() {
+	o.PublishedAt.Set(nil)
 }
 
-// GetPublishedUtc returns the PublishedUtc field value if set, zero value otherwise.
-func (o *BraveResult) GetPublishedUtc() PublishedUtc {
-	if o == nil || IsNil(o.PublishedUtc) {
-		var ret PublishedUtc
+// UnsetPublishedAt ensures that no value is present for PublishedAt, not even an explicit nil
+func (o *BraveResult) UnsetPublishedAt() {
+	o.PublishedAt.Unset()
+}
+
+// GetPublishedUtc returns the PublishedUtc field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *BraveResult) GetPublishedUtc() float64 {
+	if o == nil || IsNil(o.PublishedUtc.Get()) {
+		var ret float64
 		return ret
 	}
-	return *o.PublishedUtc
+	return *o.PublishedUtc.Get()
 }
 
 // GetPublishedUtcOk returns a tuple with the PublishedUtc field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BraveResult) GetPublishedUtcOk() (*PublishedUtc, bool) {
-	if o == nil || IsNil(o.PublishedUtc) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *BraveResult) GetPublishedUtcOk() (*float64, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.PublishedUtc, true
+	return o.PublishedUtc.Get(), o.PublishedUtc.IsSet()
 }
 
 // HasPublishedUtc returns a boolean if a field has been set.
 func (o *BraveResult) HasPublishedUtc() bool {
-	if o != nil && !IsNil(o.PublishedUtc) {
+	if o != nil && o.PublishedUtc.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetPublishedUtc gets a reference to the given PublishedUtc and assigns it to the PublishedUtc field.
-func (o *BraveResult) SetPublishedUtc(v PublishedUtc) {
-	o.PublishedUtc = &v
+// SetPublishedUtc gets a reference to the given NullableFloat64 and assigns it to the PublishedUtc field.
+func (o *BraveResult) SetPublishedUtc(v float64) {
+	o.PublishedUtc.Set(&v)
+}
+// SetPublishedUtcNil sets the value for PublishedUtc to be an explicit nil
+func (o *BraveResult) SetPublishedUtcNil() {
+	o.PublishedUtc.Set(nil)
 }
 
-// GetPageFetched returns the PageFetched field value if set, zero value otherwise.
-func (o *BraveResult) GetPageFetched() PageFetched {
-	if o == nil || IsNil(o.PageFetched) {
-		var ret PageFetched
+// UnsetPublishedUtc ensures that no value is present for PublishedUtc, not even an explicit nil
+func (o *BraveResult) UnsetPublishedUtc() {
+	o.PublishedUtc.Unset()
+}
+
+// GetPageFetched returns the PageFetched field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *BraveResult) GetPageFetched() string {
+	if o == nil || IsNil(o.PageFetched.Get()) {
+		var ret string
 		return ret
 	}
-	return *o.PageFetched
+	return *o.PageFetched.Get()
 }
 
 // GetPageFetchedOk returns a tuple with the PageFetched field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BraveResult) GetPageFetchedOk() (*PageFetched, bool) {
-	if o == nil || IsNil(o.PageFetched) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *BraveResult) GetPageFetchedOk() (*string, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.PageFetched, true
+	return o.PageFetched.Get(), o.PageFetched.IsSet()
 }
 
 // HasPageFetched returns a boolean if a field has been set.
 func (o *BraveResult) HasPageFetched() bool {
-	if o != nil && !IsNil(o.PageFetched) {
+	if o != nil && o.PageFetched.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetPageFetched gets a reference to the given PageFetched and assigns it to the PageFetched field.
-func (o *BraveResult) SetPageFetched(v PageFetched) {
-	o.PageFetched = &v
+// SetPageFetched gets a reference to the given NullableString and assigns it to the PageFetched field.
+func (o *BraveResult) SetPageFetched(v string) {
+	o.PageFetched.Set(&v)
+}
+// SetPageFetchedNil sets the value for PageFetched to be an explicit nil
+func (o *BraveResult) SetPageFetchedNil() {
+	o.PageFetched.Set(nil)
 }
 
-// GetPageFetchedAt returns the PageFetchedAt field value if set, zero value otherwise.
-func (o *BraveResult) GetPageFetchedAt() PageFetchedAt {
-	if o == nil || IsNil(o.PageFetchedAt) {
-		var ret PageFetchedAt
+// UnsetPageFetched ensures that no value is present for PageFetched, not even an explicit nil
+func (o *BraveResult) UnsetPageFetched() {
+	o.PageFetched.Unset()
+}
+
+// GetPageFetchedAt returns the PageFetchedAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *BraveResult) GetPageFetchedAt() string {
+	if o == nil || IsNil(o.PageFetchedAt.Get()) {
+		var ret string
 		return ret
 	}
-	return *o.PageFetchedAt
+	return *o.PageFetchedAt.Get()
 }
 
 // GetPageFetchedAtOk returns a tuple with the PageFetchedAt field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BraveResult) GetPageFetchedAtOk() (*PageFetchedAt, bool) {
-	if o == nil || IsNil(o.PageFetchedAt) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *BraveResult) GetPageFetchedAtOk() (*string, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.PageFetchedAt, true
+	return o.PageFetchedAt.Get(), o.PageFetchedAt.IsSet()
 }
 
 // HasPageFetchedAt returns a boolean if a field has been set.
 func (o *BraveResult) HasPageFetchedAt() bool {
-	if o != nil && !IsNil(o.PageFetchedAt) {
+	if o != nil && o.PageFetchedAt.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetPageFetchedAt gets a reference to the given PageFetchedAt and assigns it to the PageFetchedAt field.
-func (o *BraveResult) SetPageFetchedAt(v PageFetchedAt) {
-	o.PageFetchedAt = &v
+// SetPageFetchedAt gets a reference to the given NullableString and assigns it to the PageFetchedAt field.
+func (o *BraveResult) SetPageFetchedAt(v string) {
+	o.PageFetchedAt.Set(&v)
+}
+// SetPageFetchedAtNil sets the value for PageFetchedAt to be an explicit nil
+func (o *BraveResult) SetPageFetchedAtNil() {
+	o.PageFetchedAt.Set(nil)
 }
 
-// GetPageFetchedUtc returns the PageFetchedUtc field value if set, zero value otherwise.
-func (o *BraveResult) GetPageFetchedUtc() PageFetchedUtc {
-	if o == nil || IsNil(o.PageFetchedUtc) {
-		var ret PageFetchedUtc
+// UnsetPageFetchedAt ensures that no value is present for PageFetchedAt, not even an explicit nil
+func (o *BraveResult) UnsetPageFetchedAt() {
+	o.PageFetchedAt.Unset()
+}
+
+// GetPageFetchedUtc returns the PageFetchedUtc field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *BraveResult) GetPageFetchedUtc() float64 {
+	if o == nil || IsNil(o.PageFetchedUtc.Get()) {
+		var ret float64
 		return ret
 	}
-	return *o.PageFetchedUtc
+	return *o.PageFetchedUtc.Get()
 }
 
 // GetPageFetchedUtcOk returns a tuple with the PageFetchedUtc field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BraveResult) GetPageFetchedUtcOk() (*PageFetchedUtc, bool) {
-	if o == nil || IsNil(o.PageFetchedUtc) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *BraveResult) GetPageFetchedUtcOk() (*float64, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.PageFetchedUtc, true
+	return o.PageFetchedUtc.Get(), o.PageFetchedUtc.IsSet()
 }
 
 // HasPageFetchedUtc returns a boolean if a field has been set.
 func (o *BraveResult) HasPageFetchedUtc() bool {
-	if o != nil && !IsNil(o.PageFetchedUtc) {
+	if o != nil && o.PageFetchedUtc.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetPageFetchedUtc gets a reference to the given PageFetchedUtc and assigns it to the PageFetchedUtc field.
-func (o *BraveResult) SetPageFetchedUtc(v PageFetchedUtc) {
-	o.PageFetchedUtc = &v
+// SetPageFetchedUtc gets a reference to the given NullableFloat64 and assigns it to the PageFetchedUtc field.
+func (o *BraveResult) SetPageFetchedUtc(v float64) {
+	o.PageFetchedUtc.Set(&v)
+}
+// SetPageFetchedUtcNil sets the value for PageFetchedUtc to be an explicit nil
+func (o *BraveResult) SetPageFetchedUtcNil() {
+	o.PageFetchedUtc.Set(nil)
+}
+
+// UnsetPageFetchedUtc ensures that no value is present for PageFetchedUtc, not even an explicit nil
+func (o *BraveResult) UnsetPageFetchedUtc() {
+	o.PageFetchedUtc.Unset()
 }
 
 // GetSitelinks returns the Sitelinks field value if set, zero value otherwise.
-func (o *BraveResult) GetSitelinks() []*map[string]interface{} {
+func (o *BraveResult) GetSitelinks() []map[string]interface{} {
 	if o == nil || IsNil(o.Sitelinks) {
-		var ret []*map[string]interface{}
+		var ret []map[string]interface{}
 		return ret
 	}
 	return o.Sitelinks
@@ -756,7 +899,7 @@ func (o *BraveResult) GetSitelinks() []*map[string]interface{} {
 
 // GetSitelinksOk returns a tuple with the Sitelinks field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BraveResult) GetSitelinksOk() ([]*map[string]interface{}, bool) {
+func (o *BraveResult) GetSitelinksOk() ([]map[string]interface{}, bool) {
 	if o == nil || IsNil(o.Sitelinks) {
 		return nil, false
 	}
@@ -772,25 +915,26 @@ func (o *BraveResult) HasSitelinks() bool {
 	return false
 }
 
-// SetSitelinks gets a reference to the given []*map[string]interface{} and assigns it to the Sitelinks field.
-func (o *BraveResult) SetSitelinks(v []*map[string]interface{}) {
+// SetSitelinks gets a reference to the given []map[string]interface{} and assigns it to the Sitelinks field.
+func (o *BraveResult) SetSitelinks(v []map[string]interface{}) {
 	o.Sitelinks = v
 }
 
-// GetArticle returns the Article field value if set, zero value otherwise.
-func (o *BraveResult) GetArticle() Article {
-	if o == nil || IsNil(o.Article) {
-		var ret Article
+// GetArticle returns the Article field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *BraveResult) GetArticle() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
 		return ret
 	}
-	return *o.Article
+	return o.Article
 }
 
 // GetArticleOk returns a tuple with the Article field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BraveResult) GetArticleOk() (*Article, bool) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *BraveResult) GetArticleOk() (map[string]interface{}, bool) {
 	if o == nil || IsNil(o.Article) {
-		return nil, false
+		return map[string]interface{}{}, false
 	}
 	return o.Article, true
 }
@@ -804,25 +948,26 @@ func (o *BraveResult) HasArticle() bool {
 	return false
 }
 
-// SetArticle gets a reference to the given Article and assigns it to the Article field.
-func (o *BraveResult) SetArticle(v Article) {
-	o.Article = &v
+// SetArticle gets a reference to the given map[string]interface{} and assigns it to the Article field.
+func (o *BraveResult) SetArticle(v map[string]interface{}) {
+	o.Article = v
 }
 
-// GetBook returns the Book field value if set, zero value otherwise.
-func (o *BraveResult) GetBook() Book {
-	if o == nil || IsNil(o.Book) {
-		var ret Book
+// GetBook returns the Book field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *BraveResult) GetBook() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
 		return ret
 	}
-	return *o.Book
+	return o.Book
 }
 
 // GetBookOk returns a tuple with the Book field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BraveResult) GetBookOk() (*Book, bool) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *BraveResult) GetBookOk() (map[string]interface{}, bool) {
 	if o == nil || IsNil(o.Book) {
-		return nil, false
+		return map[string]interface{}{}, false
 	}
 	return o.Book, true
 }
@@ -836,25 +981,26 @@ func (o *BraveResult) HasBook() bool {
 	return false
 }
 
-// SetBook gets a reference to the given Book and assigns it to the Book field.
-func (o *BraveResult) SetBook(v Book) {
-	o.Book = &v
+// SetBook gets a reference to the given map[string]interface{} and assigns it to the Book field.
+func (o *BraveResult) SetBook(v map[string]interface{}) {
+	o.Book = v
 }
 
-// GetOrganization returns the Organization field value if set, zero value otherwise.
-func (o *BraveResult) GetOrganization() Organization {
-	if o == nil || IsNil(o.Organization) {
-		var ret Organization
+// GetOrganization returns the Organization field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *BraveResult) GetOrganization() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
 		return ret
 	}
-	return *o.Organization
+	return o.Organization
 }
 
 // GetOrganizationOk returns a tuple with the Organization field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BraveResult) GetOrganizationOk() (*Organization, bool) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *BraveResult) GetOrganizationOk() (map[string]interface{}, bool) {
 	if o == nil || IsNil(o.Organization) {
-		return nil, false
+		return map[string]interface{}{}, false
 	}
 	return o.Organization, true
 }
@@ -868,25 +1014,26 @@ func (o *BraveResult) HasOrganization() bool {
 	return false
 }
 
-// SetOrganization gets a reference to the given Organization and assigns it to the Organization field.
-func (o *BraveResult) SetOrganization(v Organization) {
-	o.Organization = &v
+// SetOrganization gets a reference to the given map[string]interface{} and assigns it to the Organization field.
+func (o *BraveResult) SetOrganization(v map[string]interface{}) {
+	o.Organization = v
 }
 
-// GetLocation returns the Location field value if set, zero value otherwise.
-func (o *BraveResult) GetLocation() Location1 {
-	if o == nil || IsNil(o.Location) {
-		var ret Location1
+// GetLocation returns the Location field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *BraveResult) GetLocation() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
 		return ret
 	}
-	return *o.Location
+	return o.Location
 }
 
 // GetLocationOk returns a tuple with the Location field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BraveResult) GetLocationOk() (*Location1, bool) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *BraveResult) GetLocationOk() (map[string]interface{}, bool) {
 	if o == nil || IsNil(o.Location) {
-		return nil, false
+		return map[string]interface{}{}, false
 	}
 	return o.Location, true
 }
@@ -900,25 +1047,26 @@ func (o *BraveResult) HasLocation() bool {
 	return false
 }
 
-// SetLocation gets a reference to the given Location1 and assigns it to the Location field.
-func (o *BraveResult) SetLocation(v Location1) {
-	o.Location = &v
+// SetLocation gets a reference to the given map[string]interface{} and assigns it to the Location field.
+func (o *BraveResult) SetLocation(v map[string]interface{}) {
+	o.Location = v
 }
 
-// GetProduct returns the Product field value if set, zero value otherwise.
-func (o *BraveResult) GetProduct() Product1 {
-	if o == nil || IsNil(o.Product) {
-		var ret Product1
+// GetProduct returns the Product field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *BraveResult) GetProduct() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
 		return ret
 	}
-	return *o.Product
+	return o.Product
 }
 
 // GetProductOk returns a tuple with the Product field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BraveResult) GetProductOk() (*Product1, bool) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *BraveResult) GetProductOk() (map[string]interface{}, bool) {
 	if o == nil || IsNil(o.Product) {
-		return nil, false
+		return map[string]interface{}{}, false
 	}
 	return o.Product, true
 }
@@ -932,23 +1080,24 @@ func (o *BraveResult) HasProduct() bool {
 	return false
 }
 
-// SetProduct gets a reference to the given Product1 and assigns it to the Product field.
-func (o *BraveResult) SetProduct(v Product1) {
-	o.Product = &v
+// SetProduct gets a reference to the given map[string]interface{} and assigns it to the Product field.
+func (o *BraveResult) SetProduct(v map[string]interface{}) {
+	o.Product = v
 }
 
-// GetProductCluster returns the ProductCluster field value if set, zero value otherwise.
-func (o *BraveResult) GetProductCluster() ProductCluster {
-	if o == nil || IsNil(o.ProductCluster) {
-		var ret ProductCluster
+// GetProductCluster returns the ProductCluster field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *BraveResult) GetProductCluster() []map[string]interface{} {
+	if o == nil {
+		var ret []map[string]interface{}
 		return ret
 	}
-	return *o.ProductCluster
+	return o.ProductCluster
 }
 
 // GetProductClusterOk returns a tuple with the ProductCluster field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BraveResult) GetProductClusterOk() (*ProductCluster, bool) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *BraveResult) GetProductClusterOk() ([]map[string]interface{}, bool) {
 	if o == nil || IsNil(o.ProductCluster) {
 		return nil, false
 	}
@@ -964,25 +1113,26 @@ func (o *BraveResult) HasProductCluster() bool {
 	return false
 }
 
-// SetProductCluster gets a reference to the given ProductCluster and assigns it to the ProductCluster field.
-func (o *BraveResult) SetProductCluster(v ProductCluster) {
-	o.ProductCluster = &v
+// SetProductCluster gets a reference to the given []map[string]interface{} and assigns it to the ProductCluster field.
+func (o *BraveResult) SetProductCluster(v []map[string]interface{}) {
+	o.ProductCluster = v
 }
 
-// GetRating returns the Rating field value if set, zero value otherwise.
-func (o *BraveResult) GetRating() Rating {
-	if o == nil || IsNil(o.Rating) {
-		var ret Rating
+// GetRating returns the Rating field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *BraveResult) GetRating() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
 		return ret
 	}
-	return *o.Rating
+	return o.Rating
 }
 
 // GetRatingOk returns a tuple with the Rating field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BraveResult) GetRatingOk() (*Rating, bool) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *BraveResult) GetRatingOk() (map[string]interface{}, bool) {
 	if o == nil || IsNil(o.Rating) {
-		return nil, false
+		return map[string]interface{}{}, false
 	}
 	return o.Rating, true
 }
@@ -996,25 +1146,26 @@ func (o *BraveResult) HasRating() bool {
 	return false
 }
 
-// SetRating gets a reference to the given Rating and assigns it to the Rating field.
-func (o *BraveResult) SetRating(v Rating) {
-	o.Rating = &v
+// SetRating gets a reference to the given map[string]interface{} and assigns it to the Rating field.
+func (o *BraveResult) SetRating(v map[string]interface{}) {
+	o.Rating = v
 }
 
-// GetRecipe returns the Recipe field value if set, zero value otherwise.
-func (o *BraveResult) GetRecipe() Recipe {
-	if o == nil || IsNil(o.Recipe) {
-		var ret Recipe
+// GetRecipe returns the Recipe field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *BraveResult) GetRecipe() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
 		return ret
 	}
-	return *o.Recipe
+	return o.Recipe
 }
 
 // GetRecipeOk returns a tuple with the Recipe field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BraveResult) GetRecipeOk() (*Recipe, bool) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *BraveResult) GetRecipeOk() (map[string]interface{}, bool) {
 	if o == nil || IsNil(o.Recipe) {
-		return nil, false
+		return map[string]interface{}{}, false
 	}
 	return o.Recipe, true
 }
@@ -1028,25 +1179,26 @@ func (o *BraveResult) HasRecipe() bool {
 	return false
 }
 
-// SetRecipe gets a reference to the given Recipe and assigns it to the Recipe field.
-func (o *BraveResult) SetRecipe(v Recipe) {
-	o.Recipe = &v
+// SetRecipe gets a reference to the given map[string]interface{} and assigns it to the Recipe field.
+func (o *BraveResult) SetRecipe(v map[string]interface{}) {
+	o.Recipe = v
 }
 
-// GetReview returns the Review field value if set, zero value otherwise.
-func (o *BraveResult) GetReview() Review1 {
-	if o == nil || IsNil(o.Review) {
-		var ret Review1
+// GetReview returns the Review field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *BraveResult) GetReview() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
 		return ret
 	}
-	return *o.Review
+	return o.Review
 }
 
 // GetReviewOk returns a tuple with the Review field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BraveResult) GetReviewOk() (*Review1, bool) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *BraveResult) GetReviewOk() (map[string]interface{}, bool) {
 	if o == nil || IsNil(o.Review) {
-		return nil, false
+		return map[string]interface{}{}, false
 	}
 	return o.Review, true
 }
@@ -1060,25 +1212,26 @@ func (o *BraveResult) HasReview() bool {
 	return false
 }
 
-// SetReview gets a reference to the given Review1 and assigns it to the Review field.
-func (o *BraveResult) SetReview(v Review1) {
-	o.Review = &v
+// SetReview gets a reference to the given map[string]interface{} and assigns it to the Review field.
+func (o *BraveResult) SetReview(v map[string]interface{}) {
+	o.Review = v
 }
 
-// GetSoftware returns the Software field value if set, zero value otherwise.
-func (o *BraveResult) GetSoftware() Software {
-	if o == nil || IsNil(o.Software) {
-		var ret Software
+// GetSoftware returns the Software field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *BraveResult) GetSoftware() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
 		return ret
 	}
-	return *o.Software
+	return o.Software
 }
 
 // GetSoftwareOk returns a tuple with the Software field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BraveResult) GetSoftwareOk() (*Software, bool) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *BraveResult) GetSoftwareOk() (map[string]interface{}, bool) {
 	if o == nil || IsNil(o.Software) {
-		return nil, false
+		return map[string]interface{}{}, false
 	}
 	return o.Software, true
 }
@@ -1092,27 +1245,28 @@ func (o *BraveResult) HasSoftware() bool {
 	return false
 }
 
-// SetSoftware gets a reference to the given Software and assigns it to the Software field.
-func (o *BraveResult) SetSoftware(v Software) {
-	o.Software = &v
+// SetSoftware gets a reference to the given map[string]interface{} and assigns it to the Software field.
+func (o *BraveResult) SetSoftware(v map[string]interface{}) {
+	o.Software = v
 }
 
-// GetFaq returns the Faq field value if set, zero value otherwise.
-func (o *BraveResult) GetFaq() Faq {
-	if o == nil || IsNil(o.Faq) {
-		var ret Faq
+// GetFaq returns the Faq field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *BraveResult) GetFaq() interface{} {
+	if o == nil {
+		var ret interface{}
 		return ret
 	}
-	return *o.Faq
+	return o.Faq
 }
 
 // GetFaqOk returns a tuple with the Faq field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BraveResult) GetFaqOk() (*Faq, bool) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *BraveResult) GetFaqOk() (*interface{}, bool) {
 	if o == nil || IsNil(o.Faq) {
 		return nil, false
 	}
-	return o.Faq, true
+	return &o.Faq, true
 }
 
 // HasFaq returns a boolean if a field has been set.
@@ -1124,25 +1278,26 @@ func (o *BraveResult) HasFaq() bool {
 	return false
 }
 
-// SetFaq gets a reference to the given Faq and assigns it to the Faq field.
-func (o *BraveResult) SetFaq(v Faq) {
-	o.Faq = &v
+// SetFaq gets a reference to the given interface{} and assigns it to the Faq field.
+func (o *BraveResult) SetFaq(v interface{}) {
+	o.Faq = v
 }
 
-// GetQa returns the Qa field value if set, zero value otherwise.
-func (o *BraveResult) GetQa() Qa {
-	if o == nil || IsNil(o.Qa) {
-		var ret Qa
+// GetQa returns the Qa field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *BraveResult) GetQa() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
 		return ret
 	}
-	return *o.Qa
+	return o.Qa
 }
 
 // GetQaOk returns a tuple with the Qa field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BraveResult) GetQaOk() (*Qa, bool) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *BraveResult) GetQaOk() (map[string]interface{}, bool) {
 	if o == nil || IsNil(o.Qa) {
-		return nil, false
+		return map[string]interface{}{}, false
 	}
 	return o.Qa, true
 }
@@ -1156,25 +1311,26 @@ func (o *BraveResult) HasQa() bool {
 	return false
 }
 
-// SetQa gets a reference to the given Qa and assigns it to the Qa field.
-func (o *BraveResult) SetQa(v Qa) {
-	o.Qa = &v
+// SetQa gets a reference to the given map[string]interface{} and assigns it to the Qa field.
+func (o *BraveResult) SetQa(v map[string]interface{}) {
+	o.Qa = v
 }
 
-// GetDeepResults returns the DeepResults field value if set, zero value otherwise.
-func (o *BraveResult) GetDeepResults() DeepResults {
-	if o == nil || IsNil(o.DeepResults) {
-		var ret DeepResults
+// GetDeepResults returns the DeepResults field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *BraveResult) GetDeepResults() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
 		return ret
 	}
-	return *o.DeepResults
+	return o.DeepResults
 }
 
 // GetDeepResultsOk returns a tuple with the DeepResults field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BraveResult) GetDeepResultsOk() (*DeepResults, bool) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *BraveResult) GetDeepResultsOk() (map[string]interface{}, bool) {
 	if o == nil || IsNil(o.DeepResults) {
-		return nil, false
+		return map[string]interface{}{}, false
 	}
 	return o.DeepResults, true
 }
@@ -1188,23 +1344,24 @@ func (o *BraveResult) HasDeepResults() bool {
 	return false
 }
 
-// SetDeepResults gets a reference to the given DeepResults and assigns it to the DeepResults field.
-func (o *BraveResult) SetDeepResults(v DeepResults) {
-	o.DeepResults = &v
+// SetDeepResults gets a reference to the given map[string]interface{} and assigns it to the DeepResults field.
+func (o *BraveResult) SetDeepResults(v map[string]interface{}) {
+	o.DeepResults = v
 }
 
-// GetCluster returns the Cluster field value if set, zero value otherwise.
-func (o *BraveResult) GetCluster() Cluster {
-	if o == nil || IsNil(o.Cluster) {
-		var ret Cluster
+// GetCluster returns the Cluster field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *BraveResult) GetCluster() []map[string]interface{} {
+	if o == nil {
+		var ret []map[string]interface{}
 		return ret
 	}
-	return *o.Cluster
+	return o.Cluster
 }
 
 // GetClusterOk returns a tuple with the Cluster field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BraveResult) GetClusterOk() (*Cluster, bool) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *BraveResult) GetClusterOk() ([]map[string]interface{}, bool) {
 	if o == nil || IsNil(o.Cluster) {
 		return nil, false
 	}
@@ -1220,25 +1377,26 @@ func (o *BraveResult) HasCluster() bool {
 	return false
 }
 
-// SetCluster gets a reference to the given Cluster and assigns it to the Cluster field.
-func (o *BraveResult) SetCluster(v Cluster) {
-	o.Cluster = &v
+// SetCluster gets a reference to the given []map[string]interface{} and assigns it to the Cluster field.
+func (o *BraveResult) SetCluster(v []map[string]interface{}) {
+	o.Cluster = v
 }
 
-// GetVideo returns the Video field value if set, zero value otherwise.
-func (o *BraveResult) GetVideo() Video {
-	if o == nil || IsNil(o.Video) {
-		var ret Video
+// GetVideo returns the Video field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *BraveResult) GetVideo() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
 		return ret
 	}
-	return *o.Video
+	return o.Video
 }
 
 // GetVideoOk returns a tuple with the Video field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BraveResult) GetVideoOk() (*Video, bool) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *BraveResult) GetVideoOk() (map[string]interface{}, bool) {
 	if o == nil || IsNil(o.Video) {
-		return nil, false
+		return map[string]interface{}{}, false
 	}
 	return o.Video, true
 }
@@ -1252,25 +1410,26 @@ func (o *BraveResult) HasVideo() bool {
 	return false
 }
 
-// SetVideo gets a reference to the given Video and assigns it to the Video field.
-func (o *BraveResult) SetVideo(v Video) {
-	o.Video = &v
+// SetVideo gets a reference to the given map[string]interface{} and assigns it to the Video field.
+func (o *BraveResult) SetVideo(v map[string]interface{}) {
+	o.Video = v
 }
 
-// GetProperties returns the Properties field value if set, zero value otherwise.
-func (o *BraveResult) GetProperties() Properties {
-	if o == nil || IsNil(o.Properties) {
-		var ret Properties
+// GetProperties returns the Properties field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *BraveResult) GetProperties() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
 		return ret
 	}
-	return *o.Properties
+	return o.Properties
 }
 
 // GetPropertiesOk returns a tuple with the Properties field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BraveResult) GetPropertiesOk() (*Properties, bool) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *BraveResult) GetPropertiesOk() (map[string]interface{}, bool) {
 	if o == nil || IsNil(o.Properties) {
-		return nil, false
+		return map[string]interface{}{}, false
 	}
 	return o.Properties, true
 }
@@ -1284,25 +1443,26 @@ func (o *BraveResult) HasProperties() bool {
 	return false
 }
 
-// SetProperties gets a reference to the given Properties and assigns it to the Properties field.
-func (o *BraveResult) SetProperties(v Properties) {
-	o.Properties = &v
+// SetProperties gets a reference to the given map[string]interface{} and assigns it to the Properties field.
+func (o *BraveResult) SetProperties(v map[string]interface{}) {
+	o.Properties = v
 }
 
-// GetData returns the Data field value if set, zero value otherwise.
-func (o *BraveResult) GetData() Data {
-	if o == nil || IsNil(o.Data) {
-		var ret Data
+// GetData returns the Data field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *BraveResult) GetData() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
 		return ret
 	}
-	return *o.Data
+	return o.Data
 }
 
 // GetDataOk returns a tuple with the Data field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BraveResult) GetDataOk() (*Data, bool) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *BraveResult) GetDataOk() (map[string]interface{}, bool) {
 	if o == nil || IsNil(o.Data) {
-		return nil, false
+		return map[string]interface{}{}, false
 	}
 	return o.Data, true
 }
@@ -1316,105 +1476,135 @@ func (o *BraveResult) HasData() bool {
 	return false
 }
 
-// SetData gets a reference to the given Data and assigns it to the Data field.
-func (o *BraveResult) SetData(v Data) {
-	o.Data = &v
+// SetData gets a reference to the given map[string]interface{} and assigns it to the Data field.
+func (o *BraveResult) SetData(v map[string]interface{}) {
+	o.Data = v
 }
 
-// GetFamilyFriendly returns the FamilyFriendly field value if set, zero value otherwise.
-func (o *BraveResult) GetFamilyFriendly() FamilyFriendly {
-	if o == nil || IsNil(o.FamilyFriendly) {
-		var ret FamilyFriendly
+// GetFamilyFriendly returns the FamilyFriendly field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *BraveResult) GetFamilyFriendly() bool {
+	if o == nil || IsNil(o.FamilyFriendly.Get()) {
+		var ret bool
 		return ret
 	}
-	return *o.FamilyFriendly
+	return *o.FamilyFriendly.Get()
 }
 
 // GetFamilyFriendlyOk returns a tuple with the FamilyFriendly field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BraveResult) GetFamilyFriendlyOk() (*FamilyFriendly, bool) {
-	if o == nil || IsNil(o.FamilyFriendly) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *BraveResult) GetFamilyFriendlyOk() (*bool, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.FamilyFriendly, true
+	return o.FamilyFriendly.Get(), o.FamilyFriendly.IsSet()
 }
 
 // HasFamilyFriendly returns a boolean if a field has been set.
 func (o *BraveResult) HasFamilyFriendly() bool {
-	if o != nil && !IsNil(o.FamilyFriendly) {
+	if o != nil && o.FamilyFriendly.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetFamilyFriendly gets a reference to the given FamilyFriendly and assigns it to the FamilyFriendly field.
-func (o *BraveResult) SetFamilyFriendly(v FamilyFriendly) {
-	o.FamilyFriendly = &v
+// SetFamilyFriendly gets a reference to the given NullableBool and assigns it to the FamilyFriendly field.
+func (o *BraveResult) SetFamilyFriendly(v bool) {
+	o.FamilyFriendly.Set(&v)
+}
+// SetFamilyFriendlyNil sets the value for FamilyFriendly to be an explicit nil
+func (o *BraveResult) SetFamilyFriendlyNil() {
+	o.FamilyFriendly.Set(nil)
 }
 
-// GetConfidence returns the Confidence field value if set, zero value otherwise.
-func (o *BraveResult) GetConfidence() Confidence {
-	if o == nil || IsNil(o.Confidence) {
-		var ret Confidence
+// UnsetFamilyFriendly ensures that no value is present for FamilyFriendly, not even an explicit nil
+func (o *BraveResult) UnsetFamilyFriendly() {
+	o.FamilyFriendly.Unset()
+}
+
+// GetConfidence returns the Confidence field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *BraveResult) GetConfidence() string {
+	if o == nil || IsNil(o.Confidence.Get()) {
+		var ret string
 		return ret
 	}
-	return *o.Confidence
+	return *o.Confidence.Get()
 }
 
 // GetConfidenceOk returns a tuple with the Confidence field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BraveResult) GetConfidenceOk() (*Confidence, bool) {
-	if o == nil || IsNil(o.Confidence) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *BraveResult) GetConfidenceOk() (*string, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Confidence, true
+	return o.Confidence.Get(), o.Confidence.IsSet()
 }
 
 // HasConfidence returns a boolean if a field has been set.
 func (o *BraveResult) HasConfidence() bool {
-	if o != nil && !IsNil(o.Confidence) {
+	if o != nil && o.Confidence.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetConfidence gets a reference to the given Confidence and assigns it to the Confidence field.
-func (o *BraveResult) SetConfidence(v Confidence) {
-	o.Confidence = &v
+// SetConfidence gets a reference to the given NullableString and assigns it to the Confidence field.
+func (o *BraveResult) SetConfidence(v string) {
+	o.Confidence.Set(&v)
+}
+// SetConfidenceNil sets the value for Confidence to be an explicit nil
+func (o *BraveResult) SetConfidenceNil() {
+	o.Confidence.Set(nil)
 }
 
-// GetSource returns the Source field value if set, zero value otherwise.
-func (o *BraveResult) GetSource() Source {
-	if o == nil || IsNil(o.Source) {
-		var ret Source
+// UnsetConfidence ensures that no value is present for Confidence, not even an explicit nil
+func (o *BraveResult) UnsetConfidence() {
+	o.Confidence.Unset()
+}
+
+// GetSource returns the Source field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *BraveResult) GetSource() string {
+	if o == nil || IsNil(o.Source.Get()) {
+		var ret string
 		return ret
 	}
-	return *o.Source
+	return *o.Source.Get()
 }
 
 // GetSourceOk returns a tuple with the Source field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BraveResult) GetSourceOk() (*Source, bool) {
-	if o == nil || IsNil(o.Source) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *BraveResult) GetSourceOk() (*string, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Source, true
+	return o.Source.Get(), o.Source.IsSet()
 }
 
 // HasSource returns a boolean if a field has been set.
 func (o *BraveResult) HasSource() bool {
-	if o != nil && !IsNil(o.Source) {
+	if o != nil && o.Source.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetSource gets a reference to the given Source and assigns it to the Source field.
-func (o *BraveResult) SetSource(v Source) {
-	o.Source = &v
+// SetSource gets a reference to the given NullableString and assigns it to the Source field.
+func (o *BraveResult) SetSource(v string) {
+	o.Source.Set(&v)
+}
+// SetSourceNil sets the value for Source to be an explicit nil
+func (o *BraveResult) SetSourceNil() {
+	o.Source.Set(nil)
+}
+
+// UnsetSource ensures that no value is present for Source, not even an explicit nil
+func (o *BraveResult) UnsetSource() {
+	o.Source.Unset()
 }
 
 func (o BraveResult) MarshalJSON() ([]byte, error) {
@@ -1430,122 +1620,122 @@ func (o BraveResult) ToMap() (map[string]interface{}, error) {
 	toSerialize["position"] = o.Position
 	toSerialize["title"] = o.Title
 	toSerialize["url"] = o.Url
-	if !IsNil(o.Snippet) {
-		toSerialize["snippet"] = o.Snippet
+	if o.Snippet.IsSet() {
+		toSerialize["snippet"] = o.Snippet.Get()
 	}
 	if o.Description.IsSet() {
 		toSerialize["description"] = o.Description.Get()
 	}
-	if !IsNil(o.DisplayUrl) {
-		toSerialize["display_url"] = o.DisplayUrl
+	if o.DisplayUrl.IsSet() {
+		toSerialize["display_url"] = o.DisplayUrl.Get()
 	}
-	if !IsNil(o.SiteName) {
-		toSerialize["site_name"] = o.SiteName
+	if o.SiteName.IsSet() {
+		toSerialize["site_name"] = o.SiteName.Get()
 	}
-	if !IsNil(o.Language) {
-		toSerialize["language"] = o.Language
+	if o.Language.IsSet() {
+		toSerialize["language"] = o.Language.Get()
 	}
-	if !IsNil(o.Type) {
-		toSerialize["type"] = o.Type
+	if o.Type.IsSet() {
+		toSerialize["type"] = o.Type.Get()
 	}
-	if !IsNil(o.Subtype) {
-		toSerialize["subtype"] = o.Subtype
+	if o.Subtype.IsSet() {
+		toSerialize["subtype"] = o.Subtype.Get()
 	}
-	if !IsNil(o.IsLive) {
-		toSerialize["is_live"] = o.IsLive
+	if o.IsLive.IsSet() {
+		toSerialize["is_live"] = o.IsLive.Get()
 	}
-	if !IsNil(o.Profile) {
+	if o.Profile != nil {
 		toSerialize["profile"] = o.Profile
 	}
-	if !IsNil(o.MetaUrl) {
+	if o.MetaUrl != nil {
 		toSerialize["meta_url"] = o.MetaUrl
 	}
-	if !IsNil(o.Thumbnail) {
+	if o.Thumbnail != nil {
 		toSerialize["thumbnail"] = o.Thumbnail
 	}
-	if !IsNil(o.Age) {
-		toSerialize["age"] = o.Age
+	if o.Age.IsSet() {
+		toSerialize["age"] = o.Age.Get()
 	}
-	if !IsNil(o.PageAge) {
-		toSerialize["page_age"] = o.PageAge
+	if o.PageAge.IsSet() {
+		toSerialize["page_age"] = o.PageAge.Get()
 	}
-	if !IsNil(o.PublishedAt) {
-		toSerialize["published_at"] = o.PublishedAt
+	if o.PublishedAt.IsSet() {
+		toSerialize["published_at"] = o.PublishedAt.Get()
 	}
-	if !IsNil(o.PublishedUtc) {
-		toSerialize["published_utc"] = o.PublishedUtc
+	if o.PublishedUtc.IsSet() {
+		toSerialize["published_utc"] = o.PublishedUtc.Get()
 	}
-	if !IsNil(o.PageFetched) {
-		toSerialize["page_fetched"] = o.PageFetched
+	if o.PageFetched.IsSet() {
+		toSerialize["page_fetched"] = o.PageFetched.Get()
 	}
-	if !IsNil(o.PageFetchedAt) {
-		toSerialize["page_fetched_at"] = o.PageFetchedAt
+	if o.PageFetchedAt.IsSet() {
+		toSerialize["page_fetched_at"] = o.PageFetchedAt.Get()
 	}
-	if !IsNil(o.PageFetchedUtc) {
-		toSerialize["page_fetched_utc"] = o.PageFetchedUtc
+	if o.PageFetchedUtc.IsSet() {
+		toSerialize["page_fetched_utc"] = o.PageFetchedUtc.Get()
 	}
 	if !IsNil(o.Sitelinks) {
 		toSerialize["sitelinks"] = o.Sitelinks
 	}
-	if !IsNil(o.Article) {
+	if o.Article != nil {
 		toSerialize["article"] = o.Article
 	}
-	if !IsNil(o.Book) {
+	if o.Book != nil {
 		toSerialize["book"] = o.Book
 	}
-	if !IsNil(o.Organization) {
+	if o.Organization != nil {
 		toSerialize["organization"] = o.Organization
 	}
-	if !IsNil(o.Location) {
+	if o.Location != nil {
 		toSerialize["location"] = o.Location
 	}
-	if !IsNil(o.Product) {
+	if o.Product != nil {
 		toSerialize["product"] = o.Product
 	}
-	if !IsNil(o.ProductCluster) {
+	if o.ProductCluster != nil {
 		toSerialize["product_cluster"] = o.ProductCluster
 	}
-	if !IsNil(o.Rating) {
+	if o.Rating != nil {
 		toSerialize["rating"] = o.Rating
 	}
-	if !IsNil(o.Recipe) {
+	if o.Recipe != nil {
 		toSerialize["recipe"] = o.Recipe
 	}
-	if !IsNil(o.Review) {
+	if o.Review != nil {
 		toSerialize["review"] = o.Review
 	}
-	if !IsNil(o.Software) {
+	if o.Software != nil {
 		toSerialize["software"] = o.Software
 	}
-	if !IsNil(o.Faq) {
+	if o.Faq != nil {
 		toSerialize["faq"] = o.Faq
 	}
-	if !IsNil(o.Qa) {
+	if o.Qa != nil {
 		toSerialize["qa"] = o.Qa
 	}
-	if !IsNil(o.DeepResults) {
+	if o.DeepResults != nil {
 		toSerialize["deep_results"] = o.DeepResults
 	}
-	if !IsNil(o.Cluster) {
+	if o.Cluster != nil {
 		toSerialize["cluster"] = o.Cluster
 	}
-	if !IsNil(o.Video) {
+	if o.Video != nil {
 		toSerialize["video"] = o.Video
 	}
-	if !IsNil(o.Properties) {
+	if o.Properties != nil {
 		toSerialize["properties"] = o.Properties
 	}
-	if !IsNil(o.Data) {
+	if o.Data != nil {
 		toSerialize["data"] = o.Data
 	}
-	if !IsNil(o.FamilyFriendly) {
-		toSerialize["family_friendly"] = o.FamilyFriendly
+	if o.FamilyFriendly.IsSet() {
+		toSerialize["family_friendly"] = o.FamilyFriendly.Get()
 	}
-	if !IsNil(o.Confidence) {
-		toSerialize["confidence"] = o.Confidence
+	if o.Confidence.IsSet() {
+		toSerialize["confidence"] = o.Confidence.Get()
 	}
-	if !IsNil(o.Source) {
-		toSerialize["source"] = o.Source
+	if o.Source.IsSet() {
+		toSerialize["source"] = o.Source.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {

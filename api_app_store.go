@@ -34,7 +34,7 @@ type ApiAppStoreGetAppDetailRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -81,7 +81,7 @@ func (r ApiAppStoreGetAppDetailRequest) Async(async bool) ApiAppStoreGetAppDetai
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAppStoreGetAppDetailRequest) AsyncWait(asyncWait int32) ApiAppStoreGetAppDetailRequest {
+func (r ApiAppStoreGetAppDetailRequest) AsyncWait(asyncWait int64) ApiAppStoreGetAppDetailRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -262,13 +262,13 @@ type ApiAppStoreGetAppReviewsRequest struct {
 	ApiService *AppStoreAPIService
 	appId string
 	country *string
-	page *int32
+	page *int64
 	sort *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -279,7 +279,7 @@ func (r ApiAppStoreGetAppReviewsRequest) Country(country string) ApiAppStoreGetA
 }
 
 // Apple caps reviews at 10 pages
-func (r ApiAppStoreGetAppReviewsRequest) Page(page int32) ApiAppStoreGetAppReviewsRequest {
+func (r ApiAppStoreGetAppReviewsRequest) Page(page int64) ApiAppStoreGetAppReviewsRequest {
 	r.page = &page
 	return r
 }
@@ -315,7 +315,7 @@ func (r ApiAppStoreGetAppReviewsRequest) Async(async bool) ApiAppStoreGetAppRevi
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAppStoreGetAppReviewsRequest) AsyncWait(asyncWait int32) ApiAppStoreGetAppReviewsRequest {
+func (r ApiAppStoreGetAppReviewsRequest) AsyncWait(asyncWait int64) ApiAppStoreGetAppReviewsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -384,7 +384,7 @@ func (a *AppStoreAPIService) AppStoreGetAppReviewsExecute(r ApiAppStoreGetAppRev
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.sort != nil {
@@ -502,7 +502,7 @@ type ApiAppStoreGetDeveloperAppsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -537,7 +537,7 @@ func (r ApiAppStoreGetDeveloperAppsRequest) Async(async bool) ApiAppStoreGetDeve
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAppStoreGetDeveloperAppsRequest) AsyncWait(asyncWait int32) ApiAppStoreGetDeveloperAppsRequest {
+func (r ApiAppStoreGetDeveloperAppsRequest) AsyncWait(asyncWait int64) ApiAppStoreGetDeveloperAppsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -710,7 +710,7 @@ type ApiAppStoreListGenresRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -740,7 +740,7 @@ func (r ApiAppStoreListGenresRequest) Async(async bool) ApiAppStoreListGenresReq
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAppStoreListGenresRequest) AsyncWait(asyncWait int32) ApiAppStoreListGenresRequest {
+func (r ApiAppStoreListGenresRequest) AsyncWait(asyncWait int64) ApiAppStoreListGenresRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -893,7 +893,7 @@ type ApiAppStoreListMarketsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -923,7 +923,7 @@ func (r ApiAppStoreListMarketsRequest) Async(async bool) ApiAppStoreListMarketsR
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAppStoreListMarketsRequest) AsyncWait(asyncWait int32) ApiAppStoreListMarketsRequest {
+func (r ApiAppStoreListMarketsRequest) AsyncWait(asyncWait int64) ApiAppStoreListMarketsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1075,14 +1075,14 @@ type ApiAppStoreSearchAppsRequest struct {
 	query *string
 	country *string
 	entity *string
-	limit *int32
-	offset *int32
+	limit *int64
+	offset *int64
 	lang *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1105,12 +1105,12 @@ func (r ApiAppStoreSearchAppsRequest) Entity(entity string) ApiAppStoreSearchApp
 	return r
 }
 
-func (r ApiAppStoreSearchAppsRequest) Limit(limit int32) ApiAppStoreSearchAppsRequest {
+func (r ApiAppStoreSearchAppsRequest) Limit(limit int64) ApiAppStoreSearchAppsRequest {
 	r.limit = &limit
 	return r
 }
 
-func (r ApiAppStoreSearchAppsRequest) Offset(offset int32) ApiAppStoreSearchAppsRequest {
+func (r ApiAppStoreSearchAppsRequest) Offset(offset int64) ApiAppStoreSearchAppsRequest {
 	r.offset = &offset
 	return r
 }
@@ -1146,7 +1146,7 @@ func (r ApiAppStoreSearchAppsRequest) Async(async bool) ApiAppStoreSearchAppsReq
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAppStoreSearchAppsRequest) AsyncWait(asyncWait int32) ApiAppStoreSearchAppsRequest {
+func (r ApiAppStoreSearchAppsRequest) AsyncWait(asyncWait int64) ApiAppStoreSearchAppsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1222,13 +1222,13 @@ func (a *AppStoreAPIService) AppStoreSearchAppsExecute(r ApiAppStoreSearchAppsRe
 	if r.limit != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
 	} else {
-		var defaultValue int32 = 25
+		var defaultValue int64 = 25
 		r.limit = &defaultValue
 	}
 	if r.offset != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "offset", r.offset, "form", "")
 	} else {
-		var defaultValue int32 = 0
+		var defaultValue int64 = 0
 		r.offset = &defaultValue
 	}
 	if r.lang != nil {
@@ -1339,14 +1339,14 @@ type ApiAppStoreTopChartsRequest struct {
 	ApiService *AppStoreAPIService
 	country *string
 	type_ *string
-	genre *int32
-	limit *int32
+	genre *int64
+	limit *int64
 	entity *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1363,12 +1363,12 @@ func (r ApiAppStoreTopChartsRequest) Type_(type_ string) ApiAppStoreTopChartsReq
 }
 
 // Apple genre id (optional), e.g. 6014
-func (r ApiAppStoreTopChartsRequest) Genre(genre int32) ApiAppStoreTopChartsRequest {
+func (r ApiAppStoreTopChartsRequest) Genre(genre int64) ApiAppStoreTopChartsRequest {
 	r.genre = &genre
 	return r
 }
 
-func (r ApiAppStoreTopChartsRequest) Limit(limit int32) ApiAppStoreTopChartsRequest {
+func (r ApiAppStoreTopChartsRequest) Limit(limit int64) ApiAppStoreTopChartsRequest {
 	r.limit = &limit
 	return r
 }
@@ -1404,7 +1404,7 @@ func (r ApiAppStoreTopChartsRequest) Async(async bool) ApiAppStoreTopChartsReque
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAppStoreTopChartsRequest) AsyncWait(asyncWait int32) ApiAppStoreTopChartsRequest {
+func (r ApiAppStoreTopChartsRequest) AsyncWait(asyncWait int64) ApiAppStoreTopChartsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1479,7 +1479,7 @@ func (a *AppStoreAPIService) AppStoreTopChartsExecute(r ApiAppStoreTopChartsRequ
 	if r.limit != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
 	} else {
-		var defaultValue int32 = 50
+		var defaultValue int64 = 50
 		r.limit = &defaultValue
 	}
 	if r.entity != nil {

@@ -21,7 +21,7 @@ var _ MappedNullable = &VintedUserSummary{}
 
 // VintedUserSummary Seller as nested in an item response.
 type VintedUserSummary struct {
-	Id int32 `json:"id"`
+	Id int64 `json:"id"`
 	Login string `json:"login"`
 	PhotoUrl NullableString `json:"photo_url,omitempty"`
 	Business *bool `json:"business,omitempty"`
@@ -33,7 +33,7 @@ type _VintedUserSummary VintedUserSummary
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewVintedUserSummary(id int32, login string) *VintedUserSummary {
+func NewVintedUserSummary(id int64, login string) *VintedUserSummary {
 	this := VintedUserSummary{}
 	this.Id = id
 	this.Login = login
@@ -53,9 +53,9 @@ func NewVintedUserSummaryWithDefaults() *VintedUserSummary {
 }
 
 // GetId returns the Id field value
-func (o *VintedUserSummary) GetId() int32 {
+func (o *VintedUserSummary) GetId() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -64,7 +64,7 @@ func (o *VintedUserSummary) GetId() int32 {
 
 // GetIdOk returns a tuple with the Id field value
 // and a boolean to check if the value has been set.
-func (o *VintedUserSummary) GetIdOk() (*int32, bool) {
+func (o *VintedUserSummary) GetIdOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -72,7 +72,7 @@ func (o *VintedUserSummary) GetIdOk() (*int32, bool) {
 }
 
 // SetId sets field value
-func (o *VintedUserSummary) SetId(v int32) {
+func (o *VintedUserSummary) SetId(v int64) {
 	o.Id = v
 }
 

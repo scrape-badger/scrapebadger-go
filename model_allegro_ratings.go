@@ -22,10 +22,10 @@ var _ MappedNullable = &AllegroRatings{}
 // AllegroRatings struct for AllegroRatings
 type AllegroRatings struct {
 	Market string `json:"market"`
-	TotalResults int32 `json:"total_results"`
-	TotalPages int32 `json:"total_pages"`
-	Page int32 `json:"page"`
-	NextPage NullableInt32 `json:"next_page"`
+	TotalResults int64 `json:"total_results"`
+	TotalPages int64 `json:"total_pages"`
+	Page int64 `json:"page"`
+	NextPage NullableInt64 `json:"next_page"`
 	SellerId string `json:"seller_id"`
 	Ratings []AllegroRating `json:"ratings"`
 }
@@ -36,7 +36,7 @@ type _AllegroRatings AllegroRatings
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAllegroRatings(market string, totalResults int32, totalPages int32, page int32, nextPage NullableInt32, sellerId string, ratings []AllegroRating) *AllegroRatings {
+func NewAllegroRatings(market string, totalResults int64, totalPages int64, page int64, nextPage NullableInt64, sellerId string, ratings []AllegroRating) *AllegroRatings {
 	this := AllegroRatings{}
 	this.Market = market
 	this.TotalResults = totalResults
@@ -81,9 +81,9 @@ func (o *AllegroRatings) SetMarket(v string) {
 }
 
 // GetTotalResults returns the TotalResults field value
-func (o *AllegroRatings) GetTotalResults() int32 {
+func (o *AllegroRatings) GetTotalResults() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -92,7 +92,7 @@ func (o *AllegroRatings) GetTotalResults() int32 {
 
 // GetTotalResultsOk returns a tuple with the TotalResults field value
 // and a boolean to check if the value has been set.
-func (o *AllegroRatings) GetTotalResultsOk() (*int32, bool) {
+func (o *AllegroRatings) GetTotalResultsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -100,14 +100,14 @@ func (o *AllegroRatings) GetTotalResultsOk() (*int32, bool) {
 }
 
 // SetTotalResults sets field value
-func (o *AllegroRatings) SetTotalResults(v int32) {
+func (o *AllegroRatings) SetTotalResults(v int64) {
 	o.TotalResults = v
 }
 
 // GetTotalPages returns the TotalPages field value
-func (o *AllegroRatings) GetTotalPages() int32 {
+func (o *AllegroRatings) GetTotalPages() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -116,7 +116,7 @@ func (o *AllegroRatings) GetTotalPages() int32 {
 
 // GetTotalPagesOk returns a tuple with the TotalPages field value
 // and a boolean to check if the value has been set.
-func (o *AllegroRatings) GetTotalPagesOk() (*int32, bool) {
+func (o *AllegroRatings) GetTotalPagesOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -124,14 +124,14 @@ func (o *AllegroRatings) GetTotalPagesOk() (*int32, bool) {
 }
 
 // SetTotalPages sets field value
-func (o *AllegroRatings) SetTotalPages(v int32) {
+func (o *AllegroRatings) SetTotalPages(v int64) {
 	o.TotalPages = v
 }
 
 // GetPage returns the Page field value
-func (o *AllegroRatings) GetPage() int32 {
+func (o *AllegroRatings) GetPage() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -140,7 +140,7 @@ func (o *AllegroRatings) GetPage() int32 {
 
 // GetPageOk returns a tuple with the Page field value
 // and a boolean to check if the value has been set.
-func (o *AllegroRatings) GetPageOk() (*int32, bool) {
+func (o *AllegroRatings) GetPageOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -148,15 +148,15 @@ func (o *AllegroRatings) GetPageOk() (*int32, bool) {
 }
 
 // SetPage sets field value
-func (o *AllegroRatings) SetPage(v int32) {
+func (o *AllegroRatings) SetPage(v int64) {
 	o.Page = v
 }
 
 // GetNextPage returns the NextPage field value
-// If the value is explicit nil, the zero value for int32 will be returned
-func (o *AllegroRatings) GetNextPage() int32 {
+// If the value is explicit nil, the zero value for int64 will be returned
+func (o *AllegroRatings) GetNextPage() int64 {
 	if o == nil || o.NextPage.Get() == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -166,7 +166,7 @@ func (o *AllegroRatings) GetNextPage() int32 {
 // GetNextPageOk returns a tuple with the NextPage field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AllegroRatings) GetNextPageOk() (*int32, bool) {
+func (o *AllegroRatings) GetNextPageOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -174,7 +174,7 @@ func (o *AllegroRatings) GetNextPageOk() (*int32, bool) {
 }
 
 // SetNextPage sets field value
-func (o *AllegroRatings) SetNextPage(v int32) {
+func (o *AllegroRatings) SetNextPage(v int64) {
 	o.NextPage.Set(&v)
 }
 

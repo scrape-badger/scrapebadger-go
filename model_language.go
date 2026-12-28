@@ -22,7 +22,7 @@ var _ MappedNullable = &Language{}
 type Language struct {
 	Code string `json:"code"`
 	Name string `json:"name"`
-	ReviewCount int32 `json:"review_count"`
+	ReviewCount int64 `json:"review_count"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -32,7 +32,7 @@ type _Language Language
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewLanguage(code string, name string, reviewCount int32) *Language {
+func NewLanguage(code string, name string, reviewCount int64) *Language {
 	this := Language{}
 	this.Code = code
 	this.Name = name
@@ -97,9 +97,9 @@ func (o *Language) SetName(v string) {
 }
 
 // GetReviewCount returns the ReviewCount field value
-func (o *Language) GetReviewCount() int32 {
+func (o *Language) GetReviewCount() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -108,7 +108,7 @@ func (o *Language) GetReviewCount() int32 {
 
 // GetReviewCountOk returns a tuple with the ReviewCount field value
 // and a boolean to check if the value has been set.
-func (o *Language) GetReviewCountOk() (*int32, bool) {
+func (o *Language) GetReviewCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -116,7 +116,7 @@ func (o *Language) GetReviewCountOk() (*int32, bool) {
 }
 
 // SetReviewCount sets field value
-func (o *Language) SetReviewCount(v int32) {
+func (o *Language) SetReviewCount(v int64) {
 	o.ReviewCount = v
 }
 

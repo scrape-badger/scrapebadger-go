@@ -12,6 +12,7 @@ package scrapebadger
 
 import (
 	"encoding/json"
+	"time"
 	"fmt"
 )
 
@@ -26,10 +27,10 @@ type GitHubLatestCommit struct {
 	MessageHtml NullableString `json:"message_html,omitempty"`
 	Body NullableString `json:"body,omitempty"`
 	BodyHtml NullableString `json:"body_html,omitempty"`
-	CommittedAt NullableString `json:"committed_at,omitempty"`
-	CommittedUtc NullableFloat32 `json:"committed_utc,omitempty"`
-	PushedAt NullableString `json:"pushed_at,omitempty"`
-	PushedUtc NullableFloat32 `json:"pushed_utc,omitempty"`
+	CommittedAt NullableTime `json:"committed_at,omitempty"`
+	CommittedUtc NullableFloat64 `json:"committed_utc,omitempty"`
+	PushedAt NullableTime `json:"pushed_at,omitempty"`
+	PushedUtc NullableFloat64 `json:"pushed_utc,omitempty"`
 	Authors []GitHubCommitActor `json:"authors,omitempty"`
 	Committer NullableGitHubCommitActor `json:"committer,omitempty"`
 	Pusher NullableGitHubCommitActor `json:"pusher,omitempty"`
@@ -259,9 +260,9 @@ func (o *GitHubLatestCommit) UnsetBodyHtml() {
 }
 
 // GetCommittedAt returns the CommittedAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubLatestCommit) GetCommittedAt() string {
+func (o *GitHubLatestCommit) GetCommittedAt() time.Time {
 	if o == nil || IsNil(o.CommittedAt.Get()) {
-		var ret string
+		var ret time.Time
 		return ret
 	}
 	return *o.CommittedAt.Get()
@@ -270,7 +271,7 @@ func (o *GitHubLatestCommit) GetCommittedAt() string {
 // GetCommittedAtOk returns a tuple with the CommittedAt field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubLatestCommit) GetCommittedAtOk() (*string, bool) {
+func (o *GitHubLatestCommit) GetCommittedAtOk() (*time.Time, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -286,8 +287,8 @@ func (o *GitHubLatestCommit) HasCommittedAt() bool {
 	return false
 }
 
-// SetCommittedAt gets a reference to the given NullableString and assigns it to the CommittedAt field.
-func (o *GitHubLatestCommit) SetCommittedAt(v string) {
+// SetCommittedAt gets a reference to the given NullableTime and assigns it to the CommittedAt field.
+func (o *GitHubLatestCommit) SetCommittedAt(v time.Time) {
 	o.CommittedAt.Set(&v)
 }
 // SetCommittedAtNil sets the value for CommittedAt to be an explicit nil
@@ -301,9 +302,9 @@ func (o *GitHubLatestCommit) UnsetCommittedAt() {
 }
 
 // GetCommittedUtc returns the CommittedUtc field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubLatestCommit) GetCommittedUtc() float32 {
+func (o *GitHubLatestCommit) GetCommittedUtc() float64 {
 	if o == nil || IsNil(o.CommittedUtc.Get()) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.CommittedUtc.Get()
@@ -312,7 +313,7 @@ func (o *GitHubLatestCommit) GetCommittedUtc() float32 {
 // GetCommittedUtcOk returns a tuple with the CommittedUtc field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubLatestCommit) GetCommittedUtcOk() (*float32, bool) {
+func (o *GitHubLatestCommit) GetCommittedUtcOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -328,8 +329,8 @@ func (o *GitHubLatestCommit) HasCommittedUtc() bool {
 	return false
 }
 
-// SetCommittedUtc gets a reference to the given NullableFloat32 and assigns it to the CommittedUtc field.
-func (o *GitHubLatestCommit) SetCommittedUtc(v float32) {
+// SetCommittedUtc gets a reference to the given NullableFloat64 and assigns it to the CommittedUtc field.
+func (o *GitHubLatestCommit) SetCommittedUtc(v float64) {
 	o.CommittedUtc.Set(&v)
 }
 // SetCommittedUtcNil sets the value for CommittedUtc to be an explicit nil
@@ -343,9 +344,9 @@ func (o *GitHubLatestCommit) UnsetCommittedUtc() {
 }
 
 // GetPushedAt returns the PushedAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubLatestCommit) GetPushedAt() string {
+func (o *GitHubLatestCommit) GetPushedAt() time.Time {
 	if o == nil || IsNil(o.PushedAt.Get()) {
-		var ret string
+		var ret time.Time
 		return ret
 	}
 	return *o.PushedAt.Get()
@@ -354,7 +355,7 @@ func (o *GitHubLatestCommit) GetPushedAt() string {
 // GetPushedAtOk returns a tuple with the PushedAt field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubLatestCommit) GetPushedAtOk() (*string, bool) {
+func (o *GitHubLatestCommit) GetPushedAtOk() (*time.Time, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -370,8 +371,8 @@ func (o *GitHubLatestCommit) HasPushedAt() bool {
 	return false
 }
 
-// SetPushedAt gets a reference to the given NullableString and assigns it to the PushedAt field.
-func (o *GitHubLatestCommit) SetPushedAt(v string) {
+// SetPushedAt gets a reference to the given NullableTime and assigns it to the PushedAt field.
+func (o *GitHubLatestCommit) SetPushedAt(v time.Time) {
 	o.PushedAt.Set(&v)
 }
 // SetPushedAtNil sets the value for PushedAt to be an explicit nil
@@ -385,9 +386,9 @@ func (o *GitHubLatestCommit) UnsetPushedAt() {
 }
 
 // GetPushedUtc returns the PushedUtc field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubLatestCommit) GetPushedUtc() float32 {
+func (o *GitHubLatestCommit) GetPushedUtc() float64 {
 	if o == nil || IsNil(o.PushedUtc.Get()) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.PushedUtc.Get()
@@ -396,7 +397,7 @@ func (o *GitHubLatestCommit) GetPushedUtc() float32 {
 // GetPushedUtcOk returns a tuple with the PushedUtc field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubLatestCommit) GetPushedUtcOk() (*float32, bool) {
+func (o *GitHubLatestCommit) GetPushedUtcOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -412,8 +413,8 @@ func (o *GitHubLatestCommit) HasPushedUtc() bool {
 	return false
 }
 
-// SetPushedUtc gets a reference to the given NullableFloat32 and assigns it to the PushedUtc field.
-func (o *GitHubLatestCommit) SetPushedUtc(v float32) {
+// SetPushedUtc gets a reference to the given NullableFloat64 and assigns it to the PushedUtc field.
+func (o *GitHubLatestCommit) SetPushedUtc(v float64) {
 	o.PushedUtc.Set(&v)
 }
 // SetPushedUtcNil sets the value for PushedUtc to be an explicit nil

@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **RequestId** | **string** |  | 
 **Status** | **string** |  | 
-**RetryAfterSeconds** | **int32** |  | 
+**RetryAfterSeconds** | **int64** |  | 
 **NextAction** | [**AsyncAcceptedNextAction**](AsyncAcceptedNextAction.md) |  | 
 **Detail** | Pointer to **string** |  | [optional] 
 **Callback** | Pointer to **map[string]interface{}** | Only on a poll of a call submitted with a callback: the delivery state so far (&#x60;status&#x60;, &#x60;attempts&#x60;, &#x60;last_error&#x60;). | [optional] 
@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 
 ### NewAsyncAccepted
 
-`func NewAsyncAccepted(requestId string, status string, retryAfterSeconds int32, nextAction AsyncAcceptedNextAction, ) *AsyncAccepted`
+`func NewAsyncAccepted(requestId string, status string, retryAfterSeconds int64, nextAction AsyncAcceptedNextAction, ) *AsyncAccepted`
 
 NewAsyncAccepted instantiates a new AsyncAccepted object
 This constructor will assign default values to properties that have it defined,
@@ -72,20 +72,20 @@ SetStatus sets Status field to given value.
 
 ### GetRetryAfterSeconds
 
-`func (o *AsyncAccepted) GetRetryAfterSeconds() int32`
+`func (o *AsyncAccepted) GetRetryAfterSeconds() int64`
 
 GetRetryAfterSeconds returns the RetryAfterSeconds field if non-nil, zero value otherwise.
 
 ### GetRetryAfterSecondsOk
 
-`func (o *AsyncAccepted) GetRetryAfterSecondsOk() (*int32, bool)`
+`func (o *AsyncAccepted) GetRetryAfterSecondsOk() (*int64, bool)`
 
 GetRetryAfterSecondsOk returns a tuple with the RetryAfterSeconds field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRetryAfterSeconds
 
-`func (o *AsyncAccepted) SetRetryAfterSeconds(v int32)`
+`func (o *AsyncAccepted) SetRetryAfterSeconds(v int64)`
 
 SetRetryAfterSeconds sets RetryAfterSeconds field to given value.
 

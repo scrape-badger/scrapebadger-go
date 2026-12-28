@@ -28,16 +28,16 @@ type ApiFacebookBrowseAMarketplaceCategoryRequest struct {
 	ApiService *FacebookAPIService
 	category string
 	location *string
-	minPrice *int32
-	maxPrice *int32
+	minPrice *int64
+	maxPrice *int64
 	sortBy *string
-	radius *int32
+	radius *int64
 	after *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -47,12 +47,12 @@ func (r ApiFacebookBrowseAMarketplaceCategoryRequest) Location(location string) 
 	return r
 }
 
-func (r ApiFacebookBrowseAMarketplaceCategoryRequest) MinPrice(minPrice int32) ApiFacebookBrowseAMarketplaceCategoryRequest {
+func (r ApiFacebookBrowseAMarketplaceCategoryRequest) MinPrice(minPrice int64) ApiFacebookBrowseAMarketplaceCategoryRequest {
 	r.minPrice = &minPrice
 	return r
 }
 
-func (r ApiFacebookBrowseAMarketplaceCategoryRequest) MaxPrice(maxPrice int32) ApiFacebookBrowseAMarketplaceCategoryRequest {
+func (r ApiFacebookBrowseAMarketplaceCategoryRequest) MaxPrice(maxPrice int64) ApiFacebookBrowseAMarketplaceCategoryRequest {
 	r.maxPrice = &maxPrice
 	return r
 }
@@ -63,7 +63,7 @@ func (r ApiFacebookBrowseAMarketplaceCategoryRequest) SortBy(sortBy string) ApiF
 }
 
 // Radius around the location (km, or miles in the US)
-func (r ApiFacebookBrowseAMarketplaceCategoryRequest) Radius(radius int32) ApiFacebookBrowseAMarketplaceCategoryRequest {
+func (r ApiFacebookBrowseAMarketplaceCategoryRequest) Radius(radius int64) ApiFacebookBrowseAMarketplaceCategoryRequest {
 	r.radius = &radius
 	return r
 }
@@ -98,7 +98,7 @@ func (r ApiFacebookBrowseAMarketplaceCategoryRequest) Async(async bool) ApiFaceb
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiFacebookBrowseAMarketplaceCategoryRequest) AsyncWait(asyncWait int32) ApiFacebookBrowseAMarketplaceCategoryRequest {
+func (r ApiFacebookBrowseAMarketplaceCategoryRequest) AsyncWait(asyncWait int64) ApiFacebookBrowseAMarketplaceCategoryRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -287,7 +287,7 @@ type ApiFacebookGetAMarketplaceItemRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -317,7 +317,7 @@ func (r ApiFacebookGetAMarketplaceItemRequest) Async(async bool) ApiFacebookGetA
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiFacebookGetAMarketplaceItemRequest) AsyncWait(asyncWait int32) ApiFacebookGetAMarketplaceItemRequest {
+func (r ApiFacebookGetAMarketplaceItemRequest) AsyncWait(asyncWait int64) ApiFacebookGetAMarketplaceItemRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -486,7 +486,7 @@ type ApiFacebookGetAdvertiserPageInfoRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -521,7 +521,7 @@ func (r ApiFacebookGetAdvertiserPageInfoRequest) Async(async bool) ApiFacebookGe
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiFacebookGetAdvertiserPageInfoRequest) AsyncWait(asyncWait int32) ApiFacebookGetAdvertiserPageInfoRequest {
+func (r ApiFacebookGetAdvertiserPageInfoRequest) AsyncWait(asyncWait int64) ApiFacebookGetAdvertiserPageInfoRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -698,7 +698,7 @@ type ApiFacebookGetAnAdRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -734,7 +734,7 @@ func (r ApiFacebookGetAnAdRequest) Async(async bool) ApiFacebookGetAnAdRequest {
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiFacebookGetAnAdRequest) AsyncWait(asyncWait int32) ApiFacebookGetAnAdRequest {
+func (r ApiFacebookGetAnAdRequest) AsyncWait(asyncWait int64) ApiFacebookGetAnAdRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -910,7 +910,7 @@ type ApiFacebookGetGroupDetailRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -940,7 +940,7 @@ func (r ApiFacebookGetGroupDetailRequest) Async(async bool) ApiFacebookGetGroupD
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiFacebookGetGroupDetailRequest) AsyncWait(asyncWait int32) ApiFacebookGetGroupDetailRequest {
+func (r ApiFacebookGetGroupDetailRequest) AsyncWait(asyncWait int64) ApiFacebookGetGroupDetailRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1110,7 +1110,7 @@ type ApiFacebookGetGroupPostsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1151,7 +1151,7 @@ func (r ApiFacebookGetGroupPostsRequest) Async(async bool) ApiFacebookGetGroupPo
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiFacebookGetGroupPostsRequest) AsyncWait(asyncWait int32) ApiFacebookGetGroupPostsRequest {
+func (r ApiFacebookGetGroupPostsRequest) AsyncWait(asyncWait int64) ApiFacebookGetGroupPostsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1333,7 +1333,7 @@ type ApiFacebookGetPageDetailRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1363,7 +1363,7 @@ func (r ApiFacebookGetPageDetailRequest) Async(async bool) ApiFacebookGetPageDet
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiFacebookGetPageDetailRequest) AsyncWait(asyncWait int32) ApiFacebookGetPageDetailRequest {
+func (r ApiFacebookGetPageDetailRequest) AsyncWait(asyncWait int64) ApiFacebookGetPageDetailRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1532,7 +1532,7 @@ type ApiFacebookGetPagePostsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1567,7 +1567,7 @@ func (r ApiFacebookGetPagePostsRequest) Async(async bool) ApiFacebookGetPagePost
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiFacebookGetPagePostsRequest) AsyncWait(asyncWait int32) ApiFacebookGetPagePostsRequest {
+func (r ApiFacebookGetPagePostsRequest) AsyncWait(asyncWait int64) ApiFacebookGetPagePostsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1741,7 +1741,7 @@ type ApiFacebookGetPostCommentsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1788,7 +1788,7 @@ func (r ApiFacebookGetPostCommentsRequest) Async(async bool) ApiFacebookGetPostC
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiFacebookGetPostCommentsRequest) AsyncWait(asyncWait int32) ApiFacebookGetPostCommentsRequest {
+func (r ApiFacebookGetPostCommentsRequest) AsyncWait(asyncWait int64) ApiFacebookGetPostCommentsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1973,7 +1973,7 @@ type ApiFacebookGetPostDetailRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2009,7 +2009,7 @@ func (r ApiFacebookGetPostDetailRequest) Async(async bool) ApiFacebookGetPostDet
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiFacebookGetPostDetailRequest) AsyncWait(asyncWait int32) ApiFacebookGetPostDetailRequest {
+func (r ApiFacebookGetPostDetailRequest) AsyncWait(asyncWait int64) ApiFacebookGetPostDetailRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2182,7 +2182,7 @@ type ApiFacebookGetProfileDetailRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2212,7 +2212,7 @@ func (r ApiFacebookGetProfileDetailRequest) Async(async bool) ApiFacebookGetProf
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiFacebookGetProfileDetailRequest) AsyncWait(asyncWait int32) ApiFacebookGetProfileDetailRequest {
+func (r ApiFacebookGetProfileDetailRequest) AsyncWait(asyncWait int64) ApiFacebookGetProfileDetailRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2381,7 +2381,7 @@ type ApiFacebookGetProfilePostsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2416,7 +2416,7 @@ func (r ApiFacebookGetProfilePostsRequest) Async(async bool) ApiFacebookGetProfi
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiFacebookGetProfilePostsRequest) AsyncWait(asyncWait int32) ApiFacebookGetProfilePostsRequest {
+func (r ApiFacebookGetProfilePostsRequest) AsyncWait(asyncWait int64) ApiFacebookGetProfilePostsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2586,7 +2586,7 @@ type ApiFacebookListCategoriesRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2616,7 +2616,7 @@ func (r ApiFacebookListCategoriesRequest) Async(async bool) ApiFacebookListCateg
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiFacebookListCategoriesRequest) AsyncWait(asyncWait int32) ApiFacebookListCategoriesRequest {
+func (r ApiFacebookListCategoriesRequest) AsyncWait(asyncWait int64) ApiFacebookListCategoriesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2769,7 +2769,7 @@ type ApiFacebookListLocationsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2799,7 +2799,7 @@ func (r ApiFacebookListLocationsRequest) Async(async bool) ApiFacebookListLocati
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiFacebookListLocationsRequest) AsyncWait(asyncWait int32) ApiFacebookListLocationsRequest {
+func (r ApiFacebookListLocationsRequest) AsyncWait(asyncWait int64) ApiFacebookListLocationsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2949,14 +2949,14 @@ type ApiFacebookResolveATownPostcodeToAMarketplaceLocationRequest struct {
 	ctx context.Context
 	ApiService *FacebookAPIService
 	query *string
-	latitude *float32
-	longitude *float32
+	latitude *float64
+	longitude *float64
 	country *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2968,12 +2968,12 @@ func (r ApiFacebookResolveATownPostcodeToAMarketplaceLocationRequest) Query(quer
 }
 
 // Resolve this exact point instead
-func (r ApiFacebookResolveATownPostcodeToAMarketplaceLocationRequest) Latitude(latitude float32) ApiFacebookResolveATownPostcodeToAMarketplaceLocationRequest {
+func (r ApiFacebookResolveATownPostcodeToAMarketplaceLocationRequest) Latitude(latitude float64) ApiFacebookResolveATownPostcodeToAMarketplaceLocationRequest {
 	r.latitude = &latitude
 	return r
 }
 
-func (r ApiFacebookResolveATownPostcodeToAMarketplaceLocationRequest) Longitude(longitude float32) ApiFacebookResolveATownPostcodeToAMarketplaceLocationRequest {
+func (r ApiFacebookResolveATownPostcodeToAMarketplaceLocationRequest) Longitude(longitude float64) ApiFacebookResolveATownPostcodeToAMarketplaceLocationRequest {
 	r.longitude = &longitude
 	return r
 }
@@ -3009,7 +3009,7 @@ func (r ApiFacebookResolveATownPostcodeToAMarketplaceLocationRequest) Async(asyn
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiFacebookResolveATownPostcodeToAMarketplaceLocationRequest) AsyncWait(asyncWait int32) ApiFacebookResolveATownPostcodeToAMarketplaceLocationRequest {
+func (r ApiFacebookResolveATownPostcodeToAMarketplaceLocationRequest) AsyncWait(asyncWait int64) ApiFacebookResolveATownPostcodeToAMarketplaceLocationRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -3193,7 +3193,7 @@ type ApiFacebookSearchAdvertiserPagesRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -3234,7 +3234,7 @@ func (r ApiFacebookSearchAdvertiserPagesRequest) Async(async bool) ApiFacebookSe
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiFacebookSearchAdvertiserPagesRequest) AsyncWait(asyncWait int32) ApiFacebookSearchAdvertiserPagesRequest {
+func (r ApiFacebookSearchAdvertiserPagesRequest) AsyncWait(asyncWait int64) ApiFacebookSearchAdvertiserPagesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -3411,7 +3411,7 @@ type ApiFacebookSearchEventsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -3451,7 +3451,7 @@ func (r ApiFacebookSearchEventsRequest) Async(async bool) ApiFacebookSearchEvent
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiFacebookSearchEventsRequest) AsyncWait(asyncWait int32) ApiFacebookSearchEventsRequest {
+func (r ApiFacebookSearchEventsRequest) AsyncWait(asyncWait int64) ApiFacebookSearchEventsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -3624,7 +3624,7 @@ type ApiFacebookSearchEverythingRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -3665,7 +3665,7 @@ func (r ApiFacebookSearchEverythingRequest) Async(async bool) ApiFacebookSearchE
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiFacebookSearchEverythingRequest) AsyncWait(asyncWait int32) ApiFacebookSearchEverythingRequest {
+func (r ApiFacebookSearchEverythingRequest) AsyncWait(asyncWait int64) ApiFacebookSearchEverythingRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -3838,7 +3838,7 @@ type ApiFacebookSearchGroupsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -3878,7 +3878,7 @@ func (r ApiFacebookSearchGroupsRequest) Async(async bool) ApiFacebookSearchGroup
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiFacebookSearchGroupsRequest) AsyncWait(asyncWait int32) ApiFacebookSearchGroupsRequest {
+func (r ApiFacebookSearchGroupsRequest) AsyncWait(asyncWait int64) ApiFacebookSearchGroupsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -4047,13 +4047,13 @@ type ApiFacebookSearchMarketplaceRequest struct {
 	ApiService *FacebookAPIService
 	query *string
 	location *string
-	minPrice *int32
-	maxPrice *int32
-	daysSinceListed *int32
+	minPrice *int64
+	maxPrice *int64
+	daysSinceListed *int64
 	sortBy *string
 	itemCondition *string
 	deliveryMethod *string
-	radius *int32
+	radius *int64
 	after *string
 	strictFilters *bool
 	includeDetails *bool
@@ -4061,7 +4061,7 @@ type ApiFacebookSearchMarketplaceRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -4078,17 +4078,17 @@ func (r ApiFacebookSearchMarketplaceRequest) Location(location string) ApiFacebo
 	return r
 }
 
-func (r ApiFacebookSearchMarketplaceRequest) MinPrice(minPrice int32) ApiFacebookSearchMarketplaceRequest {
+func (r ApiFacebookSearchMarketplaceRequest) MinPrice(minPrice int64) ApiFacebookSearchMarketplaceRequest {
 	r.minPrice = &minPrice
 	return r
 }
 
-func (r ApiFacebookSearchMarketplaceRequest) MaxPrice(maxPrice int32) ApiFacebookSearchMarketplaceRequest {
+func (r ApiFacebookSearchMarketplaceRequest) MaxPrice(maxPrice int64) ApiFacebookSearchMarketplaceRequest {
 	r.maxPrice = &maxPrice
 	return r
 }
 
-func (r ApiFacebookSearchMarketplaceRequest) DaysSinceListed(daysSinceListed int32) ApiFacebookSearchMarketplaceRequest {
+func (r ApiFacebookSearchMarketplaceRequest) DaysSinceListed(daysSinceListed int64) ApiFacebookSearchMarketplaceRequest {
 	r.daysSinceListed = &daysSinceListed
 	return r
 }
@@ -4109,7 +4109,7 @@ func (r ApiFacebookSearchMarketplaceRequest) DeliveryMethod(deliveryMethod strin
 }
 
 // Search radius around the location (km, or miles in the US)
-func (r ApiFacebookSearchMarketplaceRequest) Radius(radius int32) ApiFacebookSearchMarketplaceRequest {
+func (r ApiFacebookSearchMarketplaceRequest) Radius(radius int64) ApiFacebookSearchMarketplaceRequest {
 	r.radius = &radius
 	return r
 }
@@ -4156,7 +4156,7 @@ func (r ApiFacebookSearchMarketplaceRequest) Async(async bool) ApiFacebookSearch
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiFacebookSearchMarketplaceRequest) AsyncWait(asyncWait int32) ApiFacebookSearchMarketplaceRequest {
+func (r ApiFacebookSearchMarketplaceRequest) AsyncWait(asyncWait int64) ApiFacebookSearchMarketplaceRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -4377,7 +4377,7 @@ type ApiFacebookSearchPagesRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -4417,7 +4417,7 @@ func (r ApiFacebookSearchPagesRequest) Async(async bool) ApiFacebookSearchPagesR
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiFacebookSearchPagesRequest) AsyncWait(asyncWait int32) ApiFacebookSearchPagesRequest {
+func (r ApiFacebookSearchPagesRequest) AsyncWait(asyncWait int64) ApiFacebookSearchPagesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -4590,7 +4590,7 @@ type ApiFacebookSearchPeopleRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -4630,7 +4630,7 @@ func (r ApiFacebookSearchPeopleRequest) Async(async bool) ApiFacebookSearchPeopl
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiFacebookSearchPeopleRequest) AsyncWait(asyncWait int32) ApiFacebookSearchPeopleRequest {
+func (r ApiFacebookSearchPeopleRequest) AsyncWait(asyncWait int64) ApiFacebookSearchPeopleRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -4803,7 +4803,7 @@ type ApiFacebookSearchPlacesRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -4843,7 +4843,7 @@ func (r ApiFacebookSearchPlacesRequest) Async(async bool) ApiFacebookSearchPlace
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiFacebookSearchPlacesRequest) AsyncWait(asyncWait int32) ApiFacebookSearchPlacesRequest {
+func (r ApiFacebookSearchPlacesRequest) AsyncWait(asyncWait int64) ApiFacebookSearchPlacesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -5016,7 +5016,7 @@ type ApiFacebookSearchPostsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -5056,7 +5056,7 @@ func (r ApiFacebookSearchPostsRequest) Async(async bool) ApiFacebookSearchPostsR
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiFacebookSearchPostsRequest) AsyncWait(asyncWait int32) ApiFacebookSearchPostsRequest {
+func (r ApiFacebookSearchPostsRequest) AsyncWait(asyncWait int64) ApiFacebookSearchPostsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -5232,7 +5232,7 @@ type ApiFacebookSearchTheAdLibraryRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -5288,7 +5288,7 @@ func (r ApiFacebookSearchTheAdLibraryRequest) Async(async bool) ApiFacebookSearc
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiFacebookSearchTheAdLibraryRequest) AsyncWait(asyncWait int32) ApiFacebookSearchTheAdLibraryRequest {
+func (r ApiFacebookSearchTheAdLibraryRequest) AsyncWait(asyncWait int64) ApiFacebookSearchTheAdLibraryRequest {
 	r.asyncWait = &asyncWait
 	return r
 }

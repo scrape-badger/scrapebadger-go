@@ -20,17 +20,17 @@ var _ MappedNullable = &GitHubContributions{}
 
 // GitHubContributions struct for GitHubContributions
 type GitHubContributions struct {
-	Total int32 `json:"total"`
+	Total int64 `json:"total"`
 	Calendar []GitHubCalendarDay `json:"calendar"`
 	From string `json:"from"`
 	To string `json:"to"`
 	ActivityOverview NullableGitHubActivityOverview `json:"activity_overview,omitempty"`
 	Activity []GitHubActivityBlock `json:"activity,omitempty"`
-	PrivateContributions NullableInt32 `json:"private_contributions,omitempty"`
+	PrivateContributions NullableInt64 `json:"private_contributions,omitempty"`
 	ActivityFrom NullableString `json:"activity_from,omitempty"`
 	ActivityTo NullableString `json:"activity_to,omitempty"`
 	PreviousActivityUrl NullableString `json:"previous_activity_url,omitempty"`
-	Years []int32 `json:"years,omitempty"`
+	Years []int64 `json:"years,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -40,7 +40,7 @@ type _GitHubContributions GitHubContributions
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGitHubContributions(total int32, calendar []GitHubCalendarDay, from string, to string) *GitHubContributions {
+func NewGitHubContributions(total int64, calendar []GitHubCalendarDay, from string, to string) *GitHubContributions {
 	this := GitHubContributions{}
 	this.Total = total
 	this.Calendar = calendar
@@ -58,9 +58,9 @@ func NewGitHubContributionsWithDefaults() *GitHubContributions {
 }
 
 // GetTotal returns the Total field value
-func (o *GitHubContributions) GetTotal() int32 {
+func (o *GitHubContributions) GetTotal() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -69,7 +69,7 @@ func (o *GitHubContributions) GetTotal() int32 {
 
 // GetTotalOk returns a tuple with the Total field value
 // and a boolean to check if the value has been set.
-func (o *GitHubContributions) GetTotalOk() (*int32, bool) {
+func (o *GitHubContributions) GetTotalOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -77,7 +77,7 @@ func (o *GitHubContributions) GetTotalOk() (*int32, bool) {
 }
 
 // SetTotal sets field value
-func (o *GitHubContributions) SetTotal(v int32) {
+func (o *GitHubContributions) SetTotal(v int64) {
 	o.Total = v
 }
 
@@ -229,9 +229,9 @@ func (o *GitHubContributions) SetActivity(v []GitHubActivityBlock) {
 }
 
 // GetPrivateContributions returns the PrivateContributions field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubContributions) GetPrivateContributions() int32 {
+func (o *GitHubContributions) GetPrivateContributions() int64 {
 	if o == nil || IsNil(o.PrivateContributions.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.PrivateContributions.Get()
@@ -240,7 +240,7 @@ func (o *GitHubContributions) GetPrivateContributions() int32 {
 // GetPrivateContributionsOk returns a tuple with the PrivateContributions field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubContributions) GetPrivateContributionsOk() (*int32, bool) {
+func (o *GitHubContributions) GetPrivateContributionsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -256,8 +256,8 @@ func (o *GitHubContributions) HasPrivateContributions() bool {
 	return false
 }
 
-// SetPrivateContributions gets a reference to the given NullableInt32 and assigns it to the PrivateContributions field.
-func (o *GitHubContributions) SetPrivateContributions(v int32) {
+// SetPrivateContributions gets a reference to the given NullableInt64 and assigns it to the PrivateContributions field.
+func (o *GitHubContributions) SetPrivateContributions(v int64) {
 	o.PrivateContributions.Set(&v)
 }
 // SetPrivateContributionsNil sets the value for PrivateContributions to be an explicit nil
@@ -397,9 +397,9 @@ func (o *GitHubContributions) UnsetPreviousActivityUrl() {
 }
 
 // GetYears returns the Years field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubContributions) GetYears() []int32 {
+func (o *GitHubContributions) GetYears() []int64 {
 	if o == nil {
-		var ret []int32
+		var ret []int64
 		return ret
 	}
 	return o.Years
@@ -408,7 +408,7 @@ func (o *GitHubContributions) GetYears() []int32 {
 // GetYearsOk returns a tuple with the Years field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubContributions) GetYearsOk() ([]int32, bool) {
+func (o *GitHubContributions) GetYearsOk() ([]int64, bool) {
 	if o == nil || IsNil(o.Years) {
 		return nil, false
 	}
@@ -424,8 +424,8 @@ func (o *GitHubContributions) HasYears() bool {
 	return false
 }
 
-// SetYears gets a reference to the given []int32 and assigns it to the Years field.
-func (o *GitHubContributions) SetYears(v []int32) {
+// SetYears gets a reference to the given []int64 and assigns it to the Years field.
+func (o *GitHubContributions) SetYears(v []int64) {
 	o.Years = v
 }
 

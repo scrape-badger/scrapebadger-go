@@ -8,21 +8,21 @@ Name | Type | Description | Notes
 **Country** | **string** |  | 
 **UiLanguage** | **string** |  | 
 **SafeSearch** | **string** |  | 
-**ResultCount** | **int32** |  | 
+**ResultCount** | **int64** |  | 
 **Results** | [**[]BraveResult**](BraveResult.md) |  | 
 **QueryInfo** | **map[string]interface{}** | How Brave read the query (original and altered query, spellcheck, related queries, operators, safesearch) and the &#x60;applied_preferences&#x60;. | 
 **SourceUrl** | **string** | The Brave Search results page for the same request. | 
 **FetchedAt** | **string** |  | 
-**FetchedUtc** | **float32** |  | 
-**Page** | **int32** |  | 
+**FetchedUtc** | **float64** |  | 
+**Page** | **int64** |  | 
 **HasNext** | **bool** |  | 
-**NextPage** | Pointer to [**NullableNextPage**](NextPage.md) |  | [optional] 
+**NextPage** | Pointer to **NullableInt64** |  | [optional] 
 
 ## Methods
 
 ### NewBravePagedResponse
 
-`func NewBravePagedResponse(query string, country string, uiLanguage string, safeSearch string, resultCount int32, results []BraveResult, queryInfo map[string]interface{}, sourceUrl string, fetchedAt string, fetchedUtc float32, page int32, hasNext bool, ) *BravePagedResponse`
+`func NewBravePagedResponse(query string, country string, uiLanguage string, safeSearch string, resultCount int64, results []BraveResult, queryInfo map[string]interface{}, sourceUrl string, fetchedAt string, fetchedUtc float64, page int64, hasNext bool, ) *BravePagedResponse`
 
 NewBravePagedResponse instantiates a new BravePagedResponse object
 This constructor will assign default values to properties that have it defined,
@@ -119,20 +119,20 @@ SetSafeSearch sets SafeSearch field to given value.
 
 ### GetResultCount
 
-`func (o *BravePagedResponse) GetResultCount() int32`
+`func (o *BravePagedResponse) GetResultCount() int64`
 
 GetResultCount returns the ResultCount field if non-nil, zero value otherwise.
 
 ### GetResultCountOk
 
-`func (o *BravePagedResponse) GetResultCountOk() (*int32, bool)`
+`func (o *BravePagedResponse) GetResultCountOk() (*int64, bool)`
 
 GetResultCountOk returns a tuple with the ResultCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetResultCount
 
-`func (o *BravePagedResponse) SetResultCount(v int32)`
+`func (o *BravePagedResponse) SetResultCount(v int64)`
 
 SetResultCount sets ResultCount field to given value.
 
@@ -219,40 +219,40 @@ SetFetchedAt sets FetchedAt field to given value.
 
 ### GetFetchedUtc
 
-`func (o *BravePagedResponse) GetFetchedUtc() float32`
+`func (o *BravePagedResponse) GetFetchedUtc() float64`
 
 GetFetchedUtc returns the FetchedUtc field if non-nil, zero value otherwise.
 
 ### GetFetchedUtcOk
 
-`func (o *BravePagedResponse) GetFetchedUtcOk() (*float32, bool)`
+`func (o *BravePagedResponse) GetFetchedUtcOk() (*float64, bool)`
 
 GetFetchedUtcOk returns a tuple with the FetchedUtc field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetFetchedUtc
 
-`func (o *BravePagedResponse) SetFetchedUtc(v float32)`
+`func (o *BravePagedResponse) SetFetchedUtc(v float64)`
 
 SetFetchedUtc sets FetchedUtc field to given value.
 
 
 ### GetPage
 
-`func (o *BravePagedResponse) GetPage() int32`
+`func (o *BravePagedResponse) GetPage() int64`
 
 GetPage returns the Page field if non-nil, zero value otherwise.
 
 ### GetPageOk
 
-`func (o *BravePagedResponse) GetPageOk() (*int32, bool)`
+`func (o *BravePagedResponse) GetPageOk() (*int64, bool)`
 
 GetPageOk returns a tuple with the Page field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPage
 
-`func (o *BravePagedResponse) SetPage(v int32)`
+`func (o *BravePagedResponse) SetPage(v int64)`
 
 SetPage sets Page field to given value.
 
@@ -279,20 +279,20 @@ SetHasNext sets HasNext field to given value.
 
 ### GetNextPage
 
-`func (o *BravePagedResponse) GetNextPage() NextPage`
+`func (o *BravePagedResponse) GetNextPage() int64`
 
 GetNextPage returns the NextPage field if non-nil, zero value otherwise.
 
 ### GetNextPageOk
 
-`func (o *BravePagedResponse) GetNextPageOk() (*NextPage, bool)`
+`func (o *BravePagedResponse) GetNextPageOk() (*int64, bool)`
 
 GetNextPageOk returns a tuple with the NextPage field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetNextPage
 
-`func (o *BravePagedResponse) SetNextPage(v NextPage)`
+`func (o *BravePagedResponse) SetNextPage(v int64)`
 
 SetNextPage sets NextPage field to given value.
 

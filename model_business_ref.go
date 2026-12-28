@@ -24,9 +24,9 @@ type BusinessRef struct {
 	Name string `json:"name"`
 	Domain string `json:"domain"`
 	TrustpilotUrl string `json:"trustpilot_url"`
-	TrustScore NullableFloat32 `json:"trust_score,omitempty"`
-	Stars NullableFloat32 `json:"stars,omitempty"`
-	ReviewCount NullableInt32 `json:"review_count,omitempty"`
+	TrustScore NullableFloat64 `json:"trust_score,omitempty"`
+	Stars NullableFloat64 `json:"stars,omitempty"`
+	ReviewCount NullableInt64 `json:"review_count,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -150,9 +150,9 @@ func (o *BusinessRef) SetTrustpilotUrl(v string) {
 }
 
 // GetTrustScore returns the TrustScore field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *BusinessRef) GetTrustScore() float32 {
+func (o *BusinessRef) GetTrustScore() float64 {
 	if o == nil || IsNil(o.TrustScore.Get()) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.TrustScore.Get()
@@ -161,7 +161,7 @@ func (o *BusinessRef) GetTrustScore() float32 {
 // GetTrustScoreOk returns a tuple with the TrustScore field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *BusinessRef) GetTrustScoreOk() (*float32, bool) {
+func (o *BusinessRef) GetTrustScoreOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -177,8 +177,8 @@ func (o *BusinessRef) HasTrustScore() bool {
 	return false
 }
 
-// SetTrustScore gets a reference to the given NullableFloat32 and assigns it to the TrustScore field.
-func (o *BusinessRef) SetTrustScore(v float32) {
+// SetTrustScore gets a reference to the given NullableFloat64 and assigns it to the TrustScore field.
+func (o *BusinessRef) SetTrustScore(v float64) {
 	o.TrustScore.Set(&v)
 }
 // SetTrustScoreNil sets the value for TrustScore to be an explicit nil
@@ -192,9 +192,9 @@ func (o *BusinessRef) UnsetTrustScore() {
 }
 
 // GetStars returns the Stars field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *BusinessRef) GetStars() float32 {
+func (o *BusinessRef) GetStars() float64 {
 	if o == nil || IsNil(o.Stars.Get()) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.Stars.Get()
@@ -203,7 +203,7 @@ func (o *BusinessRef) GetStars() float32 {
 // GetStarsOk returns a tuple with the Stars field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *BusinessRef) GetStarsOk() (*float32, bool) {
+func (o *BusinessRef) GetStarsOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -219,8 +219,8 @@ func (o *BusinessRef) HasStars() bool {
 	return false
 }
 
-// SetStars gets a reference to the given NullableFloat32 and assigns it to the Stars field.
-func (o *BusinessRef) SetStars(v float32) {
+// SetStars gets a reference to the given NullableFloat64 and assigns it to the Stars field.
+func (o *BusinessRef) SetStars(v float64) {
 	o.Stars.Set(&v)
 }
 // SetStarsNil sets the value for Stars to be an explicit nil
@@ -234,9 +234,9 @@ func (o *BusinessRef) UnsetStars() {
 }
 
 // GetReviewCount returns the ReviewCount field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *BusinessRef) GetReviewCount() int32 {
+func (o *BusinessRef) GetReviewCount() int64 {
 	if o == nil || IsNil(o.ReviewCount.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.ReviewCount.Get()
@@ -245,7 +245,7 @@ func (o *BusinessRef) GetReviewCount() int32 {
 // GetReviewCountOk returns a tuple with the ReviewCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *BusinessRef) GetReviewCountOk() (*int32, bool) {
+func (o *BusinessRef) GetReviewCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -261,8 +261,8 @@ func (o *BusinessRef) HasReviewCount() bool {
 	return false
 }
 
-// SetReviewCount gets a reference to the given NullableInt32 and assigns it to the ReviewCount field.
-func (o *BusinessRef) SetReviewCount(v int32) {
+// SetReviewCount gets a reference to the given NullableInt64 and assigns it to the ReviewCount field.
+func (o *BusinessRef) SetReviewCount(v int64) {
 	o.ReviewCount.Set(&v)
 }
 // SetReviewCountNil sets the value for ReviewCount to be an explicit nil

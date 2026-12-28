@@ -8,9 +8,9 @@ Name | Type | Description | Notes
 **Name** | **string** |  | 
 **Domain** | **string** |  | 
 **TrustpilotUrl** | **string** |  | 
-**TrustScore** | Pointer to **NullableFloat32** |  | [optional] 
-**Stars** | Pointer to **NullableFloat32** |  | [optional] 
-**ReviewCount** | Pointer to **NullableInt32** |  | [optional] 
+**TrustScore** | Pointer to **NullableFloat64** |  | [optional] 
+**Stars** | Pointer to **NullableFloat64** |  | [optional] 
+**ReviewCount** | Pointer to **NullableInt64** |  | [optional] 
 
 ## Methods
 
@@ -113,20 +113,20 @@ SetTrustpilotUrl sets TrustpilotUrl field to given value.
 
 ### GetTrustScore
 
-`func (o *BusinessRef) GetTrustScore() float32`
+`func (o *BusinessRef) GetTrustScore() float64`
 
 GetTrustScore returns the TrustScore field if non-nil, zero value otherwise.
 
 ### GetTrustScoreOk
 
-`func (o *BusinessRef) GetTrustScoreOk() (*float32, bool)`
+`func (o *BusinessRef) GetTrustScoreOk() (*float64, bool)`
 
 GetTrustScoreOk returns a tuple with the TrustScore field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTrustScore
 
-`func (o *BusinessRef) SetTrustScore(v float32)`
+`func (o *BusinessRef) SetTrustScore(v float64)`
 
 SetTrustScore sets TrustScore field to given value.
 
@@ -148,20 +148,20 @@ HasTrustScore returns a boolean if a field has been set.
 UnsetTrustScore ensures that no value is present for TrustScore, not even an explicit nil
 ### GetStars
 
-`func (o *BusinessRef) GetStars() float32`
+`func (o *BusinessRef) GetStars() float64`
 
 GetStars returns the Stars field if non-nil, zero value otherwise.
 
 ### GetStarsOk
 
-`func (o *BusinessRef) GetStarsOk() (*float32, bool)`
+`func (o *BusinessRef) GetStarsOk() (*float64, bool)`
 
 GetStarsOk returns a tuple with the Stars field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetStars
 
-`func (o *BusinessRef) SetStars(v float32)`
+`func (o *BusinessRef) SetStars(v float64)`
 
 SetStars sets Stars field to given value.
 
@@ -183,20 +183,20 @@ HasStars returns a boolean if a field has been set.
 UnsetStars ensures that no value is present for Stars, not even an explicit nil
 ### GetReviewCount
 
-`func (o *BusinessRef) GetReviewCount() int32`
+`func (o *BusinessRef) GetReviewCount() int64`
 
 GetReviewCount returns the ReviewCount field if non-nil, zero value otherwise.
 
 ### GetReviewCountOk
 
-`func (o *BusinessRef) GetReviewCountOk() (*int32, bool)`
+`func (o *BusinessRef) GetReviewCountOk() (*int64, bool)`
 
 GetReviewCountOk returns a tuple with the ReviewCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetReviewCount
 
-`func (o *BusinessRef) SetReviewCount(v int32)`
+`func (o *BusinessRef) SetReviewCount(v int64)`
 
 SetReviewCount sets ReviewCount field to given value.
 

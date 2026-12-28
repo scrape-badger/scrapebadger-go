@@ -23,8 +23,8 @@ type Address struct {
 	City NullableString `json:"city,omitempty"`
 	ZipCode NullableString `json:"zip_code,omitempty"`
 	Country NullableString `json:"country,omitempty"`
-	Latitude NullableFloat32 `json:"latitude,omitempty"`
-	Longitude NullableFloat32 `json:"longitude,omitempty"`
+	Latitude NullableFloat64 `json:"latitude,omitempty"`
+	Longitude NullableFloat64 `json:"longitude,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -216,9 +216,9 @@ func (o *Address) UnsetCountry() {
 }
 
 // GetLatitude returns the Latitude field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *Address) GetLatitude() float32 {
+func (o *Address) GetLatitude() float64 {
 	if o == nil || IsNil(o.Latitude.Get()) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.Latitude.Get()
@@ -227,7 +227,7 @@ func (o *Address) GetLatitude() float32 {
 // GetLatitudeOk returns a tuple with the Latitude field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *Address) GetLatitudeOk() (*float32, bool) {
+func (o *Address) GetLatitudeOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -243,8 +243,8 @@ func (o *Address) HasLatitude() bool {
 	return false
 }
 
-// SetLatitude gets a reference to the given NullableFloat32 and assigns it to the Latitude field.
-func (o *Address) SetLatitude(v float32) {
+// SetLatitude gets a reference to the given NullableFloat64 and assigns it to the Latitude field.
+func (o *Address) SetLatitude(v float64) {
 	o.Latitude.Set(&v)
 }
 // SetLatitudeNil sets the value for Latitude to be an explicit nil
@@ -258,9 +258,9 @@ func (o *Address) UnsetLatitude() {
 }
 
 // GetLongitude returns the Longitude field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *Address) GetLongitude() float32 {
+func (o *Address) GetLongitude() float64 {
 	if o == nil || IsNil(o.Longitude.Get()) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.Longitude.Get()
@@ -269,7 +269,7 @@ func (o *Address) GetLongitude() float32 {
 // GetLongitudeOk returns a tuple with the Longitude field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *Address) GetLongitudeOk() (*float32, bool) {
+func (o *Address) GetLongitudeOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -285,8 +285,8 @@ func (o *Address) HasLongitude() bool {
 	return false
 }
 
-// SetLongitude gets a reference to the given NullableFloat32 and assigns it to the Longitude field.
-func (o *Address) SetLongitude(v float32) {
+// SetLongitude gets a reference to the given NullableFloat64 and assigns it to the Longitude field.
+func (o *Address) SetLongitude(v float64) {
 	o.Longitude.Set(&v)
 }
 // SetLongitudeNil sets the value for Longitude to be an explicit nil

@@ -35,7 +35,7 @@ type ApiGrokAskGrokAQuestionRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -89,7 +89,7 @@ func (r ApiGrokAskGrokAQuestionRequest) Async(async bool) ApiGrokAskGrokAQuestio
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGrokAskGrokAQuestionRequest) AsyncWait(asyncWait int32) ApiGrokAskGrokAQuestionRequest {
+func (r ApiGrokAskGrokAQuestionRequest) AsyncWait(asyncWait int64) ApiGrokAskGrokAQuestionRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -272,7 +272,7 @@ type ApiGrokAskGrokAQuestionPostRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -302,7 +302,7 @@ func (r ApiGrokAskGrokAQuestionPostRequest) Async(async bool) ApiGrokAskGrokAQue
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGrokAskGrokAQuestionPostRequest) AsyncWait(asyncWait int32) ApiGrokAskGrokAQuestionPostRequest {
+func (r ApiGrokAskGrokAQuestionPostRequest) AsyncWait(asyncWait int64) ApiGrokAskGrokAQuestionPostRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -454,7 +454,7 @@ type ApiGrokGetAGrokConversationRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -484,7 +484,7 @@ func (r ApiGrokGetAGrokConversationRequest) Async(async bool) ApiGrokGetAGrokCon
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGrokGetAGrokConversationRequest) AsyncWait(asyncWait int32) ApiGrokGetAGrokConversationRequest {
+func (r ApiGrokGetAGrokConversationRequest) AsyncWait(asyncWait int64) ApiGrokGetAGrokConversationRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -871,7 +871,7 @@ type ApiGrokListGrokAssistantModesRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -901,7 +901,7 @@ func (r ApiGrokListGrokAssistantModesRequest) Async(async bool) ApiGrokListGrokA
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGrokListGrokAssistantModesRequest) AsyncWait(asyncWait int32) ApiGrokListGrokAssistantModesRequest {
+func (r ApiGrokListGrokAssistantModesRequest) AsyncWait(asyncWait int64) ApiGrokListGrokAssistantModesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1050,7 +1050,7 @@ type ApiGrokMeasureBrandVisibilityInGrokRequest struct {
 	ApiService *GrokAPIService
 	prompt *string
 	brand *string
-	competitors *[]*string
+	competitors *[]string
 	brandDomain *string
 	mode *string
 	webSearch *string
@@ -1058,7 +1058,7 @@ type ApiGrokMeasureBrandVisibilityInGrokRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1076,7 +1076,7 @@ func (r ApiGrokMeasureBrandVisibilityInGrokRequest) Brand(brand string) ApiGrokM
 }
 
 // Competitor brand names.
-func (r ApiGrokMeasureBrandVisibilityInGrokRequest) Competitors(competitors []*string) ApiGrokMeasureBrandVisibilityInGrokRequest {
+func (r ApiGrokMeasureBrandVisibilityInGrokRequest) Competitors(competitors []string) ApiGrokMeasureBrandVisibilityInGrokRequest {
 	r.competitors = &competitors
 	return r
 }
@@ -1124,7 +1124,7 @@ func (r ApiGrokMeasureBrandVisibilityInGrokRequest) Async(async bool) ApiGrokMea
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGrokMeasureBrandVisibilityInGrokRequest) AsyncWait(asyncWait int32) ApiGrokMeasureBrandVisibilityInGrokRequest {
+func (r ApiGrokMeasureBrandVisibilityInGrokRequest) AsyncWait(asyncWait int64) ApiGrokMeasureBrandVisibilityInGrokRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1197,9 +1197,6 @@ func (a *GrokAPIService) GrokMeasureBrandVisibilityInGrokExecute(r ApiGrokMeasur
 		} else {
 			parameterAddToHeaderOrQuery(localVarQueryParams, "competitors", t, "form", "multi")
 		}
-	} else {
-		var defaultValue []*string = []
-		r.competitors = &defaultValue
 	}
 	if r.brandDomain != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "brand_domain", r.brandDomain, "form", "")
@@ -1323,7 +1320,7 @@ type ApiGrokMeasureBrandVisibilityInGrokPostRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1353,7 +1350,7 @@ func (r ApiGrokMeasureBrandVisibilityInGrokPostRequest) Async(async bool) ApiGro
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGrokMeasureBrandVisibilityInGrokPostRequest) AsyncWait(asyncWait int32) ApiGrokMeasureBrandVisibilityInGrokPostRequest {
+func (r ApiGrokMeasureBrandVisibilityInGrokPostRequest) AsyncWait(asyncWait int64) ApiGrokMeasureBrandVisibilityInGrokPostRequest {
 	r.asyncWait = &asyncWait
 	return r
 }

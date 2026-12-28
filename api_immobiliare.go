@@ -26,13 +26,13 @@ type ImmobiliareAPIService service
 type ApiImmobiliareGetAgencyProfileRequest struct {
 	ctx context.Context
 	ApiService *ImmobiliareAPIService
-	agencyId int32
+	agencyId int64
 	market *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -68,7 +68,7 @@ func (r ApiImmobiliareGetAgencyProfileRequest) Async(async bool) ApiImmobiliareG
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiImmobiliareGetAgencyProfileRequest) AsyncWait(asyncWait int32) ApiImmobiliareGetAgencyProfileRequest {
+func (r ApiImmobiliareGetAgencyProfileRequest) AsyncWait(asyncWait int64) ApiImmobiliareGetAgencyProfileRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -98,7 +98,7 @@ Public agency/advertiser profile.
  @param agencyId
  @return ApiImmobiliareGetAgencyProfileRequest
 */
-func (a *ImmobiliareAPIService) ImmobiliareGetAgencyProfile(ctx context.Context, agencyId int32) ApiImmobiliareGetAgencyProfileRequest {
+func (a *ImmobiliareAPIService) ImmobiliareGetAgencyProfile(ctx context.Context, agencyId int64) ApiImmobiliareGetAgencyProfileRequest {
 	return ApiImmobiliareGetAgencyProfileRequest{
 		ApiService: a,
 		ctx: ctx,
@@ -237,15 +237,15 @@ func (a *ImmobiliareAPIService) ImmobiliareGetAgencyProfileExecute(r ApiImmobili
 type ApiImmobiliareGetAnAgencySListingsRequest struct {
 	ctx context.Context
 	ApiService *ImmobiliareAPIService
-	agencyId int32
+	agencyId int64
 	market *string
 	contract *string
-	page *int32
+	page *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -262,7 +262,7 @@ func (r ApiImmobiliareGetAnAgencySListingsRequest) Contract(contract string) Api
 	return r
 }
 
-func (r ApiImmobiliareGetAnAgencySListingsRequest) Page(page int32) ApiImmobiliareGetAnAgencySListingsRequest {
+func (r ApiImmobiliareGetAnAgencySListingsRequest) Page(page int64) ApiImmobiliareGetAnAgencySListingsRequest {
 	r.page = &page
 	return r
 }
@@ -292,7 +292,7 @@ func (r ApiImmobiliareGetAnAgencySListingsRequest) Async(async bool) ApiImmobili
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiImmobiliareGetAnAgencySListingsRequest) AsyncWait(asyncWait int32) ApiImmobiliareGetAnAgencySListingsRequest {
+func (r ApiImmobiliareGetAnAgencySListingsRequest) AsyncWait(asyncWait int64) ApiImmobiliareGetAnAgencySListingsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -322,7 +322,7 @@ An agency's active listings.
  @param agencyId
  @return ApiImmobiliareGetAnAgencySListingsRequest
 */
-func (a *ImmobiliareAPIService) ImmobiliareGetAnAgencySListings(ctx context.Context, agencyId int32) ApiImmobiliareGetAnAgencySListingsRequest {
+func (a *ImmobiliareAPIService) ImmobiliareGetAnAgencySListings(ctx context.Context, agencyId int64) ApiImmobiliareGetAnAgencySListingsRequest {
 	return ApiImmobiliareGetAnAgencySListingsRequest{
 		ApiService: a,
 		ctx: ctx,
@@ -367,7 +367,7 @@ func (a *ImmobiliareAPIService) ImmobiliareGetAnAgencySListingsExecute(r ApiImmo
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.async != nil {
@@ -473,13 +473,13 @@ func (a *ImmobiliareAPIService) ImmobiliareGetAnAgencySListingsExecute(r ApiImmo
 type ApiImmobiliareGetListingDetailRequest struct {
 	ctx context.Context
 	ApiService *ImmobiliareAPIService
-	listingId int32
+	listingId int64
 	market *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -515,7 +515,7 @@ func (r ApiImmobiliareGetListingDetailRequest) Async(async bool) ApiImmobiliareG
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiImmobiliareGetListingDetailRequest) AsyncWait(asyncWait int32) ApiImmobiliareGetListingDetailRequest {
+func (r ApiImmobiliareGetListingDetailRequest) AsyncWait(asyncWait int64) ApiImmobiliareGetListingDetailRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -545,7 +545,7 @@ Full detail for a single listing.
  @param listingId
  @return ApiImmobiliareGetListingDetailRequest
 */
-func (a *ImmobiliareAPIService) ImmobiliareGetListingDetail(ctx context.Context, listingId int32) ApiImmobiliareGetListingDetailRequest {
+func (a *ImmobiliareAPIService) ImmobiliareGetListingDetail(ctx context.Context, listingId int64) ApiImmobiliareGetListingDetailRequest {
 	return ApiImmobiliareGetListingDetailRequest{
 		ApiService: a,
 		ctx: ctx,
@@ -914,7 +914,7 @@ type ApiImmobiliareListFilterEnumsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -944,7 +944,7 @@ func (r ApiImmobiliareListFilterEnumsRequest) Async(async bool) ApiImmobiliareLi
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiImmobiliareListFilterEnumsRequest) AsyncWait(asyncWait int32) ApiImmobiliareListFilterEnumsRequest {
+func (r ApiImmobiliareListFilterEnumsRequest) AsyncWait(asyncWait int64) ApiImmobiliareListFilterEnumsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1095,7 +1095,7 @@ type ApiImmobiliareListMarketsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1125,7 +1125,7 @@ func (r ApiImmobiliareListMarketsRequest) Async(async bool) ApiImmobiliareListMa
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiImmobiliareListMarketsRequest) AsyncWait(asyncWait int32) ApiImmobiliareListMarketsRequest {
+func (r ApiImmobiliareListMarketsRequest) AsyncWait(asyncWait int64) ApiImmobiliareListMarketsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1278,7 +1278,7 @@ type ApiImmobiliareLocationAutocompleteRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1320,7 +1320,7 @@ func (r ApiImmobiliareLocationAutocompleteRequest) Async(async bool) ApiImmobili
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiImmobiliareLocationAutocompleteRequest) AsyncWait(asyncWait int32) ApiImmobiliareLocationAutocompleteRequest {
+func (r ApiImmobiliareLocationAutocompleteRequest) AsyncWait(asyncWait int64) ApiImmobiliareLocationAutocompleteRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1499,7 +1499,7 @@ type ApiImmobiliarePriceMTimeSeriesRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1559,7 +1559,7 @@ func (r ApiImmobiliarePriceMTimeSeriesRequest) Async(async bool) ApiImmobiliareP
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiImmobiliarePriceMTimeSeriesRequest) AsyncWait(asyncWait int32) ApiImmobiliarePriceMTimeSeriesRequest {
+func (r ApiImmobiliarePriceMTimeSeriesRequest) AsyncWait(asyncWait int64) ApiImmobiliarePriceMTimeSeriesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1748,20 +1748,20 @@ type ApiImmobiliareSearchListingsRequest struct {
 	cityId *string
 	contract *string
 	category *string
-	priceMin *int32
-	priceMax *int32
-	surfaceMin *int32
-	surfaceMax *int32
-	roomsMin *int32
-	roomsMax *int32
-	bathroomsMin *int32
+	priceMin *int64
+	priceMax *int64
+	surfaceMin *int64
+	surfaceMax *int64
+	roomsMin *int64
+	roomsMax *int64
+	bathroomsMin *int64
 	sort *string
-	page *int32
+	page *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1808,37 +1808,37 @@ func (r ApiImmobiliareSearchListingsRequest) Category(category string) ApiImmobi
 	return r
 }
 
-func (r ApiImmobiliareSearchListingsRequest) PriceMin(priceMin int32) ApiImmobiliareSearchListingsRequest {
+func (r ApiImmobiliareSearchListingsRequest) PriceMin(priceMin int64) ApiImmobiliareSearchListingsRequest {
 	r.priceMin = &priceMin
 	return r
 }
 
-func (r ApiImmobiliareSearchListingsRequest) PriceMax(priceMax int32) ApiImmobiliareSearchListingsRequest {
+func (r ApiImmobiliareSearchListingsRequest) PriceMax(priceMax int64) ApiImmobiliareSearchListingsRequest {
 	r.priceMax = &priceMax
 	return r
 }
 
-func (r ApiImmobiliareSearchListingsRequest) SurfaceMin(surfaceMin int32) ApiImmobiliareSearchListingsRequest {
+func (r ApiImmobiliareSearchListingsRequest) SurfaceMin(surfaceMin int64) ApiImmobiliareSearchListingsRequest {
 	r.surfaceMin = &surfaceMin
 	return r
 }
 
-func (r ApiImmobiliareSearchListingsRequest) SurfaceMax(surfaceMax int32) ApiImmobiliareSearchListingsRequest {
+func (r ApiImmobiliareSearchListingsRequest) SurfaceMax(surfaceMax int64) ApiImmobiliareSearchListingsRequest {
 	r.surfaceMax = &surfaceMax
 	return r
 }
 
-func (r ApiImmobiliareSearchListingsRequest) RoomsMin(roomsMin int32) ApiImmobiliareSearchListingsRequest {
+func (r ApiImmobiliareSearchListingsRequest) RoomsMin(roomsMin int64) ApiImmobiliareSearchListingsRequest {
 	r.roomsMin = &roomsMin
 	return r
 }
 
-func (r ApiImmobiliareSearchListingsRequest) RoomsMax(roomsMax int32) ApiImmobiliareSearchListingsRequest {
+func (r ApiImmobiliareSearchListingsRequest) RoomsMax(roomsMax int64) ApiImmobiliareSearchListingsRequest {
 	r.roomsMax = &roomsMax
 	return r
 }
 
-func (r ApiImmobiliareSearchListingsRequest) BathroomsMin(bathroomsMin int32) ApiImmobiliareSearchListingsRequest {
+func (r ApiImmobiliareSearchListingsRequest) BathroomsMin(bathroomsMin int64) ApiImmobiliareSearchListingsRequest {
 	r.bathroomsMin = &bathroomsMin
 	return r
 }
@@ -1849,7 +1849,7 @@ func (r ApiImmobiliareSearchListingsRequest) Sort(sort string) ApiImmobiliareSea
 	return r
 }
 
-func (r ApiImmobiliareSearchListingsRequest) Page(page int32) ApiImmobiliareSearchListingsRequest {
+func (r ApiImmobiliareSearchListingsRequest) Page(page int64) ApiImmobiliareSearchListingsRequest {
 	r.page = &page
 	return r
 }
@@ -1879,7 +1879,7 @@ func (r ApiImmobiliareSearchListingsRequest) Async(async bool) ApiImmobiliareSea
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiImmobiliareSearchListingsRequest) AsyncWait(asyncWait int32) ApiImmobiliareSearchListingsRequest {
+func (r ApiImmobiliareSearchListingsRequest) AsyncWait(asyncWait int64) ApiImmobiliareSearchListingsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1996,7 +1996,7 @@ func (a *ImmobiliareAPIService) ImmobiliareSearchListingsExecute(r ApiImmobiliar
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.async != nil {

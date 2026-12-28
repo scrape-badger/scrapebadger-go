@@ -27,12 +27,12 @@ type ApiYandexImageSearchRequest struct {
 	ApiService *YandexAPIService
 	query *string
 	domain *string
-	page *int32
+	page *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -49,7 +49,7 @@ func (r ApiYandexImageSearchRequest) Domain(domain string) ApiYandexImageSearchR
 	return r
 }
 
-func (r ApiYandexImageSearchRequest) Page(page int32) ApiYandexImageSearchRequest {
+func (r ApiYandexImageSearchRequest) Page(page int64) ApiYandexImageSearchRequest {
 	r.page = &page
 	return r
 }
@@ -79,7 +79,7 @@ func (r ApiYandexImageSearchRequest) Async(async bool) ApiYandexImageSearchReque
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiYandexImageSearchRequest) AsyncWait(asyncWait int32) ApiYandexImageSearchRequest {
+func (r ApiYandexImageSearchRequest) AsyncWait(asyncWait int64) ApiYandexImageSearchRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -149,7 +149,7 @@ func (a *YandexAPIService) YandexImageSearchExecute(r ApiYandexImageSearchReques
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.async != nil {
@@ -259,7 +259,7 @@ type ApiYandexListSupportedMarketsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -289,7 +289,7 @@ func (r ApiYandexListSupportedMarketsRequest) Async(async bool) ApiYandexListSup
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiYandexListSupportedMarketsRequest) AsyncWait(asyncWait int32) ApiYandexListSupportedMarketsRequest {
+func (r ApiYandexListSupportedMarketsRequest) AsyncWait(asyncWait int64) ApiYandexListSupportedMarketsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -444,7 +444,7 @@ type ApiYandexReverseImageSearchRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -486,7 +486,7 @@ func (r ApiYandexReverseImageSearchRequest) Async(async bool) ApiYandexReverseIm
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiYandexReverseImageSearchRequest) AsyncWait(asyncWait int32) ApiYandexReverseImageSearchRequest {
+func (r ApiYandexReverseImageSearchRequest) AsyncWait(asyncWait int64) ApiYandexReverseImageSearchRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -661,14 +661,14 @@ type ApiYandexWebSearchRequest struct {
 	ApiService *YandexAPIService
 	query *string
 	domain *string
-	page *int32
-	lr *int32
+	page *int64
+	lr *int64
 	lang *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -685,13 +685,13 @@ func (r ApiYandexWebSearchRequest) Domain(domain string) ApiYandexWebSearchReque
 	return r
 }
 
-func (r ApiYandexWebSearchRequest) Page(page int32) ApiYandexWebSearchRequest {
+func (r ApiYandexWebSearchRequest) Page(page int64) ApiYandexWebSearchRequest {
 	r.page = &page
 	return r
 }
 
 // Yandex region id, e.g. 213&#x3D;Moscow, 84&#x3D;USA
-func (r ApiYandexWebSearchRequest) Lr(lr int32) ApiYandexWebSearchRequest {
+func (r ApiYandexWebSearchRequest) Lr(lr int64) ApiYandexWebSearchRequest {
 	r.lr = &lr
 	return r
 }
@@ -727,7 +727,7 @@ func (r ApiYandexWebSearchRequest) Async(async bool) ApiYandexWebSearchRequest {
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiYandexWebSearchRequest) AsyncWait(asyncWait int32) ApiYandexWebSearchRequest {
+func (r ApiYandexWebSearchRequest) AsyncWait(asyncWait int64) ApiYandexWebSearchRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -798,7 +798,7 @@ func (a *YandexAPIService) YandexWebSearchExecute(r ApiYandexWebSearchRequest) (
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.lr != nil {

@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **Id** | **string** |  | 
 **Name** | **string** |  | 
 **ParentId** | Pointer to **NullableString** |  | [optional] 
-**BusinessCount** | Pointer to **NullableInt32** |  | [optional] 
+**BusinessCount** | Pointer to **NullableInt64** |  | [optional] 
 **Subcategories** | [**[]CategoryLevel**](CategoryLevel.md) |  | 
 
 ## Methods
@@ -106,20 +106,20 @@ HasParentId returns a boolean if a field has been set.
 UnsetParentId ensures that no value is present for ParentId, not even an explicit nil
 ### GetBusinessCount
 
-`func (o *CategoryInfo) GetBusinessCount() int32`
+`func (o *CategoryInfo) GetBusinessCount() int64`
 
 GetBusinessCount returns the BusinessCount field if non-nil, zero value otherwise.
 
 ### GetBusinessCountOk
 
-`func (o *CategoryInfo) GetBusinessCountOk() (*int32, bool)`
+`func (o *CategoryInfo) GetBusinessCountOk() (*int64, bool)`
 
 GetBusinessCountOk returns a tuple with the BusinessCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetBusinessCount
 
-`func (o *CategoryInfo) SetBusinessCount(v int32)`
+`func (o *CategoryInfo) SetBusinessCount(v int64)`
 
 SetBusinessCount sets BusinessCount field to given value.
 

@@ -12,6 +12,7 @@ package scrapebadger
 
 import (
 	"encoding/json"
+	"time"
 	"fmt"
 )
 
@@ -25,7 +26,7 @@ type GitHubRepositoryIdentity struct {
 	Link string `json:"link"`
 	Owner GitHubRepositoryAccount `json:"owner"`
 	IsEmpty bool `json:"is_empty"`
-	Id NullableInt32 `json:"id,omitempty"`
+	Id NullableInt64 `json:"id,omitempty"`
 	NodeId NullableString `json:"node_id,omitempty"`
 	Description NullableString `json:"description,omitempty"`
 	Website NullableString `json:"website,omitempty"`
@@ -46,32 +47,36 @@ type GitHubRepositoryIdentity struct {
 	LanguageColor NullableString `json:"language_color,omitempty"`
 	License NullableGitHubRepositoryLicense `json:"license,omitempty"`
 	Topics []string `json:"topics,omitempty"`
-	Stars NullableInt32 `json:"stars,omitempty"`
-	Watchers NullableInt32 `json:"watchers,omitempty"`
-	Forks NullableInt32 `json:"forks,omitempty"`
-	NetworkCount NullableInt32 `json:"network_count,omitempty"`
-	OpenIssuesCount NullableInt32 `json:"open_issues_count,omitempty"`
-	OpenPullRequestsCount NullableInt32 `json:"open_pull_requests_count,omitempty"`
+	Stars NullableInt64 `json:"stars,omitempty"`
+	// Actual subscribers, not REST watchers_count's star alias.
+	Watchers NullableInt64 `json:"watchers,omitempty"`
+	Forks NullableInt64 `json:"forks,omitempty"`
+	NetworkCount NullableInt64 `json:"network_count,omitempty"`
+	// Website issue badge, excluding pull requests.
+	OpenIssuesCount NullableInt64 `json:"open_issues_count,omitempty"`
+	OpenPullRequestsCount NullableInt64 `json:"open_pull_requests_count,omitempty"`
 	OpenIssuesCountApproximate NullableBool `json:"open_issues_count_approximate,omitempty"`
 	OpenPullRequestsCountApproximate NullableBool `json:"open_pull_requests_count_approximate,omitempty"`
 	OpenIssuesDisplay NullableString `json:"open_issues_display,omitempty"`
 	OpenPullRequestsDisplay NullableString `json:"open_pull_requests_display,omitempty"`
 	IsOpenIssuesCountCapped NullableBool `json:"is_open_issues_count_capped,omitempty"`
 	IsOpenPullRequestsCountCapped NullableBool `json:"is_open_pull_requests_count_capped,omitempty"`
-	OpenIssuesAndPullRequestsCount NullableInt32 `json:"open_issues_and_pull_requests_count,omitempty"`
-	CommitsCount NullableInt32 `json:"commits_count,omitempty"`
+	// Combined public REST count, when available.
+	OpenIssuesAndPullRequestsCount NullableInt64 `json:"open_issues_and_pull_requests_count,omitempty"`
+	CommitsCount NullableInt64 `json:"commits_count,omitempty"`
 	CommitsDisplay NullableString `json:"commits_display,omitempty"`
 	CommitsCountApproximate NullableBool `json:"commits_count_approximate,omitempty"`
-	BranchesCount NullableInt32 `json:"branches_count,omitempty"`
+	BranchesCount NullableInt64 `json:"branches_count,omitempty"`
 	BranchesCountApproximate NullableBool `json:"branches_count_approximate,omitempty"`
-	TagsCount NullableInt32 `json:"tags_count,omitempty"`
-	ReleasesCount NullableInt32 `json:"releases_count,omitempty"`
-	ContributorsCount NullableInt32 `json:"contributors_count,omitempty"`
+	TagsCount NullableInt64 `json:"tags_count,omitempty"`
+	ReleasesCount NullableInt64 `json:"releases_count,omitempty"`
+	ContributorsCount NullableInt64 `json:"contributors_count,omitempty"`
 	ContributorsCountApproximate NullableBool `json:"contributors_count_approximate,omitempty"`
-	UsedByCount NullableInt32 `json:"used_by_count,omitempty"`
+	UsedByCount NullableInt64 `json:"used_by_count,omitempty"`
 	UsedByCountApproximate NullableBool `json:"used_by_count_approximate,omitempty"`
-	SecurityAdvisoriesCount NullableInt32 `json:"security_advisories_count,omitempty"`
-	FilesCount NullableInt32 `json:"files_count,omitempty"`
+	SecurityAdvisoriesCount NullableInt64 `json:"security_advisories_count,omitempty"`
+	// Root entries, including directories; not a recursive file count.
+	FilesCount NullableInt64 `json:"files_count,omitempty"`
 	FilesTruncated NullableBool `json:"files_truncated,omitempty"`
 	HasIssues NullableBool `json:"has_issues,omitempty"`
 	HasPullRequests NullableBool `json:"has_pull_requests,omitempty"`
@@ -87,19 +92,19 @@ type GitHubRepositoryIdentity struct {
 	AllowForking NullableBool `json:"allow_forking,omitempty"`
 	WebCommitSignoffRequired NullableBool `json:"web_commit_signoff_required,omitempty"`
 	PullRequestCreationPolicy NullableString `json:"pull_request_creation_policy,omitempty"`
-	SizeKb NullableInt32 `json:"size_kb,omitempty"`
+	SizeKb NullableInt64 `json:"size_kb,omitempty"`
 	CloneUrl NullableString `json:"clone_url,omitempty"`
 	SshUrl NullableString `json:"ssh_url,omitempty"`
 	GitUrl NullableString `json:"git_url,omitempty"`
 	SvnUrl NullableString `json:"svn_url,omitempty"`
 	ArchiveUrl NullableString `json:"archive_url,omitempty"`
 	MirrorUrl NullableString `json:"mirror_url,omitempty"`
-	CreatedAt NullableString `json:"created_at,omitempty"`
-	CreatedUtc NullableFloat32 `json:"created_utc,omitempty"`
-	UpdatedAt NullableString `json:"updated_at,omitempty"`
-	UpdatedUtc NullableFloat32 `json:"updated_utc,omitempty"`
-	PushedAt NullableString `json:"pushed_at,omitempty"`
-	PushedUtc NullableFloat32 `json:"pushed_utc,omitempty"`
+	CreatedAt NullableTime `json:"created_at,omitempty"`
+	CreatedUtc NullableFloat64 `json:"created_utc,omitempty"`
+	UpdatedAt NullableTime `json:"updated_at,omitempty"`
+	UpdatedUtc NullableFloat64 `json:"updated_utc,omitempty"`
+	PushedAt NullableTime `json:"pushed_at,omitempty"`
+	PushedUtc NullableFloat64 `json:"pushed_utc,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -248,9 +253,9 @@ func (o *GitHubRepositoryIdentity) SetIsEmpty(v bool) {
 }
 
 // GetId returns the Id field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubRepositoryIdentity) GetId() int32 {
+func (o *GitHubRepositoryIdentity) GetId() int64 {
 	if o == nil || IsNil(o.Id.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.Id.Get()
@@ -259,7 +264,7 @@ func (o *GitHubRepositoryIdentity) GetId() int32 {
 // GetIdOk returns a tuple with the Id field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubRepositoryIdentity) GetIdOk() (*int32, bool) {
+func (o *GitHubRepositoryIdentity) GetIdOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -275,8 +280,8 @@ func (o *GitHubRepositoryIdentity) HasId() bool {
 	return false
 }
 
-// SetId gets a reference to the given NullableInt32 and assigns it to the Id field.
-func (o *GitHubRepositoryIdentity) SetId(v int32) {
+// SetId gets a reference to the given NullableInt64 and assigns it to the Id field.
+func (o *GitHubRepositoryIdentity) SetId(v int64) {
 	o.Id.Set(&v)
 }
 // SetIdNil sets the value for Id to be an explicit nil
@@ -1121,9 +1126,9 @@ func (o *GitHubRepositoryIdentity) SetTopics(v []string) {
 }
 
 // GetStars returns the Stars field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubRepositoryIdentity) GetStars() int32 {
+func (o *GitHubRepositoryIdentity) GetStars() int64 {
 	if o == nil || IsNil(o.Stars.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.Stars.Get()
@@ -1132,7 +1137,7 @@ func (o *GitHubRepositoryIdentity) GetStars() int32 {
 // GetStarsOk returns a tuple with the Stars field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubRepositoryIdentity) GetStarsOk() (*int32, bool) {
+func (o *GitHubRepositoryIdentity) GetStarsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1148,8 +1153,8 @@ func (o *GitHubRepositoryIdentity) HasStars() bool {
 	return false
 }
 
-// SetStars gets a reference to the given NullableInt32 and assigns it to the Stars field.
-func (o *GitHubRepositoryIdentity) SetStars(v int32) {
+// SetStars gets a reference to the given NullableInt64 and assigns it to the Stars field.
+func (o *GitHubRepositoryIdentity) SetStars(v int64) {
 	o.Stars.Set(&v)
 }
 // SetStarsNil sets the value for Stars to be an explicit nil
@@ -1163,9 +1168,9 @@ func (o *GitHubRepositoryIdentity) UnsetStars() {
 }
 
 // GetWatchers returns the Watchers field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubRepositoryIdentity) GetWatchers() int32 {
+func (o *GitHubRepositoryIdentity) GetWatchers() int64 {
 	if o == nil || IsNil(o.Watchers.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.Watchers.Get()
@@ -1174,7 +1179,7 @@ func (o *GitHubRepositoryIdentity) GetWatchers() int32 {
 // GetWatchersOk returns a tuple with the Watchers field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubRepositoryIdentity) GetWatchersOk() (*int32, bool) {
+func (o *GitHubRepositoryIdentity) GetWatchersOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1190,8 +1195,8 @@ func (o *GitHubRepositoryIdentity) HasWatchers() bool {
 	return false
 }
 
-// SetWatchers gets a reference to the given NullableInt32 and assigns it to the Watchers field.
-func (o *GitHubRepositoryIdentity) SetWatchers(v int32) {
+// SetWatchers gets a reference to the given NullableInt64 and assigns it to the Watchers field.
+func (o *GitHubRepositoryIdentity) SetWatchers(v int64) {
 	o.Watchers.Set(&v)
 }
 // SetWatchersNil sets the value for Watchers to be an explicit nil
@@ -1205,9 +1210,9 @@ func (o *GitHubRepositoryIdentity) UnsetWatchers() {
 }
 
 // GetForks returns the Forks field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubRepositoryIdentity) GetForks() int32 {
+func (o *GitHubRepositoryIdentity) GetForks() int64 {
 	if o == nil || IsNil(o.Forks.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.Forks.Get()
@@ -1216,7 +1221,7 @@ func (o *GitHubRepositoryIdentity) GetForks() int32 {
 // GetForksOk returns a tuple with the Forks field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubRepositoryIdentity) GetForksOk() (*int32, bool) {
+func (o *GitHubRepositoryIdentity) GetForksOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1232,8 +1237,8 @@ func (o *GitHubRepositoryIdentity) HasForks() bool {
 	return false
 }
 
-// SetForks gets a reference to the given NullableInt32 and assigns it to the Forks field.
-func (o *GitHubRepositoryIdentity) SetForks(v int32) {
+// SetForks gets a reference to the given NullableInt64 and assigns it to the Forks field.
+func (o *GitHubRepositoryIdentity) SetForks(v int64) {
 	o.Forks.Set(&v)
 }
 // SetForksNil sets the value for Forks to be an explicit nil
@@ -1247,9 +1252,9 @@ func (o *GitHubRepositoryIdentity) UnsetForks() {
 }
 
 // GetNetworkCount returns the NetworkCount field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubRepositoryIdentity) GetNetworkCount() int32 {
+func (o *GitHubRepositoryIdentity) GetNetworkCount() int64 {
 	if o == nil || IsNil(o.NetworkCount.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.NetworkCount.Get()
@@ -1258,7 +1263,7 @@ func (o *GitHubRepositoryIdentity) GetNetworkCount() int32 {
 // GetNetworkCountOk returns a tuple with the NetworkCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubRepositoryIdentity) GetNetworkCountOk() (*int32, bool) {
+func (o *GitHubRepositoryIdentity) GetNetworkCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1274,8 +1279,8 @@ func (o *GitHubRepositoryIdentity) HasNetworkCount() bool {
 	return false
 }
 
-// SetNetworkCount gets a reference to the given NullableInt32 and assigns it to the NetworkCount field.
-func (o *GitHubRepositoryIdentity) SetNetworkCount(v int32) {
+// SetNetworkCount gets a reference to the given NullableInt64 and assigns it to the NetworkCount field.
+func (o *GitHubRepositoryIdentity) SetNetworkCount(v int64) {
 	o.NetworkCount.Set(&v)
 }
 // SetNetworkCountNil sets the value for NetworkCount to be an explicit nil
@@ -1289,9 +1294,9 @@ func (o *GitHubRepositoryIdentity) UnsetNetworkCount() {
 }
 
 // GetOpenIssuesCount returns the OpenIssuesCount field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubRepositoryIdentity) GetOpenIssuesCount() int32 {
+func (o *GitHubRepositoryIdentity) GetOpenIssuesCount() int64 {
 	if o == nil || IsNil(o.OpenIssuesCount.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.OpenIssuesCount.Get()
@@ -1300,7 +1305,7 @@ func (o *GitHubRepositoryIdentity) GetOpenIssuesCount() int32 {
 // GetOpenIssuesCountOk returns a tuple with the OpenIssuesCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubRepositoryIdentity) GetOpenIssuesCountOk() (*int32, bool) {
+func (o *GitHubRepositoryIdentity) GetOpenIssuesCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1316,8 +1321,8 @@ func (o *GitHubRepositoryIdentity) HasOpenIssuesCount() bool {
 	return false
 }
 
-// SetOpenIssuesCount gets a reference to the given NullableInt32 and assigns it to the OpenIssuesCount field.
-func (o *GitHubRepositoryIdentity) SetOpenIssuesCount(v int32) {
+// SetOpenIssuesCount gets a reference to the given NullableInt64 and assigns it to the OpenIssuesCount field.
+func (o *GitHubRepositoryIdentity) SetOpenIssuesCount(v int64) {
 	o.OpenIssuesCount.Set(&v)
 }
 // SetOpenIssuesCountNil sets the value for OpenIssuesCount to be an explicit nil
@@ -1331,9 +1336,9 @@ func (o *GitHubRepositoryIdentity) UnsetOpenIssuesCount() {
 }
 
 // GetOpenPullRequestsCount returns the OpenPullRequestsCount field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubRepositoryIdentity) GetOpenPullRequestsCount() int32 {
+func (o *GitHubRepositoryIdentity) GetOpenPullRequestsCount() int64 {
 	if o == nil || IsNil(o.OpenPullRequestsCount.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.OpenPullRequestsCount.Get()
@@ -1342,7 +1347,7 @@ func (o *GitHubRepositoryIdentity) GetOpenPullRequestsCount() int32 {
 // GetOpenPullRequestsCountOk returns a tuple with the OpenPullRequestsCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubRepositoryIdentity) GetOpenPullRequestsCountOk() (*int32, bool) {
+func (o *GitHubRepositoryIdentity) GetOpenPullRequestsCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1358,8 +1363,8 @@ func (o *GitHubRepositoryIdentity) HasOpenPullRequestsCount() bool {
 	return false
 }
 
-// SetOpenPullRequestsCount gets a reference to the given NullableInt32 and assigns it to the OpenPullRequestsCount field.
-func (o *GitHubRepositoryIdentity) SetOpenPullRequestsCount(v int32) {
+// SetOpenPullRequestsCount gets a reference to the given NullableInt64 and assigns it to the OpenPullRequestsCount field.
+func (o *GitHubRepositoryIdentity) SetOpenPullRequestsCount(v int64) {
 	o.OpenPullRequestsCount.Set(&v)
 }
 // SetOpenPullRequestsCountNil sets the value for OpenPullRequestsCount to be an explicit nil
@@ -1625,9 +1630,9 @@ func (o *GitHubRepositoryIdentity) UnsetIsOpenPullRequestsCountCapped() {
 }
 
 // GetOpenIssuesAndPullRequestsCount returns the OpenIssuesAndPullRequestsCount field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubRepositoryIdentity) GetOpenIssuesAndPullRequestsCount() int32 {
+func (o *GitHubRepositoryIdentity) GetOpenIssuesAndPullRequestsCount() int64 {
 	if o == nil || IsNil(o.OpenIssuesAndPullRequestsCount.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.OpenIssuesAndPullRequestsCount.Get()
@@ -1636,7 +1641,7 @@ func (o *GitHubRepositoryIdentity) GetOpenIssuesAndPullRequestsCount() int32 {
 // GetOpenIssuesAndPullRequestsCountOk returns a tuple with the OpenIssuesAndPullRequestsCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubRepositoryIdentity) GetOpenIssuesAndPullRequestsCountOk() (*int32, bool) {
+func (o *GitHubRepositoryIdentity) GetOpenIssuesAndPullRequestsCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1652,8 +1657,8 @@ func (o *GitHubRepositoryIdentity) HasOpenIssuesAndPullRequestsCount() bool {
 	return false
 }
 
-// SetOpenIssuesAndPullRequestsCount gets a reference to the given NullableInt32 and assigns it to the OpenIssuesAndPullRequestsCount field.
-func (o *GitHubRepositoryIdentity) SetOpenIssuesAndPullRequestsCount(v int32) {
+// SetOpenIssuesAndPullRequestsCount gets a reference to the given NullableInt64 and assigns it to the OpenIssuesAndPullRequestsCount field.
+func (o *GitHubRepositoryIdentity) SetOpenIssuesAndPullRequestsCount(v int64) {
 	o.OpenIssuesAndPullRequestsCount.Set(&v)
 }
 // SetOpenIssuesAndPullRequestsCountNil sets the value for OpenIssuesAndPullRequestsCount to be an explicit nil
@@ -1667,9 +1672,9 @@ func (o *GitHubRepositoryIdentity) UnsetOpenIssuesAndPullRequestsCount() {
 }
 
 // GetCommitsCount returns the CommitsCount field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubRepositoryIdentity) GetCommitsCount() int32 {
+func (o *GitHubRepositoryIdentity) GetCommitsCount() int64 {
 	if o == nil || IsNil(o.CommitsCount.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.CommitsCount.Get()
@@ -1678,7 +1683,7 @@ func (o *GitHubRepositoryIdentity) GetCommitsCount() int32 {
 // GetCommitsCountOk returns a tuple with the CommitsCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubRepositoryIdentity) GetCommitsCountOk() (*int32, bool) {
+func (o *GitHubRepositoryIdentity) GetCommitsCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1694,8 +1699,8 @@ func (o *GitHubRepositoryIdentity) HasCommitsCount() bool {
 	return false
 }
 
-// SetCommitsCount gets a reference to the given NullableInt32 and assigns it to the CommitsCount field.
-func (o *GitHubRepositoryIdentity) SetCommitsCount(v int32) {
+// SetCommitsCount gets a reference to the given NullableInt64 and assigns it to the CommitsCount field.
+func (o *GitHubRepositoryIdentity) SetCommitsCount(v int64) {
 	o.CommitsCount.Set(&v)
 }
 // SetCommitsCountNil sets the value for CommitsCount to be an explicit nil
@@ -1793,9 +1798,9 @@ func (o *GitHubRepositoryIdentity) UnsetCommitsCountApproximate() {
 }
 
 // GetBranchesCount returns the BranchesCount field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubRepositoryIdentity) GetBranchesCount() int32 {
+func (o *GitHubRepositoryIdentity) GetBranchesCount() int64 {
 	if o == nil || IsNil(o.BranchesCount.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.BranchesCount.Get()
@@ -1804,7 +1809,7 @@ func (o *GitHubRepositoryIdentity) GetBranchesCount() int32 {
 // GetBranchesCountOk returns a tuple with the BranchesCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubRepositoryIdentity) GetBranchesCountOk() (*int32, bool) {
+func (o *GitHubRepositoryIdentity) GetBranchesCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1820,8 +1825,8 @@ func (o *GitHubRepositoryIdentity) HasBranchesCount() bool {
 	return false
 }
 
-// SetBranchesCount gets a reference to the given NullableInt32 and assigns it to the BranchesCount field.
-func (o *GitHubRepositoryIdentity) SetBranchesCount(v int32) {
+// SetBranchesCount gets a reference to the given NullableInt64 and assigns it to the BranchesCount field.
+func (o *GitHubRepositoryIdentity) SetBranchesCount(v int64) {
 	o.BranchesCount.Set(&v)
 }
 // SetBranchesCountNil sets the value for BranchesCount to be an explicit nil
@@ -1877,9 +1882,9 @@ func (o *GitHubRepositoryIdentity) UnsetBranchesCountApproximate() {
 }
 
 // GetTagsCount returns the TagsCount field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubRepositoryIdentity) GetTagsCount() int32 {
+func (o *GitHubRepositoryIdentity) GetTagsCount() int64 {
 	if o == nil || IsNil(o.TagsCount.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.TagsCount.Get()
@@ -1888,7 +1893,7 @@ func (o *GitHubRepositoryIdentity) GetTagsCount() int32 {
 // GetTagsCountOk returns a tuple with the TagsCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubRepositoryIdentity) GetTagsCountOk() (*int32, bool) {
+func (o *GitHubRepositoryIdentity) GetTagsCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1904,8 +1909,8 @@ func (o *GitHubRepositoryIdentity) HasTagsCount() bool {
 	return false
 }
 
-// SetTagsCount gets a reference to the given NullableInt32 and assigns it to the TagsCount field.
-func (o *GitHubRepositoryIdentity) SetTagsCount(v int32) {
+// SetTagsCount gets a reference to the given NullableInt64 and assigns it to the TagsCount field.
+func (o *GitHubRepositoryIdentity) SetTagsCount(v int64) {
 	o.TagsCount.Set(&v)
 }
 // SetTagsCountNil sets the value for TagsCount to be an explicit nil
@@ -1919,9 +1924,9 @@ func (o *GitHubRepositoryIdentity) UnsetTagsCount() {
 }
 
 // GetReleasesCount returns the ReleasesCount field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubRepositoryIdentity) GetReleasesCount() int32 {
+func (o *GitHubRepositoryIdentity) GetReleasesCount() int64 {
 	if o == nil || IsNil(o.ReleasesCount.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.ReleasesCount.Get()
@@ -1930,7 +1935,7 @@ func (o *GitHubRepositoryIdentity) GetReleasesCount() int32 {
 // GetReleasesCountOk returns a tuple with the ReleasesCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubRepositoryIdentity) GetReleasesCountOk() (*int32, bool) {
+func (o *GitHubRepositoryIdentity) GetReleasesCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1946,8 +1951,8 @@ func (o *GitHubRepositoryIdentity) HasReleasesCount() bool {
 	return false
 }
 
-// SetReleasesCount gets a reference to the given NullableInt32 and assigns it to the ReleasesCount field.
-func (o *GitHubRepositoryIdentity) SetReleasesCount(v int32) {
+// SetReleasesCount gets a reference to the given NullableInt64 and assigns it to the ReleasesCount field.
+func (o *GitHubRepositoryIdentity) SetReleasesCount(v int64) {
 	o.ReleasesCount.Set(&v)
 }
 // SetReleasesCountNil sets the value for ReleasesCount to be an explicit nil
@@ -1961,9 +1966,9 @@ func (o *GitHubRepositoryIdentity) UnsetReleasesCount() {
 }
 
 // GetContributorsCount returns the ContributorsCount field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubRepositoryIdentity) GetContributorsCount() int32 {
+func (o *GitHubRepositoryIdentity) GetContributorsCount() int64 {
 	if o == nil || IsNil(o.ContributorsCount.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.ContributorsCount.Get()
@@ -1972,7 +1977,7 @@ func (o *GitHubRepositoryIdentity) GetContributorsCount() int32 {
 // GetContributorsCountOk returns a tuple with the ContributorsCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubRepositoryIdentity) GetContributorsCountOk() (*int32, bool) {
+func (o *GitHubRepositoryIdentity) GetContributorsCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1988,8 +1993,8 @@ func (o *GitHubRepositoryIdentity) HasContributorsCount() bool {
 	return false
 }
 
-// SetContributorsCount gets a reference to the given NullableInt32 and assigns it to the ContributorsCount field.
-func (o *GitHubRepositoryIdentity) SetContributorsCount(v int32) {
+// SetContributorsCount gets a reference to the given NullableInt64 and assigns it to the ContributorsCount field.
+func (o *GitHubRepositoryIdentity) SetContributorsCount(v int64) {
 	o.ContributorsCount.Set(&v)
 }
 // SetContributorsCountNil sets the value for ContributorsCount to be an explicit nil
@@ -2045,9 +2050,9 @@ func (o *GitHubRepositoryIdentity) UnsetContributorsCountApproximate() {
 }
 
 // GetUsedByCount returns the UsedByCount field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubRepositoryIdentity) GetUsedByCount() int32 {
+func (o *GitHubRepositoryIdentity) GetUsedByCount() int64 {
 	if o == nil || IsNil(o.UsedByCount.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.UsedByCount.Get()
@@ -2056,7 +2061,7 @@ func (o *GitHubRepositoryIdentity) GetUsedByCount() int32 {
 // GetUsedByCountOk returns a tuple with the UsedByCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubRepositoryIdentity) GetUsedByCountOk() (*int32, bool) {
+func (o *GitHubRepositoryIdentity) GetUsedByCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -2072,8 +2077,8 @@ func (o *GitHubRepositoryIdentity) HasUsedByCount() bool {
 	return false
 }
 
-// SetUsedByCount gets a reference to the given NullableInt32 and assigns it to the UsedByCount field.
-func (o *GitHubRepositoryIdentity) SetUsedByCount(v int32) {
+// SetUsedByCount gets a reference to the given NullableInt64 and assigns it to the UsedByCount field.
+func (o *GitHubRepositoryIdentity) SetUsedByCount(v int64) {
 	o.UsedByCount.Set(&v)
 }
 // SetUsedByCountNil sets the value for UsedByCount to be an explicit nil
@@ -2129,9 +2134,9 @@ func (o *GitHubRepositoryIdentity) UnsetUsedByCountApproximate() {
 }
 
 // GetSecurityAdvisoriesCount returns the SecurityAdvisoriesCount field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubRepositoryIdentity) GetSecurityAdvisoriesCount() int32 {
+func (o *GitHubRepositoryIdentity) GetSecurityAdvisoriesCount() int64 {
 	if o == nil || IsNil(o.SecurityAdvisoriesCount.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.SecurityAdvisoriesCount.Get()
@@ -2140,7 +2145,7 @@ func (o *GitHubRepositoryIdentity) GetSecurityAdvisoriesCount() int32 {
 // GetSecurityAdvisoriesCountOk returns a tuple with the SecurityAdvisoriesCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubRepositoryIdentity) GetSecurityAdvisoriesCountOk() (*int32, bool) {
+func (o *GitHubRepositoryIdentity) GetSecurityAdvisoriesCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -2156,8 +2161,8 @@ func (o *GitHubRepositoryIdentity) HasSecurityAdvisoriesCount() bool {
 	return false
 }
 
-// SetSecurityAdvisoriesCount gets a reference to the given NullableInt32 and assigns it to the SecurityAdvisoriesCount field.
-func (o *GitHubRepositoryIdentity) SetSecurityAdvisoriesCount(v int32) {
+// SetSecurityAdvisoriesCount gets a reference to the given NullableInt64 and assigns it to the SecurityAdvisoriesCount field.
+func (o *GitHubRepositoryIdentity) SetSecurityAdvisoriesCount(v int64) {
 	o.SecurityAdvisoriesCount.Set(&v)
 }
 // SetSecurityAdvisoriesCountNil sets the value for SecurityAdvisoriesCount to be an explicit nil
@@ -2171,9 +2176,9 @@ func (o *GitHubRepositoryIdentity) UnsetSecurityAdvisoriesCount() {
 }
 
 // GetFilesCount returns the FilesCount field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubRepositoryIdentity) GetFilesCount() int32 {
+func (o *GitHubRepositoryIdentity) GetFilesCount() int64 {
 	if o == nil || IsNil(o.FilesCount.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.FilesCount.Get()
@@ -2182,7 +2187,7 @@ func (o *GitHubRepositoryIdentity) GetFilesCount() int32 {
 // GetFilesCountOk returns a tuple with the FilesCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubRepositoryIdentity) GetFilesCountOk() (*int32, bool) {
+func (o *GitHubRepositoryIdentity) GetFilesCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -2198,8 +2203,8 @@ func (o *GitHubRepositoryIdentity) HasFilesCount() bool {
 	return false
 }
 
-// SetFilesCount gets a reference to the given NullableInt32 and assigns it to the FilesCount field.
-func (o *GitHubRepositoryIdentity) SetFilesCount(v int32) {
+// SetFilesCount gets a reference to the given NullableInt64 and assigns it to the FilesCount field.
+func (o *GitHubRepositoryIdentity) SetFilesCount(v int64) {
 	o.FilesCount.Set(&v)
 }
 // SetFilesCountNil sets the value for FilesCount to be an explicit nil
@@ -2843,9 +2848,9 @@ func (o *GitHubRepositoryIdentity) UnsetPullRequestCreationPolicy() {
 }
 
 // GetSizeKb returns the SizeKb field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubRepositoryIdentity) GetSizeKb() int32 {
+func (o *GitHubRepositoryIdentity) GetSizeKb() int64 {
 	if o == nil || IsNil(o.SizeKb.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.SizeKb.Get()
@@ -2854,7 +2859,7 @@ func (o *GitHubRepositoryIdentity) GetSizeKb() int32 {
 // GetSizeKbOk returns a tuple with the SizeKb field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubRepositoryIdentity) GetSizeKbOk() (*int32, bool) {
+func (o *GitHubRepositoryIdentity) GetSizeKbOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -2870,8 +2875,8 @@ func (o *GitHubRepositoryIdentity) HasSizeKb() bool {
 	return false
 }
 
-// SetSizeKb gets a reference to the given NullableInt32 and assigns it to the SizeKb field.
-func (o *GitHubRepositoryIdentity) SetSizeKb(v int32) {
+// SetSizeKb gets a reference to the given NullableInt64 and assigns it to the SizeKb field.
+func (o *GitHubRepositoryIdentity) SetSizeKb(v int64) {
 	o.SizeKb.Set(&v)
 }
 // SetSizeKbNil sets the value for SizeKb to be an explicit nil
@@ -3137,9 +3142,9 @@ func (o *GitHubRepositoryIdentity) UnsetMirrorUrl() {
 }
 
 // GetCreatedAt returns the CreatedAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubRepositoryIdentity) GetCreatedAt() string {
+func (o *GitHubRepositoryIdentity) GetCreatedAt() time.Time {
 	if o == nil || IsNil(o.CreatedAt.Get()) {
-		var ret string
+		var ret time.Time
 		return ret
 	}
 	return *o.CreatedAt.Get()
@@ -3148,7 +3153,7 @@ func (o *GitHubRepositoryIdentity) GetCreatedAt() string {
 // GetCreatedAtOk returns a tuple with the CreatedAt field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubRepositoryIdentity) GetCreatedAtOk() (*string, bool) {
+func (o *GitHubRepositoryIdentity) GetCreatedAtOk() (*time.Time, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -3164,8 +3169,8 @@ func (o *GitHubRepositoryIdentity) HasCreatedAt() bool {
 	return false
 }
 
-// SetCreatedAt gets a reference to the given NullableString and assigns it to the CreatedAt field.
-func (o *GitHubRepositoryIdentity) SetCreatedAt(v string) {
+// SetCreatedAt gets a reference to the given NullableTime and assigns it to the CreatedAt field.
+func (o *GitHubRepositoryIdentity) SetCreatedAt(v time.Time) {
 	o.CreatedAt.Set(&v)
 }
 // SetCreatedAtNil sets the value for CreatedAt to be an explicit nil
@@ -3179,9 +3184,9 @@ func (o *GitHubRepositoryIdentity) UnsetCreatedAt() {
 }
 
 // GetCreatedUtc returns the CreatedUtc field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubRepositoryIdentity) GetCreatedUtc() float32 {
+func (o *GitHubRepositoryIdentity) GetCreatedUtc() float64 {
 	if o == nil || IsNil(o.CreatedUtc.Get()) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.CreatedUtc.Get()
@@ -3190,7 +3195,7 @@ func (o *GitHubRepositoryIdentity) GetCreatedUtc() float32 {
 // GetCreatedUtcOk returns a tuple with the CreatedUtc field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubRepositoryIdentity) GetCreatedUtcOk() (*float32, bool) {
+func (o *GitHubRepositoryIdentity) GetCreatedUtcOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -3206,8 +3211,8 @@ func (o *GitHubRepositoryIdentity) HasCreatedUtc() bool {
 	return false
 }
 
-// SetCreatedUtc gets a reference to the given NullableFloat32 and assigns it to the CreatedUtc field.
-func (o *GitHubRepositoryIdentity) SetCreatedUtc(v float32) {
+// SetCreatedUtc gets a reference to the given NullableFloat64 and assigns it to the CreatedUtc field.
+func (o *GitHubRepositoryIdentity) SetCreatedUtc(v float64) {
 	o.CreatedUtc.Set(&v)
 }
 // SetCreatedUtcNil sets the value for CreatedUtc to be an explicit nil
@@ -3221,9 +3226,9 @@ func (o *GitHubRepositoryIdentity) UnsetCreatedUtc() {
 }
 
 // GetUpdatedAt returns the UpdatedAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubRepositoryIdentity) GetUpdatedAt() string {
+func (o *GitHubRepositoryIdentity) GetUpdatedAt() time.Time {
 	if o == nil || IsNil(o.UpdatedAt.Get()) {
-		var ret string
+		var ret time.Time
 		return ret
 	}
 	return *o.UpdatedAt.Get()
@@ -3232,7 +3237,7 @@ func (o *GitHubRepositoryIdentity) GetUpdatedAt() string {
 // GetUpdatedAtOk returns a tuple with the UpdatedAt field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubRepositoryIdentity) GetUpdatedAtOk() (*string, bool) {
+func (o *GitHubRepositoryIdentity) GetUpdatedAtOk() (*time.Time, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -3248,8 +3253,8 @@ func (o *GitHubRepositoryIdentity) HasUpdatedAt() bool {
 	return false
 }
 
-// SetUpdatedAt gets a reference to the given NullableString and assigns it to the UpdatedAt field.
-func (o *GitHubRepositoryIdentity) SetUpdatedAt(v string) {
+// SetUpdatedAt gets a reference to the given NullableTime and assigns it to the UpdatedAt field.
+func (o *GitHubRepositoryIdentity) SetUpdatedAt(v time.Time) {
 	o.UpdatedAt.Set(&v)
 }
 // SetUpdatedAtNil sets the value for UpdatedAt to be an explicit nil
@@ -3263,9 +3268,9 @@ func (o *GitHubRepositoryIdentity) UnsetUpdatedAt() {
 }
 
 // GetUpdatedUtc returns the UpdatedUtc field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubRepositoryIdentity) GetUpdatedUtc() float32 {
+func (o *GitHubRepositoryIdentity) GetUpdatedUtc() float64 {
 	if o == nil || IsNil(o.UpdatedUtc.Get()) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.UpdatedUtc.Get()
@@ -3274,7 +3279,7 @@ func (o *GitHubRepositoryIdentity) GetUpdatedUtc() float32 {
 // GetUpdatedUtcOk returns a tuple with the UpdatedUtc field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubRepositoryIdentity) GetUpdatedUtcOk() (*float32, bool) {
+func (o *GitHubRepositoryIdentity) GetUpdatedUtcOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -3290,8 +3295,8 @@ func (o *GitHubRepositoryIdentity) HasUpdatedUtc() bool {
 	return false
 }
 
-// SetUpdatedUtc gets a reference to the given NullableFloat32 and assigns it to the UpdatedUtc field.
-func (o *GitHubRepositoryIdentity) SetUpdatedUtc(v float32) {
+// SetUpdatedUtc gets a reference to the given NullableFloat64 and assigns it to the UpdatedUtc field.
+func (o *GitHubRepositoryIdentity) SetUpdatedUtc(v float64) {
 	o.UpdatedUtc.Set(&v)
 }
 // SetUpdatedUtcNil sets the value for UpdatedUtc to be an explicit nil
@@ -3305,9 +3310,9 @@ func (o *GitHubRepositoryIdentity) UnsetUpdatedUtc() {
 }
 
 // GetPushedAt returns the PushedAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubRepositoryIdentity) GetPushedAt() string {
+func (o *GitHubRepositoryIdentity) GetPushedAt() time.Time {
 	if o == nil || IsNil(o.PushedAt.Get()) {
-		var ret string
+		var ret time.Time
 		return ret
 	}
 	return *o.PushedAt.Get()
@@ -3316,7 +3321,7 @@ func (o *GitHubRepositoryIdentity) GetPushedAt() string {
 // GetPushedAtOk returns a tuple with the PushedAt field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubRepositoryIdentity) GetPushedAtOk() (*string, bool) {
+func (o *GitHubRepositoryIdentity) GetPushedAtOk() (*time.Time, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -3332,8 +3337,8 @@ func (o *GitHubRepositoryIdentity) HasPushedAt() bool {
 	return false
 }
 
-// SetPushedAt gets a reference to the given NullableString and assigns it to the PushedAt field.
-func (o *GitHubRepositoryIdentity) SetPushedAt(v string) {
+// SetPushedAt gets a reference to the given NullableTime and assigns it to the PushedAt field.
+func (o *GitHubRepositoryIdentity) SetPushedAt(v time.Time) {
 	o.PushedAt.Set(&v)
 }
 // SetPushedAtNil sets the value for PushedAt to be an explicit nil
@@ -3347,9 +3352,9 @@ func (o *GitHubRepositoryIdentity) UnsetPushedAt() {
 }
 
 // GetPushedUtc returns the PushedUtc field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubRepositoryIdentity) GetPushedUtc() float32 {
+func (o *GitHubRepositoryIdentity) GetPushedUtc() float64 {
 	if o == nil || IsNil(o.PushedUtc.Get()) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.PushedUtc.Get()
@@ -3358,7 +3363,7 @@ func (o *GitHubRepositoryIdentity) GetPushedUtc() float32 {
 // GetPushedUtcOk returns a tuple with the PushedUtc field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubRepositoryIdentity) GetPushedUtcOk() (*float32, bool) {
+func (o *GitHubRepositoryIdentity) GetPushedUtcOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -3374,8 +3379,8 @@ func (o *GitHubRepositoryIdentity) HasPushedUtc() bool {
 	return false
 }
 
-// SetPushedUtc gets a reference to the given NullableFloat32 and assigns it to the PushedUtc field.
-func (o *GitHubRepositoryIdentity) SetPushedUtc(v float32) {
+// SetPushedUtc gets a reference to the given NullableFloat64 and assigns it to the PushedUtc field.
+func (o *GitHubRepositoryIdentity) SetPushedUtc(v float64) {
 	o.PushedUtc.Set(&v)
 }
 // SetPushedUtcNil sets the value for PushedUtc to be an explicit nil

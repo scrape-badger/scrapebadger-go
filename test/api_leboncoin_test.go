@@ -40,7 +40,7 @@ func Test_scrapebadger_LeboncoinAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var listId int32
+		var listId int64
 
 		resp, httpRes, err := apiClient.LeboncoinAPI.LeboncoinGetAdDetail(context.Background(), listId).Execute()
 
@@ -68,7 +68,7 @@ func Test_scrapebadger_LeboncoinAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var listId int32
+		var listId int64
 
 		resp, httpRes, err := apiClient.LeboncoinAPI.LeboncoinGetSimilarAds(context.Background(), listId).Execute()
 

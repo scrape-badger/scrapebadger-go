@@ -21,7 +21,7 @@ var _ MappedNullable = &GitHubRepositoryFunding{}
 type GitHubRepositoryFunding struct {
 	GithubSponsors []GitHubRepositoryAccount `json:"github_sponsors,omitempty"`
 	Links []GitHubFundingLink `json:"links,omitempty"`
-	SponsorableCount NullableInt32 `json:"sponsorable_count,omitempty"`
+	SponsorableCount NullableInt64 `json:"sponsorable_count,omitempty"`
 	SponsorsLink NullableString `json:"sponsors_link,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
@@ -112,9 +112,9 @@ func (o *GitHubRepositoryFunding) SetLinks(v []GitHubFundingLink) {
 }
 
 // GetSponsorableCount returns the SponsorableCount field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubRepositoryFunding) GetSponsorableCount() int32 {
+func (o *GitHubRepositoryFunding) GetSponsorableCount() int64 {
 	if o == nil || IsNil(o.SponsorableCount.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.SponsorableCount.Get()
@@ -123,7 +123,7 @@ func (o *GitHubRepositoryFunding) GetSponsorableCount() int32 {
 // GetSponsorableCountOk returns a tuple with the SponsorableCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubRepositoryFunding) GetSponsorableCountOk() (*int32, bool) {
+func (o *GitHubRepositoryFunding) GetSponsorableCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -139,8 +139,8 @@ func (o *GitHubRepositoryFunding) HasSponsorableCount() bool {
 	return false
 }
 
-// SetSponsorableCount gets a reference to the given NullableInt32 and assigns it to the SponsorableCount field.
-func (o *GitHubRepositoryFunding) SetSponsorableCount(v int32) {
+// SetSponsorableCount gets a reference to the given NullableInt64 and assigns it to the SponsorableCount field.
+func (o *GitHubRepositoryFunding) SetSponsorableCount(v int64) {
 	o.SponsorableCount.Set(&v)
 }
 // SetSponsorableCountNil sets the value for SponsorableCount to be an explicit nil

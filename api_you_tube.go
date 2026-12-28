@@ -31,7 +31,7 @@ type ApiYoutubeBatchVideoDetailRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -66,7 +66,7 @@ func (r ApiYoutubeBatchVideoDetailRequest) Async(async bool) ApiYoutubeBatchVide
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiYoutubeBatchVideoDetailRequest) AsyncWait(asyncWait int32) ApiYoutubeBatchVideoDetailRequest {
+func (r ApiYoutubeBatchVideoDetailRequest) AsyncWait(asyncWait int64) ApiYoutubeBatchVideoDetailRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -234,7 +234,7 @@ type ApiYoutubeChannelAboutRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -264,7 +264,7 @@ func (r ApiYoutubeChannelAboutRequest) Async(async bool) ApiYoutubeChannelAboutR
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiYoutubeChannelAboutRequest) AsyncWait(asyncWait int32) ApiYoutubeChannelAboutRequest {
+func (r ApiYoutubeChannelAboutRequest) AsyncWait(asyncWait int64) ApiYoutubeChannelAboutRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -430,7 +430,7 @@ type ApiYoutubeChannelPlaylistsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -460,7 +460,7 @@ func (r ApiYoutubeChannelPlaylistsRequest) Async(async bool) ApiYoutubeChannelPl
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiYoutubeChannelPlaylistsRequest) AsyncWait(asyncWait int32) ApiYoutubeChannelPlaylistsRequest {
+func (r ApiYoutubeChannelPlaylistsRequest) AsyncWait(asyncWait int64) ApiYoutubeChannelPlaylistsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -626,7 +626,7 @@ type ApiYoutubeChannelShortsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -656,7 +656,7 @@ func (r ApiYoutubeChannelShortsRequest) Async(async bool) ApiYoutubeChannelShort
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiYoutubeChannelShortsRequest) AsyncWait(asyncWait int32) ApiYoutubeChannelShortsRequest {
+func (r ApiYoutubeChannelShortsRequest) AsyncWait(asyncWait int64) ApiYoutubeChannelShortsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -822,7 +822,7 @@ type ApiYoutubeChannelStreamsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -852,7 +852,7 @@ func (r ApiYoutubeChannelStreamsRequest) Async(async bool) ApiYoutubeChannelStre
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiYoutubeChannelStreamsRequest) AsyncWait(asyncWait int32) ApiYoutubeChannelStreamsRequest {
+func (r ApiYoutubeChannelStreamsRequest) AsyncWait(asyncWait int64) ApiYoutubeChannelStreamsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1018,7 +1018,7 @@ type ApiYoutubeChannelVideosRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1048,7 +1048,7 @@ func (r ApiYoutubeChannelVideosRequest) Async(async bool) ApiYoutubeChannelVideo
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiYoutubeChannelVideosRequest) AsyncWait(asyncWait int32) ApiYoutubeChannelVideosRequest {
+func (r ApiYoutubeChannelVideosRequest) AsyncWait(asyncWait int64) ApiYoutubeChannelVideosRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1216,7 +1216,7 @@ type ApiYoutubeCommentRepliesRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1252,7 +1252,7 @@ func (r ApiYoutubeCommentRepliesRequest) Async(async bool) ApiYoutubeCommentRepl
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiYoutubeCommentRepliesRequest) AsyncWait(asyncWait int32) ApiYoutubeCommentRepliesRequest {
+func (r ApiYoutubeCommentRepliesRequest) AsyncWait(asyncWait int64) ApiYoutubeCommentRepliesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1425,7 +1425,7 @@ type ApiYoutubeCommunityPostCommentsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1455,7 +1455,7 @@ func (r ApiYoutubeCommunityPostCommentsRequest) Async(async bool) ApiYoutubeComm
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiYoutubeCommunityPostCommentsRequest) AsyncWait(asyncWait int32) ApiYoutubeCommunityPostCommentsRequest {
+func (r ApiYoutubeCommunityPostCommentsRequest) AsyncWait(asyncWait int64) ApiYoutubeCommunityPostCommentsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1621,7 +1621,7 @@ type ApiYoutubeCommunityPostsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1651,7 +1651,7 @@ func (r ApiYoutubeCommunityPostsRequest) Async(async bool) ApiYoutubeCommunityPo
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiYoutubeCommunityPostsRequest) AsyncWait(asyncWait int32) ApiYoutubeCommunityPostsRequest {
+func (r ApiYoutubeCommunityPostsRequest) AsyncWait(asyncWait int64) ApiYoutubeCommunityPostsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1816,7 +1816,7 @@ type ApiYoutubeContentRegionsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1846,7 +1846,7 @@ func (r ApiYoutubeContentRegionsRequest) Async(async bool) ApiYoutubeContentRegi
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiYoutubeContentRegionsRequest) AsyncWait(asyncWait int32) ApiYoutubeContentRegionsRequest {
+func (r ApiYoutubeContentRegionsRequest) AsyncWait(asyncWait int64) ApiYoutubeContentRegionsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1998,7 +1998,7 @@ type ApiYoutubeGetACommunityPostRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2028,7 +2028,7 @@ func (r ApiYoutubeGetACommunityPostRequest) Async(async bool) ApiYoutubeGetAComm
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiYoutubeGetACommunityPostRequest) AsyncWait(asyncWait int32) ApiYoutubeGetACommunityPostRequest {
+func (r ApiYoutubeGetACommunityPostRequest) AsyncWait(asyncWait int64) ApiYoutubeGetACommunityPostRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2194,7 +2194,7 @@ type ApiYoutubeGetAMixRadioQueueRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2224,7 +2224,7 @@ func (r ApiYoutubeGetAMixRadioQueueRequest) Async(async bool) ApiYoutubeGetAMixR
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiYoutubeGetAMixRadioQueueRequest) AsyncWait(asyncWait int32) ApiYoutubeGetAMixRadioQueueRequest {
+func (r ApiYoutubeGetAMixRadioQueueRequest) AsyncWait(asyncWait int64) ApiYoutubeGetAMixRadioQueueRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2390,7 +2390,7 @@ type ApiYoutubeGetAShortRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2420,7 +2420,7 @@ func (r ApiYoutubeGetAShortRequest) Async(async bool) ApiYoutubeGetAShortRequest
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiYoutubeGetAShortRequest) AsyncWait(asyncWait int32) ApiYoutubeGetAShortRequest {
+func (r ApiYoutubeGetAShortRequest) AsyncWait(asyncWait int64) ApiYoutubeGetAShortRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2588,7 +2588,7 @@ type ApiYoutubeGetChannelDetailRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2628,7 +2628,7 @@ func (r ApiYoutubeGetChannelDetailRequest) Async(async bool) ApiYoutubeGetChanne
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiYoutubeGetChannelDetailRequest) AsyncWait(asyncWait int32) ApiYoutubeGetChannelDetailRequest {
+func (r ApiYoutubeGetChannelDetailRequest) AsyncWait(asyncWait int64) ApiYoutubeGetChannelDetailRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2802,7 +2802,7 @@ type ApiYoutubeGetPlaylistDetailRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2832,7 +2832,7 @@ func (r ApiYoutubeGetPlaylistDetailRequest) Async(async bool) ApiYoutubeGetPlayl
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiYoutubeGetPlaylistDetailRequest) AsyncWait(asyncWait int32) ApiYoutubeGetPlaylistDetailRequest {
+func (r ApiYoutubeGetPlaylistDetailRequest) AsyncWait(asyncWait int64) ApiYoutubeGetPlaylistDetailRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -3000,7 +3000,7 @@ type ApiYoutubeGetVideoDetailRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -3040,7 +3040,7 @@ func (r ApiYoutubeGetVideoDetailRequest) Async(async bool) ApiYoutubeGetVideoDet
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiYoutubeGetVideoDetailRequest) AsyncWait(asyncWait int32) ApiYoutubeGetVideoDetailRequest {
+func (r ApiYoutubeGetVideoDetailRequest) AsyncWait(asyncWait int64) ApiYoutubeGetVideoDetailRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -3213,7 +3213,7 @@ type ApiYoutubeGuestHomeFeedRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -3243,7 +3243,7 @@ func (r ApiYoutubeGuestHomeFeedRequest) Async(async bool) ApiYoutubeGuestHomeFee
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiYoutubeGuestHomeFeedRequest) AsyncWait(asyncWait int32) ApiYoutubeGuestHomeFeedRequest {
+func (r ApiYoutubeGuestHomeFeedRequest) AsyncWait(asyncWait int64) ApiYoutubeGuestHomeFeedRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -3397,7 +3397,7 @@ type ApiYoutubeKeywordSuggestionsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -3443,7 +3443,7 @@ func (r ApiYoutubeKeywordSuggestionsRequest) Async(async bool) ApiYoutubeKeyword
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiYoutubeKeywordSuggestionsRequest) AsyncWait(asyncWait int32) ApiYoutubeKeywordSuggestionsRequest {
+func (r ApiYoutubeKeywordSuggestionsRequest) AsyncWait(asyncWait int64) ApiYoutubeKeywordSuggestionsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -3618,7 +3618,7 @@ type ApiYoutubeListCaptionTracksRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -3648,7 +3648,7 @@ func (r ApiYoutubeListCaptionTracksRequest) Async(async bool) ApiYoutubeListCapt
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiYoutubeListCaptionTracksRequest) AsyncWait(asyncWait int32) ApiYoutubeListCaptionTracksRequest {
+func (r ApiYoutubeListCaptionTracksRequest) AsyncWait(asyncWait int64) ApiYoutubeListCaptionTracksRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -3816,7 +3816,7 @@ type ApiYoutubeLiveChatMessagesRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -3856,7 +3856,7 @@ func (r ApiYoutubeLiveChatMessagesRequest) Async(async bool) ApiYoutubeLiveChatM
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiYoutubeLiveChatMessagesRequest) AsyncWait(asyncWait int32) ApiYoutubeLiveChatMessagesRequest {
+func (r ApiYoutubeLiveChatMessagesRequest) AsyncWait(asyncWait int64) ApiYoutubeLiveChatMessagesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -4031,7 +4031,7 @@ type ApiYoutubeOembedMetadataRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -4067,7 +4067,7 @@ func (r ApiYoutubeOembedMetadataRequest) Async(async bool) ApiYoutubeOembedMetad
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiYoutubeOembedMetadataRequest) AsyncWait(asyncWait int32) ApiYoutubeOembedMetadataRequest {
+func (r ApiYoutubeOembedMetadataRequest) AsyncWait(asyncWait int64) ApiYoutubeOembedMetadataRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -4234,7 +4234,7 @@ type ApiYoutubePlaylistItemsPageRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -4264,7 +4264,7 @@ func (r ApiYoutubePlaylistItemsPageRequest) Async(async bool) ApiYoutubePlaylist
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiYoutubePlaylistItemsPageRequest) AsyncWait(asyncWait int32) ApiYoutubePlaylistItemsPageRequest {
+func (r ApiYoutubePlaylistItemsPageRequest) AsyncWait(asyncWait int64) ApiYoutubePlaylistItemsPageRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -4430,7 +4430,7 @@ type ApiYoutubeRelatedVideosRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -4460,7 +4460,7 @@ func (r ApiYoutubeRelatedVideosRequest) Async(async bool) ApiYoutubeRelatedVideo
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiYoutubeRelatedVideosRequest) AsyncWait(asyncWait int32) ApiYoutubeRelatedVideosRequest {
+func (r ApiYoutubeRelatedVideosRequest) AsyncWait(asyncWait int64) ApiYoutubeRelatedVideosRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -4627,7 +4627,7 @@ type ApiYoutubeResolveHandleUrlToIdRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -4667,7 +4667,7 @@ func (r ApiYoutubeResolveHandleUrlToIdRequest) Async(async bool) ApiYoutubeResol
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiYoutubeResolveHandleUrlToIdRequest) AsyncWait(asyncWait int32) ApiYoutubeResolveHandleUrlToIdRequest {
+func (r ApiYoutubeResolveHandleUrlToIdRequest) AsyncWait(asyncWait int64) ApiYoutubeResolveHandleUrlToIdRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -4837,7 +4837,7 @@ type ApiYoutubeSearchWithinAChannelRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -4873,7 +4873,7 @@ func (r ApiYoutubeSearchWithinAChannelRequest) Async(async bool) ApiYoutubeSearc
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiYoutubeSearchWithinAChannelRequest) AsyncWait(asyncWait int32) ApiYoutubeSearchWithinAChannelRequest {
+func (r ApiYoutubeSearchWithinAChannelRequest) AsyncWait(asyncWait int64) ApiYoutubeSearchWithinAChannelRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -5051,7 +5051,7 @@ type ApiYoutubeSearchYoutubeRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -5134,7 +5134,7 @@ func (r ApiYoutubeSearchYoutubeRequest) Async(async bool) ApiYoutubeSearchYoutub
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiYoutubeSearchYoutubeRequest) AsyncWait(asyncWait int32) ApiYoutubeSearchYoutubeRequest {
+func (r ApiYoutubeSearchYoutubeRequest) AsyncWait(asyncWait int64) ApiYoutubeSearchYoutubeRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -5327,7 +5327,7 @@ type ApiYoutubeSearchYoutubeMusicRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -5363,7 +5363,7 @@ func (r ApiYoutubeSearchYoutubeMusicRequest) Async(async bool) ApiYoutubeSearchY
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiYoutubeSearchYoutubeMusicRequest) AsyncWait(asyncWait int32) ApiYoutubeSearchYoutubeMusicRequest {
+func (r ApiYoutubeSearchYoutubeMusicRequest) AsyncWait(asyncWait int64) ApiYoutubeSearchYoutubeMusicRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -5530,7 +5530,7 @@ type ApiYoutubeShortsBySoundRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -5560,7 +5560,7 @@ func (r ApiYoutubeShortsBySoundRequest) Async(async bool) ApiYoutubeShortsBySoun
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiYoutubeShortsBySoundRequest) AsyncWait(asyncWait int32) ApiYoutubeShortsBySoundRequest {
+func (r ApiYoutubeShortsBySoundRequest) AsyncWait(asyncWait int64) ApiYoutubeShortsBySoundRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -5727,7 +5727,7 @@ type ApiYoutubeStreamFormatsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -5763,7 +5763,7 @@ func (r ApiYoutubeStreamFormatsRequest) Async(async bool) ApiYoutubeStreamFormat
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiYoutubeStreamFormatsRequest) AsyncWait(asyncWait int32) ApiYoutubeStreamFormatsRequest {
+func (r ApiYoutubeStreamFormatsRequest) AsyncWait(asyncWait int64) ApiYoutubeStreamFormatsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -5938,7 +5938,7 @@ type ApiYoutubeSubscriberCountFastRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -5968,7 +5968,7 @@ func (r ApiYoutubeSubscriberCountFastRequest) Async(async bool) ApiYoutubeSubscr
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiYoutubeSubscriberCountFastRequest) AsyncWait(asyncWait int32) ApiYoutubeSubscriberCountFastRequest {
+func (r ApiYoutubeSubscriberCountFastRequest) AsyncWait(asyncWait int64) ApiYoutubeSubscriberCountFastRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -6133,7 +6133,7 @@ type ApiYoutubeSupportedMarketsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -6163,7 +6163,7 @@ func (r ApiYoutubeSupportedMarketsRequest) Async(async bool) ApiYoutubeSupported
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiYoutubeSupportedMarketsRequest) AsyncWait(asyncWait int32) ApiYoutubeSupportedMarketsRequest {
+func (r ApiYoutubeSupportedMarketsRequest) AsyncWait(asyncWait int64) ApiYoutubeSupportedMarketsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -6314,7 +6314,7 @@ type ApiYoutubeTrendingShortsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -6344,7 +6344,7 @@ func (r ApiYoutubeTrendingShortsRequest) Async(async bool) ApiYoutubeTrendingSho
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiYoutubeTrendingShortsRequest) AsyncWait(asyncWait int32) ApiYoutubeTrendingShortsRequest {
+func (r ApiYoutubeTrendingShortsRequest) AsyncWait(asyncWait int64) ApiYoutubeTrendingShortsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -6497,7 +6497,7 @@ type ApiYoutubeTrendingVideosRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -6538,7 +6538,7 @@ func (r ApiYoutubeTrendingVideosRequest) Async(async bool) ApiYoutubeTrendingVid
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiYoutubeTrendingVideosRequest) AsyncWait(asyncWait int32) ApiYoutubeTrendingVideosRequest {
+func (r ApiYoutubeTrendingVideosRequest) AsyncWait(asyncWait int64) ApiYoutubeTrendingVideosRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -6709,7 +6709,7 @@ type ApiYoutubeUiLanguagesRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -6739,7 +6739,7 @@ func (r ApiYoutubeUiLanguagesRequest) Async(async bool) ApiYoutubeUiLanguagesReq
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiYoutubeUiLanguagesRequest) AsyncWait(asyncWait int32) ApiYoutubeUiLanguagesRequest {
+func (r ApiYoutubeUiLanguagesRequest) AsyncWait(asyncWait int64) ApiYoutubeUiLanguagesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -6891,7 +6891,7 @@ type ApiYoutubeVideoCategoriesRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -6926,7 +6926,7 @@ func (r ApiYoutubeVideoCategoriesRequest) Async(async bool) ApiYoutubeVideoCateg
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiYoutubeVideoCategoriesRequest) AsyncWait(asyncWait int32) ApiYoutubeVideoCategoriesRequest {
+func (r ApiYoutubeVideoCategoriesRequest) AsyncWait(asyncWait int64) ApiYoutubeVideoCategoriesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -7097,7 +7097,7 @@ type ApiYoutubeVideoCommentsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -7138,7 +7138,7 @@ func (r ApiYoutubeVideoCommentsRequest) Async(async bool) ApiYoutubeVideoComment
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiYoutubeVideoCommentsRequest) AsyncWait(asyncWait int32) ApiYoutubeVideoCommentsRequest {
+func (r ApiYoutubeVideoCommentsRequest) AsyncWait(asyncWait int64) ApiYoutubeVideoCommentsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -7314,7 +7314,7 @@ type ApiYoutubeVideoTranscriptRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -7350,7 +7350,7 @@ func (r ApiYoutubeVideoTranscriptRequest) Async(async bool) ApiYoutubeVideoTrans
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiYoutubeVideoTranscriptRequest) AsyncWait(asyncWait int32) ApiYoutubeVideoTranscriptRequest {
+func (r ApiYoutubeVideoTranscriptRequest) AsyncWait(asyncWait int64) ApiYoutubeVideoTranscriptRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -7519,7 +7519,7 @@ type ApiYoutubeVideosUnderAHashtagRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -7549,7 +7549,7 @@ func (r ApiYoutubeVideosUnderAHashtagRequest) Async(async bool) ApiYoutubeVideos
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiYoutubeVideosUnderAHashtagRequest) AsyncWait(asyncWait int32) ApiYoutubeVideosUnderAHashtagRequest {
+func (r ApiYoutubeVideosUnderAHashtagRequest) AsyncWait(asyncWait int64) ApiYoutubeVideosUnderAHashtagRequest {
 	r.asyncWait = &asyncWait
 	return r
 }

@@ -27,10 +27,11 @@ type GitHubProfileResponse struct {
 	Organizations []GitHubAccountPreview `json:"organizations,omitempty"`
 	Sponsors []GitHubAccountPreview `json:"sponsors,omitempty"`
 	Sponsoring []GitHubAccountPreview `json:"sponsoring,omitempty"`
-	AdditionalSponsorsCount NullableInt32 `json:"additional_sponsors_count,omitempty"`
-	AdditionalSponsoringCount NullableInt32 `json:"additional_sponsoring_count,omitempty"`
+	AdditionalSponsorsCount NullableInt64 `json:"additional_sponsors_count,omitempty"`
+	AdditionalSponsoringCount NullableInt64 `json:"additional_sponsoring_count,omitempty"`
 	Achievements []GitHubAchievement `json:"achievements,omitempty"`
 	Highlights []GitHubTextLink `json:"highlights,omitempty"`
+	// Public user overview only; omitted for organizations and other tabs.
 	Contributions NullableGitHubContributions `json:"contributions,omitempty"`
 	Repositories []GitHubRepository `json:"repositories,omitempty"`
 	StarredRepositories []GitHubRepository `json:"starred_repositories,omitempty"`
@@ -295,9 +296,9 @@ func (o *GitHubProfileResponse) SetSponsoring(v []GitHubAccountPreview) {
 }
 
 // GetAdditionalSponsorsCount returns the AdditionalSponsorsCount field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubProfileResponse) GetAdditionalSponsorsCount() int32 {
+func (o *GitHubProfileResponse) GetAdditionalSponsorsCount() int64 {
 	if o == nil || IsNil(o.AdditionalSponsorsCount.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.AdditionalSponsorsCount.Get()
@@ -306,7 +307,7 @@ func (o *GitHubProfileResponse) GetAdditionalSponsorsCount() int32 {
 // GetAdditionalSponsorsCountOk returns a tuple with the AdditionalSponsorsCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubProfileResponse) GetAdditionalSponsorsCountOk() (*int32, bool) {
+func (o *GitHubProfileResponse) GetAdditionalSponsorsCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -322,8 +323,8 @@ func (o *GitHubProfileResponse) HasAdditionalSponsorsCount() bool {
 	return false
 }
 
-// SetAdditionalSponsorsCount gets a reference to the given NullableInt32 and assigns it to the AdditionalSponsorsCount field.
-func (o *GitHubProfileResponse) SetAdditionalSponsorsCount(v int32) {
+// SetAdditionalSponsorsCount gets a reference to the given NullableInt64 and assigns it to the AdditionalSponsorsCount field.
+func (o *GitHubProfileResponse) SetAdditionalSponsorsCount(v int64) {
 	o.AdditionalSponsorsCount.Set(&v)
 }
 // SetAdditionalSponsorsCountNil sets the value for AdditionalSponsorsCount to be an explicit nil
@@ -337,9 +338,9 @@ func (o *GitHubProfileResponse) UnsetAdditionalSponsorsCount() {
 }
 
 // GetAdditionalSponsoringCount returns the AdditionalSponsoringCount field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubProfileResponse) GetAdditionalSponsoringCount() int32 {
+func (o *GitHubProfileResponse) GetAdditionalSponsoringCount() int64 {
 	if o == nil || IsNil(o.AdditionalSponsoringCount.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.AdditionalSponsoringCount.Get()
@@ -348,7 +349,7 @@ func (o *GitHubProfileResponse) GetAdditionalSponsoringCount() int32 {
 // GetAdditionalSponsoringCountOk returns a tuple with the AdditionalSponsoringCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubProfileResponse) GetAdditionalSponsoringCountOk() (*int32, bool) {
+func (o *GitHubProfileResponse) GetAdditionalSponsoringCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -364,8 +365,8 @@ func (o *GitHubProfileResponse) HasAdditionalSponsoringCount() bool {
 	return false
 }
 
-// SetAdditionalSponsoringCount gets a reference to the given NullableInt32 and assigns it to the AdditionalSponsoringCount field.
-func (o *GitHubProfileResponse) SetAdditionalSponsoringCount(v int32) {
+// SetAdditionalSponsoringCount gets a reference to the given NullableInt64 and assigns it to the AdditionalSponsoringCount field.
+func (o *GitHubProfileResponse) SetAdditionalSponsoringCount(v int64) {
 	o.AdditionalSponsoringCount.Set(&v)
 }
 // SetAdditionalSponsoringCountNil sets the value for AdditionalSponsoringCount to be an explicit nil

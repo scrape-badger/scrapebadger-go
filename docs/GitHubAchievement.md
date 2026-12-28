@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **Name** | **string** |  | 
 **Image** | Pointer to **NullableString** |  | [optional] 
 **Link** | Pointer to **NullableString** |  | [optional] 
-**Count** | Pointer to **NullableInt32** |  | [optional] 
+**Count** | Pointer to **NullableInt64** |  | [optional] 
 
 ## Methods
 
@@ -120,20 +120,20 @@ HasLink returns a boolean if a field has been set.
 UnsetLink ensures that no value is present for Link, not even an explicit nil
 ### GetCount
 
-`func (o *GitHubAchievement) GetCount() int32`
+`func (o *GitHubAchievement) GetCount() int64`
 
 GetCount returns the Count field if non-nil, zero value otherwise.
 
 ### GetCountOk
 
-`func (o *GitHubAchievement) GetCountOk() (*int32, bool)`
+`func (o *GitHubAchievement) GetCountOk() (*int64, bool)`
 
 GetCountOk returns a tuple with the Count field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCount
 
-`func (o *GitHubAchievement) SetCount(v int32)`
+`func (o *GitHubAchievement) SetCount(v int64)`
 
 SetCount sets Count field to given value.
 

@@ -4,19 +4,19 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int32** |  | 
+**Id** | **int64** |  | 
 **Url** | **string** |  | 
 **DominantColor** | Pointer to **NullableString** |  | [optional] 
 **IsMain** | Pointer to **bool** |  | [optional] [default to false]
-**Width** | Pointer to **NullableInt32** |  | [optional] 
-**Height** | Pointer to **NullableInt32** |  | [optional] 
+**Width** | Pointer to **NullableInt64** |  | [optional] 
+**Height** | Pointer to **NullableInt64** |  | [optional] 
 **FullSizeUrl** | Pointer to **NullableString** |  | [optional] 
 
 ## Methods
 
 ### NewVintedPhoto
 
-`func NewVintedPhoto(id int32, url string, ) *VintedPhoto`
+`func NewVintedPhoto(id int64, url string, ) *VintedPhoto`
 
 NewVintedPhoto instantiates a new VintedPhoto object
 This constructor will assign default values to properties that have it defined,
@@ -33,20 +33,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *VintedPhoto) GetId() int32`
+`func (o *VintedPhoto) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *VintedPhoto) GetIdOk() (*int32, bool)`
+`func (o *VintedPhoto) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *VintedPhoto) SetId(v int32)`
+`func (o *VintedPhoto) SetId(v int64)`
 
 SetId sets Id field to given value.
 
@@ -133,20 +133,20 @@ HasIsMain returns a boolean if a field has been set.
 
 ### GetWidth
 
-`func (o *VintedPhoto) GetWidth() int32`
+`func (o *VintedPhoto) GetWidth() int64`
 
 GetWidth returns the Width field if non-nil, zero value otherwise.
 
 ### GetWidthOk
 
-`func (o *VintedPhoto) GetWidthOk() (*int32, bool)`
+`func (o *VintedPhoto) GetWidthOk() (*int64, bool)`
 
 GetWidthOk returns a tuple with the Width field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetWidth
 
-`func (o *VintedPhoto) SetWidth(v int32)`
+`func (o *VintedPhoto) SetWidth(v int64)`
 
 SetWidth sets Width field to given value.
 
@@ -168,20 +168,20 @@ HasWidth returns a boolean if a field has been set.
 UnsetWidth ensures that no value is present for Width, not even an explicit nil
 ### GetHeight
 
-`func (o *VintedPhoto) GetHeight() int32`
+`func (o *VintedPhoto) GetHeight() int64`
 
 GetHeight returns the Height field if non-nil, zero value otherwise.
 
 ### GetHeightOk
 
-`func (o *VintedPhoto) GetHeightOk() (*int32, bool)`
+`func (o *VintedPhoto) GetHeightOk() (*int64, bool)`
 
 GetHeightOk returns a tuple with the Height field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetHeight
 
-`func (o *VintedPhoto) SetHeight(v int32)`
+`func (o *VintedPhoto) SetHeight(v int64)`
 
 SetHeight sets Height field to given value.
 

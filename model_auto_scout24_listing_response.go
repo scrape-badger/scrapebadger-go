@@ -24,7 +24,7 @@ type AutoScout24ListingResponse struct {
 	Market string `json:"market"`
 	SourceUrl string `json:"source_url"`
 	Listing AutoScout24ListingDetail `json:"listing"`
-	LatencyMs int32 `json:"latency_ms"`
+	LatencyMs int64 `json:"latency_ms"`
 }
 
 type _AutoScout24ListingResponse AutoScout24ListingResponse
@@ -33,7 +33,7 @@ type _AutoScout24ListingResponse AutoScout24ListingResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAutoScout24ListingResponse(market string, sourceUrl string, listing AutoScout24ListingDetail, latencyMs int32) *AutoScout24ListingResponse {
+func NewAutoScout24ListingResponse(market string, sourceUrl string, listing AutoScout24ListingDetail, latencyMs int64) *AutoScout24ListingResponse {
 	this := AutoScout24ListingResponse{}
 	this.Market = market
 	this.SourceUrl = sourceUrl
@@ -123,9 +123,9 @@ func (o *AutoScout24ListingResponse) SetListing(v AutoScout24ListingDetail) {
 }
 
 // GetLatencyMs returns the LatencyMs field value
-func (o *AutoScout24ListingResponse) GetLatencyMs() int32 {
+func (o *AutoScout24ListingResponse) GetLatencyMs() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -134,7 +134,7 @@ func (o *AutoScout24ListingResponse) GetLatencyMs() int32 {
 
 // GetLatencyMsOk returns a tuple with the LatencyMs field value
 // and a boolean to check if the value has been set.
-func (o *AutoScout24ListingResponse) GetLatencyMsOk() (*int32, bool) {
+func (o *AutoScout24ListingResponse) GetLatencyMsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -142,7 +142,7 @@ func (o *AutoScout24ListingResponse) GetLatencyMsOk() (*int32, bool) {
 }
 
 // SetLatencyMs sets field value
-func (o *AutoScout24ListingResponse) SetLatencyMs(v int32) {
+func (o *AutoScout24ListingResponse) SetLatencyMs(v int64) {
 	o.LatencyMs = v
 }
 

@@ -5,15 +5,15 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Monitors** | [**[]StreamMonitorResponse**](StreamMonitorResponse.md) |  | 
-**Total** | **int32** |  | 
-**Page** | **int32** |  | 
-**PageSize** | **int32** |  | 
+**Total** | **int64** |  | 
+**Page** | **int64** |  | 
+**PageSize** | **int64** |  | 
 
 ## Methods
 
 ### NewStreamMonitorListResponse
 
-`func NewStreamMonitorListResponse(monitors []StreamMonitorResponse, total int32, page int32, pageSize int32, ) *StreamMonitorListResponse`
+`func NewStreamMonitorListResponse(monitors []StreamMonitorResponse, total int64, page int64, pageSize int64, ) *StreamMonitorListResponse`
 
 NewStreamMonitorListResponse instantiates a new StreamMonitorListResponse object
 This constructor will assign default values to properties that have it defined,
@@ -50,60 +50,60 @@ SetMonitors sets Monitors field to given value.
 
 ### GetTotal
 
-`func (o *StreamMonitorListResponse) GetTotal() int32`
+`func (o *StreamMonitorListResponse) GetTotal() int64`
 
 GetTotal returns the Total field if non-nil, zero value otherwise.
 
 ### GetTotalOk
 
-`func (o *StreamMonitorListResponse) GetTotalOk() (*int32, bool)`
+`func (o *StreamMonitorListResponse) GetTotalOk() (*int64, bool)`
 
 GetTotalOk returns a tuple with the Total field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTotal
 
-`func (o *StreamMonitorListResponse) SetTotal(v int32)`
+`func (o *StreamMonitorListResponse) SetTotal(v int64)`
 
 SetTotal sets Total field to given value.
 
 
 ### GetPage
 
-`func (o *StreamMonitorListResponse) GetPage() int32`
+`func (o *StreamMonitorListResponse) GetPage() int64`
 
 GetPage returns the Page field if non-nil, zero value otherwise.
 
 ### GetPageOk
 
-`func (o *StreamMonitorListResponse) GetPageOk() (*int32, bool)`
+`func (o *StreamMonitorListResponse) GetPageOk() (*int64, bool)`
 
 GetPageOk returns a tuple with the Page field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPage
 
-`func (o *StreamMonitorListResponse) SetPage(v int32)`
+`func (o *StreamMonitorListResponse) SetPage(v int64)`
 
 SetPage sets Page field to given value.
 
 
 ### GetPageSize
 
-`func (o *StreamMonitorListResponse) GetPageSize() int32`
+`func (o *StreamMonitorListResponse) GetPageSize() int64`
 
 GetPageSize returns the PageSize field if non-nil, zero value otherwise.
 
 ### GetPageSizeOk
 
-`func (o *StreamMonitorListResponse) GetPageSizeOk() (*int32, bool)`
+`func (o *StreamMonitorListResponse) GetPageSizeOk() (*int64, bool)`
 
 GetPageSizeOk returns a tuple with the PageSize field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPageSize
 
-`func (o *StreamMonitorListResponse) SetPageSize(v int32)`
+`func (o *StreamMonitorListResponse) SetPageSize(v int64)`
 
 SetPageSize sets PageSize field to given value.
 

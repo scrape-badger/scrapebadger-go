@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ProductId** | **int32** |  | 
+**ProductId** | **int64** |  | 
 **ProductPrice** | Pointer to [**NullablePrice**](Price.md) |  | [optional] 
 **IsInStock** | **bool** |  | 
 **Variants** | Pointer to [**[]Variant**](Variant.md) |  | [optional] 
@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 
 ### NewStockProduct
 
-`func NewStockProduct(productId int32, isInStock bool, ) *StockProduct`
+`func NewStockProduct(productId int64, isInStock bool, ) *StockProduct`
 
 NewStockProduct instantiates a new StockProduct object
 This constructor will assign default values to properties that have it defined,
@@ -30,20 +30,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetProductId
 
-`func (o *StockProduct) GetProductId() int32`
+`func (o *StockProduct) GetProductId() int64`
 
 GetProductId returns the ProductId field if non-nil, zero value otherwise.
 
 ### GetProductIdOk
 
-`func (o *StockProduct) GetProductIdOk() (*int32, bool)`
+`func (o *StockProduct) GetProductIdOk() (*int64, bool)`
 
 GetProductIdOk returns a tuple with the ProductId field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetProductId
 
-`func (o *StockProduct) SetProductId(v int32)`
+`func (o *StockProduct) SetProductId(v int64)`
 
 SetProductId sets ProductId field to given value.
 

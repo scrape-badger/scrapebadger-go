@@ -24,7 +24,7 @@ type AutoScout24FiltersResponse struct {
 	Market string `json:"market"`
 	SourceUrl string `json:"source_url"`
 	Filters map[string]interface{} `json:"filters"`
-	LatencyMs int32 `json:"latency_ms"`
+	LatencyMs int64 `json:"latency_ms"`
 }
 
 type _AutoScout24FiltersResponse AutoScout24FiltersResponse
@@ -33,7 +33,7 @@ type _AutoScout24FiltersResponse AutoScout24FiltersResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAutoScout24FiltersResponse(market string, sourceUrl string, filters map[string]interface{}, latencyMs int32) *AutoScout24FiltersResponse {
+func NewAutoScout24FiltersResponse(market string, sourceUrl string, filters map[string]interface{}, latencyMs int64) *AutoScout24FiltersResponse {
 	this := AutoScout24FiltersResponse{}
 	this.Market = market
 	this.SourceUrl = sourceUrl
@@ -123,9 +123,9 @@ func (o *AutoScout24FiltersResponse) SetFilters(v map[string]interface{}) {
 }
 
 // GetLatencyMs returns the LatencyMs field value
-func (o *AutoScout24FiltersResponse) GetLatencyMs() int32 {
+func (o *AutoScout24FiltersResponse) GetLatencyMs() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -134,7 +134,7 @@ func (o *AutoScout24FiltersResponse) GetLatencyMs() int32 {
 
 // GetLatencyMsOk returns a tuple with the LatencyMs field value
 // and a boolean to check if the value has been set.
-func (o *AutoScout24FiltersResponse) GetLatencyMsOk() (*int32, bool) {
+func (o *AutoScout24FiltersResponse) GetLatencyMsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -142,7 +142,7 @@ func (o *AutoScout24FiltersResponse) GetLatencyMsOk() (*int32, bool) {
 }
 
 // SetLatencyMs sets field value
-func (o *AutoScout24FiltersResponse) SetLatencyMs(v int32) {
+func (o *AutoScout24FiltersResponse) SetLatencyMs(v int64) {
 	o.LatencyMs = v
 }
 

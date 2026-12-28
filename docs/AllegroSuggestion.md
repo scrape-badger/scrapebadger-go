@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **CompletionText** | Pointer to **string** |  | [optional] [default to ""]
 **ImageSize** | Pointer to **string** |  | [optional] [default to ""]
-**ImageAspect** | Pointer to **NullableFloat32** |  | [optional] 
+**ImageAspect** | Pointer to **NullableFloat64** |  | [optional] 
 **GroupType** | **string** |  | 
 **DisplayType** | **string** |  | 
 **Query** | **string** |  | 
@@ -86,20 +86,20 @@ HasImageSize returns a boolean if a field has been set.
 
 ### GetImageAspect
 
-`func (o *AllegroSuggestion) GetImageAspect() float32`
+`func (o *AllegroSuggestion) GetImageAspect() float64`
 
 GetImageAspect returns the ImageAspect field if non-nil, zero value otherwise.
 
 ### GetImageAspectOk
 
-`func (o *AllegroSuggestion) GetImageAspectOk() (*float32, bool)`
+`func (o *AllegroSuggestion) GetImageAspectOk() (*float64, bool)`
 
 GetImageAspectOk returns a tuple with the ImageAspect field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetImageAspect
 
-`func (o *AllegroSuggestion) SetImageAspect(v float32)`
+`func (o *AllegroSuggestion) SetImageAspect(v float64)`
 
 SetImageAspect sets ImageAspect field to given value.
 

@@ -4,24 +4,24 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Position** | **int32** | 1-based place in Yelp&#39;s organic order across pages (page 2 starts at 11): Yelp&#39;s own number where it numbers the results; services searches are unnumbered and keep Yelp&#39;s order. For ads, the slot order. | 
+**Position** | **int64** | 1-based place in Yelp&#39;s organic order across pages (page 2 starts at 11): Yelp&#39;s own number where it numbers the results; services searches are unnumbered and keep Yelp&#39;s order. For ads, the slot order. | 
 **IsAd** | **bool** |  | 
 **Id** | **string** | Yelp encrypted business ID. | 
 **Alias** | **string** | Business slug used in /biz/&lt;alias&gt;. | 
 **Name** | **string** |  | 
 **Url** | **string** |  | 
-**Rating** | Pointer to **NullableFloat32** |  | [optional] 
-**ReviewCount** | Pointer to **NullableInt32** |  | [optional] 
-**Price** | Pointer to **NullableString** |  | [optional] 
-**PriceLevel** | Pointer to **NullableInt32** |  | [optional] 
+**Rating** | Pointer to **NullableFloat64** |  | [optional] 
+**ReviewCount** | Pointer to **NullableInt64** |  | [optional] 
+**Price** | Pointer to **NullableString** | Price symbols as shown, e.g. $$. | [optional] 
+**PriceLevel** | Pointer to **NullableInt64** |  | [optional] 
 **Categories** | Pointer to [**[]YelpCategory**](YelpCategory.md) |  | [optional] 
 **Neighborhoods** | Pointer to **[]string** |  | [optional] 
-**Address** | Pointer to **NullableString** |  | [optional] 
+**Address** | Pointer to **NullableString** | Street line as shown on the card. | [optional] 
 **City** | Pointer to **NullableString** |  | [optional] 
-**Phone** | Pointer to **NullableString** |  | [optional] 
+**Phone** | Pointer to **NullableString** | Shown on sponsored cards only. | [optional] 
 **Timezone** | Pointer to **NullableString** |  | [optional] 
 **OpeningHours** | Pointer to [**[]YelpHours**](YelpHours.md) |  | [optional] 
-**Snippet** | Pointer to **NullableString** |  | [optional] 
+**Snippet** | Pointer to **NullableString** | Short excerpt, not a full review. | [optional] 
 **SnippetType** | Pointer to **NullableString** |  | [optional] 
 **Highlights** | Pointer to **[]string** |  | [optional] 
 **Tags** | Pointer to **[]string** |  | [optional] 
@@ -30,13 +30,13 @@ Name | Type | Description | Notes
 **IsServiceAreaBusiness** | Pointer to **NullableBool** |  | [optional] 
 **IsYelpGuaranteed** | Pointer to **NullableBool** |  | [optional] 
 **HasVerifiedLicense** | Pointer to **NullableBool** |  | [optional] 
-**AdPlacement** | Pointer to **NullableString** |  | [optional] 
+**AdPlacement** | Pointer to **NullableString** | Ads only: Yelp&#39;s ad slot. | [optional] 
 
 ## Methods
 
 ### NewYelpBusiness
 
-`func NewYelpBusiness(position int32, isAd bool, id string, alias string, name string, url string, ) *YelpBusiness`
+`func NewYelpBusiness(position int64, isAd bool, id string, alias string, name string, url string, ) *YelpBusiness`
 
 NewYelpBusiness instantiates a new YelpBusiness object
 This constructor will assign default values to properties that have it defined,
@@ -53,20 +53,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetPosition
 
-`func (o *YelpBusiness) GetPosition() int32`
+`func (o *YelpBusiness) GetPosition() int64`
 
 GetPosition returns the Position field if non-nil, zero value otherwise.
 
 ### GetPositionOk
 
-`func (o *YelpBusiness) GetPositionOk() (*int32, bool)`
+`func (o *YelpBusiness) GetPositionOk() (*int64, bool)`
 
 GetPositionOk returns a tuple with the Position field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPosition
 
-`func (o *YelpBusiness) SetPosition(v int32)`
+`func (o *YelpBusiness) SetPosition(v int64)`
 
 SetPosition sets Position field to given value.
 
@@ -173,20 +173,20 @@ SetUrl sets Url field to given value.
 
 ### GetRating
 
-`func (o *YelpBusiness) GetRating() float32`
+`func (o *YelpBusiness) GetRating() float64`
 
 GetRating returns the Rating field if non-nil, zero value otherwise.
 
 ### GetRatingOk
 
-`func (o *YelpBusiness) GetRatingOk() (*float32, bool)`
+`func (o *YelpBusiness) GetRatingOk() (*float64, bool)`
 
 GetRatingOk returns a tuple with the Rating field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRating
 
-`func (o *YelpBusiness) SetRating(v float32)`
+`func (o *YelpBusiness) SetRating(v float64)`
 
 SetRating sets Rating field to given value.
 
@@ -208,20 +208,20 @@ HasRating returns a boolean if a field has been set.
 UnsetRating ensures that no value is present for Rating, not even an explicit nil
 ### GetReviewCount
 
-`func (o *YelpBusiness) GetReviewCount() int32`
+`func (o *YelpBusiness) GetReviewCount() int64`
 
 GetReviewCount returns the ReviewCount field if non-nil, zero value otherwise.
 
 ### GetReviewCountOk
 
-`func (o *YelpBusiness) GetReviewCountOk() (*int32, bool)`
+`func (o *YelpBusiness) GetReviewCountOk() (*int64, bool)`
 
 GetReviewCountOk returns a tuple with the ReviewCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetReviewCount
 
-`func (o *YelpBusiness) SetReviewCount(v int32)`
+`func (o *YelpBusiness) SetReviewCount(v int64)`
 
 SetReviewCount sets ReviewCount field to given value.
 
@@ -278,20 +278,20 @@ HasPrice returns a boolean if a field has been set.
 UnsetPrice ensures that no value is present for Price, not even an explicit nil
 ### GetPriceLevel
 
-`func (o *YelpBusiness) GetPriceLevel() int32`
+`func (o *YelpBusiness) GetPriceLevel() int64`
 
 GetPriceLevel returns the PriceLevel field if non-nil, zero value otherwise.
 
 ### GetPriceLevelOk
 
-`func (o *YelpBusiness) GetPriceLevelOk() (*int32, bool)`
+`func (o *YelpBusiness) GetPriceLevelOk() (*int64, bool)`
 
 GetPriceLevelOk returns a tuple with the PriceLevel field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPriceLevel
 
-`func (o *YelpBusiness) SetPriceLevel(v int32)`
+`func (o *YelpBusiness) SetPriceLevel(v int64)`
 
 SetPriceLevel sets PriceLevel field to given value.
 

@@ -6,8 +6,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Tag** | Pointer to **NullableString** |  | [optional] 
 **Query** | Pointer to **NullableString** |  | [optional] 
-**IntervalSeconds** | Pointer to **NullableFloat32** |  | [optional] 
-**MaxResultsPerPoll** | Pointer to **NullableInt32** |  | [optional] 
+**IntervalSeconds** | Pointer to **NullableFloat64** |  | [optional] 
+**MaxResultsPerPoll** | Pointer to **NullableInt64** |  | [optional] 
 **Status** | Pointer to **NullableString** |  | [optional] 
 **WebhookUrl** | Pointer to **NullableString** |  | [optional] 
 **WebhookSecret** | Pointer to **NullableString** |  | [optional] 
@@ -103,20 +103,20 @@ HasQuery returns a boolean if a field has been set.
 UnsetQuery ensures that no value is present for Query, not even an explicit nil
 ### GetIntervalSeconds
 
-`func (o *FilterRuleUpdate) GetIntervalSeconds() float32`
+`func (o *FilterRuleUpdate) GetIntervalSeconds() float64`
 
 GetIntervalSeconds returns the IntervalSeconds field if non-nil, zero value otherwise.
 
 ### GetIntervalSecondsOk
 
-`func (o *FilterRuleUpdate) GetIntervalSecondsOk() (*float32, bool)`
+`func (o *FilterRuleUpdate) GetIntervalSecondsOk() (*float64, bool)`
 
 GetIntervalSecondsOk returns a tuple with the IntervalSeconds field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetIntervalSeconds
 
-`func (o *FilterRuleUpdate) SetIntervalSeconds(v float32)`
+`func (o *FilterRuleUpdate) SetIntervalSeconds(v float64)`
 
 SetIntervalSeconds sets IntervalSeconds field to given value.
 
@@ -138,20 +138,20 @@ HasIntervalSeconds returns a boolean if a field has been set.
 UnsetIntervalSeconds ensures that no value is present for IntervalSeconds, not even an explicit nil
 ### GetMaxResultsPerPoll
 
-`func (o *FilterRuleUpdate) GetMaxResultsPerPoll() int32`
+`func (o *FilterRuleUpdate) GetMaxResultsPerPoll() int64`
 
 GetMaxResultsPerPoll returns the MaxResultsPerPoll field if non-nil, zero value otherwise.
 
 ### GetMaxResultsPerPollOk
 
-`func (o *FilterRuleUpdate) GetMaxResultsPerPollOk() (*int32, bool)`
+`func (o *FilterRuleUpdate) GetMaxResultsPerPollOk() (*int64, bool)`
 
 GetMaxResultsPerPollOk returns a tuple with the MaxResultsPerPoll field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetMaxResultsPerPoll
 
-`func (o *FilterRuleUpdate) SetMaxResultsPerPoll(v int32)`
+`func (o *FilterRuleUpdate) SetMaxResultsPerPoll(v int64)`
 
 SetMaxResultsPerPoll sets MaxResultsPerPoll field to given value.
 

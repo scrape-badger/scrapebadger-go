@@ -8,15 +8,15 @@ Name | Type | Description | Notes
 **Name** | **string** |  | 
 **Domain** | **string** |  | 
 **LogoUrl** | Pointer to **NullableString** |  | [optional] 
-**TrustScore** | Pointer to **NullableFloat32** |  | [optional] 
-**Stars** | Pointer to **NullableFloat32** |  | [optional] 
-**ReviewCount** | **int32** |  | 
+**TrustScore** | Pointer to **NullableFloat64** |  | [optional] 
+**Stars** | Pointer to **NullableFloat64** |  | [optional] 
+**ReviewCount** | **int64** |  | 
 
 ## Methods
 
 ### NewSimilarBusiness
 
-`func NewSimilarBusiness(id string, name string, domain string, reviewCount int32, ) *SimilarBusiness`
+`func NewSimilarBusiness(id string, name string, domain string, reviewCount int64, ) *SimilarBusiness`
 
 NewSimilarBusiness instantiates a new SimilarBusiness object
 This constructor will assign default values to properties that have it defined,
@@ -128,20 +128,20 @@ HasLogoUrl returns a boolean if a field has been set.
 UnsetLogoUrl ensures that no value is present for LogoUrl, not even an explicit nil
 ### GetTrustScore
 
-`func (o *SimilarBusiness) GetTrustScore() float32`
+`func (o *SimilarBusiness) GetTrustScore() float64`
 
 GetTrustScore returns the TrustScore field if non-nil, zero value otherwise.
 
 ### GetTrustScoreOk
 
-`func (o *SimilarBusiness) GetTrustScoreOk() (*float32, bool)`
+`func (o *SimilarBusiness) GetTrustScoreOk() (*float64, bool)`
 
 GetTrustScoreOk returns a tuple with the TrustScore field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTrustScore
 
-`func (o *SimilarBusiness) SetTrustScore(v float32)`
+`func (o *SimilarBusiness) SetTrustScore(v float64)`
 
 SetTrustScore sets TrustScore field to given value.
 
@@ -163,20 +163,20 @@ HasTrustScore returns a boolean if a field has been set.
 UnsetTrustScore ensures that no value is present for TrustScore, not even an explicit nil
 ### GetStars
 
-`func (o *SimilarBusiness) GetStars() float32`
+`func (o *SimilarBusiness) GetStars() float64`
 
 GetStars returns the Stars field if non-nil, zero value otherwise.
 
 ### GetStarsOk
 
-`func (o *SimilarBusiness) GetStarsOk() (*float32, bool)`
+`func (o *SimilarBusiness) GetStarsOk() (*float64, bool)`
 
 GetStarsOk returns a tuple with the Stars field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetStars
 
-`func (o *SimilarBusiness) SetStars(v float32)`
+`func (o *SimilarBusiness) SetStars(v float64)`
 
 SetStars sets Stars field to given value.
 
@@ -198,20 +198,20 @@ HasStars returns a boolean if a field has been set.
 UnsetStars ensures that no value is present for Stars, not even an explicit nil
 ### GetReviewCount
 
-`func (o *SimilarBusiness) GetReviewCount() int32`
+`func (o *SimilarBusiness) GetReviewCount() int64`
 
 GetReviewCount returns the ReviewCount field if non-nil, zero value otherwise.
 
 ### GetReviewCountOk
 
-`func (o *SimilarBusiness) GetReviewCountOk() (*int32, bool)`
+`func (o *SimilarBusiness) GetReviewCountOk() (*int64, bool)`
 
 GetReviewCountOk returns a tuple with the ReviewCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetReviewCount
 
-`func (o *SimilarBusiness) SetReviewCount(v int32)`
+`func (o *SimilarBusiness) SetReviewCount(v int64)`
 
 SetReviewCount sets ReviewCount field to given value.
 

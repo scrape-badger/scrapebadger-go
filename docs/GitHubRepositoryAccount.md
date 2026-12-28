@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Login** | **string** |  | 
 **Link** | Pointer to **NullableString** |  | [optional] 
-**Id** | Pointer to **NullableInt32** |  | [optional] 
+**Id** | Pointer to **NullableInt64** |  | [optional] 
 **AvatarUrl** | Pointer to **NullableString** |  | [optional] 
 **NodeId** | Pointer to **NullableString** |  | [optional] 
 **Name** | Pointer to **NullableString** |  | [optional] 
@@ -88,20 +88,20 @@ HasLink returns a boolean if a field has been set.
 UnsetLink ensures that no value is present for Link, not even an explicit nil
 ### GetId
 
-`func (o *GitHubRepositoryAccount) GetId() int32`
+`func (o *GitHubRepositoryAccount) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *GitHubRepositoryAccount) GetIdOk() (*int32, bool)`
+`func (o *GitHubRepositoryAccount) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *GitHubRepositoryAccount) SetId(v int32)`
+`func (o *GitHubRepositoryAccount) SetId(v int64)`
 
 SetId sets Id field to given value.
 

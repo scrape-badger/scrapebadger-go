@@ -30,8 +30,8 @@ type StreamMonitorResponse struct {
 	WebhookUrl NullableString `json:"webhook_url"`
 	WebhookSecretSet bool `json:"webhook_secret_set"`
 	FilterTypes []string `json:"filter_types"`
-	CreditsPerAccountPerDay float32 `json:"credits_per_account_per_day"`
-	EstimatedCreditsPerDay float32 `json:"estimated_credits_per_day"`
+	CreditsPerAccountPerDay float64 `json:"credits_per_account_per_day"`
+	EstimatedCreditsPerDay float64 `json:"estimated_credits_per_day"`
 	PricingTier string `json:"pricing_tier"`
 	CreatedAt time.Time `json:"created_at"`
 	UpdatedAt time.Time `json:"updated_at"`
@@ -43,7 +43,7 @@ type _StreamMonitorResponse StreamMonitorResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewStreamMonitorResponse(id string, name string, usernames []string, status string, statusReason NullableString, webhookUrl NullableString, webhookSecretSet bool, filterTypes []string, creditsPerAccountPerDay float32, estimatedCreditsPerDay float32, pricingTier string, createdAt time.Time, updatedAt time.Time) *StreamMonitorResponse {
+func NewStreamMonitorResponse(id string, name string, usernames []string, status string, statusReason NullableString, webhookUrl NullableString, webhookSecretSet bool, filterTypes []string, creditsPerAccountPerDay float64, estimatedCreditsPerDay float64, pricingTier string, createdAt time.Time, updatedAt time.Time) *StreamMonitorResponse {
 	this := StreamMonitorResponse{}
 	this.Id = id
 	this.Name = name
@@ -268,9 +268,9 @@ func (o *StreamMonitorResponse) SetFilterTypes(v []string) {
 }
 
 // GetCreditsPerAccountPerDay returns the CreditsPerAccountPerDay field value
-func (o *StreamMonitorResponse) GetCreditsPerAccountPerDay() float32 {
+func (o *StreamMonitorResponse) GetCreditsPerAccountPerDay() float64 {
 	if o == nil {
-		var ret float32
+		var ret float64
 		return ret
 	}
 
@@ -279,7 +279,7 @@ func (o *StreamMonitorResponse) GetCreditsPerAccountPerDay() float32 {
 
 // GetCreditsPerAccountPerDayOk returns a tuple with the CreditsPerAccountPerDay field value
 // and a boolean to check if the value has been set.
-func (o *StreamMonitorResponse) GetCreditsPerAccountPerDayOk() (*float32, bool) {
+func (o *StreamMonitorResponse) GetCreditsPerAccountPerDayOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -287,14 +287,14 @@ func (o *StreamMonitorResponse) GetCreditsPerAccountPerDayOk() (*float32, bool) 
 }
 
 // SetCreditsPerAccountPerDay sets field value
-func (o *StreamMonitorResponse) SetCreditsPerAccountPerDay(v float32) {
+func (o *StreamMonitorResponse) SetCreditsPerAccountPerDay(v float64) {
 	o.CreditsPerAccountPerDay = v
 }
 
 // GetEstimatedCreditsPerDay returns the EstimatedCreditsPerDay field value
-func (o *StreamMonitorResponse) GetEstimatedCreditsPerDay() float32 {
+func (o *StreamMonitorResponse) GetEstimatedCreditsPerDay() float64 {
 	if o == nil {
-		var ret float32
+		var ret float64
 		return ret
 	}
 
@@ -303,7 +303,7 @@ func (o *StreamMonitorResponse) GetEstimatedCreditsPerDay() float32 {
 
 // GetEstimatedCreditsPerDayOk returns a tuple with the EstimatedCreditsPerDay field value
 // and a boolean to check if the value has been set.
-func (o *StreamMonitorResponse) GetEstimatedCreditsPerDayOk() (*float32, bool) {
+func (o *StreamMonitorResponse) GetEstimatedCreditsPerDayOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -311,7 +311,7 @@ func (o *StreamMonitorResponse) GetEstimatedCreditsPerDayOk() (*float32, bool) {
 }
 
 // SetEstimatedCreditsPerDay sets field value
-func (o *StreamMonitorResponse) SetEstimatedCreditsPerDay(v float32) {
+func (o *StreamMonitorResponse) SetEstimatedCreditsPerDay(v float64) {
 	o.EstimatedCreditsPerDay = v
 }
 

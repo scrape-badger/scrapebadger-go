@@ -22,9 +22,9 @@ var _ MappedNullable = &StreamMonitorListResponse{}
 // StreamMonitorListResponse Paginated list of stream monitors.
 type StreamMonitorListResponse struct {
 	Monitors []StreamMonitorResponse `json:"monitors"`
-	Total int32 `json:"total"`
-	Page int32 `json:"page"`
-	PageSize int32 `json:"page_size"`
+	Total int64 `json:"total"`
+	Page int64 `json:"page"`
+	PageSize int64 `json:"page_size"`
 }
 
 type _StreamMonitorListResponse StreamMonitorListResponse
@@ -33,7 +33,7 @@ type _StreamMonitorListResponse StreamMonitorListResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewStreamMonitorListResponse(monitors []StreamMonitorResponse, total int32, page int32, pageSize int32) *StreamMonitorListResponse {
+func NewStreamMonitorListResponse(monitors []StreamMonitorResponse, total int64, page int64, pageSize int64) *StreamMonitorListResponse {
 	this := StreamMonitorListResponse{}
 	this.Monitors = monitors
 	this.Total = total
@@ -75,9 +75,9 @@ func (o *StreamMonitorListResponse) SetMonitors(v []StreamMonitorResponse) {
 }
 
 // GetTotal returns the Total field value
-func (o *StreamMonitorListResponse) GetTotal() int32 {
+func (o *StreamMonitorListResponse) GetTotal() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -86,7 +86,7 @@ func (o *StreamMonitorListResponse) GetTotal() int32 {
 
 // GetTotalOk returns a tuple with the Total field value
 // and a boolean to check if the value has been set.
-func (o *StreamMonitorListResponse) GetTotalOk() (*int32, bool) {
+func (o *StreamMonitorListResponse) GetTotalOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -94,14 +94,14 @@ func (o *StreamMonitorListResponse) GetTotalOk() (*int32, bool) {
 }
 
 // SetTotal sets field value
-func (o *StreamMonitorListResponse) SetTotal(v int32) {
+func (o *StreamMonitorListResponse) SetTotal(v int64) {
 	o.Total = v
 }
 
 // GetPage returns the Page field value
-func (o *StreamMonitorListResponse) GetPage() int32 {
+func (o *StreamMonitorListResponse) GetPage() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -110,7 +110,7 @@ func (o *StreamMonitorListResponse) GetPage() int32 {
 
 // GetPageOk returns a tuple with the Page field value
 // and a boolean to check if the value has been set.
-func (o *StreamMonitorListResponse) GetPageOk() (*int32, bool) {
+func (o *StreamMonitorListResponse) GetPageOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -118,14 +118,14 @@ func (o *StreamMonitorListResponse) GetPageOk() (*int32, bool) {
 }
 
 // SetPage sets field value
-func (o *StreamMonitorListResponse) SetPage(v int32) {
+func (o *StreamMonitorListResponse) SetPage(v int64) {
 	o.Page = v
 }
 
 // GetPageSize returns the PageSize field value
-func (o *StreamMonitorListResponse) GetPageSize() int32 {
+func (o *StreamMonitorListResponse) GetPageSize() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -134,7 +134,7 @@ func (o *StreamMonitorListResponse) GetPageSize() int32 {
 
 // GetPageSizeOk returns a tuple with the PageSize field value
 // and a boolean to check if the value has been set.
-func (o *StreamMonitorListResponse) GetPageSizeOk() (*int32, bool) {
+func (o *StreamMonitorListResponse) GetPageSizeOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -142,7 +142,7 @@ func (o *StreamMonitorListResponse) GetPageSizeOk() (*int32, bool) {
 }
 
 // SetPageSize sets field value
-func (o *StreamMonitorListResponse) SetPageSize(v int32) {
+func (o *StreamMonitorListResponse) SetPageSize(v int64) {
 	o.PageSize = v
 }
 

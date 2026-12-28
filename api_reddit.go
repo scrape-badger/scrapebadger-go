@@ -27,18 +27,18 @@ type ApiRedditGetCrossPostsRequest struct {
 	ctx context.Context
 	ApiService *RedditAPIService
 	postId string
-	limit *int32
+	limit *int64
 	after *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
 
-func (r ApiRedditGetCrossPostsRequest) Limit(limit int32) ApiRedditGetCrossPostsRequest {
+func (r ApiRedditGetCrossPostsRequest) Limit(limit int64) ApiRedditGetCrossPostsRequest {
 	r.limit = &limit
 	return r
 }
@@ -73,7 +73,7 @@ func (r ApiRedditGetCrossPostsRequest) Async(async bool) ApiRedditGetCrossPostsR
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiRedditGetCrossPostsRequest) AsyncWait(asyncWait int32) ApiRedditGetCrossPostsRequest {
+func (r ApiRedditGetCrossPostsRequest) AsyncWait(asyncWait int64) ApiRedditGetCrossPostsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -136,7 +136,7 @@ func (a *RedditAPIService) RedditGetCrossPostsExecute(r ApiRedditGetCrossPostsRe
 	if r.limit != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
 	} else {
-		var defaultValue int32 = 25
+		var defaultValue int64 = 25
 		r.limit = &defaultValue
 	}
 	if r.after != nil {
@@ -247,13 +247,13 @@ type ApiRedditGetPostCommentsRequest struct {
 	ApiService *RedditAPIService
 	postId string
 	sort *string
-	limit *int32
-	depth *int32
+	limit *int64
+	depth *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -264,12 +264,12 @@ func (r ApiRedditGetPostCommentsRequest) Sort(sort string) ApiRedditGetPostComme
 	return r
 }
 
-func (r ApiRedditGetPostCommentsRequest) Limit(limit int32) ApiRedditGetPostCommentsRequest {
+func (r ApiRedditGetPostCommentsRequest) Limit(limit int64) ApiRedditGetPostCommentsRequest {
 	r.limit = &limit
 	return r
 }
 
-func (r ApiRedditGetPostCommentsRequest) Depth(depth int32) ApiRedditGetPostCommentsRequest {
+func (r ApiRedditGetPostCommentsRequest) Depth(depth int64) ApiRedditGetPostCommentsRequest {
 	r.depth = &depth
 	return r
 }
@@ -299,7 +299,7 @@ func (r ApiRedditGetPostCommentsRequest) Async(async bool) ApiRedditGetPostComme
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiRedditGetPostCommentsRequest) AsyncWait(asyncWait int32) ApiRedditGetPostCommentsRequest {
+func (r ApiRedditGetPostCommentsRequest) AsyncWait(asyncWait int64) ApiRedditGetPostCommentsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -368,7 +368,7 @@ func (a *RedditAPIService) RedditGetPostCommentsExecute(r ApiRedditGetPostCommen
 	if r.limit != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
 	} else {
-		var defaultValue int32 = 25
+		var defaultValue int64 = 25
 		r.limit = &defaultValue
 	}
 	if r.depth != nil {
@@ -482,7 +482,7 @@ type ApiRedditGetPostDetailRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -512,7 +512,7 @@ func (r ApiRedditGetPostDetailRequest) Async(async bool) ApiRedditGetPostDetailR
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiRedditGetPostDetailRequest) AsyncWait(asyncWait int32) ApiRedditGetPostDetailRequest {
+func (r ApiRedditGetPostDetailRequest) AsyncWait(asyncWait int64) ApiRedditGetPostDetailRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -678,13 +678,13 @@ type ApiRedditGetPostsByDomainRequest struct {
 	domain string
 	sort *string
 	t *string
-	limit *int32
+	limit *int64
 	after *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -699,7 +699,7 @@ func (r ApiRedditGetPostsByDomainRequest) T(t string) ApiRedditGetPostsByDomainR
 	return r
 }
 
-func (r ApiRedditGetPostsByDomainRequest) Limit(limit int32) ApiRedditGetPostsByDomainRequest {
+func (r ApiRedditGetPostsByDomainRequest) Limit(limit int64) ApiRedditGetPostsByDomainRequest {
 	r.limit = &limit
 	return r
 }
@@ -734,7 +734,7 @@ func (r ApiRedditGetPostsByDomainRequest) Async(async bool) ApiRedditGetPostsByD
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiRedditGetPostsByDomainRequest) AsyncWait(asyncWait int32) ApiRedditGetPostsByDomainRequest {
+func (r ApiRedditGetPostsByDomainRequest) AsyncWait(asyncWait int64) ApiRedditGetPostsByDomainRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -809,7 +809,7 @@ func (a *RedditAPIService) RedditGetPostsByDomainExecute(r ApiRedditGetPostsByDo
 	if r.limit != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
 	} else {
-		var defaultValue int32 = 25
+		var defaultValue int64 = 25
 		r.limit = &defaultValue
 	}
 	if r.after != nil {
@@ -923,7 +923,7 @@ type ApiRedditGetSubredditInfoRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -953,7 +953,7 @@ func (r ApiRedditGetSubredditInfoRequest) Async(async bool) ApiRedditGetSubreddi
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiRedditGetSubredditInfoRequest) AsyncWait(asyncWait int32) ApiRedditGetSubredditInfoRequest {
+func (r ApiRedditGetSubredditInfoRequest) AsyncWait(asyncWait int64) ApiRedditGetSubredditInfoRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1119,13 +1119,13 @@ type ApiRedditGetSubredditPostsRequest struct {
 	subreddit string
 	sort *string
 	t *string
-	limit *int32
+	limit *int64
 	after *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1142,7 +1142,7 @@ func (r ApiRedditGetSubredditPostsRequest) T(t string) ApiRedditGetSubredditPost
 	return r
 }
 
-func (r ApiRedditGetSubredditPostsRequest) Limit(limit int32) ApiRedditGetSubredditPostsRequest {
+func (r ApiRedditGetSubredditPostsRequest) Limit(limit int64) ApiRedditGetSubredditPostsRequest {
 	r.limit = &limit
 	return r
 }
@@ -1177,7 +1177,7 @@ func (r ApiRedditGetSubredditPostsRequest) Async(async bool) ApiRedditGetSubredd
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiRedditGetSubredditPostsRequest) AsyncWait(asyncWait int32) ApiRedditGetSubredditPostsRequest {
+func (r ApiRedditGetSubredditPostsRequest) AsyncWait(asyncWait int64) ApiRedditGetSubredditPostsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1252,7 +1252,7 @@ func (a *RedditAPIService) RedditGetSubredditPostsExecute(r ApiRedditGetSubreddi
 	if r.limit != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
 	} else {
-		var defaultValue int32 = 25
+		var defaultValue int64 = 25
 		r.limit = &defaultValue
 	}
 	if r.after != nil {
@@ -1366,7 +1366,7 @@ type ApiRedditGetSubredditRulesRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1396,7 +1396,7 @@ func (r ApiRedditGetSubredditRulesRequest) Async(async bool) ApiRedditGetSubredd
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiRedditGetSubredditRulesRequest) AsyncWait(asyncWait int32) ApiRedditGetSubredditRulesRequest {
+func (r ApiRedditGetSubredditRulesRequest) AsyncWait(asyncWait int64) ApiRedditGetSubredditRulesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1561,13 +1561,13 @@ type ApiRedditGetTrendingPostsRequest struct {
 	ApiService *RedditAPIService
 	sort *string
 	t *string
-	limit *int32
+	limit *int64
 	after *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1584,7 +1584,7 @@ func (r ApiRedditGetTrendingPostsRequest) T(t string) ApiRedditGetTrendingPostsR
 	return r
 }
 
-func (r ApiRedditGetTrendingPostsRequest) Limit(limit int32) ApiRedditGetTrendingPostsRequest {
+func (r ApiRedditGetTrendingPostsRequest) Limit(limit int64) ApiRedditGetTrendingPostsRequest {
 	r.limit = &limit
 	return r
 }
@@ -1619,7 +1619,7 @@ func (r ApiRedditGetTrendingPostsRequest) Async(async bool) ApiRedditGetTrending
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiRedditGetTrendingPostsRequest) AsyncWait(asyncWait int32) ApiRedditGetTrendingPostsRequest {
+func (r ApiRedditGetTrendingPostsRequest) AsyncWait(asyncWait int64) ApiRedditGetTrendingPostsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1691,7 +1691,7 @@ func (a *RedditAPIService) RedditGetTrendingPostsExecute(r ApiRedditGetTrendingP
 	if r.limit != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
 	} else {
-		var defaultValue int32 = 25
+		var defaultValue int64 = 25
 		r.limit = &defaultValue
 	}
 	if r.after != nil {
@@ -1805,7 +1805,7 @@ type ApiRedditGetUserProfileRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1835,7 +1835,7 @@ func (r ApiRedditGetUserProfileRequest) Async(async bool) ApiRedditGetUserProfil
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiRedditGetUserProfileRequest) AsyncWait(asyncWait int32) ApiRedditGetUserProfileRequest {
+func (r ApiRedditGetUserProfileRequest) AsyncWait(asyncWait int64) ApiRedditGetUserProfileRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2001,13 +2001,13 @@ type ApiRedditGetUserSCommentsRequest struct {
 	username string
 	sort *string
 	t *string
-	limit *int32
+	limit *int64
 	after *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2022,7 +2022,7 @@ func (r ApiRedditGetUserSCommentsRequest) T(t string) ApiRedditGetUserSCommentsR
 	return r
 }
 
-func (r ApiRedditGetUserSCommentsRequest) Limit(limit int32) ApiRedditGetUserSCommentsRequest {
+func (r ApiRedditGetUserSCommentsRequest) Limit(limit int64) ApiRedditGetUserSCommentsRequest {
 	r.limit = &limit
 	return r
 }
@@ -2057,7 +2057,7 @@ func (r ApiRedditGetUserSCommentsRequest) Async(async bool) ApiRedditGetUserSCom
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiRedditGetUserSCommentsRequest) AsyncWait(asyncWait int32) ApiRedditGetUserSCommentsRequest {
+func (r ApiRedditGetUserSCommentsRequest) AsyncWait(asyncWait int64) ApiRedditGetUserSCommentsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2132,7 +2132,7 @@ func (a *RedditAPIService) RedditGetUserSCommentsExecute(r ApiRedditGetUserSComm
 	if r.limit != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
 	} else {
-		var defaultValue int32 = 25
+		var defaultValue int64 = 25
 		r.limit = &defaultValue
 	}
 	if r.after != nil {
@@ -2246,7 +2246,7 @@ type ApiRedditGetUserSModeratedSubredditsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2276,7 +2276,7 @@ func (r ApiRedditGetUserSModeratedSubredditsRequest) Async(async bool) ApiReddit
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiRedditGetUserSModeratedSubredditsRequest) AsyncWait(asyncWait int32) ApiRedditGetUserSModeratedSubredditsRequest {
+func (r ApiRedditGetUserSModeratedSubredditsRequest) AsyncWait(asyncWait int64) ApiRedditGetUserSModeratedSubredditsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2442,13 +2442,13 @@ type ApiRedditGetUserSPostsRequest struct {
 	username string
 	sort *string
 	t *string
-	limit *int32
+	limit *int64
 	after *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2463,7 +2463,7 @@ func (r ApiRedditGetUserSPostsRequest) T(t string) ApiRedditGetUserSPostsRequest
 	return r
 }
 
-func (r ApiRedditGetUserSPostsRequest) Limit(limit int32) ApiRedditGetUserSPostsRequest {
+func (r ApiRedditGetUserSPostsRequest) Limit(limit int64) ApiRedditGetUserSPostsRequest {
 	r.limit = &limit
 	return r
 }
@@ -2498,7 +2498,7 @@ func (r ApiRedditGetUserSPostsRequest) Async(async bool) ApiRedditGetUserSPostsR
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiRedditGetUserSPostsRequest) AsyncWait(asyncWait int32) ApiRedditGetUserSPostsRequest {
+func (r ApiRedditGetUserSPostsRequest) AsyncWait(asyncWait int64) ApiRedditGetUserSPostsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2573,7 +2573,7 @@ func (a *RedditAPIService) RedditGetUserSPostsExecute(r ApiRedditGetUserSPostsRe
 	if r.limit != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
 	} else {
-		var defaultValue int32 = 25
+		var defaultValue int64 = 25
 		r.limit = &defaultValue
 	}
 	if r.after != nil {
@@ -2687,7 +2687,7 @@ type ApiRedditGetUserSTrophiesRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2717,7 +2717,7 @@ func (r ApiRedditGetUserSTrophiesRequest) Async(async bool) ApiRedditGetUserSTro
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiRedditGetUserSTrophiesRequest) AsyncWait(asyncWait int32) ApiRedditGetUserSTrophiesRequest {
+func (r ApiRedditGetUserSTrophiesRequest) AsyncWait(asyncWait int64) ApiRedditGetUserSTrophiesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2886,7 +2886,7 @@ type ApiRedditGetWikiPageContentRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2916,7 +2916,7 @@ func (r ApiRedditGetWikiPageContentRequest) Async(async bool) ApiRedditGetWikiPa
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiRedditGetWikiPageContentRequest) AsyncWait(asyncWait int32) ApiRedditGetWikiPageContentRequest {
+func (r ApiRedditGetWikiPageContentRequest) AsyncWait(asyncWait int64) ApiRedditGetWikiPageContentRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -3087,7 +3087,7 @@ type ApiRedditListWikiPagesRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -3117,7 +3117,7 @@ func (r ApiRedditListWikiPagesRequest) Async(async bool) ApiRedditListWikiPagesR
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiRedditListWikiPagesRequest) AsyncWait(asyncWait int32) ApiRedditListWikiPagesRequest {
+func (r ApiRedditListWikiPagesRequest) AsyncWait(asyncWait int64) ApiRedditListWikiPagesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -3280,18 +3280,18 @@ func (a *RedditAPIService) RedditListWikiPagesExecute(r ApiRedditListWikiPagesRe
 type ApiRedditNewSubredditsRequest struct {
 	ctx context.Context
 	ApiService *RedditAPIService
-	limit *int32
+	limit *int64
 	after *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
 
-func (r ApiRedditNewSubredditsRequest) Limit(limit int32) ApiRedditNewSubredditsRequest {
+func (r ApiRedditNewSubredditsRequest) Limit(limit int64) ApiRedditNewSubredditsRequest {
 	r.limit = &limit
 	return r
 }
@@ -3326,7 +3326,7 @@ func (r ApiRedditNewSubredditsRequest) Async(async bool) ApiRedditNewSubredditsR
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiRedditNewSubredditsRequest) AsyncWait(asyncWait int32) ApiRedditNewSubredditsRequest {
+func (r ApiRedditNewSubredditsRequest) AsyncWait(asyncWait int64) ApiRedditNewSubredditsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -3386,7 +3386,7 @@ func (a *RedditAPIService) RedditNewSubredditsExecute(r ApiRedditNewSubredditsRe
 	if r.limit != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
 	} else {
-		var defaultValue int32 = 25
+		var defaultValue int64 = 25
 		r.limit = &defaultValue
 	}
 	if r.after != nil {
@@ -3495,18 +3495,18 @@ func (a *RedditAPIService) RedditNewSubredditsExecute(r ApiRedditNewSubredditsRe
 type ApiRedditPopularSubredditsRequest struct {
 	ctx context.Context
 	ApiService *RedditAPIService
-	limit *int32
+	limit *int64
 	after *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
 
-func (r ApiRedditPopularSubredditsRequest) Limit(limit int32) ApiRedditPopularSubredditsRequest {
+func (r ApiRedditPopularSubredditsRequest) Limit(limit int64) ApiRedditPopularSubredditsRequest {
 	r.limit = &limit
 	return r
 }
@@ -3541,7 +3541,7 @@ func (r ApiRedditPopularSubredditsRequest) Async(async bool) ApiRedditPopularSub
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiRedditPopularSubredditsRequest) AsyncWait(asyncWait int32) ApiRedditPopularSubredditsRequest {
+func (r ApiRedditPopularSubredditsRequest) AsyncWait(asyncWait int64) ApiRedditPopularSubredditsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -3601,7 +3601,7 @@ func (a *RedditAPIService) RedditPopularSubredditsExecute(r ApiRedditPopularSubr
 	if r.limit != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
 	} else {
-		var defaultValue int32 = 25
+		var defaultValue int64 = 25
 		r.limit = &defaultValue
 	}
 	if r.after != nil {
@@ -3936,13 +3936,13 @@ type ApiRedditSearchRedditPostsRequest struct {
 	subreddit *string
 	sort *string
 	t *string
-	limit *int32
+	limit *int64
 	after *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -3971,7 +3971,7 @@ func (r ApiRedditSearchRedditPostsRequest) T(t string) ApiRedditSearchRedditPost
 	return r
 }
 
-func (r ApiRedditSearchRedditPostsRequest) Limit(limit int32) ApiRedditSearchRedditPostsRequest {
+func (r ApiRedditSearchRedditPostsRequest) Limit(limit int64) ApiRedditSearchRedditPostsRequest {
 	r.limit = &limit
 	return r
 }
@@ -4006,7 +4006,7 @@ func (r ApiRedditSearchRedditPostsRequest) Async(async bool) ApiRedditSearchRedd
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiRedditSearchRedditPostsRequest) AsyncWait(asyncWait int32) ApiRedditSearchRedditPostsRequest {
+func (r ApiRedditSearchRedditPostsRequest) AsyncWait(asyncWait int64) ApiRedditSearchRedditPostsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -4094,7 +4094,7 @@ func (a *RedditAPIService) RedditSearchRedditPostsExecute(r ApiRedditSearchReddi
 	if r.limit != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
 	} else {
-		var defaultValue int32 = 25
+		var defaultValue int64 = 25
 		r.limit = &defaultValue
 	}
 	if r.after != nil {
@@ -4204,13 +4204,13 @@ type ApiRedditSearchSubredditsRequest struct {
 	ctx context.Context
 	ApiService *RedditAPIService
 	q *string
-	limit *int32
+	limit *int64
 	after *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -4221,7 +4221,7 @@ func (r ApiRedditSearchSubredditsRequest) Q(q string) ApiRedditSearchSubredditsR
 	return r
 }
 
-func (r ApiRedditSearchSubredditsRequest) Limit(limit int32) ApiRedditSearchSubredditsRequest {
+func (r ApiRedditSearchSubredditsRequest) Limit(limit int64) ApiRedditSearchSubredditsRequest {
 	r.limit = &limit
 	return r
 }
@@ -4256,7 +4256,7 @@ func (r ApiRedditSearchSubredditsRequest) Async(async bool) ApiRedditSearchSubre
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiRedditSearchSubredditsRequest) AsyncWait(asyncWait int32) ApiRedditSearchSubredditsRequest {
+func (r ApiRedditSearchSubredditsRequest) AsyncWait(asyncWait int64) ApiRedditSearchSubredditsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -4325,7 +4325,7 @@ func (a *RedditAPIService) RedditSearchSubredditsExecute(r ApiRedditSearchSubred
 	if r.limit != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
 	} else {
-		var defaultValue int32 = 25
+		var defaultValue int64 = 25
 		r.limit = &defaultValue
 	}
 	if r.after != nil {
@@ -4435,13 +4435,13 @@ type ApiRedditSearchUsersRequest struct {
 	ctx context.Context
 	ApiService *RedditAPIService
 	q *string
-	limit *int32
+	limit *int64
 	after *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -4452,7 +4452,7 @@ func (r ApiRedditSearchUsersRequest) Q(q string) ApiRedditSearchUsersRequest {
 	return r
 }
 
-func (r ApiRedditSearchUsersRequest) Limit(limit int32) ApiRedditSearchUsersRequest {
+func (r ApiRedditSearchUsersRequest) Limit(limit int64) ApiRedditSearchUsersRequest {
 	r.limit = &limit
 	return r
 }
@@ -4487,7 +4487,7 @@ func (r ApiRedditSearchUsersRequest) Async(async bool) ApiRedditSearchUsersReque
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiRedditSearchUsersRequest) AsyncWait(asyncWait int32) ApiRedditSearchUsersRequest {
+func (r ApiRedditSearchUsersRequest) AsyncWait(asyncWait int64) ApiRedditSearchUsersRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -4555,7 +4555,7 @@ func (a *RedditAPIService) RedditSearchUsersExecute(r ApiRedditSearchUsersReques
 	if r.limit != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
 	} else {
-		var defaultValue int32 = 25
+		var defaultValue int64 = 25
 		r.limit = &defaultValue
 	}
 	if r.after != nil {

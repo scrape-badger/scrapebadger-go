@@ -32,7 +32,7 @@ type ApiWallapopAutocompleteRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -74,7 +74,7 @@ func (r ApiWallapopAutocompleteRequest) Async(async bool) ApiWallapopAutocomplet
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiWallapopAutocompleteRequest) AsyncWait(asyncWait int32) ApiWallapopAutocompleteRequest {
+func (r ApiWallapopAutocompleteRequest) AsyncWait(asyncWait int64) ApiWallapopAutocompleteRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -250,7 +250,7 @@ type ApiWallapopGetListingDetailRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -286,7 +286,7 @@ func (r ApiWallapopGetListingDetailRequest) Async(async bool) ApiWallapopGetList
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiWallapopGetListingDetailRequest) AsyncWait(asyncWait int32) ApiWallapopGetListingDetailRequest {
+func (r ApiWallapopGetListingDetailRequest) AsyncWait(asyncWait int64) ApiWallapopGetListingDetailRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -462,7 +462,7 @@ type ApiWallapopGetUserListingsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -504,7 +504,7 @@ func (r ApiWallapopGetUserListingsRequest) Async(async bool) ApiWallapopGetUserL
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiWallapopGetUserListingsRequest) AsyncWait(asyncWait int32) ApiWallapopGetUserListingsRequest {
+func (r ApiWallapopGetUserListingsRequest) AsyncWait(asyncWait int64) ApiWallapopGetUserListingsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -682,7 +682,7 @@ type ApiWallapopGetUserProfileRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -718,7 +718,7 @@ func (r ApiWallapopGetUserProfileRequest) Async(async bool) ApiWallapopGetUserPr
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiWallapopGetUserProfileRequest) AsyncWait(asyncWait int32) ApiWallapopGetUserProfileRequest {
+func (r ApiWallapopGetUserProfileRequest) AsyncWait(asyncWait int64) ApiWallapopGetUserProfileRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -894,7 +894,7 @@ type ApiWallapopGetUserReviewsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -936,7 +936,7 @@ func (r ApiWallapopGetUserReviewsRequest) Async(async bool) ApiWallapopGetUserRe
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiWallapopGetUserReviewsRequest) AsyncWait(asyncWait int32) ApiWallapopGetUserReviewsRequest {
+func (r ApiWallapopGetUserReviewsRequest) AsyncWait(asyncWait int64) ApiWallapopGetUserReviewsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1113,7 +1113,7 @@ type ApiWallapopListCategoriesRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1149,7 +1149,7 @@ func (r ApiWallapopListCategoriesRequest) Async(async bool) ApiWallapopListCateg
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiWallapopListCategoriesRequest) AsyncWait(asyncWait int32) ApiWallapopListCategoriesRequest {
+func (r ApiWallapopListCategoriesRequest) AsyncWait(asyncWait int64) ApiWallapopListCategoriesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1317,7 +1317,7 @@ type ApiWallapopListFilterOptionsRequest struct {
 	ctx context.Context
 	ApiService *WallapopAPIService
 	filterId string
-	categoryId *int32
+	categoryId *int64
 	subcategoryIds *string
 	query *string
 	market *string
@@ -1325,13 +1325,13 @@ type ApiWallapopListFilterOptionsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
 
 // Category to scope options to
-func (r ApiWallapopListFilterOptionsRequest) CategoryId(categoryId int32) ApiWallapopListFilterOptionsRequest {
+func (r ApiWallapopListFilterOptionsRequest) CategoryId(categoryId int64) ApiWallapopListFilterOptionsRequest {
 	r.categoryId = &categoryId
 	return r
 }
@@ -1379,7 +1379,7 @@ func (r ApiWallapopListFilterOptionsRequest) Async(async bool) ApiWallapopListFi
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiWallapopListFilterOptionsRequest) AsyncWait(asyncWait int32) ApiWallapopListFilterOptionsRequest {
+func (r ApiWallapopListFilterOptionsRequest) AsyncWait(asyncWait int64) ApiWallapopListFilterOptionsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1561,7 +1561,7 @@ type ApiWallapopListMarketsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1591,7 +1591,7 @@ func (r ApiWallapopListMarketsRequest) Async(async bool) ApiWallapopListMarketsR
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiWallapopListMarketsRequest) AsyncWait(asyncWait int32) ApiWallapopListMarketsRequest {
+func (r ApiWallapopListMarketsRequest) AsyncWait(asyncWait int64) ApiWallapopListMarketsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1740,7 +1740,7 @@ func (a *WallapopAPIService) WallapopListMarketsExecute(r ApiWallapopListMarkets
 type ApiWallapopListSearchFiltersRequest struct {
 	ctx context.Context
 	ApiService *WallapopAPIService
-	categoryId *int32
+	categoryId *int64
 	subcategoryIds *string
 	query *string
 	market *string
@@ -1748,13 +1748,13 @@ type ApiWallapopListSearchFiltersRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
 
 // Category the filters apply to
-func (r ApiWallapopListSearchFiltersRequest) CategoryId(categoryId int32) ApiWallapopListSearchFiltersRequest {
+func (r ApiWallapopListSearchFiltersRequest) CategoryId(categoryId int64) ApiWallapopListSearchFiltersRequest {
 	r.categoryId = &categoryId
 	return r
 }
@@ -1802,7 +1802,7 @@ func (r ApiWallapopListSearchFiltersRequest) Async(async bool) ApiWallapopListSe
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiWallapopListSearchFiltersRequest) AsyncWait(asyncWait int32) ApiWallapopListSearchFiltersRequest {
+func (r ApiWallapopListSearchFiltersRequest) AsyncWait(asyncWait int64) ApiWallapopListSearchFiltersRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1979,35 +1979,35 @@ type ApiWallapopSearchListingsRequest struct {
 	ApiService *WallapopAPIService
 	query *string
 	market *string
-	latitude *float32
-	longitude *float32
-	distanceKm *int32
-	categoryId *int32
+	latitude *float64
+	longitude *float64
+	distanceKm *int64
+	categoryId *int64
 	subcategoryIds *string
-	minPrice *float32
-	maxPrice *float32
+	minPrice *float64
+	maxPrice *float64
 	condition *string
 	brand *string
 	model *string
 	color *string
 	timeFilter *string
 	shippable *bool
-	hasWarranty *bool
+	warrantyIncluded *bool
 	refurbished *bool
-	minYear *int32
-	maxYear *int32
-	minKm *int32
-	maxKm *int32
+	minYear *int64
+	maxYear *int64
+	minKm *int64
+	maxKm *int64
 	gearbox *string
-	minHorsepower *int32
-	maxHorsepower *int32
+	minHorsepower *int64
+	maxHorsepower *int64
 	orderBy *string
 	nextPage *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2025,25 +2025,25 @@ func (r ApiWallapopSearchListingsRequest) Market(market string) ApiWallapopSearc
 }
 
 // Search centre latitude (defaults to the market capital)
-func (r ApiWallapopSearchListingsRequest) Latitude(latitude float32) ApiWallapopSearchListingsRequest {
+func (r ApiWallapopSearchListingsRequest) Latitude(latitude float64) ApiWallapopSearchListingsRequest {
 	r.latitude = &latitude
 	return r
 }
 
 // Search centre longitude
-func (r ApiWallapopSearchListingsRequest) Longitude(longitude float32) ApiWallapopSearchListingsRequest {
+func (r ApiWallapopSearchListingsRequest) Longitude(longitude float64) ApiWallapopSearchListingsRequest {
 	r.longitude = &longitude
 	return r
 }
 
 // Search radius
-func (r ApiWallapopSearchListingsRequest) DistanceKm(distanceKm int32) ApiWallapopSearchListingsRequest {
+func (r ApiWallapopSearchListingsRequest) DistanceKm(distanceKm int64) ApiWallapopSearchListingsRequest {
 	r.distanceKm = &distanceKm
 	return r
 }
 
 // Category id from /categories
-func (r ApiWallapopSearchListingsRequest) CategoryId(categoryId int32) ApiWallapopSearchListingsRequest {
+func (r ApiWallapopSearchListingsRequest) CategoryId(categoryId int64) ApiWallapopSearchListingsRequest {
 	r.categoryId = &categoryId
 	return r
 }
@@ -2055,13 +2055,13 @@ func (r ApiWallapopSearchListingsRequest) SubcategoryIds(subcategoryIds string) 
 }
 
 // Minimum price (EUR)
-func (r ApiWallapopSearchListingsRequest) MinPrice(minPrice float32) ApiWallapopSearchListingsRequest {
+func (r ApiWallapopSearchListingsRequest) MinPrice(minPrice float64) ApiWallapopSearchListingsRequest {
 	r.minPrice = &minPrice
 	return r
 }
 
 // Maximum price (EUR)
-func (r ApiWallapopSearchListingsRequest) MaxPrice(maxPrice float32) ApiWallapopSearchListingsRequest {
+func (r ApiWallapopSearchListingsRequest) MaxPrice(maxPrice float64) ApiWallapopSearchListingsRequest {
 	r.maxPrice = &maxPrice
 	return r
 }
@@ -2103,8 +2103,8 @@ func (r ApiWallapopSearchListingsRequest) Shippable(shippable bool) ApiWallapopS
 }
 
 // Only listings with a warranty
-func (r ApiWallapopSearchListingsRequest) HasWarranty(hasWarranty bool) ApiWallapopSearchListingsRequest {
-	r.hasWarranty = &hasWarranty
+func (r ApiWallapopSearchListingsRequest) WarrantyIncluded(warrantyIncluded bool) ApiWallapopSearchListingsRequest {
+	r.warrantyIncluded = &warrantyIncluded
 	return r
 }
 
@@ -2115,25 +2115,25 @@ func (r ApiWallapopSearchListingsRequest) Refurbished(refurbished bool) ApiWalla
 }
 
 // Cars: earliest model year
-func (r ApiWallapopSearchListingsRequest) MinYear(minYear int32) ApiWallapopSearchListingsRequest {
+func (r ApiWallapopSearchListingsRequest) MinYear(minYear int64) ApiWallapopSearchListingsRequest {
 	r.minYear = &minYear
 	return r
 }
 
 // Cars: latest model year
-func (r ApiWallapopSearchListingsRequest) MaxYear(maxYear int32) ApiWallapopSearchListingsRequest {
+func (r ApiWallapopSearchListingsRequest) MaxYear(maxYear int64) ApiWallapopSearchListingsRequest {
 	r.maxYear = &maxYear
 	return r
 }
 
 // Cars: minimum mileage
-func (r ApiWallapopSearchListingsRequest) MinKm(minKm int32) ApiWallapopSearchListingsRequest {
+func (r ApiWallapopSearchListingsRequest) MinKm(minKm int64) ApiWallapopSearchListingsRequest {
 	r.minKm = &minKm
 	return r
 }
 
 // Cars: maximum mileage
-func (r ApiWallapopSearchListingsRequest) MaxKm(maxKm int32) ApiWallapopSearchListingsRequest {
+func (r ApiWallapopSearchListingsRequest) MaxKm(maxKm int64) ApiWallapopSearchListingsRequest {
 	r.maxKm = &maxKm
 	return r
 }
@@ -2145,13 +2145,13 @@ func (r ApiWallapopSearchListingsRequest) Gearbox(gearbox string) ApiWallapopSea
 }
 
 // Cars: minimum power
-func (r ApiWallapopSearchListingsRequest) MinHorsepower(minHorsepower int32) ApiWallapopSearchListingsRequest {
+func (r ApiWallapopSearchListingsRequest) MinHorsepower(minHorsepower int64) ApiWallapopSearchListingsRequest {
 	r.minHorsepower = &minHorsepower
 	return r
 }
 
 // Cars: maximum power
-func (r ApiWallapopSearchListingsRequest) MaxHorsepower(maxHorsepower int32) ApiWallapopSearchListingsRequest {
+func (r ApiWallapopSearchListingsRequest) MaxHorsepower(maxHorsepower int64) ApiWallapopSearchListingsRequest {
 	r.maxHorsepower = &maxHorsepower
 	return r
 }
@@ -2193,7 +2193,7 @@ func (r ApiWallapopSearchListingsRequest) Async(async bool) ApiWallapopSearchLis
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiWallapopSearchListingsRequest) AsyncWait(asyncWait int32) ApiWallapopSearchListingsRequest {
+func (r ApiWallapopSearchListingsRequest) AsyncWait(asyncWait int64) ApiWallapopSearchListingsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2302,11 +2302,11 @@ func (a *WallapopAPIService) WallapopSearchListingsExecute(r ApiWallapopSearchLi
 		var defaultValue bool = false
 		r.shippable = &defaultValue
 	}
-	if r.hasWarranty != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "has_warranty", r.hasWarranty, "form", "")
+	if r.warrantyIncluded != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "has_warranty", r.warrantyIncluded, "form", "")
 	} else {
 		var defaultValue bool = false
-		r.hasWarranty = &defaultValue
+		r.warrantyIncluded = &defaultValue
 	}
 	if r.refurbished != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "refurbished", r.refurbished, "form", "")

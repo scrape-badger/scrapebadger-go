@@ -5,12 +5,12 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Market** | **string** |  | 
-**SearchTerm** | Pointer to [**Searchterm**](Searchterm.md) |  | [optional] 
-**CategoryName** | Pointer to [**Categoryname**](Categoryname.md) |  | [optional] 
-**TotalResults** | **int32** |  | 
-**Offset** | **int32** |  | 
-**Limit** | **int32** |  | 
-**NextOffset** | Pointer to [**NextOffset**](NextOffset.md) |  | [optional] 
+**SearchTerm** | Pointer to **NullableString** |  | [optional] 
+**CategoryName** | Pointer to **NullableString** |  | [optional] 
+**TotalResults** | **int64** |  | 
+**Offset** | **int64** |  | 
+**Limit** | **int64** |  | 
+**NextOffset** | Pointer to **NullableInt64** |  | [optional] 
 **Products** | [**[]Product**](Product.md) |  | 
 **Facets** | Pointer to **[]map[string]interface{}** |  | [optional] 
 
@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 
 ### NewPortalApiRoutersV1AsosSearchResponse
 
-`func NewPortalApiRoutersV1AsosSearchResponse(market string, totalResults int32, offset int32, limit int32, products []Product, ) *PortalApiRoutersV1AsosSearchResponse`
+`func NewPortalApiRoutersV1AsosSearchResponse(market string, totalResults int64, offset int64, limit int64, products []Product, ) *PortalApiRoutersV1AsosSearchResponse`
 
 NewPortalApiRoutersV1AsosSearchResponse instantiates a new PortalApiRoutersV1AsosSearchResponse object
 This constructor will assign default values to properties that have it defined,
@@ -55,20 +55,20 @@ SetMarket sets Market field to given value.
 
 ### GetSearchTerm
 
-`func (o *PortalApiRoutersV1AsosSearchResponse) GetSearchTerm() Searchterm`
+`func (o *PortalApiRoutersV1AsosSearchResponse) GetSearchTerm() string`
 
 GetSearchTerm returns the SearchTerm field if non-nil, zero value otherwise.
 
 ### GetSearchTermOk
 
-`func (o *PortalApiRoutersV1AsosSearchResponse) GetSearchTermOk() (*Searchterm, bool)`
+`func (o *PortalApiRoutersV1AsosSearchResponse) GetSearchTermOk() (*string, bool)`
 
 GetSearchTermOk returns a tuple with the SearchTerm field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSearchTerm
 
-`func (o *PortalApiRoutersV1AsosSearchResponse) SetSearchTerm(v Searchterm)`
+`func (o *PortalApiRoutersV1AsosSearchResponse) SetSearchTerm(v string)`
 
 SetSearchTerm sets SearchTerm field to given value.
 
@@ -78,22 +78,32 @@ SetSearchTerm sets SearchTerm field to given value.
 
 HasSearchTerm returns a boolean if a field has been set.
 
+### SetSearchTermNil
+
+`func (o *PortalApiRoutersV1AsosSearchResponse) SetSearchTermNil(b bool)`
+
+ SetSearchTermNil sets the value for SearchTerm to be an explicit nil
+
+### UnsetSearchTerm
+`func (o *PortalApiRoutersV1AsosSearchResponse) UnsetSearchTerm()`
+
+UnsetSearchTerm ensures that no value is present for SearchTerm, not even an explicit nil
 ### GetCategoryName
 
-`func (o *PortalApiRoutersV1AsosSearchResponse) GetCategoryName() Categoryname`
+`func (o *PortalApiRoutersV1AsosSearchResponse) GetCategoryName() string`
 
 GetCategoryName returns the CategoryName field if non-nil, zero value otherwise.
 
 ### GetCategoryNameOk
 
-`func (o *PortalApiRoutersV1AsosSearchResponse) GetCategoryNameOk() (*Categoryname, bool)`
+`func (o *PortalApiRoutersV1AsosSearchResponse) GetCategoryNameOk() (*string, bool)`
 
 GetCategoryNameOk returns a tuple with the CategoryName field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCategoryName
 
-`func (o *PortalApiRoutersV1AsosSearchResponse) SetCategoryName(v Categoryname)`
+`func (o *PortalApiRoutersV1AsosSearchResponse) SetCategoryName(v string)`
 
 SetCategoryName sets CategoryName field to given value.
 
@@ -103,82 +113,92 @@ SetCategoryName sets CategoryName field to given value.
 
 HasCategoryName returns a boolean if a field has been set.
 
+### SetCategoryNameNil
+
+`func (o *PortalApiRoutersV1AsosSearchResponse) SetCategoryNameNil(b bool)`
+
+ SetCategoryNameNil sets the value for CategoryName to be an explicit nil
+
+### UnsetCategoryName
+`func (o *PortalApiRoutersV1AsosSearchResponse) UnsetCategoryName()`
+
+UnsetCategoryName ensures that no value is present for CategoryName, not even an explicit nil
 ### GetTotalResults
 
-`func (o *PortalApiRoutersV1AsosSearchResponse) GetTotalResults() int32`
+`func (o *PortalApiRoutersV1AsosSearchResponse) GetTotalResults() int64`
 
 GetTotalResults returns the TotalResults field if non-nil, zero value otherwise.
 
 ### GetTotalResultsOk
 
-`func (o *PortalApiRoutersV1AsosSearchResponse) GetTotalResultsOk() (*int32, bool)`
+`func (o *PortalApiRoutersV1AsosSearchResponse) GetTotalResultsOk() (*int64, bool)`
 
 GetTotalResultsOk returns a tuple with the TotalResults field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTotalResults
 
-`func (o *PortalApiRoutersV1AsosSearchResponse) SetTotalResults(v int32)`
+`func (o *PortalApiRoutersV1AsosSearchResponse) SetTotalResults(v int64)`
 
 SetTotalResults sets TotalResults field to given value.
 
 
 ### GetOffset
 
-`func (o *PortalApiRoutersV1AsosSearchResponse) GetOffset() int32`
+`func (o *PortalApiRoutersV1AsosSearchResponse) GetOffset() int64`
 
 GetOffset returns the Offset field if non-nil, zero value otherwise.
 
 ### GetOffsetOk
 
-`func (o *PortalApiRoutersV1AsosSearchResponse) GetOffsetOk() (*int32, bool)`
+`func (o *PortalApiRoutersV1AsosSearchResponse) GetOffsetOk() (*int64, bool)`
 
 GetOffsetOk returns a tuple with the Offset field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetOffset
 
-`func (o *PortalApiRoutersV1AsosSearchResponse) SetOffset(v int32)`
+`func (o *PortalApiRoutersV1AsosSearchResponse) SetOffset(v int64)`
 
 SetOffset sets Offset field to given value.
 
 
 ### GetLimit
 
-`func (o *PortalApiRoutersV1AsosSearchResponse) GetLimit() int32`
+`func (o *PortalApiRoutersV1AsosSearchResponse) GetLimit() int64`
 
 GetLimit returns the Limit field if non-nil, zero value otherwise.
 
 ### GetLimitOk
 
-`func (o *PortalApiRoutersV1AsosSearchResponse) GetLimitOk() (*int32, bool)`
+`func (o *PortalApiRoutersV1AsosSearchResponse) GetLimitOk() (*int64, bool)`
 
 GetLimitOk returns a tuple with the Limit field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLimit
 
-`func (o *PortalApiRoutersV1AsosSearchResponse) SetLimit(v int32)`
+`func (o *PortalApiRoutersV1AsosSearchResponse) SetLimit(v int64)`
 
 SetLimit sets Limit field to given value.
 
 
 ### GetNextOffset
 
-`func (o *PortalApiRoutersV1AsosSearchResponse) GetNextOffset() NextOffset`
+`func (o *PortalApiRoutersV1AsosSearchResponse) GetNextOffset() int64`
 
 GetNextOffset returns the NextOffset field if non-nil, zero value otherwise.
 
 ### GetNextOffsetOk
 
-`func (o *PortalApiRoutersV1AsosSearchResponse) GetNextOffsetOk() (*NextOffset, bool)`
+`func (o *PortalApiRoutersV1AsosSearchResponse) GetNextOffsetOk() (*int64, bool)`
 
 GetNextOffsetOk returns a tuple with the NextOffset field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetNextOffset
 
-`func (o *PortalApiRoutersV1AsosSearchResponse) SetNextOffset(v NextOffset)`
+`func (o *PortalApiRoutersV1AsosSearchResponse) SetNextOffset(v int64)`
 
 SetNextOffset sets NextOffset field to given value.
 
@@ -188,6 +208,16 @@ SetNextOffset sets NextOffset field to given value.
 
 HasNextOffset returns a boolean if a field has been set.
 
+### SetNextOffsetNil
+
+`func (o *PortalApiRoutersV1AsosSearchResponse) SetNextOffsetNil(b bool)`
+
+ SetNextOffsetNil sets the value for NextOffset to be an explicit nil
+
+### UnsetNextOffset
+`func (o *PortalApiRoutersV1AsosSearchResponse) UnsetNextOffset()`
+
+UnsetNextOffset ensures that no value is present for NextOffset, not even an explicit nil
 ### GetProducts
 
 `func (o *PortalApiRoutersV1AsosSearchResponse) GetProducts() []Product`
@@ -210,20 +240,20 @@ SetProducts sets Products field to given value.
 
 ### GetFacets
 
-`func (o *PortalApiRoutersV1AsosSearchResponse) GetFacets() []*map[string]interface{}`
+`func (o *PortalApiRoutersV1AsosSearchResponse) GetFacets() []map[string]interface{}`
 
 GetFacets returns the Facets field if non-nil, zero value otherwise.
 
 ### GetFacetsOk
 
-`func (o *PortalApiRoutersV1AsosSearchResponse) GetFacetsOk() (*[]*map[string]interface{}, bool)`
+`func (o *PortalApiRoutersV1AsosSearchResponse) GetFacetsOk() (*[]map[string]interface{}, bool)`
 
 GetFacetsOk returns a tuple with the Facets field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetFacets
 
-`func (o *PortalApiRoutersV1AsosSearchResponse) SetFacets(v []*map[string]interface{})`
+`func (o *PortalApiRoutersV1AsosSearchResponse) SetFacets(v []map[string]interface{})`
 
 SetFacets sets Facets field to given value.
 

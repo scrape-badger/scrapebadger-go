@@ -31,7 +31,7 @@ type ApiGoogleGetAuthorCitationsPerYearChartRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -73,7 +73,7 @@ func (r ApiGoogleGetAuthorCitationsPerYearChartRequest) Async(async bool) ApiGoo
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGoogleGetAuthorCitationsPerYearChartRequest) AsyncWait(asyncWait int32) ApiGoogleGetAuthorCitationsPerYearChartRequest {
+func (r ApiGoogleGetAuthorCitationsPerYearChartRequest) AsyncWait(asyncWait int64) ApiGoogleGetAuthorCitationsPerYearChartRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -249,7 +249,7 @@ type ApiGoogleGetBusinessPostsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -290,7 +290,7 @@ func (r ApiGoogleGetBusinessPostsRequest) Async(async bool) ApiGoogleGetBusiness
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGoogleGetBusinessPostsRequest) AsyncWait(asyncWait int32) ApiGoogleGetBusinessPostsRequest {
+func (r ApiGoogleGetBusinessPostsRequest) AsyncWait(asyncWait int64) ApiGoogleGetBusinessPostsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -461,7 +461,7 @@ type ApiGoogleGetCitationFormatsForAScholarPaperRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -503,7 +503,7 @@ func (r ApiGoogleGetCitationFormatsForAScholarPaperRequest) Async(async bool) Ap
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGoogleGetCitationFormatsForAScholarPaperRequest) AsyncWait(asyncWait int32) ApiGoogleGetCitationFormatsForAScholarPaperRequest {
+func (r ApiGoogleGetCitationFormatsForAScholarPaperRequest) AsyncWait(asyncWait int64) ApiGoogleGetCitationFormatsForAScholarPaperRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -681,7 +681,7 @@ type ApiGoogleGetPlaceDetailsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -731,7 +731,7 @@ func (r ApiGoogleGetPlaceDetailsRequest) Async(async bool) ApiGoogleGetPlaceDeta
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGoogleGetPlaceDetailsRequest) AsyncWait(asyncWait int32) ApiGoogleGetPlaceDetailsRequest {
+func (r ApiGoogleGetPlaceDetailsRequest) AsyncWait(asyncWait int64) ApiGoogleGetPlaceDetailsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -914,7 +914,7 @@ type ApiGoogleGetPlacePhotosRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -960,7 +960,7 @@ func (r ApiGoogleGetPlacePhotosRequest) Async(async bool) ApiGoogleGetPlacePhoto
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGoogleGetPlacePhotosRequest) AsyncWait(asyncWait int32) ApiGoogleGetPlacePhotosRequest {
+func (r ApiGoogleGetPlacePhotosRequest) AsyncWait(asyncWait int64) ApiGoogleGetPlacePhotosRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1135,12 +1135,12 @@ type ApiGoogleGetPlaceReviewsRequest struct {
 	sortBy *string
 	hl *string
 	nextPageToken *string
-	results *int32
+	results *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1168,7 +1168,7 @@ func (r ApiGoogleGetPlaceReviewsRequest) NextPageToken(nextPageToken string) Api
 	return r
 }
 
-func (r ApiGoogleGetPlaceReviewsRequest) Results(results int32) ApiGoogleGetPlaceReviewsRequest {
+func (r ApiGoogleGetPlaceReviewsRequest) Results(results int64) ApiGoogleGetPlaceReviewsRequest {
 	r.results = &results
 	return r
 }
@@ -1198,7 +1198,7 @@ func (r ApiGoogleGetPlaceReviewsRequest) Async(async bool) ApiGoogleGetPlaceRevi
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGoogleGetPlaceReviewsRequest) AsyncWait(asyncWait int32) ApiGoogleGetPlaceReviewsRequest {
+func (r ApiGoogleGetPlaceReviewsRequest) AsyncWait(asyncWait int64) ApiGoogleGetPlaceReviewsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1275,7 +1275,7 @@ func (a *GoogleAPIService) GoogleGetPlaceReviewsExecute(r ApiGoogleGetPlaceRevie
 	if r.results != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "results", r.results, "form", "")
 	} else {
-		var defaultValue int32 = 10
+		var defaultValue int64 = 10
 		r.results = &defaultValue
 	}
 	if r.async != nil {
@@ -1383,13 +1383,13 @@ type ApiGoogleGetScholarAuthorProfileRequest struct {
 	ApiService *GoogleAPIService
 	authorId *string
 	hl *string
-	cstart *int32
-	pagesize *int32
+	cstart *int64
+	pagesize *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1407,13 +1407,13 @@ func (r ApiGoogleGetScholarAuthorProfileRequest) Hl(hl string) ApiGoogleGetSchol
 }
 
 // Articles pagination offset
-func (r ApiGoogleGetScholarAuthorProfileRequest) Cstart(cstart int32) ApiGoogleGetScholarAuthorProfileRequest {
+func (r ApiGoogleGetScholarAuthorProfileRequest) Cstart(cstart int64) ApiGoogleGetScholarAuthorProfileRequest {
 	r.cstart = &cstart
 	return r
 }
 
 // Articles per page
-func (r ApiGoogleGetScholarAuthorProfileRequest) Pagesize(pagesize int32) ApiGoogleGetScholarAuthorProfileRequest {
+func (r ApiGoogleGetScholarAuthorProfileRequest) Pagesize(pagesize int64) ApiGoogleGetScholarAuthorProfileRequest {
 	r.pagesize = &pagesize
 	return r
 }
@@ -1443,7 +1443,7 @@ func (r ApiGoogleGetScholarAuthorProfileRequest) Async(async bool) ApiGoogleGetS
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGoogleGetScholarAuthorProfileRequest) AsyncWait(asyncWait int32) ApiGoogleGetScholarAuthorProfileRequest {
+func (r ApiGoogleGetScholarAuthorProfileRequest) AsyncWait(asyncWait int64) ApiGoogleGetScholarAuthorProfileRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1513,13 +1513,13 @@ func (a *GoogleAPIService) GoogleGetScholarAuthorProfileExecute(r ApiGoogleGetSc
 	if r.cstart != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "cstart", r.cstart, "form", "")
 	} else {
-		var defaultValue int32 = 0
+		var defaultValue int64 = 0
 		r.cstart = &defaultValue
 	}
 	if r.pagesize != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "pagesize", r.pagesize, "form", "")
 	} else {
-		var defaultValue int32 = 20
+		var defaultValue int64 = 20
 		r.pagesize = &defaultValue
 	}
 	if r.async != nil {
@@ -1631,7 +1631,7 @@ type ApiGoogleGetStockIndexQuoteRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1673,7 +1673,7 @@ func (r ApiGoogleGetStockIndexQuoteRequest) Async(async bool) ApiGoogleGetStockI
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGoogleGetStockIndexQuoteRequest) AsyncWait(asyncWait int32) ApiGoogleGetStockIndexQuoteRequest {
+func (r ApiGoogleGetStockIndexQuoteRequest) AsyncWait(asyncWait int64) ApiGoogleGetStockIndexQuoteRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1849,13 +1849,13 @@ type ApiGoogleGoogleAiModeSearchRequest struct {
 	includeHtml *bool
 	location *string
 	uule *string
-	lat *float32
-	lon *float32
+	lat *float64
+	lon *float64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1897,13 +1897,13 @@ func (r ApiGoogleGoogleAiModeSearchRequest) Uule(uule string) ApiGoogleGoogleAiM
 }
 
 // Latitude of the user&#39;s location (with lon).
-func (r ApiGoogleGoogleAiModeSearchRequest) Lat(lat float32) ApiGoogleGoogleAiModeSearchRequest {
+func (r ApiGoogleGoogleAiModeSearchRequest) Lat(lat float64) ApiGoogleGoogleAiModeSearchRequest {
 	r.lat = &lat
 	return r
 }
 
 // Longitude of the user&#39;s location (with lat).
-func (r ApiGoogleGoogleAiModeSearchRequest) Lon(lon float32) ApiGoogleGoogleAiModeSearchRequest {
+func (r ApiGoogleGoogleAiModeSearchRequest) Lon(lon float64) ApiGoogleGoogleAiModeSearchRequest {
 	r.lon = &lon
 	return r
 }
@@ -1933,7 +1933,7 @@ func (r ApiGoogleGoogleAiModeSearchRequest) Async(async bool) ApiGoogleGoogleAiM
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGoogleGoogleAiModeSearchRequest) AsyncWait(asyncWait int32) ApiGoogleGoogleAiModeSearchRequest {
+func (r ApiGoogleGoogleAiModeSearchRequest) AsyncWait(asyncWait int64) ApiGoogleGoogleAiModeSearchRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2143,7 +2143,7 @@ type ApiGoogleGoogleAiOverviewInlineSerpBlockRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2191,7 +2191,7 @@ func (r ApiGoogleGoogleAiOverviewInlineSerpBlockRequest) Async(async bool) ApiGo
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGoogleGoogleAiOverviewInlineSerpBlockRequest) AsyncWait(asyncWait int32) ApiGoogleGoogleAiOverviewInlineSerpBlockRequest {
+func (r ApiGoogleGoogleAiOverviewInlineSerpBlockRequest) AsyncWait(asyncWait int64) ApiGoogleGoogleAiOverviewInlineSerpBlockRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2375,13 +2375,13 @@ type ApiGoogleGoogleFlightsCalendarCheapestFarePerDateRequest struct {
 	outboundDateFrom *string
 	outboundDateTo *string
 	tripType *string
-	tripLengthDays *int32
+	tripLengthDays *int64
 	returnDateFrom *string
 	returnDateTo *string
-	adults *int32
-	children *int32
-	infantsInSeat *int32
-	infantsOnLap *int32
+	adults *int64
+	children *int64
+	infantsInSeat *int64
+	infantsOnLap *int64
 	travelClass *string
 	currency *string
 	gl *string
@@ -2390,7 +2390,7 @@ type ApiGoogleGoogleFlightsCalendarCheapestFarePerDateRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2426,7 +2426,7 @@ func (r ApiGoogleGoogleFlightsCalendarCheapestFarePerDateRequest) TripType(tripT
 }
 
 // Round-trip stay length in nights (price-graph mode). Defaults to 7.
-func (r ApiGoogleGoogleFlightsCalendarCheapestFarePerDateRequest) TripLengthDays(tripLengthDays int32) ApiGoogleGoogleFlightsCalendarCheapestFarePerDateRequest {
+func (r ApiGoogleGoogleFlightsCalendarCheapestFarePerDateRequest) TripLengthDays(tripLengthDays int64) ApiGoogleGoogleFlightsCalendarCheapestFarePerDateRequest {
 	r.tripLengthDays = &tripLengthDays
 	return r
 }
@@ -2443,22 +2443,22 @@ func (r ApiGoogleGoogleFlightsCalendarCheapestFarePerDateRequest) ReturnDateTo(r
 	return r
 }
 
-func (r ApiGoogleGoogleFlightsCalendarCheapestFarePerDateRequest) Adults(adults int32) ApiGoogleGoogleFlightsCalendarCheapestFarePerDateRequest {
+func (r ApiGoogleGoogleFlightsCalendarCheapestFarePerDateRequest) Adults(adults int64) ApiGoogleGoogleFlightsCalendarCheapestFarePerDateRequest {
 	r.adults = &adults
 	return r
 }
 
-func (r ApiGoogleGoogleFlightsCalendarCheapestFarePerDateRequest) Children(children int32) ApiGoogleGoogleFlightsCalendarCheapestFarePerDateRequest {
+func (r ApiGoogleGoogleFlightsCalendarCheapestFarePerDateRequest) Children(children int64) ApiGoogleGoogleFlightsCalendarCheapestFarePerDateRequest {
 	r.children = &children
 	return r
 }
 
-func (r ApiGoogleGoogleFlightsCalendarCheapestFarePerDateRequest) InfantsInSeat(infantsInSeat int32) ApiGoogleGoogleFlightsCalendarCheapestFarePerDateRequest {
+func (r ApiGoogleGoogleFlightsCalendarCheapestFarePerDateRequest) InfantsInSeat(infantsInSeat int64) ApiGoogleGoogleFlightsCalendarCheapestFarePerDateRequest {
 	r.infantsInSeat = &infantsInSeat
 	return r
 }
 
-func (r ApiGoogleGoogleFlightsCalendarCheapestFarePerDateRequest) InfantsOnLap(infantsOnLap int32) ApiGoogleGoogleFlightsCalendarCheapestFarePerDateRequest {
+func (r ApiGoogleGoogleFlightsCalendarCheapestFarePerDateRequest) InfantsOnLap(infantsOnLap int64) ApiGoogleGoogleFlightsCalendarCheapestFarePerDateRequest {
 	r.infantsOnLap = &infantsOnLap
 	return r
 }
@@ -2509,7 +2509,7 @@ func (r ApiGoogleGoogleFlightsCalendarCheapestFarePerDateRequest) Async(async bo
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGoogleGoogleFlightsCalendarCheapestFarePerDateRequest) AsyncWait(asyncWait int32) ApiGoogleGoogleFlightsCalendarCheapestFarePerDateRequest {
+func (r ApiGoogleGoogleFlightsCalendarCheapestFarePerDateRequest) AsyncWait(asyncWait int64) ApiGoogleGoogleFlightsCalendarCheapestFarePerDateRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2603,25 +2603,25 @@ func (a *GoogleAPIService) GoogleGoogleFlightsCalendarCheapestFarePerDateExecute
 	if r.adults != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "adults", r.adults, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.adults = &defaultValue
 	}
 	if r.children != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "children", r.children, "form", "")
 	} else {
-		var defaultValue int32 = 0
+		var defaultValue int64 = 0
 		r.children = &defaultValue
 	}
 	if r.infantsInSeat != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "infants_in_seat", r.infantsInSeat, "form", "")
 	} else {
-		var defaultValue int32 = 0
+		var defaultValue int64 = 0
 		r.infantsInSeat = &defaultValue
 	}
 	if r.infantsOnLap != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "infants_on_lap", r.infantsOnLap, "form", "")
 	} else {
-		var defaultValue int32 = 0
+		var defaultValue int64 = 0
 		r.infantsOnLap = &defaultValue
 	}
 	if r.travelClass != nil {
@@ -2756,23 +2756,23 @@ type ApiGoogleGoogleFlightsSearchRequest struct {
 	outboundDate *string
 	returnDate *string
 	tripType *string
-	adults *int32
-	children *int32
-	infantsInSeat *int32
-	infantsOnLap *int32
+	adults *int64
+	children *int64
+	infantsInSeat *int64
+	infantsOnLap *int64
 	travelClass *string
 	currency *string
 	gl *string
 	hl *string
 	stops *string
-	maxPrice *int32
+	maxPrice *int64
 	sortBy *string
 	departureToken *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2807,22 +2807,22 @@ func (r ApiGoogleGoogleFlightsSearchRequest) TripType(tripType string) ApiGoogle
 	return r
 }
 
-func (r ApiGoogleGoogleFlightsSearchRequest) Adults(adults int32) ApiGoogleGoogleFlightsSearchRequest {
+func (r ApiGoogleGoogleFlightsSearchRequest) Adults(adults int64) ApiGoogleGoogleFlightsSearchRequest {
 	r.adults = &adults
 	return r
 }
 
-func (r ApiGoogleGoogleFlightsSearchRequest) Children(children int32) ApiGoogleGoogleFlightsSearchRequest {
+func (r ApiGoogleGoogleFlightsSearchRequest) Children(children int64) ApiGoogleGoogleFlightsSearchRequest {
 	r.children = &children
 	return r
 }
 
-func (r ApiGoogleGoogleFlightsSearchRequest) InfantsInSeat(infantsInSeat int32) ApiGoogleGoogleFlightsSearchRequest {
+func (r ApiGoogleGoogleFlightsSearchRequest) InfantsInSeat(infantsInSeat int64) ApiGoogleGoogleFlightsSearchRequest {
 	r.infantsInSeat = &infantsInSeat
 	return r
 }
 
-func (r ApiGoogleGoogleFlightsSearchRequest) InfantsOnLap(infantsOnLap int32) ApiGoogleGoogleFlightsSearchRequest {
+func (r ApiGoogleGoogleFlightsSearchRequest) InfantsOnLap(infantsOnLap int64) ApiGoogleGoogleFlightsSearchRequest {
 	r.infantsOnLap = &infantsOnLap
 	return r
 }
@@ -2853,7 +2853,7 @@ func (r ApiGoogleGoogleFlightsSearchRequest) Stops(stops string) ApiGoogleGoogle
 	return r
 }
 
-func (r ApiGoogleGoogleFlightsSearchRequest) MaxPrice(maxPrice int32) ApiGoogleGoogleFlightsSearchRequest {
+func (r ApiGoogleGoogleFlightsSearchRequest) MaxPrice(maxPrice int64) ApiGoogleGoogleFlightsSearchRequest {
 	r.maxPrice = &maxPrice
 	return r
 }
@@ -2895,7 +2895,7 @@ func (r ApiGoogleGoogleFlightsSearchRequest) Async(async bool) ApiGoogleGoogleFl
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGoogleGoogleFlightsSearchRequest) AsyncWait(asyncWait int32) ApiGoogleGoogleFlightsSearchRequest {
+func (r ApiGoogleGoogleFlightsSearchRequest) AsyncWait(asyncWait int64) ApiGoogleGoogleFlightsSearchRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2976,25 +2976,25 @@ func (a *GoogleAPIService) GoogleGoogleFlightsSearchExecute(r ApiGoogleGoogleFli
 	if r.adults != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "adults", r.adults, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.adults = &defaultValue
 	}
 	if r.children != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "children", r.children, "form", "")
 	} else {
-		var defaultValue int32 = 0
+		var defaultValue int64 = 0
 		r.children = &defaultValue
 	}
 	if r.infantsInSeat != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "infants_in_seat", r.infantsInSeat, "form", "")
 	} else {
-		var defaultValue int32 = 0
+		var defaultValue int64 = 0
 		r.infantsInSeat = &defaultValue
 	}
 	if r.infantsOnLap != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "infants_on_lap", r.infantsOnLap, "form", "")
 	} else {
-		var defaultValue int32 = 0
+		var defaultValue int64 = 0
 		r.infantsOnLap = &defaultValue
 	}
 	if r.travelClass != nil {
@@ -3155,7 +3155,7 @@ type ApiGoogleGoogleLensVisualSearchRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -3239,7 +3239,7 @@ func (r ApiGoogleGoogleLensVisualSearchRequest) Async(async bool) ApiGoogleGoogl
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGoogleGoogleLensVisualSearchRequest) AsyncWait(asyncWait int32) ApiGoogleGoogleLensVisualSearchRequest {
+func (r ApiGoogleGoogleLensVisualSearchRequest) AsyncWait(asyncWait int64) ApiGoogleGoogleLensVisualSearchRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -3466,25 +3466,25 @@ type ApiGoogleGoogleLightWebSearchRequest struct {
 	q *string
 	gl *string
 	hl *string
-	num *int32
-	start *int32
+	num *int64
+	start *int64
 	domain *string
 	location *string
 	uule *string
 	lr *string
 	tbs *string
 	safe *string
-	filter *int32
-	nfpr *int32
+	filter *int64
+	nfpr *int64
 	requireResolvedLinks *bool
 	output *string
 	oq *string
 	sourceid *string
 	ie *string
 	googleDomain *string
-	lat *float32
-	lon *float32
-	radius *float32
+	lat *float64
+	lon *float64
+	radius *float64
 	colorScheme *string
 	tbm *string
 	udm *string
@@ -3513,7 +3513,7 @@ type ApiGoogleGoogleLightWebSearchRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -3536,13 +3536,13 @@ func (r ApiGoogleGoogleLightWebSearchRequest) Hl(hl string) ApiGoogleGoogleLight
 	return r
 }
 
-func (r ApiGoogleGoogleLightWebSearchRequest) Num(num int32) ApiGoogleGoogleLightWebSearchRequest {
+func (r ApiGoogleGoogleLightWebSearchRequest) Num(num int64) ApiGoogleGoogleLightWebSearchRequest {
 	r.num = &num
 	return r
 }
 
 // Page offset (0, 10, 20...)
-func (r ApiGoogleGoogleLightWebSearchRequest) Start(start int32) ApiGoogleGoogleLightWebSearchRequest {
+func (r ApiGoogleGoogleLightWebSearchRequest) Start(start int64) ApiGoogleGoogleLightWebSearchRequest {
 	r.start = &start
 	return r
 }
@@ -3583,13 +3583,13 @@ func (r ApiGoogleGoogleLightWebSearchRequest) Safe(safe string) ApiGoogleGoogleL
 	return r
 }
 
-func (r ApiGoogleGoogleLightWebSearchRequest) Filter(filter int32) ApiGoogleGoogleLightWebSearchRequest {
+func (r ApiGoogleGoogleLightWebSearchRequest) Filter(filter int64) ApiGoogleGoogleLightWebSearchRequest {
 	r.filter = &filter
 	return r
 }
 
 // Disable auto-correction
-func (r ApiGoogleGoogleLightWebSearchRequest) Nfpr(nfpr int32) ApiGoogleGoogleLightWebSearchRequest {
+func (r ApiGoogleGoogleLightWebSearchRequest) Nfpr(nfpr int64) ApiGoogleGoogleLightWebSearchRequest {
 	r.nfpr = &nfpr
 	return r
 }
@@ -3630,19 +3630,19 @@ func (r ApiGoogleGoogleLightWebSearchRequest) GoogleDomain(googleDomain string) 
 }
 
 // Latitude; supply together with lon instead of location or uule.
-func (r ApiGoogleGoogleLightWebSearchRequest) Lat(lat float32) ApiGoogleGoogleLightWebSearchRequest {
+func (r ApiGoogleGoogleLightWebSearchRequest) Lat(lat float64) ApiGoogleGoogleLightWebSearchRequest {
 	r.lat = &lat
 	return r
 }
 
 // Longitude; supply together with lat.
-func (r ApiGoogleGoogleLightWebSearchRequest) Lon(lon float32) ApiGoogleGoogleLightWebSearchRequest {
+func (r ApiGoogleGoogleLightWebSearchRequest) Lon(lon float64) ApiGoogleGoogleLightWebSearchRequest {
 	r.lon = &lon
 	return r
 }
 
 // Location accuracy in meters; requires lat/lon or a named city with a known center.
-func (r ApiGoogleGoogleLightWebSearchRequest) Radius(radius float32) ApiGoogleGoogleLightWebSearchRequest {
+func (r ApiGoogleGoogleLightWebSearchRequest) Radius(radius float64) ApiGoogleGoogleLightWebSearchRequest {
 	r.radius = &radius
 	return r
 }
@@ -3816,7 +3816,7 @@ func (r ApiGoogleGoogleLightWebSearchRequest) Async(async bool) ApiGoogleGoogleL
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGoogleGoogleLightWebSearchRequest) AsyncWait(asyncWait int32) ApiGoogleGoogleLightWebSearchRequest {
+func (r ApiGoogleGoogleLightWebSearchRequest) AsyncWait(asyncWait int64) ApiGoogleGoogleLightWebSearchRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -3921,13 +3921,13 @@ func (a *GoogleAPIService) GoogleGoogleLightWebSearchExecute(r ApiGoogleGoogleLi
 	if r.num != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "num", r.num, "form", "")
 	} else {
-		var defaultValue int32 = 10
+		var defaultValue int64 = 10
 		r.num = &defaultValue
 	}
 	if r.start != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "start", r.start, "form", "")
 	} else {
-		var defaultValue int32 = 0
+		var defaultValue int64 = 0
 		r.start = &defaultValue
 	}
 	if r.domain != nil {
@@ -3960,7 +3960,7 @@ func (a *GoogleAPIService) GoogleGoogleLightWebSearchExecute(r ApiGoogleGoogleLi
 	if r.nfpr != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "nfpr", r.nfpr, "form", "")
 	} else {
-		var defaultValue int32 = 0
+		var defaultValue int64 = 0
 		r.nfpr = &defaultValue
 	}
 	if r.requireResolvedLinks != nil {
@@ -3980,9 +3980,15 @@ func (a *GoogleAPIService) GoogleGoogleLightWebSearchExecute(r ApiGoogleGoogleLi
 	}
 	if r.sourceid != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sourceid", r.sourceid, "form", "")
+	} else {
+		var defaultValue string = "chrome"
+		r.sourceid = &defaultValue
 	}
 	if r.ie != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "ie", r.ie, "form", "")
+	} else {
+		var defaultValue string = "UTF-8"
+		r.ie = &defaultValue
 	}
 	if r.googleDomain != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "google_domain", r.googleDomain, "form", "")
@@ -4413,7 +4419,7 @@ type ApiGoogleGoogleSearchSuggestionsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -4461,7 +4467,7 @@ func (r ApiGoogleGoogleSearchSuggestionsRequest) Async(async bool) ApiGoogleGoog
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGoogleGoogleSearchSuggestionsRequest) AsyncWait(asyncWait int32) ApiGoogleGoogleSearchSuggestionsRequest {
+func (r ApiGoogleGoogleSearchSuggestionsRequest) AsyncWait(asyncWait int64) ApiGoogleGoogleSearchSuggestionsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -4641,13 +4647,13 @@ type ApiGoogleGoogleShortsSearchRequest struct {
 	gl *string
 	hl *string
 	domain *string
-	num *int32
-	start *int32
+	num *int64
+	start *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -4677,13 +4683,13 @@ func (r ApiGoogleGoogleShortsSearchRequest) Domain(domain string) ApiGoogleGoogl
 }
 
 // Results per page
-func (r ApiGoogleGoogleShortsSearchRequest) Num(num int32) ApiGoogleGoogleShortsSearchRequest {
+func (r ApiGoogleGoogleShortsSearchRequest) Num(num int64) ApiGoogleGoogleShortsSearchRequest {
 	r.num = &num
 	return r
 }
 
 // Pagination offset
-func (r ApiGoogleGoogleShortsSearchRequest) Start(start int32) ApiGoogleGoogleShortsSearchRequest {
+func (r ApiGoogleGoogleShortsSearchRequest) Start(start int64) ApiGoogleGoogleShortsSearchRequest {
 	r.start = &start
 	return r
 }
@@ -4713,7 +4719,7 @@ func (r ApiGoogleGoogleShortsSearchRequest) Async(async bool) ApiGoogleGoogleSho
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGoogleGoogleShortsSearchRequest) AsyncWait(asyncWait int32) ApiGoogleGoogleShortsSearchRequest {
+func (r ApiGoogleGoogleShortsSearchRequest) AsyncWait(asyncWait int64) ApiGoogleGoogleShortsSearchRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -4795,13 +4801,13 @@ func (a *GoogleAPIService) GoogleGoogleShortsSearchExecute(r ApiGoogleGoogleShor
 	if r.num != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "num", r.num, "form", "")
 	} else {
-		var defaultValue int32 = 20
+		var defaultValue int64 = 20
 		r.num = &defaultValue
 	}
 	if r.start != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "start", r.start, "form", "")
 	} else {
-		var defaultValue int32 = 0
+		var defaultValue int64 = 0
 		r.start = &defaultValue
 	}
 	if r.async != nil {
@@ -4910,8 +4916,8 @@ type ApiGoogleGoogleWebSearchRequest struct {
 	q *string
 	gl *string
 	hl *string
-	num *int32
-	start *int32
+	num *int64
+	start *int64
 	domain *string
 	device *string
 	userAgent *string
@@ -4922,8 +4928,8 @@ type ApiGoogleGoogleWebSearchRequest struct {
 	tbs *string
 	safe *string
 	uule *string
-	filter *int32
-	nfpr *int32
+	filter *int64
+	nfpr *int64
 	cr *string
 	ludocid *string
 	lsig *string
@@ -4938,9 +4944,9 @@ type ApiGoogleGoogleWebSearchRequest struct {
 	sourceid *string
 	ie *string
 	googleDomain *string
-	lat *float32
-	lon *float32
-	radius *float32
+	lat *float64
+	lon *float64
+	radius *float64
 	colorScheme *string
 	tbm *string
 	udm *string
@@ -4960,7 +4966,7 @@ type ApiGoogleGoogleWebSearchRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -4983,13 +4989,13 @@ func (r ApiGoogleGoogleWebSearchRequest) Hl(hl string) ApiGoogleGoogleWebSearchR
 	return r
 }
 
-func (r ApiGoogleGoogleWebSearchRequest) Num(num int32) ApiGoogleGoogleWebSearchRequest {
+func (r ApiGoogleGoogleWebSearchRequest) Num(num int64) ApiGoogleGoogleWebSearchRequest {
 	r.num = &num
 	return r
 }
 
 // Page offset (0, 10, 20...)
-func (r ApiGoogleGoogleWebSearchRequest) Start(start int32) ApiGoogleGoogleWebSearchRequest {
+func (r ApiGoogleGoogleWebSearchRequest) Start(start int64) ApiGoogleGoogleWebSearchRequest {
 	r.start = &start
 	return r
 }
@@ -5054,13 +5060,13 @@ func (r ApiGoogleGoogleWebSearchRequest) Uule(uule string) ApiGoogleGoogleWebSea
 }
 
 // Show omitted results
-func (r ApiGoogleGoogleWebSearchRequest) Filter(filter int32) ApiGoogleGoogleWebSearchRequest {
+func (r ApiGoogleGoogleWebSearchRequest) Filter(filter int64) ApiGoogleGoogleWebSearchRequest {
 	r.filter = &filter
 	return r
 }
 
 // Disable auto-correction
-func (r ApiGoogleGoogleWebSearchRequest) Nfpr(nfpr int32) ApiGoogleGoogleWebSearchRequest {
+func (r ApiGoogleGoogleWebSearchRequest) Nfpr(nfpr int64) ApiGoogleGoogleWebSearchRequest {
 	r.nfpr = &nfpr
 	return r
 }
@@ -5149,19 +5155,19 @@ func (r ApiGoogleGoogleWebSearchRequest) GoogleDomain(googleDomain string) ApiGo
 }
 
 // Latitude; supply together with lon instead of location or uule.
-func (r ApiGoogleGoogleWebSearchRequest) Lat(lat float32) ApiGoogleGoogleWebSearchRequest {
+func (r ApiGoogleGoogleWebSearchRequest) Lat(lat float64) ApiGoogleGoogleWebSearchRequest {
 	r.lat = &lat
 	return r
 }
 
 // Longitude; supply together with lat.
-func (r ApiGoogleGoogleWebSearchRequest) Lon(lon float32) ApiGoogleGoogleWebSearchRequest {
+func (r ApiGoogleGoogleWebSearchRequest) Lon(lon float64) ApiGoogleGoogleWebSearchRequest {
 	r.lon = &lon
 	return r
 }
 
 // Location accuracy in meters; requires lat/lon or a named city with a known center.
-func (r ApiGoogleGoogleWebSearchRequest) Radius(radius float32) ApiGoogleGoogleWebSearchRequest {
+func (r ApiGoogleGoogleWebSearchRequest) Radius(radius float64) ApiGoogleGoogleWebSearchRequest {
 	r.radius = &radius
 	return r
 }
@@ -5281,7 +5287,7 @@ func (r ApiGoogleGoogleWebSearchRequest) Async(async bool) ApiGoogleGoogleWebSea
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGoogleGoogleWebSearchRequest) AsyncWait(asyncWait int32) ApiGoogleGoogleWebSearchRequest {
+func (r ApiGoogleGoogleWebSearchRequest) AsyncWait(asyncWait int64) ApiGoogleGoogleWebSearchRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -5357,13 +5363,13 @@ func (a *GoogleAPIService) GoogleGoogleWebSearchExecute(r ApiGoogleGoogleWebSear
 	if r.num != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "num", r.num, "form", "")
 	} else {
-		var defaultValue int32 = 10
+		var defaultValue int64 = 10
 		r.num = &defaultValue
 	}
 	if r.start != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "start", r.start, "form", "")
 	} else {
-		var defaultValue int32 = 0
+		var defaultValue int64 = 0
 		r.start = &defaultValue
 	}
 	if r.domain != nil {
@@ -5417,7 +5423,7 @@ func (a *GoogleAPIService) GoogleGoogleWebSearchExecute(r ApiGoogleGoogleWebSear
 	if r.nfpr != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "nfpr", r.nfpr, "form", "")
 	} else {
-		var defaultValue int32 = 0
+		var defaultValue int64 = 0
 		r.nfpr = &defaultValue
 	}
 	if r.cr != nil {
@@ -5461,9 +5467,15 @@ func (a *GoogleAPIService) GoogleGoogleWebSearchExecute(r ApiGoogleGoogleWebSear
 	}
 	if r.sourceid != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sourceid", r.sourceid, "form", "")
+	} else {
+		var defaultValue string = "chrome"
+		r.sourceid = &defaultValue
 	}
 	if r.ie != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "ie", r.ie, "form", "")
+	} else {
+		var defaultValue string = "UTF-8"
+		r.ie = &defaultValue
 	}
 	if r.googleDomain != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "google_domain", r.googleDomain, "form", "")
@@ -5631,7 +5643,7 @@ type ApiGoogleHotelDetailsRequest struct {
 	propertyToken *string
 	checkIn *string
 	checkOut *string
-	adults *int32
+	adults *int64
 	currency *string
 	gl *string
 	hl *string
@@ -5639,7 +5651,7 @@ type ApiGoogleHotelDetailsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -5662,7 +5674,7 @@ func (r ApiGoogleHotelDetailsRequest) CheckOut(checkOut string) ApiGoogleHotelDe
 	return r
 }
 
-func (r ApiGoogleHotelDetailsRequest) Adults(adults int32) ApiGoogleHotelDetailsRequest {
+func (r ApiGoogleHotelDetailsRequest) Adults(adults int64) ApiGoogleHotelDetailsRequest {
 	r.adults = &adults
 	return r
 }
@@ -5709,7 +5721,7 @@ func (r ApiGoogleHotelDetailsRequest) Async(async bool) ApiGoogleHotelDetailsReq
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGoogleHotelDetailsRequest) AsyncWait(asyncWait int32) ApiGoogleHotelDetailsRequest {
+func (r ApiGoogleHotelDetailsRequest) AsyncWait(asyncWait int64) ApiGoogleHotelDetailsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -5779,7 +5791,7 @@ func (a *GoogleAPIService) GoogleHotelDetailsExecute(r ApiGoogleHotelDetailsRequ
 	if r.adults != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "adults", r.adults, "form", "")
 	} else {
-		var defaultValue int32 = 2
+		var defaultValue int64 = 2
 		r.adults = &defaultValue
 	}
 	if r.currency != nil {
@@ -5918,7 +5930,7 @@ type ApiGoogleImmersiveProductDetailRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -6014,7 +6026,7 @@ func (r ApiGoogleImmersiveProductDetailRequest) Async(async bool) ApiGoogleImmer
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGoogleImmersiveProductDetailRequest) AsyncWait(asyncWait int32) ApiGoogleImmersiveProductDetailRequest {
+func (r ApiGoogleImmersiveProductDetailRequest) AsyncWait(asyncWait int64) ApiGoogleImmersiveProductDetailRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -6225,7 +6237,7 @@ type ApiGoogleInterestByRegionRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -6266,7 +6278,7 @@ func (r ApiGoogleInterestByRegionRequest) Async(async bool) ApiGoogleInterestByR
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGoogleInterestByRegionRequest) AsyncWait(asyncWait int32) ApiGoogleInterestByRegionRequest {
+func (r ApiGoogleInterestByRegionRequest) AsyncWait(asyncWait int64) ApiGoogleInterestByRegionRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -6441,7 +6453,7 @@ type ApiGoogleInterestOverTimeRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -6487,7 +6499,7 @@ func (r ApiGoogleInterestOverTimeRequest) Async(async bool) ApiGoogleInterestOve
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGoogleInterestOverTimeRequest) AsyncWait(asyncWait int32) ApiGoogleInterestOverTimeRequest {
+func (r ApiGoogleInterestOverTimeRequest) AsyncWait(asyncWait int64) ApiGoogleInterestOverTimeRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -6670,7 +6682,7 @@ type ApiGoogleMultiSellerOffersByBarcodeRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -6730,7 +6742,7 @@ func (r ApiGoogleMultiSellerOffersByBarcodeRequest) Async(async bool) ApiGoogleM
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGoogleMultiSellerOffersByBarcodeRequest) AsyncWait(asyncWait int32) ApiGoogleMultiSellerOffersByBarcodeRequest {
+func (r ApiGoogleMultiSellerOffersByBarcodeRequest) AsyncWait(asyncWait int64) ApiGoogleMultiSellerOffersByBarcodeRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -6916,12 +6928,12 @@ type ApiGoogleNewsByTopicRequest struct {
 	topic *string
 	hl *string
 	gl *string
-	maxResults *int32
+	maxResults *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -6942,7 +6954,7 @@ func (r ApiGoogleNewsByTopicRequest) Gl(gl string) ApiGoogleNewsByTopicRequest {
 	return r
 }
 
-func (r ApiGoogleNewsByTopicRequest) MaxResults(maxResults int32) ApiGoogleNewsByTopicRequest {
+func (r ApiGoogleNewsByTopicRequest) MaxResults(maxResults int64) ApiGoogleNewsByTopicRequest {
 	r.maxResults = &maxResults
 	return r
 }
@@ -6972,7 +6984,7 @@ func (r ApiGoogleNewsByTopicRequest) Async(async bool) ApiGoogleNewsByTopicReque
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGoogleNewsByTopicRequest) AsyncWait(asyncWait int32) ApiGoogleNewsByTopicRequest {
+func (r ApiGoogleNewsByTopicRequest) AsyncWait(asyncWait int64) ApiGoogleNewsByTopicRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -7046,7 +7058,7 @@ func (a *GoogleAPIService) GoogleNewsByTopicExecute(r ApiGoogleNewsByTopicReques
 	if r.maxResults != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "max_results", r.maxResults, "form", "")
 	} else {
-		var defaultValue int32 = 10
+		var defaultValue int64 = 10
 		r.maxResults = &defaultValue
 	}
 	if r.async != nil {
@@ -7157,7 +7169,7 @@ type ApiGooglePatentDetailsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -7193,7 +7205,7 @@ func (r ApiGooglePatentDetailsRequest) Async(async bool) ApiGooglePatentDetailsR
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGooglePatentDetailsRequest) AsyncWait(asyncWait int32) ApiGooglePatentDetailsRequest {
+func (r ApiGooglePatentDetailsRequest) AsyncWait(asyncWait int64) ApiGooglePatentDetailsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -7361,7 +7373,7 @@ type ApiGoogleRelatedTopicsQueriesRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -7402,7 +7414,7 @@ func (r ApiGoogleRelatedTopicsQueriesRequest) Async(async bool) ApiGoogleRelated
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGoogleRelatedTopicsQueriesRequest) AsyncWait(asyncWait int32) ApiGoogleRelatedTopicsQueriesRequest {
+func (r ApiGoogleRelatedTopicsQueriesRequest) AsyncWait(asyncWait int64) ApiGoogleRelatedTopicsQueriesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -7740,12 +7752,12 @@ type ApiGoogleSearchGoogleImagesRequest struct {
 	imgcolor *string
 	imgtype *string
 	safe *string
-	page *int32
+	page *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -7799,7 +7811,7 @@ func (r ApiGoogleSearchGoogleImagesRequest) Safe(safe string) ApiGoogleSearchGoo
 }
 
 // Page number
-func (r ApiGoogleSearchGoogleImagesRequest) Page(page int32) ApiGoogleSearchGoogleImagesRequest {
+func (r ApiGoogleSearchGoogleImagesRequest) Page(page int64) ApiGoogleSearchGoogleImagesRequest {
 	r.page = &page
 	return r
 }
@@ -7829,7 +7841,7 @@ func (r ApiGoogleSearchGoogleImagesRequest) Async(async bool) ApiGoogleSearchGoo
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGoogleSearchGoogleImagesRequest) AsyncWait(asyncWait int32) ApiGoogleSearchGoogleImagesRequest {
+func (r ApiGoogleSearchGoogleImagesRequest) AsyncWait(asyncWait int64) ApiGoogleSearchGoogleImagesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -7923,7 +7935,7 @@ func (a *GoogleAPIService) GoogleSearchGoogleImagesExecute(r ApiGoogleSearchGoog
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 0
+		var defaultValue int64 = 0
 		r.page = &defaultValue
 	}
 	if r.async != nil {
@@ -8049,7 +8061,7 @@ type ApiGoogleSearchGoogleJobsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -8173,7 +8185,7 @@ func (r ApiGoogleSearchGoogleJobsRequest) Async(async bool) ApiGoogleSearchGoogl
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGoogleSearchGoogleJobsRequest) AsyncWait(asyncWait int32) ApiGoogleSearchGoogleJobsRequest {
+func (r ApiGoogleSearchGoogleJobsRequest) AsyncWait(asyncWait int64) ApiGoogleSearchGoogleJobsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -8398,13 +8410,13 @@ type ApiGoogleSearchGoogleMapsPlacesRequest struct {
 	ll *string
 	gl *string
 	hl *string
-	start *int32
-	page *int32
+	start *int64
+	page *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -8430,13 +8442,13 @@ func (r ApiGoogleSearchGoogleMapsPlacesRequest) Hl(hl string) ApiGoogleSearchGoo
 	return r
 }
 
-func (r ApiGoogleSearchGoogleMapsPlacesRequest) Start(start int32) ApiGoogleSearchGoogleMapsPlacesRequest {
+func (r ApiGoogleSearchGoogleMapsPlacesRequest) Start(start int64) ApiGoogleSearchGoogleMapsPlacesRequest {
 	r.start = &start
 	return r
 }
 
 // 1-based page of 20 places (page 2 is start&#x3D;20); wins over start. pagination.next is the next page&#39;s number, null on the last page.
-func (r ApiGoogleSearchGoogleMapsPlacesRequest) Page(page int32) ApiGoogleSearchGoogleMapsPlacesRequest {
+func (r ApiGoogleSearchGoogleMapsPlacesRequest) Page(page int64) ApiGoogleSearchGoogleMapsPlacesRequest {
 	r.page = &page
 	return r
 }
@@ -8466,7 +8478,7 @@ func (r ApiGoogleSearchGoogleMapsPlacesRequest) Async(async bool) ApiGoogleSearc
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGoogleSearchGoogleMapsPlacesRequest) AsyncWait(asyncWait int32) ApiGoogleSearchGoogleMapsPlacesRequest {
+func (r ApiGoogleSearchGoogleMapsPlacesRequest) AsyncWait(asyncWait int64) ApiGoogleSearchGoogleMapsPlacesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -8543,7 +8555,7 @@ func (a *GoogleAPIService) GoogleSearchGoogleMapsPlacesExecute(r ApiGoogleSearch
 	if r.start != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "start", r.start, "form", "")
 	} else {
-		var defaultValue int32 = 0
+		var defaultValue int64 = 0
 		r.start = &defaultValue
 	}
 	if r.page != nil {
@@ -8655,12 +8667,12 @@ type ApiGoogleSearchGoogleNewsRequest struct {
 	q *string
 	hl *string
 	gl *string
-	maxResults *int32
+	maxResults *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -8681,7 +8693,7 @@ func (r ApiGoogleSearchGoogleNewsRequest) Gl(gl string) ApiGoogleSearchGoogleNew
 	return r
 }
 
-func (r ApiGoogleSearchGoogleNewsRequest) MaxResults(maxResults int32) ApiGoogleSearchGoogleNewsRequest {
+func (r ApiGoogleSearchGoogleNewsRequest) MaxResults(maxResults int64) ApiGoogleSearchGoogleNewsRequest {
 	r.maxResults = &maxResults
 	return r
 }
@@ -8711,7 +8723,7 @@ func (r ApiGoogleSearchGoogleNewsRequest) Async(async bool) ApiGoogleSearchGoogl
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGoogleSearchGoogleNewsRequest) AsyncWait(asyncWait int32) ApiGoogleSearchGoogleNewsRequest {
+func (r ApiGoogleSearchGoogleNewsRequest) AsyncWait(asyncWait int64) ApiGoogleSearchGoogleNewsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -8785,7 +8797,7 @@ func (a *GoogleAPIService) GoogleSearchGoogleNewsExecute(r ApiGoogleSearchGoogle
 	if r.maxResults != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "max_results", r.maxResults, "form", "")
 	} else {
-		var defaultValue int32 = 10
+		var defaultValue int64 = 10
 		r.maxResults = &defaultValue
 	}
 	if r.async != nil {
@@ -8893,16 +8905,16 @@ type ApiGoogleSearchGoogleScholarRequest struct {
 	ApiService *GoogleAPIService
 	q *string
 	hl *string
-	asYlo *int32
-	asYhi *int32
+	asYlo *int64
+	asYhi *int64
 	asSdt *string
-	page *int32
-	num *int32
+	page *int64
+	num *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -8920,13 +8932,13 @@ func (r ApiGoogleSearchGoogleScholarRequest) Hl(hl string) ApiGoogleSearchGoogle
 }
 
 // Year from (e.g. 2020)
-func (r ApiGoogleSearchGoogleScholarRequest) AsYlo(asYlo int32) ApiGoogleSearchGoogleScholarRequest {
+func (r ApiGoogleSearchGoogleScholarRequest) AsYlo(asYlo int64) ApiGoogleSearchGoogleScholarRequest {
 	r.asYlo = &asYlo
 	return r
 }
 
 // Year to (e.g. 2024)
-func (r ApiGoogleSearchGoogleScholarRequest) AsYhi(asYhi int32) ApiGoogleSearchGoogleScholarRequest {
+func (r ApiGoogleSearchGoogleScholarRequest) AsYhi(asYhi int64) ApiGoogleSearchGoogleScholarRequest {
 	r.asYhi = &asYhi
 	return r
 }
@@ -8938,13 +8950,13 @@ func (r ApiGoogleSearchGoogleScholarRequest) AsSdt(asSdt string) ApiGoogleSearch
 }
 
 // Page number (0-based)
-func (r ApiGoogleSearchGoogleScholarRequest) Page(page int32) ApiGoogleSearchGoogleScholarRequest {
+func (r ApiGoogleSearchGoogleScholarRequest) Page(page int64) ApiGoogleSearchGoogleScholarRequest {
 	r.page = &page
 	return r
 }
 
 // Results per page (max 20)
-func (r ApiGoogleSearchGoogleScholarRequest) Num(num int32) ApiGoogleSearchGoogleScholarRequest {
+func (r ApiGoogleSearchGoogleScholarRequest) Num(num int64) ApiGoogleSearchGoogleScholarRequest {
 	r.num = &num
 	return r
 }
@@ -8974,7 +8986,7 @@ func (r ApiGoogleSearchGoogleScholarRequest) Async(async bool) ApiGoogleSearchGo
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGoogleSearchGoogleScholarRequest) AsyncWait(asyncWait int32) ApiGoogleSearchGoogleScholarRequest {
+func (r ApiGoogleSearchGoogleScholarRequest) AsyncWait(asyncWait int64) ApiGoogleSearchGoogleScholarRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -9064,13 +9076,13 @@ func (a *GoogleAPIService) GoogleSearchGoogleScholarExecute(r ApiGoogleSearchGoo
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 0
+		var defaultValue int64 = 0
 		r.page = &defaultValue
 	}
 	if r.num != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "num", r.num, "form", "")
 	} else {
-		var defaultValue int32 = 10
+		var defaultValue int64 = 10
 		r.num = &defaultValue
 	}
 	if r.async != nil {
@@ -9181,12 +9193,12 @@ type ApiGoogleSearchGoogleVideosRequest struct {
 	hl *string
 	tbs *string
 	safe *string
-	page *int32
+	page *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -9222,7 +9234,7 @@ func (r ApiGoogleSearchGoogleVideosRequest) Safe(safe string) ApiGoogleSearchGoo
 }
 
 // Page number
-func (r ApiGoogleSearchGoogleVideosRequest) Page(page int32) ApiGoogleSearchGoogleVideosRequest {
+func (r ApiGoogleSearchGoogleVideosRequest) Page(page int64) ApiGoogleSearchGoogleVideosRequest {
 	r.page = &page
 	return r
 }
@@ -9252,7 +9264,7 @@ func (r ApiGoogleSearchGoogleVideosRequest) Async(async bool) ApiGoogleSearchGoo
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGoogleSearchGoogleVideosRequest) AsyncWait(asyncWait int32) ApiGoogleSearchGoogleVideosRequest {
+func (r ApiGoogleSearchGoogleVideosRequest) AsyncWait(asyncWait int64) ApiGoogleSearchGoogleVideosRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -9337,7 +9349,7 @@ func (a *GoogleAPIService) GoogleSearchGoogleVideosExecute(r ApiGoogleSearchGoog
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 0
+		var defaultValue int64 = 0
 		r.page = &defaultValue
 	}
 	if r.async != nil {
@@ -9446,20 +9458,20 @@ type ApiGoogleSearchHotelsRequest struct {
 	q *string
 	checkIn *string
 	checkOut *string
-	adults *int32
-	children *int32
+	adults *int64
+	children *int64
 	currency *string
 	gl *string
 	hl *string
 	sortBy *string
-	minPrice *int32
-	maxPrice *int32
+	minPrice *int64
+	maxPrice *int64
 	hotelClass *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -9482,12 +9494,12 @@ func (r ApiGoogleSearchHotelsRequest) CheckOut(checkOut string) ApiGoogleSearchH
 	return r
 }
 
-func (r ApiGoogleSearchHotelsRequest) Adults(adults int32) ApiGoogleSearchHotelsRequest {
+func (r ApiGoogleSearchHotelsRequest) Adults(adults int64) ApiGoogleSearchHotelsRequest {
 	r.adults = &adults
 	return r
 }
 
-func (r ApiGoogleSearchHotelsRequest) Children(children int32) ApiGoogleSearchHotelsRequest {
+func (r ApiGoogleSearchHotelsRequest) Children(children int64) ApiGoogleSearchHotelsRequest {
 	r.children = &children
 	return r
 }
@@ -9516,13 +9528,13 @@ func (r ApiGoogleSearchHotelsRequest) SortBy(sortBy string) ApiGoogleSearchHotel
 }
 
 // Lowest nightly rate to keep, in whole units of &#x60;currency&#x60;
-func (r ApiGoogleSearchHotelsRequest) MinPrice(minPrice int32) ApiGoogleSearchHotelsRequest {
+func (r ApiGoogleSearchHotelsRequest) MinPrice(minPrice int64) ApiGoogleSearchHotelsRequest {
 	r.minPrice = &minPrice
 	return r
 }
 
 // Highest nightly rate to keep, in whole units of &#x60;currency&#x60;; not below min_price
-func (r ApiGoogleSearchHotelsRequest) MaxPrice(maxPrice int32) ApiGoogleSearchHotelsRequest {
+func (r ApiGoogleSearchHotelsRequest) MaxPrice(maxPrice int64) ApiGoogleSearchHotelsRequest {
 	r.maxPrice = &maxPrice
 	return r
 }
@@ -9558,7 +9570,7 @@ func (r ApiGoogleSearchHotelsRequest) Async(async bool) ApiGoogleSearchHotelsReq
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGoogleSearchHotelsRequest) AsyncWait(asyncWait int32) ApiGoogleSearchHotelsRequest {
+func (r ApiGoogleSearchHotelsRequest) AsyncWait(asyncWait int64) ApiGoogleSearchHotelsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -9633,13 +9645,13 @@ func (a *GoogleAPIService) GoogleSearchHotelsExecute(r ApiGoogleSearchHotelsRequ
 	if r.adults != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "adults", r.adults, "form", "")
 	} else {
-		var defaultValue int32 = 2
+		var defaultValue int64 = 2
 		r.adults = &defaultValue
 	}
 	if r.children != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "children", r.children, "form", "")
 	} else {
-		var defaultValue int32 = 0
+		var defaultValue int64 = 0
 		r.children = &defaultValue
 	}
 	if r.currency != nil {
@@ -9776,8 +9788,8 @@ type ApiGoogleSearchPatentsRequest struct {
 	ctx context.Context
 	ApiService *GoogleAPIService
 	q *string
-	page *int32
-	num *int32
+	page *int64
+	num *int64
 	sort *string
 	inventor *string
 	assignee *string
@@ -9791,7 +9803,7 @@ type ApiGoogleSearchPatentsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -9802,12 +9814,12 @@ func (r ApiGoogleSearchPatentsRequest) Q(q string) ApiGoogleSearchPatentsRequest
 	return r
 }
 
-func (r ApiGoogleSearchPatentsRequest) Page(page int32) ApiGoogleSearchPatentsRequest {
+func (r ApiGoogleSearchPatentsRequest) Page(page int64) ApiGoogleSearchPatentsRequest {
 	r.page = &page
 	return r
 }
 
-func (r ApiGoogleSearchPatentsRequest) Num(num int32) ApiGoogleSearchPatentsRequest {
+func (r ApiGoogleSearchPatentsRequest) Num(num int64) ApiGoogleSearchPatentsRequest {
 	r.num = &num
 	return r
 }
@@ -9891,7 +9903,7 @@ func (r ApiGoogleSearchPatentsRequest) Async(async bool) ApiGoogleSearchPatentsR
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGoogleSearchPatentsRequest) AsyncWait(asyncWait int32) ApiGoogleSearchPatentsRequest {
+func (r ApiGoogleSearchPatentsRequest) AsyncWait(asyncWait int64) ApiGoogleSearchPatentsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -9955,13 +9967,13 @@ func (a *GoogleAPIService) GoogleSearchPatentsExecute(r ApiGoogleSearchPatentsRe
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 0
+		var defaultValue int64 = 0
 		r.page = &defaultValue
 	}
 	if r.num != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "num", r.num, "form", "")
 	} else {
-		var defaultValue int32 = 10
+		var defaultValue int64 = 10
 		r.num = &defaultValue
 	}
 	if r.sort != nil {
@@ -10096,14 +10108,14 @@ type ApiGoogleSearchProductsRequest struct {
 	ApiService *GoogleAPIService
 	q *string
 	gl *string
-	minPrice *int32
-	maxPrice *int32
+	minPrice *int64
+	maxPrice *int64
 	sortBy *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -10120,13 +10132,13 @@ func (r ApiGoogleSearchProductsRequest) Gl(gl string) ApiGoogleSearchProductsReq
 }
 
 // Minimum price
-func (r ApiGoogleSearchProductsRequest) MinPrice(minPrice int32) ApiGoogleSearchProductsRequest {
+func (r ApiGoogleSearchProductsRequest) MinPrice(minPrice int64) ApiGoogleSearchProductsRequest {
 	r.minPrice = &minPrice
 	return r
 }
 
 // Maximum price; below &#x60;min_price&#x60; is a 422
-func (r ApiGoogleSearchProductsRequest) MaxPrice(maxPrice int32) ApiGoogleSearchProductsRequest {
+func (r ApiGoogleSearchProductsRequest) MaxPrice(maxPrice int64) ApiGoogleSearchProductsRequest {
 	r.maxPrice = &maxPrice
 	return r
 }
@@ -10162,7 +10174,7 @@ func (r ApiGoogleSearchProductsRequest) Async(async bool) ApiGoogleSearchProduct
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGoogleSearchProductsRequest) AsyncWait(asyncWait int32) ApiGoogleSearchProductsRequest {
+func (r ApiGoogleSearchProductsRequest) AsyncWait(asyncWait int64) ApiGoogleSearchProductsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -10347,7 +10359,7 @@ type ApiGoogleSearchScholarAuthorProfilesRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -10401,7 +10413,7 @@ func (r ApiGoogleSearchScholarAuthorProfilesRequest) Async(async bool) ApiGoogle
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGoogleSearchScholarAuthorProfilesRequest) AsyncWait(asyncWait int32) ApiGoogleSearchScholarAuthorProfilesRequest {
+func (r ApiGoogleSearchScholarAuthorProfilesRequest) AsyncWait(asyncWait int64) ApiGoogleSearchScholarAuthorProfilesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -10579,12 +10591,12 @@ type ApiGoogleTrendingNewsRequest struct {
 	ApiService *GoogleAPIService
 	hl *string
 	gl *string
-	maxResults *int32
+	maxResults *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -10599,7 +10611,7 @@ func (r ApiGoogleTrendingNewsRequest) Gl(gl string) ApiGoogleTrendingNewsRequest
 	return r
 }
 
-func (r ApiGoogleTrendingNewsRequest) MaxResults(maxResults int32) ApiGoogleTrendingNewsRequest {
+func (r ApiGoogleTrendingNewsRequest) MaxResults(maxResults int64) ApiGoogleTrendingNewsRequest {
 	r.maxResults = &maxResults
 	return r
 }
@@ -10629,7 +10641,7 @@ func (r ApiGoogleTrendingNewsRequest) Async(async bool) ApiGoogleTrendingNewsReq
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGoogleTrendingNewsRequest) AsyncWait(asyncWait int32) ApiGoogleTrendingNewsRequest {
+func (r ApiGoogleTrendingNewsRequest) AsyncWait(asyncWait int64) ApiGoogleTrendingNewsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -10699,7 +10711,7 @@ func (a *GoogleAPIService) GoogleTrendingNewsExecute(r ApiGoogleTrendingNewsRequ
 	if r.maxResults != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "max_results", r.maxResults, "form", "")
 	} else {
-		var defaultValue int32 = 10
+		var defaultValue int64 = 10
 		r.maxResults = &defaultValue
 	}
 	if r.async != nil {
@@ -10810,7 +10822,7 @@ type ApiGoogleTrendingSearchesRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -10845,7 +10857,7 @@ func (r ApiGoogleTrendingSearchesRequest) Async(async bool) ApiGoogleTrendingSea
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGoogleTrendingSearchesRequest) AsyncWait(asyncWait int32) ApiGoogleTrendingSearchesRequest {
+func (r ApiGoogleTrendingSearchesRequest) AsyncWait(asyncWait int64) ApiGoogleTrendingSearchesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -11016,7 +11028,7 @@ type ApiGoogleTrendsTopicAutocompleteRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -11064,7 +11076,7 @@ func (r ApiGoogleTrendsTopicAutocompleteRequest) Async(async bool) ApiGoogleTren
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGoogleTrendsTopicAutocompleteRequest) AsyncWait(asyncWait int32) ApiGoogleTrendsTopicAutocompleteRequest {
+func (r ApiGoogleTrendsTopicAutocompleteRequest) AsyncWait(asyncWait int64) ApiGoogleTrendsTopicAutocompleteRequest {
 	r.asyncWait = &asyncWait
 	return r
 }

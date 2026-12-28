@@ -13,8 +13,8 @@ Name | Type | Description | Notes
 **Seller** | **string** |  | 
 **SellerId** | **string** |  | 
 **SuperSeller** | **NullableBool** |  | 
-**Rating** | **NullableFloat32** |  | 
-**RatingCount** | **NullableInt32** |  | 
+**Rating** | **NullableFloat64** |  | 
+**RatingCount** | **NullableInt64** |  | 
 **Parameters** | **map[string][]string** |  | 
 **LargeImage** | Pointer to **string** |  | [optional] [default to ""]
 **BundleLabel** | Pointer to **string** |  | [optional] [default to ""]
@@ -34,11 +34,11 @@ Name | Type | Description | Notes
 **UnitPrices** | **[]string** |  | 
 **Badges** | **map[string][]string** |  | 
 **PopularityTooltip** | **string** |  | 
-**Position** | **int32** |  | 
+**Position** | **int64** |  | 
 **Images** | **[]string** |  | 
 **Company** | **NullableBool** |  | 
 **SellerUrl** | **string** |  | 
-**PositiveFeedbackPercent** | **NullableFloat32** |  | 
+**PositiveFeedbackPercent** | **NullableFloat64** |  | 
 **CategoryId** | **string** |  | 
 **CategoryPath** | **[]string** |  | 
 **NavigationCategoryId** | **string** |  | 
@@ -51,7 +51,7 @@ Name | Type | Description | Notes
 **PriceWithDelivery** | **NullableString** |  | 
 **Delivery** | **string** |  | 
 **Popularity** | **string** |  | 
-**OfferCount** | **NullableInt32** |  | 
+**OfferCount** | **NullableInt64** |  | 
 **Sponsored** | **bool** |  | 
 **Promoted** | **bool** |  | 
 
@@ -59,7 +59,7 @@ Name | Type | Description | Notes
 
 ### NewAllegroItem
 
-`func NewAllegroItem(offerId string, productId string, title string, url string, price string, currency string, seller string, sellerId string, superSeller NullableBool, rating NullableFloat32, ratingCount NullableInt32, parameters map[string][]string, productName string, representativeOfferId string, productUrl string, productSlug string, sellerTitle string, sellerBrand string, sellerLogo string, navigationTree string, unitPrices []string, badges map[string][]string, popularityTooltip string, position int32, images []string, company NullableBool, sellerUrl string, positiveFeedbackPercent NullableFloat32, categoryId string, categoryPath []string, navigationCategoryId string, freeDelivery NullableBool, freeReturn NullableBool, bestPriceGuarantee NullableBool, featured NullableBool, image string, shipping NullableString, priceWithDelivery NullableString, delivery string, popularity string, offerCount NullableInt32, sponsored bool, promoted bool, ) *AllegroItem`
+`func NewAllegroItem(offerId string, productId string, title string, url string, price string, currency string, seller string, sellerId string, superSeller NullableBool, rating NullableFloat64, ratingCount NullableInt64, parameters map[string][]string, productName string, representativeOfferId string, productUrl string, productSlug string, sellerTitle string, sellerBrand string, sellerLogo string, navigationTree string, unitPrices []string, badges map[string][]string, popularityTooltip string, position int64, images []string, company NullableBool, sellerUrl string, positiveFeedbackPercent NullableFloat64, categoryId string, categoryPath []string, navigationCategoryId string, freeDelivery NullableBool, freeReturn NullableBool, bestPriceGuarantee NullableBool, featured NullableBool, image string, shipping NullableString, priceWithDelivery NullableString, delivery string, popularity string, offerCount NullableInt64, sponsored bool, promoted bool, ) *AllegroItem`
 
 NewAllegroItem instantiates a new AllegroItem object
 This constructor will assign default values to properties that have it defined,
@@ -266,20 +266,20 @@ SetSuperSeller sets SuperSeller field to given value.
 UnsetSuperSeller ensures that no value is present for SuperSeller, not even an explicit nil
 ### GetRating
 
-`func (o *AllegroItem) GetRating() float32`
+`func (o *AllegroItem) GetRating() float64`
 
 GetRating returns the Rating field if non-nil, zero value otherwise.
 
 ### GetRatingOk
 
-`func (o *AllegroItem) GetRatingOk() (*float32, bool)`
+`func (o *AllegroItem) GetRatingOk() (*float64, bool)`
 
 GetRatingOk returns a tuple with the Rating field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRating
 
-`func (o *AllegroItem) SetRating(v float32)`
+`func (o *AllegroItem) SetRating(v float64)`
 
 SetRating sets Rating field to given value.
 
@@ -296,20 +296,20 @@ SetRating sets Rating field to given value.
 UnsetRating ensures that no value is present for Rating, not even an explicit nil
 ### GetRatingCount
 
-`func (o *AllegroItem) GetRatingCount() int32`
+`func (o *AllegroItem) GetRatingCount() int64`
 
 GetRatingCount returns the RatingCount field if non-nil, zero value otherwise.
 
 ### GetRatingCountOk
 
-`func (o *AllegroItem) GetRatingCountOk() (*int32, bool)`
+`func (o *AllegroItem) GetRatingCountOk() (*int64, bool)`
 
 GetRatingCountOk returns a tuple with the RatingCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRatingCount
 
-`func (o *AllegroItem) SetRatingCount(v int32)`
+`func (o *AllegroItem) SetRatingCount(v int64)`
 
 SetRatingCount sets RatingCount field to given value.
 
@@ -751,20 +751,20 @@ SetPopularityTooltip sets PopularityTooltip field to given value.
 
 ### GetPosition
 
-`func (o *AllegroItem) GetPosition() int32`
+`func (o *AllegroItem) GetPosition() int64`
 
 GetPosition returns the Position field if non-nil, zero value otherwise.
 
 ### GetPositionOk
 
-`func (o *AllegroItem) GetPositionOk() (*int32, bool)`
+`func (o *AllegroItem) GetPositionOk() (*int64, bool)`
 
 GetPositionOk returns a tuple with the Position field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPosition
 
-`func (o *AllegroItem) SetPosition(v int32)`
+`func (o *AllegroItem) SetPosition(v int64)`
 
 SetPosition sets Position field to given value.
 
@@ -841,20 +841,20 @@ SetSellerUrl sets SellerUrl field to given value.
 
 ### GetPositiveFeedbackPercent
 
-`func (o *AllegroItem) GetPositiveFeedbackPercent() float32`
+`func (o *AllegroItem) GetPositiveFeedbackPercent() float64`
 
 GetPositiveFeedbackPercent returns the PositiveFeedbackPercent field if non-nil, zero value otherwise.
 
 ### GetPositiveFeedbackPercentOk
 
-`func (o *AllegroItem) GetPositiveFeedbackPercentOk() (*float32, bool)`
+`func (o *AllegroItem) GetPositiveFeedbackPercentOk() (*float64, bool)`
 
 GetPositiveFeedbackPercentOk returns a tuple with the PositiveFeedbackPercent field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPositiveFeedbackPercent
 
-`func (o *AllegroItem) SetPositiveFeedbackPercent(v float32)`
+`func (o *AllegroItem) SetPositiveFeedbackPercent(v float64)`
 
 SetPositiveFeedbackPercent sets PositiveFeedbackPercent field to given value.
 
@@ -1171,20 +1171,20 @@ SetPopularity sets Popularity field to given value.
 
 ### GetOfferCount
 
-`func (o *AllegroItem) GetOfferCount() int32`
+`func (o *AllegroItem) GetOfferCount() int64`
 
 GetOfferCount returns the OfferCount field if non-nil, zero value otherwise.
 
 ### GetOfferCountOk
 
-`func (o *AllegroItem) GetOfferCountOk() (*int32, bool)`
+`func (o *AllegroItem) GetOfferCountOk() (*int64, bool)`
 
 GetOfferCountOk returns a tuple with the OfferCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetOfferCount
 
-`func (o *AllegroItem) SetOfferCount(v int32)`
+`func (o *AllegroItem) SetOfferCount(v int64)`
 
 SetOfferCount sets OfferCount field to given value.
 

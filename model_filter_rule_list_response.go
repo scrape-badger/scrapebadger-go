@@ -22,9 +22,9 @@ var _ MappedNullable = &FilterRuleListResponse{}
 // FilterRuleListResponse Paginated list of filter rules.
 type FilterRuleListResponse struct {
 	Rules []FilterRuleResponse `json:"rules"`
-	Total int32 `json:"total"`
-	Page int32 `json:"page"`
-	PageSize int32 `json:"page_size"`
+	Total int64 `json:"total"`
+	Page int64 `json:"page"`
+	PageSize int64 `json:"page_size"`
 }
 
 type _FilterRuleListResponse FilterRuleListResponse
@@ -33,7 +33,7 @@ type _FilterRuleListResponse FilterRuleListResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewFilterRuleListResponse(rules []FilterRuleResponse, total int32, page int32, pageSize int32) *FilterRuleListResponse {
+func NewFilterRuleListResponse(rules []FilterRuleResponse, total int64, page int64, pageSize int64) *FilterRuleListResponse {
 	this := FilterRuleListResponse{}
 	this.Rules = rules
 	this.Total = total
@@ -75,9 +75,9 @@ func (o *FilterRuleListResponse) SetRules(v []FilterRuleResponse) {
 }
 
 // GetTotal returns the Total field value
-func (o *FilterRuleListResponse) GetTotal() int32 {
+func (o *FilterRuleListResponse) GetTotal() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -86,7 +86,7 @@ func (o *FilterRuleListResponse) GetTotal() int32 {
 
 // GetTotalOk returns a tuple with the Total field value
 // and a boolean to check if the value has been set.
-func (o *FilterRuleListResponse) GetTotalOk() (*int32, bool) {
+func (o *FilterRuleListResponse) GetTotalOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -94,14 +94,14 @@ func (o *FilterRuleListResponse) GetTotalOk() (*int32, bool) {
 }
 
 // SetTotal sets field value
-func (o *FilterRuleListResponse) SetTotal(v int32) {
+func (o *FilterRuleListResponse) SetTotal(v int64) {
 	o.Total = v
 }
 
 // GetPage returns the Page field value
-func (o *FilterRuleListResponse) GetPage() int32 {
+func (o *FilterRuleListResponse) GetPage() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -110,7 +110,7 @@ func (o *FilterRuleListResponse) GetPage() int32 {
 
 // GetPageOk returns a tuple with the Page field value
 // and a boolean to check if the value has been set.
-func (o *FilterRuleListResponse) GetPageOk() (*int32, bool) {
+func (o *FilterRuleListResponse) GetPageOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -118,14 +118,14 @@ func (o *FilterRuleListResponse) GetPageOk() (*int32, bool) {
 }
 
 // SetPage sets field value
-func (o *FilterRuleListResponse) SetPage(v int32) {
+func (o *FilterRuleListResponse) SetPage(v int64) {
 	o.Page = v
 }
 
 // GetPageSize returns the PageSize field value
-func (o *FilterRuleListResponse) GetPageSize() int32 {
+func (o *FilterRuleListResponse) GetPageSize() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -134,7 +134,7 @@ func (o *FilterRuleListResponse) GetPageSize() int32 {
 
 // GetPageSizeOk returns a tuple with the PageSize field value
 // and a boolean to check if the value has been set.
-func (o *FilterRuleListResponse) GetPageSizeOk() (*int32, bool) {
+func (o *FilterRuleListResponse) GetPageSizeOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -142,7 +142,7 @@ func (o *FilterRuleListResponse) GetPageSizeOk() (*int32, bool) {
 }
 
 // SetPageSize sets field value
-func (o *FilterRuleListResponse) SetPageSize(v int32) {
+func (o *FilterRuleListResponse) SetPageSize(v int64) {
 	o.PageSize = v
 }
 

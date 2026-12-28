@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int32** |  | 
+**Id** | **int64** |  | 
 **Login** | **string** |  | 
 **PhotoUrl** | Pointer to **NullableString** |  | [optional] 
 **Business** | Pointer to **bool** |  | [optional] [default to false]
@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 
 ### NewVintedUserSummary
 
-`func NewVintedUserSummary(id int32, login string, ) *VintedUserSummary`
+`func NewVintedUserSummary(id int64, login string, ) *VintedUserSummary`
 
 NewVintedUserSummary instantiates a new VintedUserSummary object
 This constructor will assign default values to properties that have it defined,
@@ -30,20 +30,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *VintedUserSummary) GetId() int32`
+`func (o *VintedUserSummary) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *VintedUserSummary) GetIdOk() (*int32, bool)`
+`func (o *VintedUserSummary) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *VintedUserSummary) SetId(v int32)`
+`func (o *VintedUserSummary) SetId(v int64)`
 
 SetId sets Id field to given value.
 

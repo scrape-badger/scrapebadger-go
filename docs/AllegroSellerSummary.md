@@ -9,25 +9,25 @@ Name | Type | Description | Notes
 **Login** | **string** |  | 
 **Company** | **NullableBool** |  | 
 **SuperSeller** | **NullableBool** |  | 
-**Recommended** | **int32** |  | 
-**NotRecommended** | **int32** |  | 
-**UniqueRecommended** | **int32** |  | 
-**UniqueNotRecommended** | **int32** |  | 
-**RecommendedPercent** | **NullableFloat32** |  | 
-**Received** | **int32** |  | 
-**Removed** | **int32** |  | 
-**RemovedByAdmin** | **NullableInt32** |  | 
-**RemovedByBuyer** | **NullableInt32** |  | 
-**RemovedAfterCompensation** | **NullableInt32** |  | 
-**Excluded** | **int32** |  | 
+**Recommended** | **int64** |  | 
+**NotRecommended** | **int64** |  | 
+**UniqueRecommended** | **int64** |  | 
+**UniqueNotRecommended** | **int64** |  | 
+**RecommendedPercent** | **NullableFloat64** |  | 
+**Received** | **int64** |  | 
+**Removed** | **int64** |  | 
+**RemovedByAdmin** | **NullableInt64** |  | 
+**RemovedByBuyer** | **NullableInt64** |  | 
+**RemovedAfterCompensation** | **NullableInt64** |  | 
+**Excluded** | **int64** |  | 
 **CreatedAt** | **NullableString** |  | 
-**CreatedUtc** | **NullableFloat32** |  | 
+**CreatedUtc** | **NullableFloat64** |  | 
 
 ## Methods
 
 ### NewAllegroSellerSummary
 
-`func NewAllegroSellerSummary(market string, sellerId string, login string, company NullableBool, superSeller NullableBool, recommended int32, notRecommended int32, uniqueRecommended int32, uniqueNotRecommended int32, recommendedPercent NullableFloat32, received int32, removed int32, removedByAdmin NullableInt32, removedByBuyer NullableInt32, removedAfterCompensation NullableInt32, excluded int32, createdAt NullableString, createdUtc NullableFloat32, ) *AllegroSellerSummary`
+`func NewAllegroSellerSummary(market string, sellerId string, login string, company NullableBool, superSeller NullableBool, recommended int64, notRecommended int64, uniqueRecommended int64, uniqueNotRecommended int64, recommendedPercent NullableFloat64, received int64, removed int64, removedByAdmin NullableInt64, removedByBuyer NullableInt64, removedAfterCompensation NullableInt64, excluded int64, createdAt NullableString, createdUtc NullableFloat64, ) *AllegroSellerSummary`
 
 NewAllegroSellerSummary instantiates a new AllegroSellerSummary object
 This constructor will assign default values to properties that have it defined,
@@ -164,100 +164,100 @@ SetSuperSeller sets SuperSeller field to given value.
 UnsetSuperSeller ensures that no value is present for SuperSeller, not even an explicit nil
 ### GetRecommended
 
-`func (o *AllegroSellerSummary) GetRecommended() int32`
+`func (o *AllegroSellerSummary) GetRecommended() int64`
 
 GetRecommended returns the Recommended field if non-nil, zero value otherwise.
 
 ### GetRecommendedOk
 
-`func (o *AllegroSellerSummary) GetRecommendedOk() (*int32, bool)`
+`func (o *AllegroSellerSummary) GetRecommendedOk() (*int64, bool)`
 
 GetRecommendedOk returns a tuple with the Recommended field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRecommended
 
-`func (o *AllegroSellerSummary) SetRecommended(v int32)`
+`func (o *AllegroSellerSummary) SetRecommended(v int64)`
 
 SetRecommended sets Recommended field to given value.
 
 
 ### GetNotRecommended
 
-`func (o *AllegroSellerSummary) GetNotRecommended() int32`
+`func (o *AllegroSellerSummary) GetNotRecommended() int64`
 
 GetNotRecommended returns the NotRecommended field if non-nil, zero value otherwise.
 
 ### GetNotRecommendedOk
 
-`func (o *AllegroSellerSummary) GetNotRecommendedOk() (*int32, bool)`
+`func (o *AllegroSellerSummary) GetNotRecommendedOk() (*int64, bool)`
 
 GetNotRecommendedOk returns a tuple with the NotRecommended field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetNotRecommended
 
-`func (o *AllegroSellerSummary) SetNotRecommended(v int32)`
+`func (o *AllegroSellerSummary) SetNotRecommended(v int64)`
 
 SetNotRecommended sets NotRecommended field to given value.
 
 
 ### GetUniqueRecommended
 
-`func (o *AllegroSellerSummary) GetUniqueRecommended() int32`
+`func (o *AllegroSellerSummary) GetUniqueRecommended() int64`
 
 GetUniqueRecommended returns the UniqueRecommended field if non-nil, zero value otherwise.
 
 ### GetUniqueRecommendedOk
 
-`func (o *AllegroSellerSummary) GetUniqueRecommendedOk() (*int32, bool)`
+`func (o *AllegroSellerSummary) GetUniqueRecommendedOk() (*int64, bool)`
 
 GetUniqueRecommendedOk returns a tuple with the UniqueRecommended field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetUniqueRecommended
 
-`func (o *AllegroSellerSummary) SetUniqueRecommended(v int32)`
+`func (o *AllegroSellerSummary) SetUniqueRecommended(v int64)`
 
 SetUniqueRecommended sets UniqueRecommended field to given value.
 
 
 ### GetUniqueNotRecommended
 
-`func (o *AllegroSellerSummary) GetUniqueNotRecommended() int32`
+`func (o *AllegroSellerSummary) GetUniqueNotRecommended() int64`
 
 GetUniqueNotRecommended returns the UniqueNotRecommended field if non-nil, zero value otherwise.
 
 ### GetUniqueNotRecommendedOk
 
-`func (o *AllegroSellerSummary) GetUniqueNotRecommendedOk() (*int32, bool)`
+`func (o *AllegroSellerSummary) GetUniqueNotRecommendedOk() (*int64, bool)`
 
 GetUniqueNotRecommendedOk returns a tuple with the UniqueNotRecommended field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetUniqueNotRecommended
 
-`func (o *AllegroSellerSummary) SetUniqueNotRecommended(v int32)`
+`func (o *AllegroSellerSummary) SetUniqueNotRecommended(v int64)`
 
 SetUniqueNotRecommended sets UniqueNotRecommended field to given value.
 
 
 ### GetRecommendedPercent
 
-`func (o *AllegroSellerSummary) GetRecommendedPercent() float32`
+`func (o *AllegroSellerSummary) GetRecommendedPercent() float64`
 
 GetRecommendedPercent returns the RecommendedPercent field if non-nil, zero value otherwise.
 
 ### GetRecommendedPercentOk
 
-`func (o *AllegroSellerSummary) GetRecommendedPercentOk() (*float32, bool)`
+`func (o *AllegroSellerSummary) GetRecommendedPercentOk() (*float64, bool)`
 
 GetRecommendedPercentOk returns a tuple with the RecommendedPercent field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRecommendedPercent
 
-`func (o *AllegroSellerSummary) SetRecommendedPercent(v float32)`
+`func (o *AllegroSellerSummary) SetRecommendedPercent(v float64)`
 
 SetRecommendedPercent sets RecommendedPercent field to given value.
 
@@ -274,60 +274,60 @@ SetRecommendedPercent sets RecommendedPercent field to given value.
 UnsetRecommendedPercent ensures that no value is present for RecommendedPercent, not even an explicit nil
 ### GetReceived
 
-`func (o *AllegroSellerSummary) GetReceived() int32`
+`func (o *AllegroSellerSummary) GetReceived() int64`
 
 GetReceived returns the Received field if non-nil, zero value otherwise.
 
 ### GetReceivedOk
 
-`func (o *AllegroSellerSummary) GetReceivedOk() (*int32, bool)`
+`func (o *AllegroSellerSummary) GetReceivedOk() (*int64, bool)`
 
 GetReceivedOk returns a tuple with the Received field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetReceived
 
-`func (o *AllegroSellerSummary) SetReceived(v int32)`
+`func (o *AllegroSellerSummary) SetReceived(v int64)`
 
 SetReceived sets Received field to given value.
 
 
 ### GetRemoved
 
-`func (o *AllegroSellerSummary) GetRemoved() int32`
+`func (o *AllegroSellerSummary) GetRemoved() int64`
 
 GetRemoved returns the Removed field if non-nil, zero value otherwise.
 
 ### GetRemovedOk
 
-`func (o *AllegroSellerSummary) GetRemovedOk() (*int32, bool)`
+`func (o *AllegroSellerSummary) GetRemovedOk() (*int64, bool)`
 
 GetRemovedOk returns a tuple with the Removed field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRemoved
 
-`func (o *AllegroSellerSummary) SetRemoved(v int32)`
+`func (o *AllegroSellerSummary) SetRemoved(v int64)`
 
 SetRemoved sets Removed field to given value.
 
 
 ### GetRemovedByAdmin
 
-`func (o *AllegroSellerSummary) GetRemovedByAdmin() int32`
+`func (o *AllegroSellerSummary) GetRemovedByAdmin() int64`
 
 GetRemovedByAdmin returns the RemovedByAdmin field if non-nil, zero value otherwise.
 
 ### GetRemovedByAdminOk
 
-`func (o *AllegroSellerSummary) GetRemovedByAdminOk() (*int32, bool)`
+`func (o *AllegroSellerSummary) GetRemovedByAdminOk() (*int64, bool)`
 
 GetRemovedByAdminOk returns a tuple with the RemovedByAdmin field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRemovedByAdmin
 
-`func (o *AllegroSellerSummary) SetRemovedByAdmin(v int32)`
+`func (o *AllegroSellerSummary) SetRemovedByAdmin(v int64)`
 
 SetRemovedByAdmin sets RemovedByAdmin field to given value.
 
@@ -344,20 +344,20 @@ SetRemovedByAdmin sets RemovedByAdmin field to given value.
 UnsetRemovedByAdmin ensures that no value is present for RemovedByAdmin, not even an explicit nil
 ### GetRemovedByBuyer
 
-`func (o *AllegroSellerSummary) GetRemovedByBuyer() int32`
+`func (o *AllegroSellerSummary) GetRemovedByBuyer() int64`
 
 GetRemovedByBuyer returns the RemovedByBuyer field if non-nil, zero value otherwise.
 
 ### GetRemovedByBuyerOk
 
-`func (o *AllegroSellerSummary) GetRemovedByBuyerOk() (*int32, bool)`
+`func (o *AllegroSellerSummary) GetRemovedByBuyerOk() (*int64, bool)`
 
 GetRemovedByBuyerOk returns a tuple with the RemovedByBuyer field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRemovedByBuyer
 
-`func (o *AllegroSellerSummary) SetRemovedByBuyer(v int32)`
+`func (o *AllegroSellerSummary) SetRemovedByBuyer(v int64)`
 
 SetRemovedByBuyer sets RemovedByBuyer field to given value.
 
@@ -374,20 +374,20 @@ SetRemovedByBuyer sets RemovedByBuyer field to given value.
 UnsetRemovedByBuyer ensures that no value is present for RemovedByBuyer, not even an explicit nil
 ### GetRemovedAfterCompensation
 
-`func (o *AllegroSellerSummary) GetRemovedAfterCompensation() int32`
+`func (o *AllegroSellerSummary) GetRemovedAfterCompensation() int64`
 
 GetRemovedAfterCompensation returns the RemovedAfterCompensation field if non-nil, zero value otherwise.
 
 ### GetRemovedAfterCompensationOk
 
-`func (o *AllegroSellerSummary) GetRemovedAfterCompensationOk() (*int32, bool)`
+`func (o *AllegroSellerSummary) GetRemovedAfterCompensationOk() (*int64, bool)`
 
 GetRemovedAfterCompensationOk returns a tuple with the RemovedAfterCompensation field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRemovedAfterCompensation
 
-`func (o *AllegroSellerSummary) SetRemovedAfterCompensation(v int32)`
+`func (o *AllegroSellerSummary) SetRemovedAfterCompensation(v int64)`
 
 SetRemovedAfterCompensation sets RemovedAfterCompensation field to given value.
 
@@ -404,20 +404,20 @@ SetRemovedAfterCompensation sets RemovedAfterCompensation field to given value.
 UnsetRemovedAfterCompensation ensures that no value is present for RemovedAfterCompensation, not even an explicit nil
 ### GetExcluded
 
-`func (o *AllegroSellerSummary) GetExcluded() int32`
+`func (o *AllegroSellerSummary) GetExcluded() int64`
 
 GetExcluded returns the Excluded field if non-nil, zero value otherwise.
 
 ### GetExcludedOk
 
-`func (o *AllegroSellerSummary) GetExcludedOk() (*int32, bool)`
+`func (o *AllegroSellerSummary) GetExcludedOk() (*int64, bool)`
 
 GetExcludedOk returns a tuple with the Excluded field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetExcluded
 
-`func (o *AllegroSellerSummary) SetExcluded(v int32)`
+`func (o *AllegroSellerSummary) SetExcluded(v int64)`
 
 SetExcluded sets Excluded field to given value.
 
@@ -454,20 +454,20 @@ SetCreatedAt sets CreatedAt field to given value.
 UnsetCreatedAt ensures that no value is present for CreatedAt, not even an explicit nil
 ### GetCreatedUtc
 
-`func (o *AllegroSellerSummary) GetCreatedUtc() float32`
+`func (o *AllegroSellerSummary) GetCreatedUtc() float64`
 
 GetCreatedUtc returns the CreatedUtc field if non-nil, zero value otherwise.
 
 ### GetCreatedUtcOk
 
-`func (o *AllegroSellerSummary) GetCreatedUtcOk() (*float32, bool)`
+`func (o *AllegroSellerSummary) GetCreatedUtcOk() (*float64, bool)`
 
 GetCreatedUtcOk returns a tuple with the CreatedUtc field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCreatedUtc
 
-`func (o *AllegroSellerSummary) SetCreatedUtc(v float32)`
+`func (o *AllegroSellerSummary) SetCreatedUtc(v float64)`
 
 SetCreatedUtc sets CreatedUtc field to given value.
 

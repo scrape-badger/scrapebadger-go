@@ -12,6 +12,7 @@ package scrapebadger
 
 import (
 	"encoding/json"
+	"bytes"
 	"fmt"
 )
 
@@ -22,15 +23,18 @@ var _ MappedNullable = &ScreenshotRequest{}
 type ScreenshotRequest struct {
 	// The page to fetch.
 	Url string `json:"url"`
+	// CSS selector to wait for before capturing (browser render).
 	WaitFor NullableString `json:"wait_for,omitempty"`
+	// Proxy exit country (ISO code).
 	Country NullableString `json:"country,omitempty"`
 	// Proxy pool: simple, premium or ultra.
 	ProxyTier *string `json:"proxy_tier,omitempty"`
 	// Capture the whole scrollable page instead of the viewport.
 	FullPage *bool `json:"full_page,omitempty"`
-	Width NullableInt32 `json:"width,omitempty"`
-	Height NullableInt32 `json:"height,omitempty"`
-	AdditionalProperties map[string]interface{}
+	// Viewport width in pixels.
+	Width NullableInt64 `json:"width,omitempty"`
+	// Viewport height in pixels.
+	Height NullableInt64 `json:"height,omitempty"`
 }
 
 type _ScreenshotRequest ScreenshotRequest
@@ -234,9 +238,9 @@ func (o *ScreenshotRequest) SetFullPage(v bool) {
 }
 
 // GetWidth returns the Width field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ScreenshotRequest) GetWidth() int32 {
+func (o *ScreenshotRequest) GetWidth() int64 {
 	if o == nil || IsNil(o.Width.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.Width.Get()
@@ -245,7 +249,7 @@ func (o *ScreenshotRequest) GetWidth() int32 {
 // GetWidthOk returns a tuple with the Width field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ScreenshotRequest) GetWidthOk() (*int32, bool) {
+func (o *ScreenshotRequest) GetWidthOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -261,8 +265,8 @@ func (o *ScreenshotRequest) HasWidth() bool {
 	return false
 }
 
-// SetWidth gets a reference to the given NullableInt32 and assigns it to the Width field.
-func (o *ScreenshotRequest) SetWidth(v int32) {
+// SetWidth gets a reference to the given NullableInt64 and assigns it to the Width field.
+func (o *ScreenshotRequest) SetWidth(v int64) {
 	o.Width.Set(&v)
 }
 // SetWidthNil sets the value for Width to be an explicit nil
@@ -276,9 +280,9 @@ func (o *ScreenshotRequest) UnsetWidth() {
 }
 
 // GetHeight returns the Height field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ScreenshotRequest) GetHeight() int32 {
+func (o *ScreenshotRequest) GetHeight() int64 {
 	if o == nil || IsNil(o.Height.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.Height.Get()
@@ -287,7 +291,7 @@ func (o *ScreenshotRequest) GetHeight() int32 {
 // GetHeightOk returns a tuple with the Height field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ScreenshotRequest) GetHeightOk() (*int32, bool) {
+func (o *ScreenshotRequest) GetHeightOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -303,8 +307,8 @@ func (o *ScreenshotRequest) HasHeight() bool {
 	return false
 }
 
-// SetHeight gets a reference to the given NullableInt32 and assigns it to the Height field.
-func (o *ScreenshotRequest) SetHeight(v int32) {
+// SetHeight gets a reference to the given NullableInt64 and assigns it to the Height field.
+func (o *ScreenshotRequest) SetHeight(v int64) {
 	o.Height.Set(&v)
 }
 // SetHeightNil sets the value for Height to be an explicit nil
@@ -346,11 +350,6 @@ func (o ScreenshotRequest) ToMap() (map[string]interface{}, error) {
 	if o.Height.IsSet() {
 		toSerialize["height"] = o.Height.Get()
 	}
-
-	for key, value := range o.AdditionalProperties {
-		toSerialize[key] = value
-	}
-
 	return toSerialize, nil
 }
 
@@ -378,26 +377,15 @@ func (o *ScreenshotRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varScreenshotRequest := _ScreenshotRequest{}
 
-	err = json.Unmarshal(data, &varScreenshotRequest)
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varScreenshotRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ScreenshotRequest(varScreenshotRequest)
-
-	additionalProperties := make(map[string]interface{})
-
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
-		delete(additionalProperties, "url")
-		delete(additionalProperties, "wait_for")
-		delete(additionalProperties, "country")
-		delete(additionalProperties, "proxy_tier")
-		delete(additionalProperties, "full_page")
-		delete(additionalProperties, "width")
-		delete(additionalProperties, "height")
-		o.AdditionalProperties = additionalProperties
-	}
 
 	return err
 }

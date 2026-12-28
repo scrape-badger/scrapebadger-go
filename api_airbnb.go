@@ -253,34 +253,34 @@ type ApiAirbnbGetAvailabilityCalendarRequest struct {
 	ctx context.Context
 	ApiService *AirbnbAPIService
 	roomId string
-	month *int32
-	year *int32
-	months *int32
+	month *int64
+	year *int64
+	months *int64
 	currency *string
 	locale *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
 
 // Start month (1-12)
-func (r ApiAirbnbGetAvailabilityCalendarRequest) Month(month int32) ApiAirbnbGetAvailabilityCalendarRequest {
+func (r ApiAirbnbGetAvailabilityCalendarRequest) Month(month int64) ApiAirbnbGetAvailabilityCalendarRequest {
 	r.month = &month
 	return r
 }
 
 // Start year (current UTC year when omitted)
-func (r ApiAirbnbGetAvailabilityCalendarRequest) Year(year int32) ApiAirbnbGetAvailabilityCalendarRequest {
+func (r ApiAirbnbGetAvailabilityCalendarRequest) Year(year int64) ApiAirbnbGetAvailabilityCalendarRequest {
 	r.year = &year
 	return r
 }
 
 // Number of months (max 12)
-func (r ApiAirbnbGetAvailabilityCalendarRequest) Months(months int32) ApiAirbnbGetAvailabilityCalendarRequest {
+func (r ApiAirbnbGetAvailabilityCalendarRequest) Months(months int64) ApiAirbnbGetAvailabilityCalendarRequest {
 	r.months = &months
 	return r
 }
@@ -320,7 +320,7 @@ func (r ApiAirbnbGetAvailabilityCalendarRequest) Async(async bool) ApiAirbnbGetA
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAirbnbGetAvailabilityCalendarRequest) AsyncWait(asyncWait int32) ApiAirbnbGetAvailabilityCalendarRequest {
+func (r ApiAirbnbGetAvailabilityCalendarRequest) AsyncWait(asyncWait int64) ApiAirbnbGetAvailabilityCalendarRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -384,7 +384,7 @@ func (a *AirbnbAPIService) AirbnbGetAvailabilityCalendarExecute(r ApiAirbnbGetAv
 	if r.month != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "month", r.month, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.month = &defaultValue
 	}
 	if r.year != nil {
@@ -393,7 +393,7 @@ func (a *AirbnbAPIService) AirbnbGetAvailabilityCalendarExecute(r ApiAirbnbGetAv
 	if r.months != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "months", r.months, "form", "")
 	} else {
-		var defaultValue int32 = 12
+		var defaultValue int64 = 12
 		r.months = &defaultValue
 	}
 	if r.currency != nil {
@@ -506,31 +506,31 @@ type ApiAirbnbGetExperienceDetailRequest struct {
 	ctx context.Context
 	ApiService *AirbnbAPIService
 	experienceId string
-	adults *int32
-	children *int32
-	infants *int32
+	adults *int64
+	children *int64
+	infants *int64
 	currency *string
 	locale *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
 
-func (r ApiAirbnbGetExperienceDetailRequest) Adults(adults int32) ApiAirbnbGetExperienceDetailRequest {
+func (r ApiAirbnbGetExperienceDetailRequest) Adults(adults int64) ApiAirbnbGetExperienceDetailRequest {
 	r.adults = &adults
 	return r
 }
 
-func (r ApiAirbnbGetExperienceDetailRequest) Children(children int32) ApiAirbnbGetExperienceDetailRequest {
+func (r ApiAirbnbGetExperienceDetailRequest) Children(children int64) ApiAirbnbGetExperienceDetailRequest {
 	r.children = &children
 	return r
 }
 
-func (r ApiAirbnbGetExperienceDetailRequest) Infants(infants int32) ApiAirbnbGetExperienceDetailRequest {
+func (r ApiAirbnbGetExperienceDetailRequest) Infants(infants int64) ApiAirbnbGetExperienceDetailRequest {
 	r.infants = &infants
 	return r
 }
@@ -570,7 +570,7 @@ func (r ApiAirbnbGetExperienceDetailRequest) Async(async bool) ApiAirbnbGetExper
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAirbnbGetExperienceDetailRequest) AsyncWait(asyncWait int32) ApiAirbnbGetExperienceDetailRequest {
+func (r ApiAirbnbGetExperienceDetailRequest) AsyncWait(asyncWait int64) ApiAirbnbGetExperienceDetailRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -634,19 +634,19 @@ func (a *AirbnbAPIService) AirbnbGetExperienceDetailExecute(r ApiAirbnbGetExperi
 	if r.adults != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "adults", r.adults, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.adults = &defaultValue
 	}
 	if r.children != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "children", r.children, "form", "")
 	} else {
-		var defaultValue int32 = 0
+		var defaultValue int64 = 0
 		r.children = &defaultValue
 	}
 	if r.infants != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "infants", r.infants, "form", "")
 	} else {
-		var defaultValue int32 = 0
+		var defaultValue int64 = 0
 		r.infants = &defaultValue
 	}
 	if r.currency != nil {
@@ -759,19 +759,19 @@ type ApiAirbnbGetListingDetailRequest struct {
 	ctx context.Context
 	ApiService *AirbnbAPIService
 	roomId string
-	adults *int32
+	adults *int64
 	currency *string
 	locale *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
 
-func (r ApiAirbnbGetListingDetailRequest) Adults(adults int32) ApiAirbnbGetListingDetailRequest {
+func (r ApiAirbnbGetListingDetailRequest) Adults(adults int64) ApiAirbnbGetListingDetailRequest {
 	r.adults = &adults
 	return r
 }
@@ -811,7 +811,7 @@ func (r ApiAirbnbGetListingDetailRequest) Async(async bool) ApiAirbnbGetListingD
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAirbnbGetListingDetailRequest) AsyncWait(asyncWait int32) ApiAirbnbGetListingDetailRequest {
+func (r ApiAirbnbGetListingDetailRequest) AsyncWait(asyncWait int64) ApiAirbnbGetListingDetailRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -875,7 +875,7 @@ func (a *AirbnbAPIService) AirbnbGetListingDetailExecute(r ApiAirbnbGetListingDe
 	if r.adults != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "adults", r.adults, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.adults = &defaultValue
 	}
 	if r.currency != nil {
@@ -988,8 +988,8 @@ type ApiAirbnbGetListingReviewsRequest struct {
 	ctx context.Context
 	ApiService *AirbnbAPIService
 	roomId string
-	limit *int32
-	offset *int32
+	limit *int64
+	offset *int64
 	sort *string
 	currency *string
 	locale *string
@@ -997,17 +997,17 @@ type ApiAirbnbGetListingReviewsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
 
-func (r ApiAirbnbGetListingReviewsRequest) Limit(limit int32) ApiAirbnbGetListingReviewsRequest {
+func (r ApiAirbnbGetListingReviewsRequest) Limit(limit int64) ApiAirbnbGetListingReviewsRequest {
 	r.limit = &limit
 	return r
 }
 
-func (r ApiAirbnbGetListingReviewsRequest) Offset(offset int32) ApiAirbnbGetListingReviewsRequest {
+func (r ApiAirbnbGetListingReviewsRequest) Offset(offset int64) ApiAirbnbGetListingReviewsRequest {
 	r.offset = &offset
 	return r
 }
@@ -1053,7 +1053,7 @@ func (r ApiAirbnbGetListingReviewsRequest) Async(async bool) ApiAirbnbGetListing
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAirbnbGetListingReviewsRequest) AsyncWait(asyncWait int32) ApiAirbnbGetListingReviewsRequest {
+func (r ApiAirbnbGetListingReviewsRequest) AsyncWait(asyncWait int64) ApiAirbnbGetListingReviewsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1117,13 +1117,13 @@ func (a *AirbnbAPIService) AirbnbGetListingReviewsExecute(r ApiAirbnbGetListingR
 	if r.limit != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
 	} else {
-		var defaultValue int32 = 24
+		var defaultValue int64 = 24
 		r.limit = &defaultValue
 	}
 	if r.offset != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "offset", r.offset, "form", "")
 	} else {
-		var defaultValue int32 = 0
+		var defaultValue int64 = 0
 		r.offset = &defaultValue
 	}
 	if r.sort != nil {
@@ -1249,7 +1249,7 @@ type ApiAirbnbSearchExperiencesRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1301,7 +1301,7 @@ func (r ApiAirbnbSearchExperiencesRequest) Async(async bool) ApiAirbnbSearchExpe
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAirbnbSearchExperiencesRequest) AsyncWait(asyncWait int32) ApiAirbnbSearchExperiencesRequest {
+func (r ApiAirbnbSearchExperiencesRequest) AsyncWait(asyncWait int64) ApiAirbnbSearchExperiencesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1475,31 +1475,31 @@ type ApiAirbnbSearchStaysRequest struct {
 	ctx context.Context
 	ApiService *AirbnbAPIService
 	location *string
-	neLat *float32
-	neLng *float32
-	swLat *float32
-	swLng *float32
+	neLat *float64
+	neLng *float64
+	swLat *float64
+	swLng *float64
 	checkIn *string
 	checkOut *string
-	adults *int32
-	children *int32
-	infants *int32
-	pets *int32
-	priceMin *int32
-	priceMax *int32
-	minBedrooms *int32
-	minBeds *int32
-	minBathrooms *int32
+	adults *int64
+	children *int64
+	infants *int64
+	pets *int64
+	priceMin *int64
+	priceMax *int64
+	minBedrooms *int64
+	minBeds *int64
+	minBathrooms *int64
 	roomType *string
 	cursor *string
-	limit *int32
+	limit *int64
 	currency *string
 	locale *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1511,25 +1511,25 @@ func (r ApiAirbnbSearchStaysRequest) Location(location string) ApiAirbnbSearchSt
 }
 
 // Map bounding-box NE latitude
-func (r ApiAirbnbSearchStaysRequest) NeLat(neLat float32) ApiAirbnbSearchStaysRequest {
+func (r ApiAirbnbSearchStaysRequest) NeLat(neLat float64) ApiAirbnbSearchStaysRequest {
 	r.neLat = &neLat
 	return r
 }
 
 // Map bounding-box NE longitude
-func (r ApiAirbnbSearchStaysRequest) NeLng(neLng float32) ApiAirbnbSearchStaysRequest {
+func (r ApiAirbnbSearchStaysRequest) NeLng(neLng float64) ApiAirbnbSearchStaysRequest {
 	r.neLng = &neLng
 	return r
 }
 
 // Map bounding-box SW latitude
-func (r ApiAirbnbSearchStaysRequest) SwLat(swLat float32) ApiAirbnbSearchStaysRequest {
+func (r ApiAirbnbSearchStaysRequest) SwLat(swLat float64) ApiAirbnbSearchStaysRequest {
 	r.swLat = &swLat
 	return r
 }
 
 // Map bounding-box SW longitude
-func (r ApiAirbnbSearchStaysRequest) SwLng(swLng float32) ApiAirbnbSearchStaysRequest {
+func (r ApiAirbnbSearchStaysRequest) SwLng(swLng float64) ApiAirbnbSearchStaysRequest {
 	r.swLng = &swLng
 	return r
 }
@@ -1546,47 +1546,47 @@ func (r ApiAirbnbSearchStaysRequest) CheckOut(checkOut string) ApiAirbnbSearchSt
 	return r
 }
 
-func (r ApiAirbnbSearchStaysRequest) Adults(adults int32) ApiAirbnbSearchStaysRequest {
+func (r ApiAirbnbSearchStaysRequest) Adults(adults int64) ApiAirbnbSearchStaysRequest {
 	r.adults = &adults
 	return r
 }
 
-func (r ApiAirbnbSearchStaysRequest) Children(children int32) ApiAirbnbSearchStaysRequest {
+func (r ApiAirbnbSearchStaysRequest) Children(children int64) ApiAirbnbSearchStaysRequest {
 	r.children = &children
 	return r
 }
 
-func (r ApiAirbnbSearchStaysRequest) Infants(infants int32) ApiAirbnbSearchStaysRequest {
+func (r ApiAirbnbSearchStaysRequest) Infants(infants int64) ApiAirbnbSearchStaysRequest {
 	r.infants = &infants
 	return r
 }
 
-func (r ApiAirbnbSearchStaysRequest) Pets(pets int32) ApiAirbnbSearchStaysRequest {
+func (r ApiAirbnbSearchStaysRequest) Pets(pets int64) ApiAirbnbSearchStaysRequest {
 	r.pets = &pets
 	return r
 }
 
-func (r ApiAirbnbSearchStaysRequest) PriceMin(priceMin int32) ApiAirbnbSearchStaysRequest {
+func (r ApiAirbnbSearchStaysRequest) PriceMin(priceMin int64) ApiAirbnbSearchStaysRequest {
 	r.priceMin = &priceMin
 	return r
 }
 
-func (r ApiAirbnbSearchStaysRequest) PriceMax(priceMax int32) ApiAirbnbSearchStaysRequest {
+func (r ApiAirbnbSearchStaysRequest) PriceMax(priceMax int64) ApiAirbnbSearchStaysRequest {
 	r.priceMax = &priceMax
 	return r
 }
 
-func (r ApiAirbnbSearchStaysRequest) MinBedrooms(minBedrooms int32) ApiAirbnbSearchStaysRequest {
+func (r ApiAirbnbSearchStaysRequest) MinBedrooms(minBedrooms int64) ApiAirbnbSearchStaysRequest {
 	r.minBedrooms = &minBedrooms
 	return r
 }
 
-func (r ApiAirbnbSearchStaysRequest) MinBeds(minBeds int32) ApiAirbnbSearchStaysRequest {
+func (r ApiAirbnbSearchStaysRequest) MinBeds(minBeds int64) ApiAirbnbSearchStaysRequest {
 	r.minBeds = &minBeds
 	return r
 }
 
-func (r ApiAirbnbSearchStaysRequest) MinBathrooms(minBathrooms int32) ApiAirbnbSearchStaysRequest {
+func (r ApiAirbnbSearchStaysRequest) MinBathrooms(minBathrooms int64) ApiAirbnbSearchStaysRequest {
 	r.minBathrooms = &minBathrooms
 	return r
 }
@@ -1603,7 +1603,7 @@ func (r ApiAirbnbSearchStaysRequest) Cursor(cursor string) ApiAirbnbSearchStaysR
 	return r
 }
 
-func (r ApiAirbnbSearchStaysRequest) Limit(limit int32) ApiAirbnbSearchStaysRequest {
+func (r ApiAirbnbSearchStaysRequest) Limit(limit int64) ApiAirbnbSearchStaysRequest {
 	r.limit = &limit
 	return r
 }
@@ -1645,7 +1645,7 @@ func (r ApiAirbnbSearchStaysRequest) Async(async bool) ApiAirbnbSearchStaysReque
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiAirbnbSearchStaysRequest) AsyncWait(asyncWait int32) ApiAirbnbSearchStaysRequest {
+func (r ApiAirbnbSearchStaysRequest) AsyncWait(asyncWait int64) ApiAirbnbSearchStaysRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1727,25 +1727,25 @@ func (a *AirbnbAPIService) AirbnbSearchStaysExecute(r ApiAirbnbSearchStaysReques
 	if r.adults != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "adults", r.adults, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.adults = &defaultValue
 	}
 	if r.children != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "children", r.children, "form", "")
 	} else {
-		var defaultValue int32 = 0
+		var defaultValue int64 = 0
 		r.children = &defaultValue
 	}
 	if r.infants != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "infants", r.infants, "form", "")
 	} else {
-		var defaultValue int32 = 0
+		var defaultValue int64 = 0
 		r.infants = &defaultValue
 	}
 	if r.pets != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "pets", r.pets, "form", "")
 	} else {
-		var defaultValue int32 = 0
+		var defaultValue int64 = 0
 		r.pets = &defaultValue
 	}
 	if r.priceMin != nil {
@@ -1772,7 +1772,7 @@ func (a *AirbnbAPIService) AirbnbSearchStaysExecute(r ApiAirbnbSearchStaysReques
 	if r.limit != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
 	} else {
-		var defaultValue int32 = 18
+		var defaultValue int64 = 18
 		r.limit = &defaultValue
 	}
 	if r.currency != nil {

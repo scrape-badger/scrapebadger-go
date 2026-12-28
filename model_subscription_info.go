@@ -30,7 +30,7 @@ type SubscriptionInfo struct {
 	CurrentPeriodEnd NullableTime `json:"current_period_end,omitempty"`
 	CancelAtPeriodEnd *bool `json:"cancel_at_period_end,omitempty"`
 	CancelEffectiveAt NullableTime `json:"cancel_effective_at,omitempty"`
-	MonthlyCredits *int32 `json:"monthly_credits,omitempty"`
+	MonthlyCredits *int64 `json:"monthly_credits,omitempty"`
 	PendingPlanCode NullableString `json:"pending_plan_code,omitempty"`
 	PendingPlanTitle NullableString `json:"pending_plan_title,omitempty"`
 	PendingChangeEffectiveAt NullableTime `json:"pending_change_effective_at,omitempty"`
@@ -50,7 +50,7 @@ func NewSubscriptionInfo(planCode string, planTitle string, billingCadence strin
 	this.Status = status
 	var cancelAtPeriodEnd bool = false
 	this.CancelAtPeriodEnd = &cancelAtPeriodEnd
-	var monthlyCredits int32 = 0
+	var monthlyCredits int64 = 0
 	this.MonthlyCredits = &monthlyCredits
 	return &this
 }
@@ -62,7 +62,7 @@ func NewSubscriptionInfoWithDefaults() *SubscriptionInfo {
 	this := SubscriptionInfo{}
 	var cancelAtPeriodEnd bool = false
 	this.CancelAtPeriodEnd = &cancelAtPeriodEnd
-	var monthlyCredits int32 = 0
+	var monthlyCredits int64 = 0
 	this.MonthlyCredits = &monthlyCredits
 	return &this
 }
@@ -322,9 +322,9 @@ func (o *SubscriptionInfo) UnsetCancelEffectiveAt() {
 }
 
 // GetMonthlyCredits returns the MonthlyCredits field value if set, zero value otherwise.
-func (o *SubscriptionInfo) GetMonthlyCredits() int32 {
+func (o *SubscriptionInfo) GetMonthlyCredits() int64 {
 	if o == nil || IsNil(o.MonthlyCredits) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.MonthlyCredits
@@ -332,7 +332,7 @@ func (o *SubscriptionInfo) GetMonthlyCredits() int32 {
 
 // GetMonthlyCreditsOk returns a tuple with the MonthlyCredits field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *SubscriptionInfo) GetMonthlyCreditsOk() (*int32, bool) {
+func (o *SubscriptionInfo) GetMonthlyCreditsOk() (*int64, bool) {
 	if o == nil || IsNil(o.MonthlyCredits) {
 		return nil, false
 	}
@@ -348,8 +348,8 @@ func (o *SubscriptionInfo) HasMonthlyCredits() bool {
 	return false
 }
 
-// SetMonthlyCredits gets a reference to the given int32 and assigns it to the MonthlyCredits field.
-func (o *SubscriptionInfo) SetMonthlyCredits(v int32) {
+// SetMonthlyCredits gets a reference to the given int64 and assigns it to the MonthlyCredits field.
+func (o *SubscriptionInfo) SetMonthlyCredits(v int64) {
 	o.MonthlyCredits = &v
 }
 

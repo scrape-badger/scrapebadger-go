@@ -33,7 +33,7 @@ type ApiChatgptAskChatgptAQuestionRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -87,7 +87,7 @@ func (r ApiChatgptAskChatgptAQuestionRequest) Async(async bool) ApiChatgptAskCha
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiChatgptAskChatgptAQuestionRequest) AsyncWait(asyncWait int32) ApiChatgptAskChatgptAQuestionRequest {
+func (r ApiChatgptAskChatgptAQuestionRequest) AsyncWait(asyncWait int64) ApiChatgptAskChatgptAQuestionRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -267,7 +267,7 @@ type ApiChatgptAskChatgptAQuestionPostRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -297,7 +297,7 @@ func (r ApiChatgptAskChatgptAQuestionPostRequest) Async(async bool) ApiChatgptAs
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiChatgptAskChatgptAQuestionPostRequest) AsyncWait(asyncWait int32) ApiChatgptAskChatgptAQuestionPostRequest {
+func (r ApiChatgptAskChatgptAQuestionPostRequest) AsyncWait(asyncWait int64) ApiChatgptAskChatgptAQuestionPostRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -677,7 +677,7 @@ type ApiChatgptListChatgptModelsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -713,7 +713,7 @@ func (r ApiChatgptListChatgptModelsRequest) Async(async bool) ApiChatgptListChat
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiChatgptListChatgptModelsRequest) AsyncWait(asyncWait int32) ApiChatgptListChatgptModelsRequest {
+func (r ApiChatgptListChatgptModelsRequest) AsyncWait(asyncWait int64) ApiChatgptListChatgptModelsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -887,7 +887,7 @@ type ApiChatgptMeasureABrandSVisibilityInAChatgptAnswerRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -959,7 +959,7 @@ func (r ApiChatgptMeasureABrandSVisibilityInAChatgptAnswerRequest) Async(async b
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiChatgptMeasureABrandSVisibilityInAChatgptAnswerRequest) AsyncWait(asyncWait int32) ApiChatgptMeasureABrandSVisibilityInAChatgptAnswerRequest {
+func (r ApiChatgptMeasureABrandSVisibilityInAChatgptAnswerRequest) AsyncWait(asyncWait int64) ApiChatgptMeasureABrandSVisibilityInAChatgptAnswerRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1149,7 +1149,7 @@ type ApiChatgptMeasureABrandSVisibilityInAChatgptAnswerPostRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1179,7 +1179,7 @@ func (r ApiChatgptMeasureABrandSVisibilityInAChatgptAnswerPostRequest) Async(asy
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiChatgptMeasureABrandSVisibilityInAChatgptAnswerPostRequest) AsyncWait(asyncWait int32) ApiChatgptMeasureABrandSVisibilityInAChatgptAnswerPostRequest {
+func (r ApiChatgptMeasureABrandSVisibilityInAChatgptAnswerPostRequest) AsyncWait(asyncWait int64) ApiChatgptMeasureABrandSVisibilityInAChatgptAnswerPostRequest {
 	r.asyncWait = &asyncWait
 	return r
 }

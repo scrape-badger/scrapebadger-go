@@ -21,8 +21,8 @@ var _ MappedNullable = &FilterRuleUpdate{}
 type FilterRuleUpdate struct {
 	Tag NullableString `json:"tag,omitempty"`
 	Query NullableString `json:"query,omitempty"`
-	IntervalSeconds NullableFloat32 `json:"interval_seconds,omitempty"`
-	MaxResultsPerPoll NullableInt32 `json:"max_results_per_poll,omitempty"`
+	IntervalSeconds NullableFloat64 `json:"interval_seconds,omitempty"`
+	MaxResultsPerPoll NullableInt64 `json:"max_results_per_poll,omitempty"`
 	Status NullableString `json:"status,omitempty" validate:"regexp=^(active|paused)$"`
 	WebhookUrl NullableString `json:"webhook_url,omitempty"`
 	WebhookSecret NullableString `json:"webhook_secret,omitempty"`
@@ -130,9 +130,9 @@ func (o *FilterRuleUpdate) UnsetQuery() {
 }
 
 // GetIntervalSeconds returns the IntervalSeconds field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *FilterRuleUpdate) GetIntervalSeconds() float32 {
+func (o *FilterRuleUpdate) GetIntervalSeconds() float64 {
 	if o == nil || IsNil(o.IntervalSeconds.Get()) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.IntervalSeconds.Get()
@@ -141,7 +141,7 @@ func (o *FilterRuleUpdate) GetIntervalSeconds() float32 {
 // GetIntervalSecondsOk returns a tuple with the IntervalSeconds field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *FilterRuleUpdate) GetIntervalSecondsOk() (*float32, bool) {
+func (o *FilterRuleUpdate) GetIntervalSecondsOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -157,8 +157,8 @@ func (o *FilterRuleUpdate) HasIntervalSeconds() bool {
 	return false
 }
 
-// SetIntervalSeconds gets a reference to the given NullableFloat32 and assigns it to the IntervalSeconds field.
-func (o *FilterRuleUpdate) SetIntervalSeconds(v float32) {
+// SetIntervalSeconds gets a reference to the given NullableFloat64 and assigns it to the IntervalSeconds field.
+func (o *FilterRuleUpdate) SetIntervalSeconds(v float64) {
 	o.IntervalSeconds.Set(&v)
 }
 // SetIntervalSecondsNil sets the value for IntervalSeconds to be an explicit nil
@@ -172,9 +172,9 @@ func (o *FilterRuleUpdate) UnsetIntervalSeconds() {
 }
 
 // GetMaxResultsPerPoll returns the MaxResultsPerPoll field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *FilterRuleUpdate) GetMaxResultsPerPoll() int32 {
+func (o *FilterRuleUpdate) GetMaxResultsPerPoll() int64 {
 	if o == nil || IsNil(o.MaxResultsPerPoll.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.MaxResultsPerPoll.Get()
@@ -183,7 +183,7 @@ func (o *FilterRuleUpdate) GetMaxResultsPerPoll() int32 {
 // GetMaxResultsPerPollOk returns a tuple with the MaxResultsPerPoll field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *FilterRuleUpdate) GetMaxResultsPerPollOk() (*int32, bool) {
+func (o *FilterRuleUpdate) GetMaxResultsPerPollOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -199,8 +199,8 @@ func (o *FilterRuleUpdate) HasMaxResultsPerPoll() bool {
 	return false
 }
 
-// SetMaxResultsPerPoll gets a reference to the given NullableInt32 and assigns it to the MaxResultsPerPoll field.
-func (o *FilterRuleUpdate) SetMaxResultsPerPoll(v int32) {
+// SetMaxResultsPerPoll gets a reference to the given NullableInt64 and assigns it to the MaxResultsPerPoll field.
+func (o *FilterRuleUpdate) SetMaxResultsPerPoll(v int64) {
 	o.MaxResultsPerPoll.Set(&v)
 }
 // SetMaxResultsPerPollNil sets the value for MaxResultsPerPoll to be an explicit nil

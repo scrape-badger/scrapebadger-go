@@ -27,23 +27,23 @@ type ApiLeboncoinGetASellerSAdsRequest struct {
 	ctx context.Context
 	ApiService *LeboncoinAPIService
 	userId string
-	page *int32
-	limit *int32
+	page *int64
+	limit *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
 
-func (r ApiLeboncoinGetASellerSAdsRequest) Page(page int32) ApiLeboncoinGetASellerSAdsRequest {
+func (r ApiLeboncoinGetASellerSAdsRequest) Page(page int64) ApiLeboncoinGetASellerSAdsRequest {
 	r.page = &page
 	return r
 }
 
-func (r ApiLeboncoinGetASellerSAdsRequest) Limit(limit int32) ApiLeboncoinGetASellerSAdsRequest {
+func (r ApiLeboncoinGetASellerSAdsRequest) Limit(limit int64) ApiLeboncoinGetASellerSAdsRequest {
 	r.limit = &limit
 	return r
 }
@@ -73,7 +73,7 @@ func (r ApiLeboncoinGetASellerSAdsRequest) Async(async bool) ApiLeboncoinGetASel
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiLeboncoinGetASellerSAdsRequest) AsyncWait(asyncWait int32) ApiLeboncoinGetASellerSAdsRequest {
+func (r ApiLeboncoinGetASellerSAdsRequest) AsyncWait(asyncWait int64) ApiLeboncoinGetASellerSAdsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -136,13 +136,13 @@ func (a *LeboncoinAPIService) LeboncoinGetASellerSAdsExecute(r ApiLeboncoinGetAS
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.limit != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
 	} else {
-		var defaultValue int32 = 35
+		var defaultValue int64 = 35
 		r.limit = &defaultValue
 	}
 	if r.async != nil {
@@ -248,12 +248,12 @@ func (a *LeboncoinAPIService) LeboncoinGetASellerSAdsExecute(r ApiLeboncoinGetAS
 type ApiLeboncoinGetAdDetailRequest struct {
 	ctx context.Context
 	ApiService *LeboncoinAPIService
-	listId int32
+	listId int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -283,7 +283,7 @@ func (r ApiLeboncoinGetAdDetailRequest) Async(async bool) ApiLeboncoinGetAdDetai
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiLeboncoinGetAdDetailRequest) AsyncWait(asyncWait int32) ApiLeboncoinGetAdDetailRequest {
+func (r ApiLeboncoinGetAdDetailRequest) AsyncWait(asyncWait int64) ApiLeboncoinGetAdDetailRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -313,7 +313,7 @@ Full detail for a Leboncoin ad.
  @param listId
  @return ApiLeboncoinGetAdDetailRequest
 */
-func (a *LeboncoinAPIService) LeboncoinGetAdDetail(ctx context.Context, listId int32) ApiLeboncoinGetAdDetailRequest {
+func (a *LeboncoinAPIService) LeboncoinGetAdDetail(ctx context.Context, listId int64) ApiLeboncoinGetAdDetailRequest {
 	return ApiLeboncoinGetAdDetailRequest{
 		ApiService: a,
 		ctx: ctx,
@@ -451,7 +451,7 @@ type ApiLeboncoinGetSellerProfileRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -481,7 +481,7 @@ func (r ApiLeboncoinGetSellerProfileRequest) Async(async bool) ApiLeboncoinGetSe
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiLeboncoinGetSellerProfileRequest) AsyncWait(asyncWait int32) ApiLeboncoinGetSellerProfileRequest {
+func (r ApiLeboncoinGetSellerProfileRequest) AsyncWait(asyncWait int64) ApiLeboncoinGetSellerProfileRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -644,18 +644,18 @@ func (a *LeboncoinAPIService) LeboncoinGetSellerProfileExecute(r ApiLeboncoinGet
 type ApiLeboncoinGetSimilarAdsRequest struct {
 	ctx context.Context
 	ApiService *LeboncoinAPIService
-	listId int32
-	limit *int32
+	listId int64
+	limit *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
 
-func (r ApiLeboncoinGetSimilarAdsRequest) Limit(limit int32) ApiLeboncoinGetSimilarAdsRequest {
+func (r ApiLeboncoinGetSimilarAdsRequest) Limit(limit int64) ApiLeboncoinGetSimilarAdsRequest {
 	r.limit = &limit
 	return r
 }
@@ -685,7 +685,7 @@ func (r ApiLeboncoinGetSimilarAdsRequest) Async(async bool) ApiLeboncoinGetSimil
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiLeboncoinGetSimilarAdsRequest) AsyncWait(asyncWait int32) ApiLeboncoinGetSimilarAdsRequest {
+func (r ApiLeboncoinGetSimilarAdsRequest) AsyncWait(asyncWait int64) ApiLeboncoinGetSimilarAdsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -715,7 +715,7 @@ Ads Leboncoin surfaces as similar to the given ad.
  @param listId
  @return ApiLeboncoinGetSimilarAdsRequest
 */
-func (a *LeboncoinAPIService) LeboncoinGetSimilarAds(ctx context.Context, listId int32) ApiLeboncoinGetSimilarAdsRequest {
+func (a *LeboncoinAPIService) LeboncoinGetSimilarAds(ctx context.Context, listId int64) ApiLeboncoinGetSimilarAdsRequest {
 	return ApiLeboncoinGetSimilarAdsRequest{
 		ApiService: a,
 		ctx: ctx,
@@ -748,7 +748,7 @@ func (a *LeboncoinAPIService) LeboncoinGetSimilarAdsExecute(r ApiLeboncoinGetSim
 	if r.limit != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
 	} else {
-		var defaultValue int32 = 20
+		var defaultValue int64 = 20
 		r.limit = &defaultValue
 	}
 	if r.async != nil {
@@ -1084,7 +1084,7 @@ type ApiLeboncoinListCategoriesRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1114,7 +1114,7 @@ func (r ApiLeboncoinListCategoriesRequest) Async(async bool) ApiLeboncoinListCat
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiLeboncoinListCategoriesRequest) AsyncWait(asyncWait int32) ApiLeboncoinListCategoriesRequest {
+func (r ApiLeboncoinListCategoriesRequest) AsyncWait(asyncWait int64) ApiLeboncoinListCategoriesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1266,7 +1266,7 @@ type ApiLeboncoinListDepartmentsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1301,7 +1301,7 @@ func (r ApiLeboncoinListDepartmentsRequest) Async(async bool) ApiLeboncoinListDe
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiLeboncoinListDepartmentsRequest) AsyncWait(asyncWait int32) ApiLeboncoinListDepartmentsRequest {
+func (r ApiLeboncoinListDepartmentsRequest) AsyncWait(asyncWait int64) ApiLeboncoinListDepartmentsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1466,7 +1466,7 @@ type ApiLeboncoinListMarketsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1496,7 +1496,7 @@ func (r ApiLeboncoinListMarketsRequest) Async(async bool) ApiLeboncoinListMarket
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiLeboncoinListMarketsRequest) AsyncWait(asyncWait int32) ApiLeboncoinListMarketsRequest {
+func (r ApiLeboncoinListMarketsRequest) AsyncWait(asyncWait int64) ApiLeboncoinListMarketsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1647,7 +1647,7 @@ type ApiLeboncoinListRegionsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1677,7 +1677,7 @@ func (r ApiLeboncoinListRegionsRequest) Async(async bool) ApiLeboncoinListRegion
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiLeboncoinListRegionsRequest) AsyncWait(asyncWait int32) ApiLeboncoinListRegionsRequest {
+func (r ApiLeboncoinListRegionsRequest) AsyncWait(asyncWait int64) ApiLeboncoinListRegionsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1829,7 +1829,7 @@ type ApiLeboncoinLocationAutocompleteRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1865,7 +1865,7 @@ func (r ApiLeboncoinLocationAutocompleteRequest) Async(async bool) ApiLeboncoinL
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiLeboncoinLocationAutocompleteRequest) AsyncWait(asyncWait int32) ApiLeboncoinLocationAutocompleteRequest {
+func (r ApiLeboncoinLocationAutocompleteRequest) AsyncWait(asyncWait int64) ApiLeboncoinLocationAutocompleteRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2033,18 +2033,18 @@ type ApiLeboncoinSearchLeboncoinAdsRequest struct {
 	departmentId *string
 	city *string
 	zipcode *string
-	priceMin *int32
-	priceMax *int32
+	priceMin *int64
+	priceMax *int64
 	ownerType *string
 	adType *string
 	sort *string
-	page *int32
-	limit *int32
+	page *int64
+	limit *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2083,12 +2083,12 @@ func (r ApiLeboncoinSearchLeboncoinAdsRequest) Zipcode(zipcode string) ApiLebonc
 	return r
 }
 
-func (r ApiLeboncoinSearchLeboncoinAdsRequest) PriceMin(priceMin int32) ApiLeboncoinSearchLeboncoinAdsRequest {
+func (r ApiLeboncoinSearchLeboncoinAdsRequest) PriceMin(priceMin int64) ApiLeboncoinSearchLeboncoinAdsRequest {
 	r.priceMin = &priceMin
 	return r
 }
 
-func (r ApiLeboncoinSearchLeboncoinAdsRequest) PriceMax(priceMax int32) ApiLeboncoinSearchLeboncoinAdsRequest {
+func (r ApiLeboncoinSearchLeboncoinAdsRequest) PriceMax(priceMax int64) ApiLeboncoinSearchLeboncoinAdsRequest {
 	r.priceMax = &priceMax
 	return r
 }
@@ -2111,12 +2111,12 @@ func (r ApiLeboncoinSearchLeboncoinAdsRequest) Sort(sort string) ApiLeboncoinSea
 	return r
 }
 
-func (r ApiLeboncoinSearchLeboncoinAdsRequest) Page(page int32) ApiLeboncoinSearchLeboncoinAdsRequest {
+func (r ApiLeboncoinSearchLeboncoinAdsRequest) Page(page int64) ApiLeboncoinSearchLeboncoinAdsRequest {
 	r.page = &page
 	return r
 }
 
-func (r ApiLeboncoinSearchLeboncoinAdsRequest) Limit(limit int32) ApiLeboncoinSearchLeboncoinAdsRequest {
+func (r ApiLeboncoinSearchLeboncoinAdsRequest) Limit(limit int64) ApiLeboncoinSearchLeboncoinAdsRequest {
 	r.limit = &limit
 	return r
 }
@@ -2146,7 +2146,7 @@ func (r ApiLeboncoinSearchLeboncoinAdsRequest) Async(async bool) ApiLeboncoinSea
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiLeboncoinSearchLeboncoinAdsRequest) AsyncWait(asyncWait int32) ApiLeboncoinSearchLeboncoinAdsRequest {
+func (r ApiLeboncoinSearchLeboncoinAdsRequest) AsyncWait(asyncWait int64) ApiLeboncoinSearchLeboncoinAdsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2248,13 +2248,13 @@ func (a *LeboncoinAPIService) LeboncoinSearchLeboncoinAdsExecute(r ApiLeboncoinS
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.limit != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
 	} else {
-		var defaultValue int32 = 35
+		var defaultValue int64 = 35
 		r.limit = &defaultValue
 	}
 	if r.async != nil {

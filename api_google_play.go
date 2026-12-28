@@ -29,12 +29,12 @@ type ApiGooglePlayBrowseACategoryRequest struct {
 	categoryId string
 	country *string
 	lang *string
-	num *int32
+	num *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -52,7 +52,7 @@ func (r ApiGooglePlayBrowseACategoryRequest) Lang(lang string) ApiGooglePlayBrow
 }
 
 // Max apps; follows each rail&#39;s &#39;see more&#39; continuation above the ~40-120 the page renders directly
-func (r ApiGooglePlayBrowseACategoryRequest) Num(num int32) ApiGooglePlayBrowseACategoryRequest {
+func (r ApiGooglePlayBrowseACategoryRequest) Num(num int64) ApiGooglePlayBrowseACategoryRequest {
 	r.num = &num
 	return r
 }
@@ -82,7 +82,7 @@ func (r ApiGooglePlayBrowseACategoryRequest) Async(async bool) ApiGooglePlayBrow
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGooglePlayBrowseACategoryRequest) AsyncWait(asyncWait int32) ApiGooglePlayBrowseACategoryRequest {
+func (r ApiGooglePlayBrowseACategoryRequest) AsyncWait(asyncWait int64) ApiGooglePlayBrowseACategoryRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -157,7 +157,7 @@ func (a *GooglePlayAPIService) GooglePlayBrowseACategoryExecute(r ApiGooglePlayB
 	if r.num != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "num", r.num, "form", "")
 	} else {
-		var defaultValue int32 = 100
+		var defaultValue int64 = 100
 		r.num = &defaultValue
 	}
 	if r.async != nil {
@@ -270,7 +270,7 @@ type ApiGooglePlayGetAppDetailRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -312,7 +312,7 @@ func (r ApiGooglePlayGetAppDetailRequest) Async(async bool) ApiGooglePlayGetAppD
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGooglePlayGetAppDetailRequest) AsyncWait(asyncWait int32) ApiGooglePlayGetAppDetailRequest {
+func (r ApiGooglePlayGetAppDetailRequest) AsyncWait(asyncWait int64) ApiGooglePlayGetAppDetailRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -499,7 +499,7 @@ type ApiGooglePlayGetAppPermissionsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -535,7 +535,7 @@ func (r ApiGooglePlayGetAppPermissionsRequest) Async(async bool) ApiGooglePlayGe
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGooglePlayGetAppPermissionsRequest) AsyncWait(asyncWait int32) ApiGooglePlayGetAppPermissionsRequest {
+func (r ApiGooglePlayGetAppPermissionsRequest) AsyncWait(asyncWait int64) ApiGooglePlayGetAppPermissionsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -708,13 +708,13 @@ type ApiGooglePlayGetAppReviewsRequest struct {
 	country *string
 	lang *string
 	sort *string
-	count *int32
+	count *int64
 	pageToken *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -737,7 +737,7 @@ func (r ApiGooglePlayGetAppReviewsRequest) Sort(sort string) ApiGooglePlayGetApp
 	return r
 }
 
-func (r ApiGooglePlayGetAppReviewsRequest) Count(count int32) ApiGooglePlayGetAppReviewsRequest {
+func (r ApiGooglePlayGetAppReviewsRequest) Count(count int64) ApiGooglePlayGetAppReviewsRequest {
 	r.count = &count
 	return r
 }
@@ -773,7 +773,7 @@ func (r ApiGooglePlayGetAppReviewsRequest) Async(async bool) ApiGooglePlayGetApp
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGooglePlayGetAppReviewsRequest) AsyncWait(asyncWait int32) ApiGooglePlayGetAppReviewsRequest {
+func (r ApiGooglePlayGetAppReviewsRequest) AsyncWait(asyncWait int64) ApiGooglePlayGetAppReviewsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -854,7 +854,7 @@ func (a *GooglePlayAPIService) GooglePlayGetAppReviewsExecute(r ApiGooglePlayGet
 	if r.count != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "count", r.count, "form", "")
 	} else {
-		var defaultValue int32 = 40
+		var defaultValue int64 = 40
 		r.count = &defaultValue
 	}
 	if r.pageToken != nil {
@@ -966,12 +966,12 @@ type ApiGooglePlayGetDeveloperAppsRequest struct {
 	developer string
 	country *string
 	lang *string
-	num *int32
+	num *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -989,7 +989,7 @@ func (r ApiGooglePlayGetDeveloperAppsRequest) Lang(lang string) ApiGooglePlayGet
 }
 
 // Max apps; follows rail continuations above the page&#39;s directly-rendered slice
-func (r ApiGooglePlayGetDeveloperAppsRequest) Num(num int32) ApiGooglePlayGetDeveloperAppsRequest {
+func (r ApiGooglePlayGetDeveloperAppsRequest) Num(num int64) ApiGooglePlayGetDeveloperAppsRequest {
 	r.num = &num
 	return r
 }
@@ -1019,7 +1019,7 @@ func (r ApiGooglePlayGetDeveloperAppsRequest) Async(async bool) ApiGooglePlayGet
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGooglePlayGetDeveloperAppsRequest) AsyncWait(asyncWait int32) ApiGooglePlayGetDeveloperAppsRequest {
+func (r ApiGooglePlayGetDeveloperAppsRequest) AsyncWait(asyncWait int64) ApiGooglePlayGetDeveloperAppsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1094,7 +1094,7 @@ func (a *GooglePlayAPIService) GooglePlayGetDeveloperAppsExecute(r ApiGooglePlay
 	if r.num != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "num", r.num, "form", "")
 	} else {
-		var defaultValue int32 = 100
+		var defaultValue int64 = 100
 		r.num = &defaultValue
 	}
 	if r.async != nil {
@@ -1207,7 +1207,7 @@ type ApiGooglePlayGetSimilarAppsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1249,7 +1249,7 @@ func (r ApiGooglePlayGetSimilarAppsRequest) Async(async bool) ApiGooglePlayGetSi
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGooglePlayGetSimilarAppsRequest) AsyncWait(asyncWait int32) ApiGooglePlayGetSimilarAppsRequest {
+func (r ApiGooglePlayGetSimilarAppsRequest) AsyncWait(asyncWait int64) ApiGooglePlayGetSimilarAppsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1428,7 +1428,7 @@ type ApiGooglePlayListCategoriesRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1458,7 +1458,7 @@ func (r ApiGooglePlayListCategoriesRequest) Async(async bool) ApiGooglePlayListC
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGooglePlayListCategoriesRequest) AsyncWait(asyncWait int32) ApiGooglePlayListCategoriesRequest {
+func (r ApiGooglePlayListCategoriesRequest) AsyncWait(asyncWait int64) ApiGooglePlayListCategoriesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1611,7 +1611,7 @@ type ApiGooglePlayListMarketsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1641,7 +1641,7 @@ func (r ApiGooglePlayListMarketsRequest) Async(async bool) ApiGooglePlayListMark
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGooglePlayListMarketsRequest) AsyncWait(asyncWait int32) ApiGooglePlayListMarketsRequest {
+func (r ApiGooglePlayListMarketsRequest) AsyncWait(asyncWait int64) ApiGooglePlayListMarketsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1798,7 +1798,7 @@ type ApiGooglePlaySearchAppsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1852,7 +1852,7 @@ func (r ApiGooglePlaySearchAppsRequest) Async(async bool) ApiGooglePlaySearchApp
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGooglePlaySearchAppsRequest) AsyncWait(asyncWait int32) ApiGooglePlaySearchAppsRequest {
+func (r ApiGooglePlaySearchAppsRequest) AsyncWait(asyncWait int64) ApiGooglePlaySearchAppsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2040,7 +2040,7 @@ type ApiGooglePlayTopChartsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2088,7 +2088,7 @@ func (r ApiGooglePlayTopChartsRequest) Async(async bool) ApiGooglePlayTopChartsR
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiGooglePlayTopChartsRequest) AsyncWait(asyncWait int32) ApiGooglePlayTopChartsRequest {
+func (r ApiGooglePlayTopChartsRequest) AsyncWait(asyncWait int64) ApiGooglePlayTopChartsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }

@@ -33,7 +33,7 @@ type ApiEtsyGetCategoriesRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -78,7 +78,7 @@ func (r ApiEtsyGetCategoriesRequest) Async(async bool) ApiEtsyGetCategoriesReque
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiEtsyGetCategoriesRequest) AsyncWait(asyncWait int32) ApiEtsyGetCategoriesRequest {
+func (r ApiEtsyGetCategoriesRequest) AsyncWait(asyncWait int64) ApiEtsyGetCategoriesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -262,7 +262,7 @@ type ApiEtsyGetListingDetailRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -307,7 +307,7 @@ func (r ApiEtsyGetListingDetailRequest) Async(async bool) ApiEtsyGetListingDetai
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiEtsyGetListingDetailRequest) AsyncWait(asyncWait int32) ApiEtsyGetListingDetailRequest {
+func (r ApiEtsyGetListingDetailRequest) AsyncWait(asyncWait int64) ApiEtsyGetListingDetailRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -487,7 +487,7 @@ type ApiEtsyGetListingReviewsRequest struct {
 	ctx context.Context
 	ApiService *EtsyAPIService
 	listingId string
-	page *int32
+	page *int64
 	sort *string
 	country *string
 	currency *string
@@ -496,12 +496,12 @@ type ApiEtsyGetListingReviewsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
 
-func (r ApiEtsyGetListingReviewsRequest) Page(page int32) ApiEtsyGetListingReviewsRequest {
+func (r ApiEtsyGetListingReviewsRequest) Page(page int64) ApiEtsyGetListingReviewsRequest {
 	r.page = &page
 	return r
 }
@@ -551,7 +551,7 @@ func (r ApiEtsyGetListingReviewsRequest) Async(async bool) ApiEtsyGetListingRevi
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiEtsyGetListingReviewsRequest) AsyncWait(asyncWait int32) ApiEtsyGetListingReviewsRequest {
+func (r ApiEtsyGetListingReviewsRequest) AsyncWait(asyncWait int64) ApiEtsyGetListingReviewsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -612,7 +612,7 @@ func (a *EtsyAPIService) EtsyGetListingReviewsExecute(r ApiEtsyGetListingReviews
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.sort != nil {
@@ -750,7 +750,7 @@ type ApiEtsyGetSearchSuggestionsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -800,7 +800,7 @@ func (r ApiEtsyGetSearchSuggestionsRequest) Async(async bool) ApiEtsyGetSearchSu
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiEtsyGetSearchSuggestionsRequest) AsyncWait(asyncWait int32) ApiEtsyGetSearchSuggestionsRequest {
+func (r ApiEtsyGetSearchSuggestionsRequest) AsyncWait(asyncWait int64) ApiEtsyGetSearchSuggestionsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -987,7 +987,7 @@ type ApiEtsyGetShopListingsRequest struct {
 	ctx context.Context
 	ApiService *EtsyAPIService
 	shopName string
-	page *int32
+	page *int64
 	country *string
 	currency *string
 	language *string
@@ -995,12 +995,12 @@ type ApiEtsyGetShopListingsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
 
-func (r ApiEtsyGetShopListingsRequest) Page(page int32) ApiEtsyGetShopListingsRequest {
+func (r ApiEtsyGetShopListingsRequest) Page(page int64) ApiEtsyGetShopListingsRequest {
 	r.page = &page
 	return r
 }
@@ -1045,7 +1045,7 @@ func (r ApiEtsyGetShopListingsRequest) Async(async bool) ApiEtsyGetShopListingsR
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiEtsyGetShopListingsRequest) AsyncWait(asyncWait int32) ApiEtsyGetShopListingsRequest {
+func (r ApiEtsyGetShopListingsRequest) AsyncWait(asyncWait int64) ApiEtsyGetShopListingsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1106,7 +1106,7 @@ func (a *EtsyAPIService) EtsyGetShopListingsExecute(r ApiEtsyGetShopListingsRequ
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.country != nil {
@@ -1238,7 +1238,7 @@ type ApiEtsyGetShopProfileRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1283,7 +1283,7 @@ func (r ApiEtsyGetShopProfileRequest) Async(async bool) ApiEtsyGetShopProfileReq
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiEtsyGetShopProfileRequest) AsyncWait(asyncWait int32) ApiEtsyGetShopProfileRequest {
+func (r ApiEtsyGetShopProfileRequest) AsyncWait(asyncWait int64) ApiEtsyGetShopProfileRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1463,7 +1463,7 @@ type ApiEtsyGetShopReviewsRequest struct {
 	ctx context.Context
 	ApiService *EtsyAPIService
 	shopName string
-	page *int32
+	page *int64
 	country *string
 	currency *string
 	language *string
@@ -1471,12 +1471,12 @@ type ApiEtsyGetShopReviewsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
 
-func (r ApiEtsyGetShopReviewsRequest) Page(page int32) ApiEtsyGetShopReviewsRequest {
+func (r ApiEtsyGetShopReviewsRequest) Page(page int64) ApiEtsyGetShopReviewsRequest {
 	r.page = &page
 	return r
 }
@@ -1521,7 +1521,7 @@ func (r ApiEtsyGetShopReviewsRequest) Async(async bool) ApiEtsyGetShopReviewsReq
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiEtsyGetShopReviewsRequest) AsyncWait(asyncWait int32) ApiEtsyGetShopReviewsRequest {
+func (r ApiEtsyGetShopReviewsRequest) AsyncWait(asyncWait int64) ApiEtsyGetShopReviewsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1582,7 +1582,7 @@ func (a *EtsyAPIService) EtsyGetShopReviewsExecute(r ApiEtsyGetShopReviewsReques
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.country != nil {
@@ -1707,18 +1707,18 @@ type ApiEtsySearchListingsRequest struct {
 	ctx context.Context
 	ApiService *EtsyAPIService
 	query *string
-	page *int32
+	page *int64
 	country *string
 	currency *string
 	language *string
 	sort *string
-	minPrice *float32
-	maxPrice *float32
+	minPrice *float64
+	maxPrice *float64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1728,7 +1728,7 @@ func (r ApiEtsySearchListingsRequest) Query(query string) ApiEtsySearchListingsR
 	return r
 }
 
-func (r ApiEtsySearchListingsRequest) Page(page int32) ApiEtsySearchListingsRequest {
+func (r ApiEtsySearchListingsRequest) Page(page int64) ApiEtsySearchListingsRequest {
 	r.page = &page
 	return r
 }
@@ -1753,12 +1753,12 @@ func (r ApiEtsySearchListingsRequest) Sort(sort string) ApiEtsySearchListingsReq
 	return r
 }
 
-func (r ApiEtsySearchListingsRequest) MinPrice(minPrice float32) ApiEtsySearchListingsRequest {
+func (r ApiEtsySearchListingsRequest) MinPrice(minPrice float64) ApiEtsySearchListingsRequest {
 	r.minPrice = &minPrice
 	return r
 }
 
-func (r ApiEtsySearchListingsRequest) MaxPrice(maxPrice float32) ApiEtsySearchListingsRequest {
+func (r ApiEtsySearchListingsRequest) MaxPrice(maxPrice float64) ApiEtsySearchListingsRequest {
 	r.maxPrice = &maxPrice
 	return r
 }
@@ -1788,7 +1788,7 @@ func (r ApiEtsySearchListingsRequest) Async(async bool) ApiEtsySearchListingsReq
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiEtsySearchListingsRequest) AsyncWait(asyncWait int32) ApiEtsySearchListingsRequest {
+func (r ApiEtsySearchListingsRequest) AsyncWait(asyncWait int64) ApiEtsySearchListingsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1856,7 +1856,7 @@ func (a *EtsyAPIService) EtsySearchListingsExecute(r ApiEtsySearchListingsReques
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.country != nil {

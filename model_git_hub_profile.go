@@ -12,6 +12,7 @@ package scrapebadger
 
 import (
 	"encoding/json"
+	"time"
 	"fmt"
 )
 
@@ -23,7 +24,7 @@ type GitHubProfile struct {
 	Login string `json:"login"`
 	Link string `json:"link"`
 	IsOrganization bool `json:"is_organization"`
-	Id NullableInt32 `json:"id,omitempty"`
+	Id NullableInt64 `json:"id,omitempty"`
 	NodeId NullableString `json:"node_id,omitempty"`
 	Type NullableString `json:"type,omitempty"`
 	UserViewType NullableString `json:"user_view_type,omitempty"`
@@ -34,7 +35,8 @@ type GitHubProfile struct {
 	Description NullableString `json:"description,omitempty"`
 	Pronouns NullableString `json:"pronouns,omitempty"`
 	LocalTime NullableString `json:"local_time,omitempty"`
-	UtcOffset NullableFloat32 `json:"utc_offset,omitempty"`
+	// Public profile UTC offset in hours.
+	UtcOffset NullableFloat64 `json:"utc_offset,omitempty"`
 	Company NullableString `json:"company,omitempty"`
 	Location NullableString `json:"location,omitempty"`
 	Email NullableString `json:"email,omitempty"`
@@ -43,36 +45,37 @@ type GitHubProfile struct {
 	Hireable NullableBool `json:"hireable,omitempty"`
 	SocialAccounts []GitHubSocialAccount `json:"social_accounts,omitempty"`
 	Status NullableGitHubStatus `json:"status,omitempty"`
-	Followers NullableInt32 `json:"followers,omitempty"`
-	Following NullableInt32 `json:"following,omitempty"`
-	Repos NullableInt32 `json:"repos,omitempty"`
-	PublicRepos NullableInt32 `json:"public_repos,omitempty"`
-	PublicGists NullableInt32 `json:"public_gists,omitempty"`
-	FollowersDisplayCount NullableInt32 `json:"followers_display_count,omitempty"`
-	FollowingDisplayCount NullableInt32 `json:"following_display_count,omitempty"`
-	ReposDisplayCount NullableInt32 `json:"repos_display_count,omitempty"`
+	// Exact when public metadata is available.
+	Followers NullableInt64 `json:"followers,omitempty"`
+	Following NullableInt64 `json:"following,omitempty"`
+	Repos NullableInt64 `json:"repos,omitempty"`
+	PublicRepos NullableInt64 `json:"public_repos,omitempty"`
+	PublicGists NullableInt64 `json:"public_gists,omitempty"`
+	FollowersDisplayCount NullableInt64 `json:"followers_display_count,omitempty"`
+	FollowingDisplayCount NullableInt64 `json:"following_display_count,omitempty"`
+	ReposDisplayCount NullableInt64 `json:"repos_display_count,omitempty"`
 	FollowersApproximate NullableBool `json:"followers_approximate,omitempty"`
 	FollowingApproximate NullableBool `json:"following_approximate,omitempty"`
 	ReposApproximate NullableBool `json:"repos_approximate,omitempty"`
-	StarredCount NullableInt32 `json:"starred_count,omitempty"`
+	StarredCount NullableInt64 `json:"starred_count,omitempty"`
 	StarredCountApproximate NullableBool `json:"starred_count_approximate,omitempty"`
-	ProjectsCount NullableInt32 `json:"projects_count,omitempty"`
+	ProjectsCount NullableInt64 `json:"projects_count,omitempty"`
 	ProjectsCountApproximate NullableBool `json:"projects_count_approximate,omitempty"`
-	PackagesCount NullableInt32 `json:"packages_count,omitempty"`
+	PackagesCount NullableInt64 `json:"packages_count,omitempty"`
 	PackagesCountApproximate NullableBool `json:"packages_count_approximate,omitempty"`
-	SponsoringCount NullableInt32 `json:"sponsoring_count,omitempty"`
+	SponsoringCount NullableInt64 `json:"sponsoring_count,omitempty"`
 	SponsoringCountApproximate NullableBool `json:"sponsoring_count_approximate,omitempty"`
 	IsSponsorable NullableBool `json:"is_sponsorable,omitempty"`
 	SponsorsLink NullableString `json:"sponsors_link,omitempty"`
 	IsVerified NullableBool `json:"is_verified,omitempty"`
 	HasOrganizationProjects NullableBool `json:"has_organization_projects,omitempty"`
 	HasRepositoryProjects NullableBool `json:"has_repository_projects,omitempty"`
-	CreatedAt NullableString `json:"created_at,omitempty"`
-	CreatedUtc NullableFloat32 `json:"created_utc,omitempty"`
-	UpdatedAt NullableString `json:"updated_at,omitempty"`
-	UpdatedUtc NullableFloat32 `json:"updated_utc,omitempty"`
-	ArchivedAt NullableString `json:"archived_at,omitempty"`
-	ArchivedUtc NullableFloat32 `json:"archived_utc,omitempty"`
+	CreatedAt NullableTime `json:"created_at,omitempty"`
+	CreatedUtc NullableFloat64 `json:"created_utc,omitempty"`
+	UpdatedAt NullableTime `json:"updated_at,omitempty"`
+	UpdatedUtc NullableFloat64 `json:"updated_utc,omitempty"`
+	ArchivedAt NullableTime `json:"archived_at,omitempty"`
+	ArchivedUtc NullableFloat64 `json:"archived_utc,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -171,9 +174,9 @@ func (o *GitHubProfile) SetIsOrganization(v bool) {
 }
 
 // GetId returns the Id field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubProfile) GetId() int32 {
+func (o *GitHubProfile) GetId() int64 {
 	if o == nil || IsNil(o.Id.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.Id.Get()
@@ -182,7 +185,7 @@ func (o *GitHubProfile) GetId() int32 {
 // GetIdOk returns a tuple with the Id field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubProfile) GetIdOk() (*int32, bool) {
+func (o *GitHubProfile) GetIdOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -198,8 +201,8 @@ func (o *GitHubProfile) HasId() bool {
 	return false
 }
 
-// SetId gets a reference to the given NullableInt32 and assigns it to the Id field.
-func (o *GitHubProfile) SetId(v int32) {
+// SetId gets a reference to the given NullableInt64 and assigns it to the Id field.
+func (o *GitHubProfile) SetId(v int64) {
 	o.Id.Set(&v)
 }
 // SetIdNil sets the value for Id to be an explicit nil
@@ -633,9 +636,9 @@ func (o *GitHubProfile) UnsetLocalTime() {
 }
 
 // GetUtcOffset returns the UtcOffset field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubProfile) GetUtcOffset() float32 {
+func (o *GitHubProfile) GetUtcOffset() float64 {
 	if o == nil || IsNil(o.UtcOffset.Get()) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.UtcOffset.Get()
@@ -644,7 +647,7 @@ func (o *GitHubProfile) GetUtcOffset() float32 {
 // GetUtcOffsetOk returns a tuple with the UtcOffset field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubProfile) GetUtcOffsetOk() (*float32, bool) {
+func (o *GitHubProfile) GetUtcOffsetOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -660,8 +663,8 @@ func (o *GitHubProfile) HasUtcOffset() bool {
 	return false
 }
 
-// SetUtcOffset gets a reference to the given NullableFloat32 and assigns it to the UtcOffset field.
-func (o *GitHubProfile) SetUtcOffset(v float32) {
+// SetUtcOffset gets a reference to the given NullableFloat64 and assigns it to the UtcOffset field.
+func (o *GitHubProfile) SetUtcOffset(v float64) {
 	o.UtcOffset.Set(&v)
 }
 // SetUtcOffsetNil sets the value for UtcOffset to be an explicit nil
@@ -1002,9 +1005,9 @@ func (o *GitHubProfile) UnsetStatus() {
 }
 
 // GetFollowers returns the Followers field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubProfile) GetFollowers() int32 {
+func (o *GitHubProfile) GetFollowers() int64 {
 	if o == nil || IsNil(o.Followers.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.Followers.Get()
@@ -1013,7 +1016,7 @@ func (o *GitHubProfile) GetFollowers() int32 {
 // GetFollowersOk returns a tuple with the Followers field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubProfile) GetFollowersOk() (*int32, bool) {
+func (o *GitHubProfile) GetFollowersOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1029,8 +1032,8 @@ func (o *GitHubProfile) HasFollowers() bool {
 	return false
 }
 
-// SetFollowers gets a reference to the given NullableInt32 and assigns it to the Followers field.
-func (o *GitHubProfile) SetFollowers(v int32) {
+// SetFollowers gets a reference to the given NullableInt64 and assigns it to the Followers field.
+func (o *GitHubProfile) SetFollowers(v int64) {
 	o.Followers.Set(&v)
 }
 // SetFollowersNil sets the value for Followers to be an explicit nil
@@ -1044,9 +1047,9 @@ func (o *GitHubProfile) UnsetFollowers() {
 }
 
 // GetFollowing returns the Following field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubProfile) GetFollowing() int32 {
+func (o *GitHubProfile) GetFollowing() int64 {
 	if o == nil || IsNil(o.Following.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.Following.Get()
@@ -1055,7 +1058,7 @@ func (o *GitHubProfile) GetFollowing() int32 {
 // GetFollowingOk returns a tuple with the Following field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubProfile) GetFollowingOk() (*int32, bool) {
+func (o *GitHubProfile) GetFollowingOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1071,8 +1074,8 @@ func (o *GitHubProfile) HasFollowing() bool {
 	return false
 }
 
-// SetFollowing gets a reference to the given NullableInt32 and assigns it to the Following field.
-func (o *GitHubProfile) SetFollowing(v int32) {
+// SetFollowing gets a reference to the given NullableInt64 and assigns it to the Following field.
+func (o *GitHubProfile) SetFollowing(v int64) {
 	o.Following.Set(&v)
 }
 // SetFollowingNil sets the value for Following to be an explicit nil
@@ -1086,9 +1089,9 @@ func (o *GitHubProfile) UnsetFollowing() {
 }
 
 // GetRepos returns the Repos field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubProfile) GetRepos() int32 {
+func (o *GitHubProfile) GetRepos() int64 {
 	if o == nil || IsNil(o.Repos.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.Repos.Get()
@@ -1097,7 +1100,7 @@ func (o *GitHubProfile) GetRepos() int32 {
 // GetReposOk returns a tuple with the Repos field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubProfile) GetReposOk() (*int32, bool) {
+func (o *GitHubProfile) GetReposOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1113,8 +1116,8 @@ func (o *GitHubProfile) HasRepos() bool {
 	return false
 }
 
-// SetRepos gets a reference to the given NullableInt32 and assigns it to the Repos field.
-func (o *GitHubProfile) SetRepos(v int32) {
+// SetRepos gets a reference to the given NullableInt64 and assigns it to the Repos field.
+func (o *GitHubProfile) SetRepos(v int64) {
 	o.Repos.Set(&v)
 }
 // SetReposNil sets the value for Repos to be an explicit nil
@@ -1128,9 +1131,9 @@ func (o *GitHubProfile) UnsetRepos() {
 }
 
 // GetPublicRepos returns the PublicRepos field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubProfile) GetPublicRepos() int32 {
+func (o *GitHubProfile) GetPublicRepos() int64 {
 	if o == nil || IsNil(o.PublicRepos.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.PublicRepos.Get()
@@ -1139,7 +1142,7 @@ func (o *GitHubProfile) GetPublicRepos() int32 {
 // GetPublicReposOk returns a tuple with the PublicRepos field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubProfile) GetPublicReposOk() (*int32, bool) {
+func (o *GitHubProfile) GetPublicReposOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1155,8 +1158,8 @@ func (o *GitHubProfile) HasPublicRepos() bool {
 	return false
 }
 
-// SetPublicRepos gets a reference to the given NullableInt32 and assigns it to the PublicRepos field.
-func (o *GitHubProfile) SetPublicRepos(v int32) {
+// SetPublicRepos gets a reference to the given NullableInt64 and assigns it to the PublicRepos field.
+func (o *GitHubProfile) SetPublicRepos(v int64) {
 	o.PublicRepos.Set(&v)
 }
 // SetPublicReposNil sets the value for PublicRepos to be an explicit nil
@@ -1170,9 +1173,9 @@ func (o *GitHubProfile) UnsetPublicRepos() {
 }
 
 // GetPublicGists returns the PublicGists field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubProfile) GetPublicGists() int32 {
+func (o *GitHubProfile) GetPublicGists() int64 {
 	if o == nil || IsNil(o.PublicGists.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.PublicGists.Get()
@@ -1181,7 +1184,7 @@ func (o *GitHubProfile) GetPublicGists() int32 {
 // GetPublicGistsOk returns a tuple with the PublicGists field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubProfile) GetPublicGistsOk() (*int32, bool) {
+func (o *GitHubProfile) GetPublicGistsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1197,8 +1200,8 @@ func (o *GitHubProfile) HasPublicGists() bool {
 	return false
 }
 
-// SetPublicGists gets a reference to the given NullableInt32 and assigns it to the PublicGists field.
-func (o *GitHubProfile) SetPublicGists(v int32) {
+// SetPublicGists gets a reference to the given NullableInt64 and assigns it to the PublicGists field.
+func (o *GitHubProfile) SetPublicGists(v int64) {
 	o.PublicGists.Set(&v)
 }
 // SetPublicGistsNil sets the value for PublicGists to be an explicit nil
@@ -1212,9 +1215,9 @@ func (o *GitHubProfile) UnsetPublicGists() {
 }
 
 // GetFollowersDisplayCount returns the FollowersDisplayCount field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubProfile) GetFollowersDisplayCount() int32 {
+func (o *GitHubProfile) GetFollowersDisplayCount() int64 {
 	if o == nil || IsNil(o.FollowersDisplayCount.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.FollowersDisplayCount.Get()
@@ -1223,7 +1226,7 @@ func (o *GitHubProfile) GetFollowersDisplayCount() int32 {
 // GetFollowersDisplayCountOk returns a tuple with the FollowersDisplayCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubProfile) GetFollowersDisplayCountOk() (*int32, bool) {
+func (o *GitHubProfile) GetFollowersDisplayCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1239,8 +1242,8 @@ func (o *GitHubProfile) HasFollowersDisplayCount() bool {
 	return false
 }
 
-// SetFollowersDisplayCount gets a reference to the given NullableInt32 and assigns it to the FollowersDisplayCount field.
-func (o *GitHubProfile) SetFollowersDisplayCount(v int32) {
+// SetFollowersDisplayCount gets a reference to the given NullableInt64 and assigns it to the FollowersDisplayCount field.
+func (o *GitHubProfile) SetFollowersDisplayCount(v int64) {
 	o.FollowersDisplayCount.Set(&v)
 }
 // SetFollowersDisplayCountNil sets the value for FollowersDisplayCount to be an explicit nil
@@ -1254,9 +1257,9 @@ func (o *GitHubProfile) UnsetFollowersDisplayCount() {
 }
 
 // GetFollowingDisplayCount returns the FollowingDisplayCount field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubProfile) GetFollowingDisplayCount() int32 {
+func (o *GitHubProfile) GetFollowingDisplayCount() int64 {
 	if o == nil || IsNil(o.FollowingDisplayCount.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.FollowingDisplayCount.Get()
@@ -1265,7 +1268,7 @@ func (o *GitHubProfile) GetFollowingDisplayCount() int32 {
 // GetFollowingDisplayCountOk returns a tuple with the FollowingDisplayCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubProfile) GetFollowingDisplayCountOk() (*int32, bool) {
+func (o *GitHubProfile) GetFollowingDisplayCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1281,8 +1284,8 @@ func (o *GitHubProfile) HasFollowingDisplayCount() bool {
 	return false
 }
 
-// SetFollowingDisplayCount gets a reference to the given NullableInt32 and assigns it to the FollowingDisplayCount field.
-func (o *GitHubProfile) SetFollowingDisplayCount(v int32) {
+// SetFollowingDisplayCount gets a reference to the given NullableInt64 and assigns it to the FollowingDisplayCount field.
+func (o *GitHubProfile) SetFollowingDisplayCount(v int64) {
 	o.FollowingDisplayCount.Set(&v)
 }
 // SetFollowingDisplayCountNil sets the value for FollowingDisplayCount to be an explicit nil
@@ -1296,9 +1299,9 @@ func (o *GitHubProfile) UnsetFollowingDisplayCount() {
 }
 
 // GetReposDisplayCount returns the ReposDisplayCount field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubProfile) GetReposDisplayCount() int32 {
+func (o *GitHubProfile) GetReposDisplayCount() int64 {
 	if o == nil || IsNil(o.ReposDisplayCount.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.ReposDisplayCount.Get()
@@ -1307,7 +1310,7 @@ func (o *GitHubProfile) GetReposDisplayCount() int32 {
 // GetReposDisplayCountOk returns a tuple with the ReposDisplayCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubProfile) GetReposDisplayCountOk() (*int32, bool) {
+func (o *GitHubProfile) GetReposDisplayCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1323,8 +1326,8 @@ func (o *GitHubProfile) HasReposDisplayCount() bool {
 	return false
 }
 
-// SetReposDisplayCount gets a reference to the given NullableInt32 and assigns it to the ReposDisplayCount field.
-func (o *GitHubProfile) SetReposDisplayCount(v int32) {
+// SetReposDisplayCount gets a reference to the given NullableInt64 and assigns it to the ReposDisplayCount field.
+func (o *GitHubProfile) SetReposDisplayCount(v int64) {
 	o.ReposDisplayCount.Set(&v)
 }
 // SetReposDisplayCountNil sets the value for ReposDisplayCount to be an explicit nil
@@ -1464,9 +1467,9 @@ func (o *GitHubProfile) UnsetReposApproximate() {
 }
 
 // GetStarredCount returns the StarredCount field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubProfile) GetStarredCount() int32 {
+func (o *GitHubProfile) GetStarredCount() int64 {
 	if o == nil || IsNil(o.StarredCount.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.StarredCount.Get()
@@ -1475,7 +1478,7 @@ func (o *GitHubProfile) GetStarredCount() int32 {
 // GetStarredCountOk returns a tuple with the StarredCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubProfile) GetStarredCountOk() (*int32, bool) {
+func (o *GitHubProfile) GetStarredCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1491,8 +1494,8 @@ func (o *GitHubProfile) HasStarredCount() bool {
 	return false
 }
 
-// SetStarredCount gets a reference to the given NullableInt32 and assigns it to the StarredCount field.
-func (o *GitHubProfile) SetStarredCount(v int32) {
+// SetStarredCount gets a reference to the given NullableInt64 and assigns it to the StarredCount field.
+func (o *GitHubProfile) SetStarredCount(v int64) {
 	o.StarredCount.Set(&v)
 }
 // SetStarredCountNil sets the value for StarredCount to be an explicit nil
@@ -1548,9 +1551,9 @@ func (o *GitHubProfile) UnsetStarredCountApproximate() {
 }
 
 // GetProjectsCount returns the ProjectsCount field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubProfile) GetProjectsCount() int32 {
+func (o *GitHubProfile) GetProjectsCount() int64 {
 	if o == nil || IsNil(o.ProjectsCount.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.ProjectsCount.Get()
@@ -1559,7 +1562,7 @@ func (o *GitHubProfile) GetProjectsCount() int32 {
 // GetProjectsCountOk returns a tuple with the ProjectsCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubProfile) GetProjectsCountOk() (*int32, bool) {
+func (o *GitHubProfile) GetProjectsCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1575,8 +1578,8 @@ func (o *GitHubProfile) HasProjectsCount() bool {
 	return false
 }
 
-// SetProjectsCount gets a reference to the given NullableInt32 and assigns it to the ProjectsCount field.
-func (o *GitHubProfile) SetProjectsCount(v int32) {
+// SetProjectsCount gets a reference to the given NullableInt64 and assigns it to the ProjectsCount field.
+func (o *GitHubProfile) SetProjectsCount(v int64) {
 	o.ProjectsCount.Set(&v)
 }
 // SetProjectsCountNil sets the value for ProjectsCount to be an explicit nil
@@ -1632,9 +1635,9 @@ func (o *GitHubProfile) UnsetProjectsCountApproximate() {
 }
 
 // GetPackagesCount returns the PackagesCount field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubProfile) GetPackagesCount() int32 {
+func (o *GitHubProfile) GetPackagesCount() int64 {
 	if o == nil || IsNil(o.PackagesCount.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.PackagesCount.Get()
@@ -1643,7 +1646,7 @@ func (o *GitHubProfile) GetPackagesCount() int32 {
 // GetPackagesCountOk returns a tuple with the PackagesCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubProfile) GetPackagesCountOk() (*int32, bool) {
+func (o *GitHubProfile) GetPackagesCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1659,8 +1662,8 @@ func (o *GitHubProfile) HasPackagesCount() bool {
 	return false
 }
 
-// SetPackagesCount gets a reference to the given NullableInt32 and assigns it to the PackagesCount field.
-func (o *GitHubProfile) SetPackagesCount(v int32) {
+// SetPackagesCount gets a reference to the given NullableInt64 and assigns it to the PackagesCount field.
+func (o *GitHubProfile) SetPackagesCount(v int64) {
 	o.PackagesCount.Set(&v)
 }
 // SetPackagesCountNil sets the value for PackagesCount to be an explicit nil
@@ -1716,9 +1719,9 @@ func (o *GitHubProfile) UnsetPackagesCountApproximate() {
 }
 
 // GetSponsoringCount returns the SponsoringCount field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubProfile) GetSponsoringCount() int32 {
+func (o *GitHubProfile) GetSponsoringCount() int64 {
 	if o == nil || IsNil(o.SponsoringCount.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.SponsoringCount.Get()
@@ -1727,7 +1730,7 @@ func (o *GitHubProfile) GetSponsoringCount() int32 {
 // GetSponsoringCountOk returns a tuple with the SponsoringCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubProfile) GetSponsoringCountOk() (*int32, bool) {
+func (o *GitHubProfile) GetSponsoringCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1743,8 +1746,8 @@ func (o *GitHubProfile) HasSponsoringCount() bool {
 	return false
 }
 
-// SetSponsoringCount gets a reference to the given NullableInt32 and assigns it to the SponsoringCount field.
-func (o *GitHubProfile) SetSponsoringCount(v int32) {
+// SetSponsoringCount gets a reference to the given NullableInt64 and assigns it to the SponsoringCount field.
+func (o *GitHubProfile) SetSponsoringCount(v int64) {
 	o.SponsoringCount.Set(&v)
 }
 // SetSponsoringCountNil sets the value for SponsoringCount to be an explicit nil
@@ -2010,9 +2013,9 @@ func (o *GitHubProfile) UnsetHasRepositoryProjects() {
 }
 
 // GetCreatedAt returns the CreatedAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubProfile) GetCreatedAt() string {
+func (o *GitHubProfile) GetCreatedAt() time.Time {
 	if o == nil || IsNil(o.CreatedAt.Get()) {
-		var ret string
+		var ret time.Time
 		return ret
 	}
 	return *o.CreatedAt.Get()
@@ -2021,7 +2024,7 @@ func (o *GitHubProfile) GetCreatedAt() string {
 // GetCreatedAtOk returns a tuple with the CreatedAt field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubProfile) GetCreatedAtOk() (*string, bool) {
+func (o *GitHubProfile) GetCreatedAtOk() (*time.Time, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -2037,8 +2040,8 @@ func (o *GitHubProfile) HasCreatedAt() bool {
 	return false
 }
 
-// SetCreatedAt gets a reference to the given NullableString and assigns it to the CreatedAt field.
-func (o *GitHubProfile) SetCreatedAt(v string) {
+// SetCreatedAt gets a reference to the given NullableTime and assigns it to the CreatedAt field.
+func (o *GitHubProfile) SetCreatedAt(v time.Time) {
 	o.CreatedAt.Set(&v)
 }
 // SetCreatedAtNil sets the value for CreatedAt to be an explicit nil
@@ -2052,9 +2055,9 @@ func (o *GitHubProfile) UnsetCreatedAt() {
 }
 
 // GetCreatedUtc returns the CreatedUtc field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubProfile) GetCreatedUtc() float32 {
+func (o *GitHubProfile) GetCreatedUtc() float64 {
 	if o == nil || IsNil(o.CreatedUtc.Get()) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.CreatedUtc.Get()
@@ -2063,7 +2066,7 @@ func (o *GitHubProfile) GetCreatedUtc() float32 {
 // GetCreatedUtcOk returns a tuple with the CreatedUtc field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubProfile) GetCreatedUtcOk() (*float32, bool) {
+func (o *GitHubProfile) GetCreatedUtcOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -2079,8 +2082,8 @@ func (o *GitHubProfile) HasCreatedUtc() bool {
 	return false
 }
 
-// SetCreatedUtc gets a reference to the given NullableFloat32 and assigns it to the CreatedUtc field.
-func (o *GitHubProfile) SetCreatedUtc(v float32) {
+// SetCreatedUtc gets a reference to the given NullableFloat64 and assigns it to the CreatedUtc field.
+func (o *GitHubProfile) SetCreatedUtc(v float64) {
 	o.CreatedUtc.Set(&v)
 }
 // SetCreatedUtcNil sets the value for CreatedUtc to be an explicit nil
@@ -2094,9 +2097,9 @@ func (o *GitHubProfile) UnsetCreatedUtc() {
 }
 
 // GetUpdatedAt returns the UpdatedAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubProfile) GetUpdatedAt() string {
+func (o *GitHubProfile) GetUpdatedAt() time.Time {
 	if o == nil || IsNil(o.UpdatedAt.Get()) {
-		var ret string
+		var ret time.Time
 		return ret
 	}
 	return *o.UpdatedAt.Get()
@@ -2105,7 +2108,7 @@ func (o *GitHubProfile) GetUpdatedAt() string {
 // GetUpdatedAtOk returns a tuple with the UpdatedAt field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubProfile) GetUpdatedAtOk() (*string, bool) {
+func (o *GitHubProfile) GetUpdatedAtOk() (*time.Time, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -2121,8 +2124,8 @@ func (o *GitHubProfile) HasUpdatedAt() bool {
 	return false
 }
 
-// SetUpdatedAt gets a reference to the given NullableString and assigns it to the UpdatedAt field.
-func (o *GitHubProfile) SetUpdatedAt(v string) {
+// SetUpdatedAt gets a reference to the given NullableTime and assigns it to the UpdatedAt field.
+func (o *GitHubProfile) SetUpdatedAt(v time.Time) {
 	o.UpdatedAt.Set(&v)
 }
 // SetUpdatedAtNil sets the value for UpdatedAt to be an explicit nil
@@ -2136,9 +2139,9 @@ func (o *GitHubProfile) UnsetUpdatedAt() {
 }
 
 // GetUpdatedUtc returns the UpdatedUtc field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubProfile) GetUpdatedUtc() float32 {
+func (o *GitHubProfile) GetUpdatedUtc() float64 {
 	if o == nil || IsNil(o.UpdatedUtc.Get()) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.UpdatedUtc.Get()
@@ -2147,7 +2150,7 @@ func (o *GitHubProfile) GetUpdatedUtc() float32 {
 // GetUpdatedUtcOk returns a tuple with the UpdatedUtc field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubProfile) GetUpdatedUtcOk() (*float32, bool) {
+func (o *GitHubProfile) GetUpdatedUtcOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -2163,8 +2166,8 @@ func (o *GitHubProfile) HasUpdatedUtc() bool {
 	return false
 }
 
-// SetUpdatedUtc gets a reference to the given NullableFloat32 and assigns it to the UpdatedUtc field.
-func (o *GitHubProfile) SetUpdatedUtc(v float32) {
+// SetUpdatedUtc gets a reference to the given NullableFloat64 and assigns it to the UpdatedUtc field.
+func (o *GitHubProfile) SetUpdatedUtc(v float64) {
 	o.UpdatedUtc.Set(&v)
 }
 // SetUpdatedUtcNil sets the value for UpdatedUtc to be an explicit nil
@@ -2178,9 +2181,9 @@ func (o *GitHubProfile) UnsetUpdatedUtc() {
 }
 
 // GetArchivedAt returns the ArchivedAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubProfile) GetArchivedAt() string {
+func (o *GitHubProfile) GetArchivedAt() time.Time {
 	if o == nil || IsNil(o.ArchivedAt.Get()) {
-		var ret string
+		var ret time.Time
 		return ret
 	}
 	return *o.ArchivedAt.Get()
@@ -2189,7 +2192,7 @@ func (o *GitHubProfile) GetArchivedAt() string {
 // GetArchivedAtOk returns a tuple with the ArchivedAt field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubProfile) GetArchivedAtOk() (*string, bool) {
+func (o *GitHubProfile) GetArchivedAtOk() (*time.Time, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -2205,8 +2208,8 @@ func (o *GitHubProfile) HasArchivedAt() bool {
 	return false
 }
 
-// SetArchivedAt gets a reference to the given NullableString and assigns it to the ArchivedAt field.
-func (o *GitHubProfile) SetArchivedAt(v string) {
+// SetArchivedAt gets a reference to the given NullableTime and assigns it to the ArchivedAt field.
+func (o *GitHubProfile) SetArchivedAt(v time.Time) {
 	o.ArchivedAt.Set(&v)
 }
 // SetArchivedAtNil sets the value for ArchivedAt to be an explicit nil
@@ -2220,9 +2223,9 @@ func (o *GitHubProfile) UnsetArchivedAt() {
 }
 
 // GetArchivedUtc returns the ArchivedUtc field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GitHubProfile) GetArchivedUtc() float32 {
+func (o *GitHubProfile) GetArchivedUtc() float64 {
 	if o == nil || IsNil(o.ArchivedUtc.Get()) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.ArchivedUtc.Get()
@@ -2231,7 +2234,7 @@ func (o *GitHubProfile) GetArchivedUtc() float32 {
 // GetArchivedUtcOk returns a tuple with the ArchivedUtc field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GitHubProfile) GetArchivedUtcOk() (*float32, bool) {
+func (o *GitHubProfile) GetArchivedUtcOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -2247,8 +2250,8 @@ func (o *GitHubProfile) HasArchivedUtc() bool {
 	return false
 }
 
-// SetArchivedUtc gets a reference to the given NullableFloat32 and assigns it to the ArchivedUtc field.
-func (o *GitHubProfile) SetArchivedUtc(v float32) {
+// SetArchivedUtc gets a reference to the given NullableFloat64 and assigns it to the ArchivedUtc field.
+func (o *GitHubProfile) SetArchivedUtc(v float64) {
 	o.ArchivedUtc.Set(&v)
 }
 // SetArchivedUtcNil sets the value for ArchivedUtc to be an explicit nil

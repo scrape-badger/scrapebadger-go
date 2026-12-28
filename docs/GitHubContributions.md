@@ -4,23 +4,23 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Total** | **int32** |  | 
+**Total** | **int64** |  | 
 **Calendar** | [**[]GitHubCalendarDay**](GitHubCalendarDay.md) |  | 
 **From** | **string** |  | 
 **To** | **string** |  | 
 **ActivityOverview** | Pointer to [**NullableGitHubActivityOverview**](GitHubActivityOverview.md) |  | [optional] 
 **Activity** | Pointer to [**[]GitHubActivityBlock**](GitHubActivityBlock.md) |  | [optional] 
-**PrivateContributions** | Pointer to **NullableInt32** |  | [optional] 
+**PrivateContributions** | Pointer to **NullableInt64** |  | [optional] 
 **ActivityFrom** | Pointer to **NullableString** |  | [optional] 
 **ActivityTo** | Pointer to **NullableString** |  | [optional] 
 **PreviousActivityUrl** | Pointer to **NullableString** |  | [optional] 
-**Years** | Pointer to **[]int32** |  | [optional] 
+**Years** | Pointer to **[]int64** |  | [optional] 
 
 ## Methods
 
 ### NewGitHubContributions
 
-`func NewGitHubContributions(total int32, calendar []GitHubCalendarDay, from string, to string, ) *GitHubContributions`
+`func NewGitHubContributions(total int64, calendar []GitHubCalendarDay, from string, to string, ) *GitHubContributions`
 
 NewGitHubContributions instantiates a new GitHubContributions object
 This constructor will assign default values to properties that have it defined,
@@ -37,20 +37,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetTotal
 
-`func (o *GitHubContributions) GetTotal() int32`
+`func (o *GitHubContributions) GetTotal() int64`
 
 GetTotal returns the Total field if non-nil, zero value otherwise.
 
 ### GetTotalOk
 
-`func (o *GitHubContributions) GetTotalOk() (*int32, bool)`
+`func (o *GitHubContributions) GetTotalOk() (*int64, bool)`
 
 GetTotalOk returns a tuple with the Total field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTotal
 
-`func (o *GitHubContributions) SetTotal(v int32)`
+`func (o *GitHubContributions) SetTotal(v int64)`
 
 SetTotal sets Total field to given value.
 
@@ -187,20 +187,20 @@ HasActivity returns a boolean if a field has been set.
 UnsetActivity ensures that no value is present for Activity, not even an explicit nil
 ### GetPrivateContributions
 
-`func (o *GitHubContributions) GetPrivateContributions() int32`
+`func (o *GitHubContributions) GetPrivateContributions() int64`
 
 GetPrivateContributions returns the PrivateContributions field if non-nil, zero value otherwise.
 
 ### GetPrivateContributionsOk
 
-`func (o *GitHubContributions) GetPrivateContributionsOk() (*int32, bool)`
+`func (o *GitHubContributions) GetPrivateContributionsOk() (*int64, bool)`
 
 GetPrivateContributionsOk returns a tuple with the PrivateContributions field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPrivateContributions
 
-`func (o *GitHubContributions) SetPrivateContributions(v int32)`
+`func (o *GitHubContributions) SetPrivateContributions(v int64)`
 
 SetPrivateContributions sets PrivateContributions field to given value.
 
@@ -327,20 +327,20 @@ HasPreviousActivityUrl returns a boolean if a field has been set.
 UnsetPreviousActivityUrl ensures that no value is present for PreviousActivityUrl, not even an explicit nil
 ### GetYears
 
-`func (o *GitHubContributions) GetYears() []int32`
+`func (o *GitHubContributions) GetYears() []int64`
 
 GetYears returns the Years field if non-nil, zero value otherwise.
 
 ### GetYearsOk
 
-`func (o *GitHubContributions) GetYearsOk() (*[]int32, bool)`
+`func (o *GitHubContributions) GetYearsOk() (*[]int64, bool)`
 
 GetYearsOk returns a tuple with the Years field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetYears
 
-`func (o *GitHubContributions) SetYears(v []int32)`
+`func (o *GitHubContributions) SetYears(v []int64)`
 
 SetYears sets Years field to given value.
 

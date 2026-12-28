@@ -6,18 +6,18 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **RequestId** | **string** |  | 
 **State** | **string** | &#x60;pending&#x60;: the call is still running. &#x60;delivering&#x60;: an attempt is under way or the next retry is due at &#x60;next_attempt_at&#x60;. &#x60;delivered&#x60;: the endpoint answered 2xx. &#x60;failed&#x60;: every attempt failed, a final status (not 408/429/5xx) came back, or a gateway restart interrupted the delivery (&#x60;last_error&#x60; \&quot;interrupted (gateway restart)\&quot;). | 
-**Attempts** | **int32** |  | 
-**LastStatus** | Pointer to **NullableInt32** |  | [optional] 
-**LastError** | Pointer to **NullableString** |  | [optional] 
-**NextAttemptAt** | Pointer to **NullableInt32** |  | [optional] 
-**DeliveredAt** | Pointer to **NullableInt32** |  | [optional] 
+**Attempts** | **int64** |  | 
+**LastStatus** | Pointer to **NullableInt64** | HTTP status of the last attempt. | [optional] 
+**LastError** | Pointer to **NullableString** | Short error class of the last attempt, e.g. &#x60;HTTP 503&#x60;, &#x60;timeout&#x60;. | [optional] 
+**NextAttemptAt** | Pointer to **NullableInt64** | Unix time of the next retry. | [optional] 
+**DeliveredAt** | Pointer to **NullableInt64** | Unix time. | [optional] 
 **CallbackHost** | **string** | Host of the callback URL only (never its path or query). | 
 
 ## Methods
 
 ### NewAsyncCallbackStatus
 
-`func NewAsyncCallbackStatus(requestId string, state string, attempts int32, callbackHost string, ) *AsyncCallbackStatus`
+`func NewAsyncCallbackStatus(requestId string, state string, attempts int64, callbackHost string, ) *AsyncCallbackStatus`
 
 NewAsyncCallbackStatus instantiates a new AsyncCallbackStatus object
 This constructor will assign default values to properties that have it defined,
@@ -74,40 +74,40 @@ SetState sets State field to given value.
 
 ### GetAttempts
 
-`func (o *AsyncCallbackStatus) GetAttempts() int32`
+`func (o *AsyncCallbackStatus) GetAttempts() int64`
 
 GetAttempts returns the Attempts field if non-nil, zero value otherwise.
 
 ### GetAttemptsOk
 
-`func (o *AsyncCallbackStatus) GetAttemptsOk() (*int32, bool)`
+`func (o *AsyncCallbackStatus) GetAttemptsOk() (*int64, bool)`
 
 GetAttemptsOk returns a tuple with the Attempts field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAttempts
 
-`func (o *AsyncCallbackStatus) SetAttempts(v int32)`
+`func (o *AsyncCallbackStatus) SetAttempts(v int64)`
 
 SetAttempts sets Attempts field to given value.
 
 
 ### GetLastStatus
 
-`func (o *AsyncCallbackStatus) GetLastStatus() int32`
+`func (o *AsyncCallbackStatus) GetLastStatus() int64`
 
 GetLastStatus returns the LastStatus field if non-nil, zero value otherwise.
 
 ### GetLastStatusOk
 
-`func (o *AsyncCallbackStatus) GetLastStatusOk() (*int32, bool)`
+`func (o *AsyncCallbackStatus) GetLastStatusOk() (*int64, bool)`
 
 GetLastStatusOk returns a tuple with the LastStatus field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLastStatus
 
-`func (o *AsyncCallbackStatus) SetLastStatus(v int32)`
+`func (o *AsyncCallbackStatus) SetLastStatus(v int64)`
 
 SetLastStatus sets LastStatus field to given value.
 
@@ -164,20 +164,20 @@ HasLastError returns a boolean if a field has been set.
 UnsetLastError ensures that no value is present for LastError, not even an explicit nil
 ### GetNextAttemptAt
 
-`func (o *AsyncCallbackStatus) GetNextAttemptAt() int32`
+`func (o *AsyncCallbackStatus) GetNextAttemptAt() int64`
 
 GetNextAttemptAt returns the NextAttemptAt field if non-nil, zero value otherwise.
 
 ### GetNextAttemptAtOk
 
-`func (o *AsyncCallbackStatus) GetNextAttemptAtOk() (*int32, bool)`
+`func (o *AsyncCallbackStatus) GetNextAttemptAtOk() (*int64, bool)`
 
 GetNextAttemptAtOk returns a tuple with the NextAttemptAt field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetNextAttemptAt
 
-`func (o *AsyncCallbackStatus) SetNextAttemptAt(v int32)`
+`func (o *AsyncCallbackStatus) SetNextAttemptAt(v int64)`
 
 SetNextAttemptAt sets NextAttemptAt field to given value.
 
@@ -199,20 +199,20 @@ HasNextAttemptAt returns a boolean if a field has been set.
 UnsetNextAttemptAt ensures that no value is present for NextAttemptAt, not even an explicit nil
 ### GetDeliveredAt
 
-`func (o *AsyncCallbackStatus) GetDeliveredAt() int32`
+`func (o *AsyncCallbackStatus) GetDeliveredAt() int64`
 
 GetDeliveredAt returns the DeliveredAt field if non-nil, zero value otherwise.
 
 ### GetDeliveredAtOk
 
-`func (o *AsyncCallbackStatus) GetDeliveredAtOk() (*int32, bool)`
+`func (o *AsyncCallbackStatus) GetDeliveredAtOk() (*int64, bool)`
 
 GetDeliveredAtOk returns a tuple with the DeliveredAt field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDeliveredAt
 
-`func (o *AsyncCallbackStatus) SetDeliveredAt(v int32)`
+`func (o *AsyncCallbackStatus) SetDeliveredAt(v int64)`
 
 SetDeliveredAt sets DeliveredAt field to given value.
 

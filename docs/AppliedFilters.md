@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Languages** | **string** |  | 
-**Stars** | **[]int32** |  | 
+**Stars** | **[]int64** |  | 
 **Date** | Pointer to **NullableString** |  | [optional] 
 **Sort** | **string** |  | 
 **Verified** | **bool** |  | 
@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 
 ### NewAppliedFilters
 
-`func NewAppliedFilters(languages string, stars []int32, sort string, verified bool, replies bool, topics []string, ) *AppliedFilters`
+`func NewAppliedFilters(languages string, stars []int64, sort string, verified bool, replies bool, topics []string, ) *AppliedFilters`
 
 NewAppliedFilters instantiates a new AppliedFilters object
 This constructor will assign default values to properties that have it defined,
@@ -54,20 +54,20 @@ SetLanguages sets Languages field to given value.
 
 ### GetStars
 
-`func (o *AppliedFilters) GetStars() []int32`
+`func (o *AppliedFilters) GetStars() []int64`
 
 GetStars returns the Stars field if non-nil, zero value otherwise.
 
 ### GetStarsOk
 
-`func (o *AppliedFilters) GetStarsOk() (*[]int32, bool)`
+`func (o *AppliedFilters) GetStarsOk() (*[]int64, bool)`
 
 GetStarsOk returns a tuple with the Stars field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetStars
 
-`func (o *AppliedFilters) SetStars(v []int32)`
+`func (o *AppliedFilters) SetStars(v []int64)`
 
 SetStars sets Stars field to given value.
 

@@ -4,17 +4,17 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ReplyPercentage** | **float32** | Share of negative reviews replied to, 0-100. | 
-**AverageDaysToReply** | **float32** |  | 
-**NegativeReviewsCount** | **int32** |  | 
-**NegativeReviewsWithRepliesCount** | **int32** |  | 
+**ReplyPercentage** | **float64** | Share of negative reviews replied to, 0-100. | 
+**AverageDaysToReply** | **float64** |  | 
+**NegativeReviewsCount** | **int64** |  | 
+**NegativeReviewsWithRepliesCount** | **int64** |  | 
 **LastReplyToNegativeReviewAt** | Pointer to **NullableString** |  | [optional] 
 
 ## Methods
 
 ### NewReplyBehavior
 
-`func NewReplyBehavior(replyPercentage float32, averageDaysToReply float32, negativeReviewsCount int32, negativeReviewsWithRepliesCount int32, ) *ReplyBehavior`
+`func NewReplyBehavior(replyPercentage float64, averageDaysToReply float64, negativeReviewsCount int64, negativeReviewsWithRepliesCount int64, ) *ReplyBehavior`
 
 NewReplyBehavior instantiates a new ReplyBehavior object
 This constructor will assign default values to properties that have it defined,
@@ -31,80 +31,80 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetReplyPercentage
 
-`func (o *ReplyBehavior) GetReplyPercentage() float32`
+`func (o *ReplyBehavior) GetReplyPercentage() float64`
 
 GetReplyPercentage returns the ReplyPercentage field if non-nil, zero value otherwise.
 
 ### GetReplyPercentageOk
 
-`func (o *ReplyBehavior) GetReplyPercentageOk() (*float32, bool)`
+`func (o *ReplyBehavior) GetReplyPercentageOk() (*float64, bool)`
 
 GetReplyPercentageOk returns a tuple with the ReplyPercentage field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetReplyPercentage
 
-`func (o *ReplyBehavior) SetReplyPercentage(v float32)`
+`func (o *ReplyBehavior) SetReplyPercentage(v float64)`
 
 SetReplyPercentage sets ReplyPercentage field to given value.
 
 
 ### GetAverageDaysToReply
 
-`func (o *ReplyBehavior) GetAverageDaysToReply() float32`
+`func (o *ReplyBehavior) GetAverageDaysToReply() float64`
 
 GetAverageDaysToReply returns the AverageDaysToReply field if non-nil, zero value otherwise.
 
 ### GetAverageDaysToReplyOk
 
-`func (o *ReplyBehavior) GetAverageDaysToReplyOk() (*float32, bool)`
+`func (o *ReplyBehavior) GetAverageDaysToReplyOk() (*float64, bool)`
 
 GetAverageDaysToReplyOk returns a tuple with the AverageDaysToReply field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAverageDaysToReply
 
-`func (o *ReplyBehavior) SetAverageDaysToReply(v float32)`
+`func (o *ReplyBehavior) SetAverageDaysToReply(v float64)`
 
 SetAverageDaysToReply sets AverageDaysToReply field to given value.
 
 
 ### GetNegativeReviewsCount
 
-`func (o *ReplyBehavior) GetNegativeReviewsCount() int32`
+`func (o *ReplyBehavior) GetNegativeReviewsCount() int64`
 
 GetNegativeReviewsCount returns the NegativeReviewsCount field if non-nil, zero value otherwise.
 
 ### GetNegativeReviewsCountOk
 
-`func (o *ReplyBehavior) GetNegativeReviewsCountOk() (*int32, bool)`
+`func (o *ReplyBehavior) GetNegativeReviewsCountOk() (*int64, bool)`
 
 GetNegativeReviewsCountOk returns a tuple with the NegativeReviewsCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetNegativeReviewsCount
 
-`func (o *ReplyBehavior) SetNegativeReviewsCount(v int32)`
+`func (o *ReplyBehavior) SetNegativeReviewsCount(v int64)`
 
 SetNegativeReviewsCount sets NegativeReviewsCount field to given value.
 
 
 ### GetNegativeReviewsWithRepliesCount
 
-`func (o *ReplyBehavior) GetNegativeReviewsWithRepliesCount() int32`
+`func (o *ReplyBehavior) GetNegativeReviewsWithRepliesCount() int64`
 
 GetNegativeReviewsWithRepliesCount returns the NegativeReviewsWithRepliesCount field if non-nil, zero value otherwise.
 
 ### GetNegativeReviewsWithRepliesCountOk
 
-`func (o *ReplyBehavior) GetNegativeReviewsWithRepliesCountOk() (*int32, bool)`
+`func (o *ReplyBehavior) GetNegativeReviewsWithRepliesCountOk() (*int64, bool)`
 
 GetNegativeReviewsWithRepliesCountOk returns a tuple with the NegativeReviewsWithRepliesCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetNegativeReviewsWithRepliesCount
 
-`func (o *ReplyBehavior) SetNegativeReviewsWithRepliesCount(v int32)`
+`func (o *ReplyBehavior) SetNegativeReviewsWithRepliesCount(v int64)`
 
 SetNegativeReviewsWithRepliesCount sets NegativeReviewsWithRepliesCount field to given value.
 

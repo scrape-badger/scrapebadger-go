@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **Name** | **string** |  | 
 **FullName** | **string** |  | 
 **Link** | **string** |  | 
-**Id** | Pointer to **NullableInt32** |  | [optional] 
+**Id** | Pointer to **NullableInt64** |  | [optional] 
 **Owner** | Pointer to [**NullableGitHubRepositoryAccount**](GitHubRepositoryAccount.md) |  | [optional] 
 **Description** | Pointer to **NullableString** |  | [optional] 
 **DefaultBranch** | Pointer to **NullableString** |  | [optional] 
@@ -94,20 +94,20 @@ SetLink sets Link field to given value.
 
 ### GetId
 
-`func (o *GitHubRepositoryReference) GetId() int32`
+`func (o *GitHubRepositoryReference) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *GitHubRepositoryReference) GetIdOk() (*int32, bool)`
+`func (o *GitHubRepositoryReference) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *GitHubRepositoryReference) SetId(v int32)`
+`func (o *GitHubRepositoryReference) SetId(v int64)`
 
 SetId sets Id field to given value.
 

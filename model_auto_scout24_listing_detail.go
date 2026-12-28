@@ -28,16 +28,16 @@ type AutoScout24ListingDetail struct {
 	DescriptionHtml NullableString `json:"description_html,omitempty"`
 	Status NullableString `json:"status,omitempty"`
 	Currency *string `json:"currency,omitempty"`
-	Price NullableFloat32 `json:"price,omitempty"`
+	Price NullableFloat64 `json:"price,omitempty"`
 	PriceFormatted NullableString `json:"price_formatted,omitempty"`
-	NetPrice NullableFloat32 `json:"net_price,omitempty"`
-	VatRate NullableFloat32 `json:"vat_rate,omitempty"`
+	NetPrice NullableFloat64 `json:"net_price,omitempty"`
+	VatRate NullableFloat64 `json:"vat_rate,omitempty"`
 	IsVatDeductible NullableBool `json:"is_vat_deductible,omitempty"`
 	IsNegotiable NullableBool `json:"is_negotiable,omitempty"`
 	IsPriceOnRequest NullableBool `json:"is_price_on_request,omitempty"`
 	IsFinalPrice NullableBool `json:"is_final_price,omitempty"`
-	MedianPrice NullableFloat32 `json:"median_price,omitempty"`
-	PriceEvaluation NullableInt32 `json:"price_evaluation,omitempty"`
+	MedianPrice NullableFloat64 `json:"median_price,omitempty"`
+	PriceEvaluation NullableInt64 `json:"price_evaluation,omitempty"`
 	PriceDetails map[string]interface{} `json:"price_details,omitempty"`
 	Prices map[string]interface{} `json:"prices,omitempty"`
 	SuperDeal map[string]interface{} `json:"super_deal,omitempty"`
@@ -45,39 +45,40 @@ type AutoScout24ListingDetail struct {
 	Model NullableString `json:"model,omitempty"`
 	Variant NullableString `json:"variant,omitempty"`
 	Version NullableString `json:"version,omitempty"`
-	MileageKm NullableInt32 `json:"mileage_km,omitempty"`
+	MileageKm NullableInt64 `json:"mileage_km,omitempty"`
+	// Month precision, YYYY-MM; no invented day or timestamp.
 	FirstRegistration NullableString `json:"first_registration,omitempty"`
-	RegistrationYear NullableInt32 `json:"registration_year,omitempty"`
-	RegistrationMonth NullableInt32 `json:"registration_month,omitempty"`
-	PowerKw NullableFloat32 `json:"power_kw,omitempty"`
-	PowerHp NullableFloat32 `json:"power_hp,omitempty"`
-	DisplacementCc NullableInt32 `json:"displacement_cc,omitempty"`
+	RegistrationYear NullableInt64 `json:"registration_year,omitempty"`
+	RegistrationMonth NullableInt64 `json:"registration_month,omitempty"`
+	PowerKw NullableFloat64 `json:"power_kw,omitempty"`
+	PowerHp NullableFloat64 `json:"power_hp,omitempty"`
+	DisplacementCc NullableInt64 `json:"displacement_cc,omitempty"`
 	Transmission NullableString `json:"transmission,omitempty"`
 	BodyType NullableString `json:"body_type,omitempty"`
 	Fuel NullableString `json:"fuel,omitempty"`
 	FuelType NullableString `json:"fuel_type,omitempty"`
-	Seats NullableInt32 `json:"seats,omitempty"`
-	Doors NullableInt32 `json:"doors,omitempty"`
+	Seats NullableInt64 `json:"seats,omitempty"`
+	Doors NullableInt64 `json:"doors,omitempty"`
 	// Complete useful native specifications, including rawData, energy and history.
 	Vehicle map[string]interface{} `json:"vehicle,omitempty"`
-	Equipment map[string][]interface{} `json:"equipment,omitempty"`
+	Equipment *map[string][]interface{} `json:"equipment,omitempty"`
 	Images []string `json:"images,omitempty"`
 	HeaderImage NullableString `json:"header_image,omitempty"`
 	ImageAltText NullableString `json:"image_alt_text,omitempty"`
 	IsCoverImagePlaceholder NullableBool `json:"is_cover_image_placeholder,omitempty"`
-	CoverImageAttractiveness NullableFloat32 `json:"cover_image_attractiveness,omitempty"`
+	CoverImageAttractiveness NullableFloat64 `json:"cover_image_attractiveness,omitempty"`
 	YoutubeLink NullableString `json:"youtube_link,omitempty"`
 	TwinnerUrl NullableString `json:"twinner_url,omitempty"`
 	Has360View NullableBool `json:"has_360_view,omitempty"`
 	ThreeSixty interface{} `json:"three_sixty,omitempty"`
 	VehicleReport interface{} `json:"vehicle_report,omitempty"`
-	PartnerIntegrations []*map[string]interface{} `json:"partner_integrations,omitempty"`
+	PartnerIntegrations []map[string]interface{} `json:"partner_integrations,omitempty"`
 	Seller map[string]interface{} `json:"seller,omitempty"`
 	Location map[string]interface{} `json:"location,omitempty"`
 	Ratings map[string]interface{} `json:"ratings,omitempty"`
-	Rating NullableFloat32 `json:"rating,omitempty"`
-	RatingCount NullableInt32 `json:"rating_count,omitempty"`
-	RecommendPercentage NullableFloat32 `json:"recommend_percentage,omitempty"`
+	Rating NullableFloat64 `json:"rating,omitempty"`
+	RatingCount NullableInt64 `json:"rating_count,omitempty"`
+	RecommendPercentage NullableFloat64 `json:"recommend_percentage,omitempty"`
 	WhatsappNumber NullableString `json:"whatsapp_number,omitempty"`
 	Identifier map[string]interface{} `json:"identifier,omitempty"`
 	ArticleType NullableString `json:"article_type,omitempty"`
@@ -86,14 +87,16 @@ type AutoScout24ListingDetail struct {
 	IsDeliverable NullableBool `json:"is_deliverable,omitempty"`
 	Availability map[string]interface{} `json:"availability,omitempty"`
 	AvailableAt NullableString `json:"available_at,omitempty"`
-	AvailableUtc NullableFloat32 `json:"available_utc,omitempty"`
+	AvailableUtc NullableFloat64 `json:"available_utc,omitempty"`
 	CreatedAt NullableString `json:"created_at,omitempty"`
-	CreatedUtc NullableFloat32 `json:"created_utc,omitempty"`
+	CreatedUtc NullableFloat64 `json:"created_utc,omitempty"`
 	LeasingDetails interface{} `json:"leasing_details,omitempty"`
 	Warranty interface{} `json:"warranty,omitempty"`
-	HasWarranty NullableBool `json:"has_warranty,omitempty"`
+	WarrantyIncluded NullableBool `json:"has_warranty,omitempty"`
 	FinancingFlags interface{} `json:"financing_flags,omitempty"`
+	// Summary of the financing, insurance and leasing offers shown on the listing (no tracking links).
 	FinancingAndInsurance interface{} `json:"financing_and_insurance,omitempty"`
+	// Online-purchase (smyle) details; null for ordinary dealer listings.
 	OnlinePurchase interface{} `json:"online_purchase,omitempty"`
 	Seals []interface{} `json:"seals,omitempty"`
 	SpecialConditions []interface{} `json:"special_conditions,omitempty"`
@@ -364,9 +367,9 @@ func (o *AutoScout24ListingDetail) SetCurrency(v string) {
 }
 
 // GetPrice returns the Price field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *AutoScout24ListingDetail) GetPrice() float32 {
+func (o *AutoScout24ListingDetail) GetPrice() float64 {
 	if o == nil || IsNil(o.Price.Get()) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.Price.Get()
@@ -375,7 +378,7 @@ func (o *AutoScout24ListingDetail) GetPrice() float32 {
 // GetPriceOk returns a tuple with the Price field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AutoScout24ListingDetail) GetPriceOk() (*float32, bool) {
+func (o *AutoScout24ListingDetail) GetPriceOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -391,8 +394,8 @@ func (o *AutoScout24ListingDetail) HasPrice() bool {
 	return false
 }
 
-// SetPrice gets a reference to the given NullableFloat32 and assigns it to the Price field.
-func (o *AutoScout24ListingDetail) SetPrice(v float32) {
+// SetPrice gets a reference to the given NullableFloat64 and assigns it to the Price field.
+func (o *AutoScout24ListingDetail) SetPrice(v float64) {
 	o.Price.Set(&v)
 }
 // SetPriceNil sets the value for Price to be an explicit nil
@@ -448,9 +451,9 @@ func (o *AutoScout24ListingDetail) UnsetPriceFormatted() {
 }
 
 // GetNetPrice returns the NetPrice field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *AutoScout24ListingDetail) GetNetPrice() float32 {
+func (o *AutoScout24ListingDetail) GetNetPrice() float64 {
 	if o == nil || IsNil(o.NetPrice.Get()) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.NetPrice.Get()
@@ -459,7 +462,7 @@ func (o *AutoScout24ListingDetail) GetNetPrice() float32 {
 // GetNetPriceOk returns a tuple with the NetPrice field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AutoScout24ListingDetail) GetNetPriceOk() (*float32, bool) {
+func (o *AutoScout24ListingDetail) GetNetPriceOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -475,8 +478,8 @@ func (o *AutoScout24ListingDetail) HasNetPrice() bool {
 	return false
 }
 
-// SetNetPrice gets a reference to the given NullableFloat32 and assigns it to the NetPrice field.
-func (o *AutoScout24ListingDetail) SetNetPrice(v float32) {
+// SetNetPrice gets a reference to the given NullableFloat64 and assigns it to the NetPrice field.
+func (o *AutoScout24ListingDetail) SetNetPrice(v float64) {
 	o.NetPrice.Set(&v)
 }
 // SetNetPriceNil sets the value for NetPrice to be an explicit nil
@@ -490,9 +493,9 @@ func (o *AutoScout24ListingDetail) UnsetNetPrice() {
 }
 
 // GetVatRate returns the VatRate field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *AutoScout24ListingDetail) GetVatRate() float32 {
+func (o *AutoScout24ListingDetail) GetVatRate() float64 {
 	if o == nil || IsNil(o.VatRate.Get()) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.VatRate.Get()
@@ -501,7 +504,7 @@ func (o *AutoScout24ListingDetail) GetVatRate() float32 {
 // GetVatRateOk returns a tuple with the VatRate field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AutoScout24ListingDetail) GetVatRateOk() (*float32, bool) {
+func (o *AutoScout24ListingDetail) GetVatRateOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -517,8 +520,8 @@ func (o *AutoScout24ListingDetail) HasVatRate() bool {
 	return false
 }
 
-// SetVatRate gets a reference to the given NullableFloat32 and assigns it to the VatRate field.
-func (o *AutoScout24ListingDetail) SetVatRate(v float32) {
+// SetVatRate gets a reference to the given NullableFloat64 and assigns it to the VatRate field.
+func (o *AutoScout24ListingDetail) SetVatRate(v float64) {
 	o.VatRate.Set(&v)
 }
 // SetVatRateNil sets the value for VatRate to be an explicit nil
@@ -700,9 +703,9 @@ func (o *AutoScout24ListingDetail) UnsetIsFinalPrice() {
 }
 
 // GetMedianPrice returns the MedianPrice field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *AutoScout24ListingDetail) GetMedianPrice() float32 {
+func (o *AutoScout24ListingDetail) GetMedianPrice() float64 {
 	if o == nil || IsNil(o.MedianPrice.Get()) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.MedianPrice.Get()
@@ -711,7 +714,7 @@ func (o *AutoScout24ListingDetail) GetMedianPrice() float32 {
 // GetMedianPriceOk returns a tuple with the MedianPrice field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AutoScout24ListingDetail) GetMedianPriceOk() (*float32, bool) {
+func (o *AutoScout24ListingDetail) GetMedianPriceOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -727,8 +730,8 @@ func (o *AutoScout24ListingDetail) HasMedianPrice() bool {
 	return false
 }
 
-// SetMedianPrice gets a reference to the given NullableFloat32 and assigns it to the MedianPrice field.
-func (o *AutoScout24ListingDetail) SetMedianPrice(v float32) {
+// SetMedianPrice gets a reference to the given NullableFloat64 and assigns it to the MedianPrice field.
+func (o *AutoScout24ListingDetail) SetMedianPrice(v float64) {
 	o.MedianPrice.Set(&v)
 }
 // SetMedianPriceNil sets the value for MedianPrice to be an explicit nil
@@ -742,9 +745,9 @@ func (o *AutoScout24ListingDetail) UnsetMedianPrice() {
 }
 
 // GetPriceEvaluation returns the PriceEvaluation field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *AutoScout24ListingDetail) GetPriceEvaluation() int32 {
+func (o *AutoScout24ListingDetail) GetPriceEvaluation() int64 {
 	if o == nil || IsNil(o.PriceEvaluation.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.PriceEvaluation.Get()
@@ -753,7 +756,7 @@ func (o *AutoScout24ListingDetail) GetPriceEvaluation() int32 {
 // GetPriceEvaluationOk returns a tuple with the PriceEvaluation field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AutoScout24ListingDetail) GetPriceEvaluationOk() (*int32, bool) {
+func (o *AutoScout24ListingDetail) GetPriceEvaluationOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -769,8 +772,8 @@ func (o *AutoScout24ListingDetail) HasPriceEvaluation() bool {
 	return false
 }
 
-// SetPriceEvaluation gets a reference to the given NullableInt32 and assigns it to the PriceEvaluation field.
-func (o *AutoScout24ListingDetail) SetPriceEvaluation(v int32) {
+// SetPriceEvaluation gets a reference to the given NullableInt64 and assigns it to the PriceEvaluation field.
+func (o *AutoScout24ListingDetail) SetPriceEvaluation(v int64) {
 	o.PriceEvaluation.Set(&v)
 }
 // SetPriceEvaluationNil sets the value for PriceEvaluation to be an explicit nil
@@ -1048,9 +1051,9 @@ func (o *AutoScout24ListingDetail) UnsetVersion() {
 }
 
 // GetMileageKm returns the MileageKm field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *AutoScout24ListingDetail) GetMileageKm() int32 {
+func (o *AutoScout24ListingDetail) GetMileageKm() int64 {
 	if o == nil || IsNil(o.MileageKm.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.MileageKm.Get()
@@ -1059,7 +1062,7 @@ func (o *AutoScout24ListingDetail) GetMileageKm() int32 {
 // GetMileageKmOk returns a tuple with the MileageKm field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AutoScout24ListingDetail) GetMileageKmOk() (*int32, bool) {
+func (o *AutoScout24ListingDetail) GetMileageKmOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1075,8 +1078,8 @@ func (o *AutoScout24ListingDetail) HasMileageKm() bool {
 	return false
 }
 
-// SetMileageKm gets a reference to the given NullableInt32 and assigns it to the MileageKm field.
-func (o *AutoScout24ListingDetail) SetMileageKm(v int32) {
+// SetMileageKm gets a reference to the given NullableInt64 and assigns it to the MileageKm field.
+func (o *AutoScout24ListingDetail) SetMileageKm(v int64) {
 	o.MileageKm.Set(&v)
 }
 // SetMileageKmNil sets the value for MileageKm to be an explicit nil
@@ -1132,9 +1135,9 @@ func (o *AutoScout24ListingDetail) UnsetFirstRegistration() {
 }
 
 // GetRegistrationYear returns the RegistrationYear field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *AutoScout24ListingDetail) GetRegistrationYear() int32 {
+func (o *AutoScout24ListingDetail) GetRegistrationYear() int64 {
 	if o == nil || IsNil(o.RegistrationYear.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.RegistrationYear.Get()
@@ -1143,7 +1146,7 @@ func (o *AutoScout24ListingDetail) GetRegistrationYear() int32 {
 // GetRegistrationYearOk returns a tuple with the RegistrationYear field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AutoScout24ListingDetail) GetRegistrationYearOk() (*int32, bool) {
+func (o *AutoScout24ListingDetail) GetRegistrationYearOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1159,8 +1162,8 @@ func (o *AutoScout24ListingDetail) HasRegistrationYear() bool {
 	return false
 }
 
-// SetRegistrationYear gets a reference to the given NullableInt32 and assigns it to the RegistrationYear field.
-func (o *AutoScout24ListingDetail) SetRegistrationYear(v int32) {
+// SetRegistrationYear gets a reference to the given NullableInt64 and assigns it to the RegistrationYear field.
+func (o *AutoScout24ListingDetail) SetRegistrationYear(v int64) {
 	o.RegistrationYear.Set(&v)
 }
 // SetRegistrationYearNil sets the value for RegistrationYear to be an explicit nil
@@ -1174,9 +1177,9 @@ func (o *AutoScout24ListingDetail) UnsetRegistrationYear() {
 }
 
 // GetRegistrationMonth returns the RegistrationMonth field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *AutoScout24ListingDetail) GetRegistrationMonth() int32 {
+func (o *AutoScout24ListingDetail) GetRegistrationMonth() int64 {
 	if o == nil || IsNil(o.RegistrationMonth.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.RegistrationMonth.Get()
@@ -1185,7 +1188,7 @@ func (o *AutoScout24ListingDetail) GetRegistrationMonth() int32 {
 // GetRegistrationMonthOk returns a tuple with the RegistrationMonth field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AutoScout24ListingDetail) GetRegistrationMonthOk() (*int32, bool) {
+func (o *AutoScout24ListingDetail) GetRegistrationMonthOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1201,8 +1204,8 @@ func (o *AutoScout24ListingDetail) HasRegistrationMonth() bool {
 	return false
 }
 
-// SetRegistrationMonth gets a reference to the given NullableInt32 and assigns it to the RegistrationMonth field.
-func (o *AutoScout24ListingDetail) SetRegistrationMonth(v int32) {
+// SetRegistrationMonth gets a reference to the given NullableInt64 and assigns it to the RegistrationMonth field.
+func (o *AutoScout24ListingDetail) SetRegistrationMonth(v int64) {
 	o.RegistrationMonth.Set(&v)
 }
 // SetRegistrationMonthNil sets the value for RegistrationMonth to be an explicit nil
@@ -1216,9 +1219,9 @@ func (o *AutoScout24ListingDetail) UnsetRegistrationMonth() {
 }
 
 // GetPowerKw returns the PowerKw field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *AutoScout24ListingDetail) GetPowerKw() float32 {
+func (o *AutoScout24ListingDetail) GetPowerKw() float64 {
 	if o == nil || IsNil(o.PowerKw.Get()) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.PowerKw.Get()
@@ -1227,7 +1230,7 @@ func (o *AutoScout24ListingDetail) GetPowerKw() float32 {
 // GetPowerKwOk returns a tuple with the PowerKw field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AutoScout24ListingDetail) GetPowerKwOk() (*float32, bool) {
+func (o *AutoScout24ListingDetail) GetPowerKwOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1243,8 +1246,8 @@ func (o *AutoScout24ListingDetail) HasPowerKw() bool {
 	return false
 }
 
-// SetPowerKw gets a reference to the given NullableFloat32 and assigns it to the PowerKw field.
-func (o *AutoScout24ListingDetail) SetPowerKw(v float32) {
+// SetPowerKw gets a reference to the given NullableFloat64 and assigns it to the PowerKw field.
+func (o *AutoScout24ListingDetail) SetPowerKw(v float64) {
 	o.PowerKw.Set(&v)
 }
 // SetPowerKwNil sets the value for PowerKw to be an explicit nil
@@ -1258,9 +1261,9 @@ func (o *AutoScout24ListingDetail) UnsetPowerKw() {
 }
 
 // GetPowerHp returns the PowerHp field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *AutoScout24ListingDetail) GetPowerHp() float32 {
+func (o *AutoScout24ListingDetail) GetPowerHp() float64 {
 	if o == nil || IsNil(o.PowerHp.Get()) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.PowerHp.Get()
@@ -1269,7 +1272,7 @@ func (o *AutoScout24ListingDetail) GetPowerHp() float32 {
 // GetPowerHpOk returns a tuple with the PowerHp field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AutoScout24ListingDetail) GetPowerHpOk() (*float32, bool) {
+func (o *AutoScout24ListingDetail) GetPowerHpOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1285,8 +1288,8 @@ func (o *AutoScout24ListingDetail) HasPowerHp() bool {
 	return false
 }
 
-// SetPowerHp gets a reference to the given NullableFloat32 and assigns it to the PowerHp field.
-func (o *AutoScout24ListingDetail) SetPowerHp(v float32) {
+// SetPowerHp gets a reference to the given NullableFloat64 and assigns it to the PowerHp field.
+func (o *AutoScout24ListingDetail) SetPowerHp(v float64) {
 	o.PowerHp.Set(&v)
 }
 // SetPowerHpNil sets the value for PowerHp to be an explicit nil
@@ -1300,9 +1303,9 @@ func (o *AutoScout24ListingDetail) UnsetPowerHp() {
 }
 
 // GetDisplacementCc returns the DisplacementCc field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *AutoScout24ListingDetail) GetDisplacementCc() int32 {
+func (o *AutoScout24ListingDetail) GetDisplacementCc() int64 {
 	if o == nil || IsNil(o.DisplacementCc.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.DisplacementCc.Get()
@@ -1311,7 +1314,7 @@ func (o *AutoScout24ListingDetail) GetDisplacementCc() int32 {
 // GetDisplacementCcOk returns a tuple with the DisplacementCc field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AutoScout24ListingDetail) GetDisplacementCcOk() (*int32, bool) {
+func (o *AutoScout24ListingDetail) GetDisplacementCcOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1327,8 +1330,8 @@ func (o *AutoScout24ListingDetail) HasDisplacementCc() bool {
 	return false
 }
 
-// SetDisplacementCc gets a reference to the given NullableInt32 and assigns it to the DisplacementCc field.
-func (o *AutoScout24ListingDetail) SetDisplacementCc(v int32) {
+// SetDisplacementCc gets a reference to the given NullableInt64 and assigns it to the DisplacementCc field.
+func (o *AutoScout24ListingDetail) SetDisplacementCc(v int64) {
 	o.DisplacementCc.Set(&v)
 }
 // SetDisplacementCcNil sets the value for DisplacementCc to be an explicit nil
@@ -1510,9 +1513,9 @@ func (o *AutoScout24ListingDetail) UnsetFuelType() {
 }
 
 // GetSeats returns the Seats field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *AutoScout24ListingDetail) GetSeats() int32 {
+func (o *AutoScout24ListingDetail) GetSeats() int64 {
 	if o == nil || IsNil(o.Seats.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.Seats.Get()
@@ -1521,7 +1524,7 @@ func (o *AutoScout24ListingDetail) GetSeats() int32 {
 // GetSeatsOk returns a tuple with the Seats field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AutoScout24ListingDetail) GetSeatsOk() (*int32, bool) {
+func (o *AutoScout24ListingDetail) GetSeatsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1537,8 +1540,8 @@ func (o *AutoScout24ListingDetail) HasSeats() bool {
 	return false
 }
 
-// SetSeats gets a reference to the given NullableInt32 and assigns it to the Seats field.
-func (o *AutoScout24ListingDetail) SetSeats(v int32) {
+// SetSeats gets a reference to the given NullableInt64 and assigns it to the Seats field.
+func (o *AutoScout24ListingDetail) SetSeats(v int64) {
 	o.Seats.Set(&v)
 }
 // SetSeatsNil sets the value for Seats to be an explicit nil
@@ -1552,9 +1555,9 @@ func (o *AutoScout24ListingDetail) UnsetSeats() {
 }
 
 // GetDoors returns the Doors field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *AutoScout24ListingDetail) GetDoors() int32 {
+func (o *AutoScout24ListingDetail) GetDoors() int64 {
 	if o == nil || IsNil(o.Doors.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.Doors.Get()
@@ -1563,7 +1566,7 @@ func (o *AutoScout24ListingDetail) GetDoors() int32 {
 // GetDoorsOk returns a tuple with the Doors field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AutoScout24ListingDetail) GetDoorsOk() (*int32, bool) {
+func (o *AutoScout24ListingDetail) GetDoorsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1579,8 +1582,8 @@ func (o *AutoScout24ListingDetail) HasDoors() bool {
 	return false
 }
 
-// SetDoors gets a reference to the given NullableInt32 and assigns it to the Doors field.
-func (o *AutoScout24ListingDetail) SetDoors(v int32) {
+// SetDoors gets a reference to the given NullableInt64 and assigns it to the Doors field.
+func (o *AutoScout24ListingDetail) SetDoors(v int64) {
 	o.Doors.Set(&v)
 }
 // SetDoorsNil sets the value for Doors to be an explicit nil
@@ -1631,14 +1634,14 @@ func (o *AutoScout24ListingDetail) GetEquipment() map[string][]interface{} {
 		var ret map[string][]interface{}
 		return ret
 	}
-	return o.Equipment
+	return *o.Equipment
 }
 
 // GetEquipmentOk returns a tuple with the Equipment field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *AutoScout24ListingDetail) GetEquipmentOk() (map[string][]interface{}, bool) {
+func (o *AutoScout24ListingDetail) GetEquipmentOk() (*map[string][]interface{}, bool) {
 	if o == nil || IsNil(o.Equipment) {
-		return map[string][]interface{}{}, false
+		return nil, false
 	}
 	return o.Equipment, true
 }
@@ -1654,7 +1657,7 @@ func (o *AutoScout24ListingDetail) HasEquipment() bool {
 
 // SetEquipment gets a reference to the given map[string][]interface{} and assigns it to the Equipment field.
 func (o *AutoScout24ListingDetail) SetEquipment(v map[string][]interface{}) {
-	o.Equipment = v
+	o.Equipment = &v
 }
 
 // GetImages returns the Images field value if set, zero value otherwise.
@@ -1816,9 +1819,9 @@ func (o *AutoScout24ListingDetail) UnsetIsCoverImagePlaceholder() {
 }
 
 // GetCoverImageAttractiveness returns the CoverImageAttractiveness field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *AutoScout24ListingDetail) GetCoverImageAttractiveness() float32 {
+func (o *AutoScout24ListingDetail) GetCoverImageAttractiveness() float64 {
 	if o == nil || IsNil(o.CoverImageAttractiveness.Get()) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.CoverImageAttractiveness.Get()
@@ -1827,7 +1830,7 @@ func (o *AutoScout24ListingDetail) GetCoverImageAttractiveness() float32 {
 // GetCoverImageAttractivenessOk returns a tuple with the CoverImageAttractiveness field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AutoScout24ListingDetail) GetCoverImageAttractivenessOk() (*float32, bool) {
+func (o *AutoScout24ListingDetail) GetCoverImageAttractivenessOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1843,8 +1846,8 @@ func (o *AutoScout24ListingDetail) HasCoverImageAttractiveness() bool {
 	return false
 }
 
-// SetCoverImageAttractiveness gets a reference to the given NullableFloat32 and assigns it to the CoverImageAttractiveness field.
-func (o *AutoScout24ListingDetail) SetCoverImageAttractiveness(v float32) {
+// SetCoverImageAttractiveness gets a reference to the given NullableFloat64 and assigns it to the CoverImageAttractiveness field.
+func (o *AutoScout24ListingDetail) SetCoverImageAttractiveness(v float64) {
 	o.CoverImageAttractiveness.Set(&v)
 }
 // SetCoverImageAttractivenessNil sets the value for CoverImageAttractiveness to be an explicit nil
@@ -2050,9 +2053,9 @@ func (o *AutoScout24ListingDetail) SetVehicleReport(v interface{}) {
 }
 
 // GetPartnerIntegrations returns the PartnerIntegrations field value if set, zero value otherwise.
-func (o *AutoScout24ListingDetail) GetPartnerIntegrations() []*map[string]interface{} {
+func (o *AutoScout24ListingDetail) GetPartnerIntegrations() []map[string]interface{} {
 	if o == nil || IsNil(o.PartnerIntegrations) {
-		var ret []*map[string]interface{}
+		var ret []map[string]interface{}
 		return ret
 	}
 	return o.PartnerIntegrations
@@ -2060,7 +2063,7 @@ func (o *AutoScout24ListingDetail) GetPartnerIntegrations() []*map[string]interf
 
 // GetPartnerIntegrationsOk returns a tuple with the PartnerIntegrations field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *AutoScout24ListingDetail) GetPartnerIntegrationsOk() ([]*map[string]interface{}, bool) {
+func (o *AutoScout24ListingDetail) GetPartnerIntegrationsOk() ([]map[string]interface{}, bool) {
 	if o == nil || IsNil(o.PartnerIntegrations) {
 		return nil, false
 	}
@@ -2076,8 +2079,8 @@ func (o *AutoScout24ListingDetail) HasPartnerIntegrations() bool {
 	return false
 }
 
-// SetPartnerIntegrations gets a reference to the given []*map[string]interface{} and assigns it to the PartnerIntegrations field.
-func (o *AutoScout24ListingDetail) SetPartnerIntegrations(v []*map[string]interface{}) {
+// SetPartnerIntegrations gets a reference to the given []map[string]interface{} and assigns it to the PartnerIntegrations field.
+func (o *AutoScout24ListingDetail) SetPartnerIntegrations(v []map[string]interface{}) {
 	o.PartnerIntegrations = v
 }
 
@@ -2178,9 +2181,9 @@ func (o *AutoScout24ListingDetail) SetRatings(v map[string]interface{}) {
 }
 
 // GetRating returns the Rating field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *AutoScout24ListingDetail) GetRating() float32 {
+func (o *AutoScout24ListingDetail) GetRating() float64 {
 	if o == nil || IsNil(o.Rating.Get()) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.Rating.Get()
@@ -2189,7 +2192,7 @@ func (o *AutoScout24ListingDetail) GetRating() float32 {
 // GetRatingOk returns a tuple with the Rating field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AutoScout24ListingDetail) GetRatingOk() (*float32, bool) {
+func (o *AutoScout24ListingDetail) GetRatingOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -2205,8 +2208,8 @@ func (o *AutoScout24ListingDetail) HasRating() bool {
 	return false
 }
 
-// SetRating gets a reference to the given NullableFloat32 and assigns it to the Rating field.
-func (o *AutoScout24ListingDetail) SetRating(v float32) {
+// SetRating gets a reference to the given NullableFloat64 and assigns it to the Rating field.
+func (o *AutoScout24ListingDetail) SetRating(v float64) {
 	o.Rating.Set(&v)
 }
 // SetRatingNil sets the value for Rating to be an explicit nil
@@ -2220,9 +2223,9 @@ func (o *AutoScout24ListingDetail) UnsetRating() {
 }
 
 // GetRatingCount returns the RatingCount field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *AutoScout24ListingDetail) GetRatingCount() int32 {
+func (o *AutoScout24ListingDetail) GetRatingCount() int64 {
 	if o == nil || IsNil(o.RatingCount.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.RatingCount.Get()
@@ -2231,7 +2234,7 @@ func (o *AutoScout24ListingDetail) GetRatingCount() int32 {
 // GetRatingCountOk returns a tuple with the RatingCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AutoScout24ListingDetail) GetRatingCountOk() (*int32, bool) {
+func (o *AutoScout24ListingDetail) GetRatingCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -2247,8 +2250,8 @@ func (o *AutoScout24ListingDetail) HasRatingCount() bool {
 	return false
 }
 
-// SetRatingCount gets a reference to the given NullableInt32 and assigns it to the RatingCount field.
-func (o *AutoScout24ListingDetail) SetRatingCount(v int32) {
+// SetRatingCount gets a reference to the given NullableInt64 and assigns it to the RatingCount field.
+func (o *AutoScout24ListingDetail) SetRatingCount(v int64) {
 	o.RatingCount.Set(&v)
 }
 // SetRatingCountNil sets the value for RatingCount to be an explicit nil
@@ -2262,9 +2265,9 @@ func (o *AutoScout24ListingDetail) UnsetRatingCount() {
 }
 
 // GetRecommendPercentage returns the RecommendPercentage field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *AutoScout24ListingDetail) GetRecommendPercentage() float32 {
+func (o *AutoScout24ListingDetail) GetRecommendPercentage() float64 {
 	if o == nil || IsNil(o.RecommendPercentage.Get()) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.RecommendPercentage.Get()
@@ -2273,7 +2276,7 @@ func (o *AutoScout24ListingDetail) GetRecommendPercentage() float32 {
 // GetRecommendPercentageOk returns a tuple with the RecommendPercentage field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AutoScout24ListingDetail) GetRecommendPercentageOk() (*float32, bool) {
+func (o *AutoScout24ListingDetail) GetRecommendPercentageOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -2289,8 +2292,8 @@ func (o *AutoScout24ListingDetail) HasRecommendPercentage() bool {
 	return false
 }
 
-// SetRecommendPercentage gets a reference to the given NullableFloat32 and assigns it to the RecommendPercentage field.
-func (o *AutoScout24ListingDetail) SetRecommendPercentage(v float32) {
+// SetRecommendPercentage gets a reference to the given NullableFloat64 and assigns it to the RecommendPercentage field.
+func (o *AutoScout24ListingDetail) SetRecommendPercentage(v float64) {
 	o.RecommendPercentage.Set(&v)
 }
 // SetRecommendPercentageNil sets the value for RecommendPercentage to be an explicit nil
@@ -2620,9 +2623,9 @@ func (o *AutoScout24ListingDetail) UnsetAvailableAt() {
 }
 
 // GetAvailableUtc returns the AvailableUtc field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *AutoScout24ListingDetail) GetAvailableUtc() float32 {
+func (o *AutoScout24ListingDetail) GetAvailableUtc() float64 {
 	if o == nil || IsNil(o.AvailableUtc.Get()) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.AvailableUtc.Get()
@@ -2631,7 +2634,7 @@ func (o *AutoScout24ListingDetail) GetAvailableUtc() float32 {
 // GetAvailableUtcOk returns a tuple with the AvailableUtc field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AutoScout24ListingDetail) GetAvailableUtcOk() (*float32, bool) {
+func (o *AutoScout24ListingDetail) GetAvailableUtcOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -2647,8 +2650,8 @@ func (o *AutoScout24ListingDetail) HasAvailableUtc() bool {
 	return false
 }
 
-// SetAvailableUtc gets a reference to the given NullableFloat32 and assigns it to the AvailableUtc field.
-func (o *AutoScout24ListingDetail) SetAvailableUtc(v float32) {
+// SetAvailableUtc gets a reference to the given NullableFloat64 and assigns it to the AvailableUtc field.
+func (o *AutoScout24ListingDetail) SetAvailableUtc(v float64) {
 	o.AvailableUtc.Set(&v)
 }
 // SetAvailableUtcNil sets the value for AvailableUtc to be an explicit nil
@@ -2704,9 +2707,9 @@ func (o *AutoScout24ListingDetail) UnsetCreatedAt() {
 }
 
 // GetCreatedUtc returns the CreatedUtc field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *AutoScout24ListingDetail) GetCreatedUtc() float32 {
+func (o *AutoScout24ListingDetail) GetCreatedUtc() float64 {
 	if o == nil || IsNil(o.CreatedUtc.Get()) {
-		var ret float32
+		var ret float64
 		return ret
 	}
 	return *o.CreatedUtc.Get()
@@ -2715,7 +2718,7 @@ func (o *AutoScout24ListingDetail) GetCreatedUtc() float32 {
 // GetCreatedUtcOk returns a tuple with the CreatedUtc field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AutoScout24ListingDetail) GetCreatedUtcOk() (*float32, bool) {
+func (o *AutoScout24ListingDetail) GetCreatedUtcOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -2731,8 +2734,8 @@ func (o *AutoScout24ListingDetail) HasCreatedUtc() bool {
 	return false
 }
 
-// SetCreatedUtc gets a reference to the given NullableFloat32 and assigns it to the CreatedUtc field.
-func (o *AutoScout24ListingDetail) SetCreatedUtc(v float32) {
+// SetCreatedUtc gets a reference to the given NullableFloat64 and assigns it to the CreatedUtc field.
+func (o *AutoScout24ListingDetail) SetCreatedUtc(v float64) {
 	o.CreatedUtc.Set(&v)
 }
 // SetCreatedUtcNil sets the value for CreatedUtc to be an explicit nil
@@ -2811,46 +2814,46 @@ func (o *AutoScout24ListingDetail) SetWarranty(v interface{}) {
 	o.Warranty = v
 }
 
-// GetHasWarranty returns the HasWarranty field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *AutoScout24ListingDetail) GetHasWarranty() bool {
-	if o == nil || IsNil(o.HasWarranty.Get()) {
+// GetWarrantyIncluded returns the WarrantyIncluded field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AutoScout24ListingDetail) GetWarrantyIncluded() bool {
+	if o == nil || IsNil(o.WarrantyIncluded.Get()) {
 		var ret bool
 		return ret
 	}
-	return *o.HasWarranty.Get()
+	return *o.WarrantyIncluded.Get()
 }
 
-// GetHasWarrantyOk returns a tuple with the HasWarranty field value if set, nil otherwise
+// GetWarrantyIncludedOk returns a tuple with the WarrantyIncluded field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AutoScout24ListingDetail) GetHasWarrantyOk() (*bool, bool) {
+func (o *AutoScout24ListingDetail) GetWarrantyIncludedOk() (*bool, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.HasWarranty.Get(), o.HasWarranty.IsSet()
+	return o.WarrantyIncluded.Get(), o.WarrantyIncluded.IsSet()
 }
 
-// HasHasWarranty returns a boolean if a field has been set.
-func (o *AutoScout24ListingDetail) HasHasWarranty() bool {
-	if o != nil && o.HasWarranty.IsSet() {
+// HasWarrantyIncluded returns a boolean if a field has been set.
+func (o *AutoScout24ListingDetail) HasWarrantyIncluded() bool {
+	if o != nil && o.WarrantyIncluded.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetHasWarranty gets a reference to the given NullableBool and assigns it to the HasWarranty field.
-func (o *AutoScout24ListingDetail) SetHasWarranty(v bool) {
-	o.HasWarranty.Set(&v)
+// SetWarrantyIncluded gets a reference to the given NullableBool and assigns it to the WarrantyIncluded field.
+func (o *AutoScout24ListingDetail) SetWarrantyIncluded(v bool) {
+	o.WarrantyIncluded.Set(&v)
 }
-// SetHasWarrantyNil sets the value for HasWarranty to be an explicit nil
-func (o *AutoScout24ListingDetail) SetHasWarrantyNil() {
-	o.HasWarranty.Set(nil)
+// SetWarrantyIncludedNil sets the value for WarrantyIncluded to be an explicit nil
+func (o *AutoScout24ListingDetail) SetWarrantyIncludedNil() {
+	o.WarrantyIncluded.Set(nil)
 }
 
-// UnsetHasWarranty ensures that no value is present for HasWarranty, not even an explicit nil
-func (o *AutoScout24ListingDetail) UnsetHasWarranty() {
-	o.HasWarranty.Unset()
+// UnsetWarrantyIncluded ensures that no value is present for WarrantyIncluded, not even an explicit nil
+func (o *AutoScout24ListingDetail) UnsetWarrantyIncluded() {
+	o.WarrantyIncluded.Unset()
 }
 
 // GetFinancingFlags returns the FinancingFlags field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -3543,8 +3546,8 @@ func (o AutoScout24ListingDetail) ToMap() (map[string]interface{}, error) {
 	if o.Warranty != nil {
 		toSerialize["warranty"] = o.Warranty
 	}
-	if o.HasWarranty.IsSet() {
-		toSerialize["has_warranty"] = o.HasWarranty.Get()
+	if o.WarrantyIncluded.IsSet() {
+		toSerialize["has_warranty"] = o.WarrantyIncluded.Get()
 	}
 	if o.FinancingFlags != nil {
 		toSerialize["financing_flags"] = o.FinancingFlags

@@ -21,8 +21,8 @@ var _ MappedNullable = &AccountWebhookDeliveries403Response{}
 
 // AccountWebhookDeliveries403Response struct for AccountWebhookDeliveries403Response
 type AccountWebhookDeliveries403Response struct {
-	Error NullableString `json:"error"`
-	Detail NullableString `json:"detail"`
+	Error string `json:"error"`
+	Detail string `json:"detail"`
 }
 
 type _AccountWebhookDeliveries403Response AccountWebhookDeliveries403Response
@@ -31,7 +31,7 @@ type _AccountWebhookDeliveries403Response AccountWebhookDeliveries403Response
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAccountWebhookDeliveries403Response(error_ NullableString, detail NullableString) *AccountWebhookDeliveries403Response {
+func NewAccountWebhookDeliveries403Response(error_ string, detail string) *AccountWebhookDeliveries403Response {
 	this := AccountWebhookDeliveries403Response{}
 	this.Error = error_
 	this.Detail = detail
@@ -47,55 +47,51 @@ func NewAccountWebhookDeliveries403ResponseWithDefaults() *AccountWebhookDeliver
 }
 
 // GetError returns the Error field value
-// If the value is explicit nil, the zero value for string will be returned
 func (o *AccountWebhookDeliveries403Response) GetError() string {
-	if o == nil || o.Error.Get() == nil {
+	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return *o.Error.Get()
+	return o.Error
 }
 
 // GetErrorOk returns a tuple with the Error field value
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *AccountWebhookDeliveries403Response) GetErrorOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.Error.Get(), o.Error.IsSet()
+	return &o.Error, true
 }
 
 // SetError sets field value
 func (o *AccountWebhookDeliveries403Response) SetError(v string) {
-	o.Error.Set(&v)
+	o.Error = v
 }
 
 // GetDetail returns the Detail field value
-// If the value is explicit nil, the zero value for string will be returned
 func (o *AccountWebhookDeliveries403Response) GetDetail() string {
-	if o == nil || o.Detail.Get() == nil {
+	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return *o.Detail.Get()
+	return o.Detail
 }
 
 // GetDetailOk returns a tuple with the Detail field value
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *AccountWebhookDeliveries403Response) GetDetailOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.Detail.Get(), o.Detail.IsSet()
+	return &o.Detail, true
 }
 
 // SetDetail sets field value
 func (o *AccountWebhookDeliveries403Response) SetDetail(v string) {
-	o.Detail.Set(&v)
+	o.Detail = v
 }
 
 func (o AccountWebhookDeliveries403Response) MarshalJSON() ([]byte, error) {
@@ -108,8 +104,8 @@ func (o AccountWebhookDeliveries403Response) MarshalJSON() ([]byte, error) {
 
 func (o AccountWebhookDeliveries403Response) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["error"] = o.Error.Get()
-	toSerialize["detail"] = o.Detail.Get()
+	toSerialize["error"] = o.Error
+	toSerialize["detail"] = o.Detail
 	return toSerialize, nil
 }
 

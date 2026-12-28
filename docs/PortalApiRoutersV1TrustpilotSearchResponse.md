@@ -6,9 +6,9 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Query** | **string** |  | 
 **Country** | **string** |  | 
-**Page** | **int32** |  | 
-**TotalPages** | **int32** |  | 
-**TotalResults** | **int32** |  | 
+**Page** | **int64** |  | 
+**TotalPages** | **int64** |  | 
+**TotalResults** | **int64** |  | 
 **HasMore** | **bool** |  | 
 **Businesses** | [**[]SearchBusiness**](SearchBusiness.md) |  | 
 
@@ -16,7 +16,7 @@ Name | Type | Description | Notes
 
 ### NewPortalApiRoutersV1TrustpilotSearchResponse
 
-`func NewPortalApiRoutersV1TrustpilotSearchResponse(query string, country string, page int32, totalPages int32, totalResults int32, hasMore bool, businesses []SearchBusiness, ) *PortalApiRoutersV1TrustpilotSearchResponse`
+`func NewPortalApiRoutersV1TrustpilotSearchResponse(query string, country string, page int64, totalPages int64, totalResults int64, hasMore bool, businesses []SearchBusiness, ) *PortalApiRoutersV1TrustpilotSearchResponse`
 
 NewPortalApiRoutersV1TrustpilotSearchResponse instantiates a new PortalApiRoutersV1TrustpilotSearchResponse object
 This constructor will assign default values to properties that have it defined,
@@ -73,60 +73,60 @@ SetCountry sets Country field to given value.
 
 ### GetPage
 
-`func (o *PortalApiRoutersV1TrustpilotSearchResponse) GetPage() int32`
+`func (o *PortalApiRoutersV1TrustpilotSearchResponse) GetPage() int64`
 
 GetPage returns the Page field if non-nil, zero value otherwise.
 
 ### GetPageOk
 
-`func (o *PortalApiRoutersV1TrustpilotSearchResponse) GetPageOk() (*int32, bool)`
+`func (o *PortalApiRoutersV1TrustpilotSearchResponse) GetPageOk() (*int64, bool)`
 
 GetPageOk returns a tuple with the Page field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPage
 
-`func (o *PortalApiRoutersV1TrustpilotSearchResponse) SetPage(v int32)`
+`func (o *PortalApiRoutersV1TrustpilotSearchResponse) SetPage(v int64)`
 
 SetPage sets Page field to given value.
 
 
 ### GetTotalPages
 
-`func (o *PortalApiRoutersV1TrustpilotSearchResponse) GetTotalPages() int32`
+`func (o *PortalApiRoutersV1TrustpilotSearchResponse) GetTotalPages() int64`
 
 GetTotalPages returns the TotalPages field if non-nil, zero value otherwise.
 
 ### GetTotalPagesOk
 
-`func (o *PortalApiRoutersV1TrustpilotSearchResponse) GetTotalPagesOk() (*int32, bool)`
+`func (o *PortalApiRoutersV1TrustpilotSearchResponse) GetTotalPagesOk() (*int64, bool)`
 
 GetTotalPagesOk returns a tuple with the TotalPages field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTotalPages
 
-`func (o *PortalApiRoutersV1TrustpilotSearchResponse) SetTotalPages(v int32)`
+`func (o *PortalApiRoutersV1TrustpilotSearchResponse) SetTotalPages(v int64)`
 
 SetTotalPages sets TotalPages field to given value.
 
 
 ### GetTotalResults
 
-`func (o *PortalApiRoutersV1TrustpilotSearchResponse) GetTotalResults() int32`
+`func (o *PortalApiRoutersV1TrustpilotSearchResponse) GetTotalResults() int64`
 
 GetTotalResults returns the TotalResults field if non-nil, zero value otherwise.
 
 ### GetTotalResultsOk
 
-`func (o *PortalApiRoutersV1TrustpilotSearchResponse) GetTotalResultsOk() (*int32, bool)`
+`func (o *PortalApiRoutersV1TrustpilotSearchResponse) GetTotalResultsOk() (*int64, bool)`
 
 GetTotalResultsOk returns a tuple with the TotalResults field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTotalResults
 
-`func (o *PortalApiRoutersV1TrustpilotSearchResponse) SetTotalResults(v int32)`
+`func (o *PortalApiRoutersV1TrustpilotSearchResponse) SetTotalResults(v int64)`
 
 SetTotalResults sets TotalResults field to given value.
 

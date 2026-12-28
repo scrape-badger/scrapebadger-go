@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Market** | **string** |  | 
 **Products** | [**[]StockProduct**](StockProduct.md) |  | 
-**MissingProductIds** | Pointer to **[]int32** |  | [optional] 
+**MissingProductIds** | Pointer to **[]int64** |  | [optional] 
 
 ## Methods
 
@@ -69,20 +69,20 @@ SetProducts sets Products field to given value.
 
 ### GetMissingProductIds
 
-`func (o *StockResponse) GetMissingProductIds() []int32`
+`func (o *StockResponse) GetMissingProductIds() []int64`
 
 GetMissingProductIds returns the MissingProductIds field if non-nil, zero value otherwise.
 
 ### GetMissingProductIdsOk
 
-`func (o *StockResponse) GetMissingProductIdsOk() (*[]int32, bool)`
+`func (o *StockResponse) GetMissingProductIdsOk() (*[]int64, bool)`
 
 GetMissingProductIdsOk returns a tuple with the MissingProductIds field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetMissingProductIds
 
-`func (o *StockResponse) SetMissingProductIds(v []int32)`
+`func (o *StockResponse) SetMissingProductIds(v []int64)`
 
 SetMissingProductIds sets MissingProductIds field to given value.
 

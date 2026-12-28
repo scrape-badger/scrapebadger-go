@@ -6,9 +6,9 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Category** | [**CategoryInfo**](CategoryInfo.md) |  | 
 **Country** | **string** |  | 
-**Page** | **int32** |  | 
-**TotalPages** | **int32** |  | 
-**TotalResults** | **int32** |  | 
+**Page** | **int64** |  | 
+**TotalPages** | **int64** |  | 
+**TotalResults** | **int64** |  | 
 **HasMore** | **bool** |  | 
 **Businesses** | [**[]CategoryBusiness**](CategoryBusiness.md) |  | 
 
@@ -16,7 +16,7 @@ Name | Type | Description | Notes
 
 ### NewCategoryResponse
 
-`func NewCategoryResponse(category CategoryInfo, country string, page int32, totalPages int32, totalResults int32, hasMore bool, businesses []CategoryBusiness, ) *CategoryResponse`
+`func NewCategoryResponse(category CategoryInfo, country string, page int64, totalPages int64, totalResults int64, hasMore bool, businesses []CategoryBusiness, ) *CategoryResponse`
 
 NewCategoryResponse instantiates a new CategoryResponse object
 This constructor will assign default values to properties that have it defined,
@@ -73,60 +73,60 @@ SetCountry sets Country field to given value.
 
 ### GetPage
 
-`func (o *CategoryResponse) GetPage() int32`
+`func (o *CategoryResponse) GetPage() int64`
 
 GetPage returns the Page field if non-nil, zero value otherwise.
 
 ### GetPageOk
 
-`func (o *CategoryResponse) GetPageOk() (*int32, bool)`
+`func (o *CategoryResponse) GetPageOk() (*int64, bool)`
 
 GetPageOk returns a tuple with the Page field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPage
 
-`func (o *CategoryResponse) SetPage(v int32)`
+`func (o *CategoryResponse) SetPage(v int64)`
 
 SetPage sets Page field to given value.
 
 
 ### GetTotalPages
 
-`func (o *CategoryResponse) GetTotalPages() int32`
+`func (o *CategoryResponse) GetTotalPages() int64`
 
 GetTotalPages returns the TotalPages field if non-nil, zero value otherwise.
 
 ### GetTotalPagesOk
 
-`func (o *CategoryResponse) GetTotalPagesOk() (*int32, bool)`
+`func (o *CategoryResponse) GetTotalPagesOk() (*int64, bool)`
 
 GetTotalPagesOk returns a tuple with the TotalPages field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTotalPages
 
-`func (o *CategoryResponse) SetTotalPages(v int32)`
+`func (o *CategoryResponse) SetTotalPages(v int64)`
 
 SetTotalPages sets TotalPages field to given value.
 
 
 ### GetTotalResults
 
-`func (o *CategoryResponse) GetTotalResults() int32`
+`func (o *CategoryResponse) GetTotalResults() int64`
 
 GetTotalResults returns the TotalResults field if non-nil, zero value otherwise.
 
 ### GetTotalResultsOk
 
-`func (o *CategoryResponse) GetTotalResultsOk() (*int32, bool)`
+`func (o *CategoryResponse) GetTotalResultsOk() (*int64, bool)`
 
 GetTotalResultsOk returns a tuple with the TotalResults field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTotalResults
 
-`func (o *CategoryResponse) SetTotalResults(v int32)`
+`func (o *CategoryResponse) SetTotalResults(v int64)`
 
 SetTotalResults sets TotalResults field to given value.
 

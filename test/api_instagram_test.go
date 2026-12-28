@@ -164,7 +164,7 @@ func Test_scrapebadger_InstagramAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var locationPk int32
+		var locationPk int64
 
 		resp, httpRes, err := apiClient.InstagramAPI.InstagramGetLocation(context.Background(), locationPk).Execute()
 

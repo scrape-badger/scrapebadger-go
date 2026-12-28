@@ -22,13 +22,12 @@ var _ MappedNullable = &ReviewsResponse{}
 type ReviewsResponse struct {
 	Business BusinessRef `json:"business"`
 	Reviews []Review `json:"reviews"`
-	Page int32 `json:"page"`
+	Page int64 `json:"page"`
 	// Pages reachable, at most 10.
-	TotalPages int32 `json:"total_pages"`
+	TotalPages int64 `json:"total_pages"`
 	// Reviews matching the filters.
-	TotalReviews int32 `json:"total_reviews"`
+	TotalReviews int64 `json:"total_reviews"`
 	HasMore bool `json:"has_more"`
-	// The filters Trustpilot applied.
 	Filters AppliedFilters `json:"filters"`
 	AdditionalProperties map[string]interface{}
 }
@@ -39,7 +38,7 @@ type _ReviewsResponse ReviewsResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewReviewsResponse(business BusinessRef, reviews []Review, page int32, totalPages int32, totalReviews int32, hasMore bool, filters AppliedFilters) *ReviewsResponse {
+func NewReviewsResponse(business BusinessRef, reviews []Review, page int64, totalPages int64, totalReviews int64, hasMore bool, filters AppliedFilters) *ReviewsResponse {
 	this := ReviewsResponse{}
 	this.Business = business
 	this.Reviews = reviews
@@ -108,9 +107,9 @@ func (o *ReviewsResponse) SetReviews(v []Review) {
 }
 
 // GetPage returns the Page field value
-func (o *ReviewsResponse) GetPage() int32 {
+func (o *ReviewsResponse) GetPage() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -119,7 +118,7 @@ func (o *ReviewsResponse) GetPage() int32 {
 
 // GetPageOk returns a tuple with the Page field value
 // and a boolean to check if the value has been set.
-func (o *ReviewsResponse) GetPageOk() (*int32, bool) {
+func (o *ReviewsResponse) GetPageOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -127,14 +126,14 @@ func (o *ReviewsResponse) GetPageOk() (*int32, bool) {
 }
 
 // SetPage sets field value
-func (o *ReviewsResponse) SetPage(v int32) {
+func (o *ReviewsResponse) SetPage(v int64) {
 	o.Page = v
 }
 
 // GetTotalPages returns the TotalPages field value
-func (o *ReviewsResponse) GetTotalPages() int32 {
+func (o *ReviewsResponse) GetTotalPages() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -143,7 +142,7 @@ func (o *ReviewsResponse) GetTotalPages() int32 {
 
 // GetTotalPagesOk returns a tuple with the TotalPages field value
 // and a boolean to check if the value has been set.
-func (o *ReviewsResponse) GetTotalPagesOk() (*int32, bool) {
+func (o *ReviewsResponse) GetTotalPagesOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -151,14 +150,14 @@ func (o *ReviewsResponse) GetTotalPagesOk() (*int32, bool) {
 }
 
 // SetTotalPages sets field value
-func (o *ReviewsResponse) SetTotalPages(v int32) {
+func (o *ReviewsResponse) SetTotalPages(v int64) {
 	o.TotalPages = v
 }
 
 // GetTotalReviews returns the TotalReviews field value
-func (o *ReviewsResponse) GetTotalReviews() int32 {
+func (o *ReviewsResponse) GetTotalReviews() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -167,7 +166,7 @@ func (o *ReviewsResponse) GetTotalReviews() int32 {
 
 // GetTotalReviewsOk returns a tuple with the TotalReviews field value
 // and a boolean to check if the value has been set.
-func (o *ReviewsResponse) GetTotalReviewsOk() (*int32, bool) {
+func (o *ReviewsResponse) GetTotalReviewsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -175,7 +174,7 @@ func (o *ReviewsResponse) GetTotalReviewsOk() (*int32, bool) {
 }
 
 // SetTotalReviews sets field value
-func (o *ReviewsResponse) SetTotalReviews(v int32) {
+func (o *ReviewsResponse) SetTotalReviews(v int64) {
 	o.TotalReviews = v
 }
 

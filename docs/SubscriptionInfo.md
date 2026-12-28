@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **CurrentPeriodEnd** | Pointer to **NullableTime** |  | [optional] 
 **CancelAtPeriodEnd** | Pointer to **bool** |  | [optional] [default to false]
 **CancelEffectiveAt** | Pointer to **NullableTime** |  | [optional] 
-**MonthlyCredits** | Pointer to **int32** |  | [optional] [default to 0]
+**MonthlyCredits** | Pointer to **int64** |  | [optional] [default to 0]
 **PendingPlanCode** | Pointer to **NullableString** |  | [optional] 
 **PendingPlanTitle** | Pointer to **NullableString** |  | [optional] 
 **PendingChangeEffectiveAt** | Pointer to **NullableTime** |  | [optional] 
@@ -248,20 +248,20 @@ HasCancelEffectiveAt returns a boolean if a field has been set.
 UnsetCancelEffectiveAt ensures that no value is present for CancelEffectiveAt, not even an explicit nil
 ### GetMonthlyCredits
 
-`func (o *SubscriptionInfo) GetMonthlyCredits() int32`
+`func (o *SubscriptionInfo) GetMonthlyCredits() int64`
 
 GetMonthlyCredits returns the MonthlyCredits field if non-nil, zero value otherwise.
 
 ### GetMonthlyCreditsOk
 
-`func (o *SubscriptionInfo) GetMonthlyCreditsOk() (*int32, bool)`
+`func (o *SubscriptionInfo) GetMonthlyCreditsOk() (*int64, bool)`
 
 GetMonthlyCreditsOk returns a tuple with the MonthlyCredits field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetMonthlyCredits
 
-`func (o *SubscriptionInfo) SetMonthlyCredits(v int32)`
+`func (o *SubscriptionInfo) SetMonthlyCredits(v int64)`
 
 SetMonthlyCredits sets MonthlyCredits field to given value.
 

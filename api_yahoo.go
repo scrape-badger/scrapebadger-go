@@ -27,12 +27,12 @@ type ApiYahooImageSearchRequest struct {
 	ApiService *YahooAPIService
 	query *string
 	market *string
-	count *int32
+	count *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -50,7 +50,7 @@ func (r ApiYahooImageSearchRequest) Market(market string) ApiYahooImageSearchReq
 }
 
 // Results to return
-func (r ApiYahooImageSearchRequest) Count(count int32) ApiYahooImageSearchRequest {
+func (r ApiYahooImageSearchRequest) Count(count int64) ApiYahooImageSearchRequest {
 	r.count = &count
 	return r
 }
@@ -80,7 +80,7 @@ func (r ApiYahooImageSearchRequest) Async(async bool) ApiYahooImageSearchRequest
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiYahooImageSearchRequest) AsyncWait(asyncWait int32) ApiYahooImageSearchRequest {
+func (r ApiYahooImageSearchRequest) AsyncWait(asyncWait int64) ApiYahooImageSearchRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -150,7 +150,7 @@ func (a *YahooAPIService) YahooImageSearchExecute(r ApiYahooImageSearchRequest) 
 	if r.count != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "count", r.count, "form", "")
 	} else {
-		var defaultValue int32 = 30
+		var defaultValue int64 = 30
 		r.count = &defaultValue
 	}
 	if r.async != nil {
@@ -260,7 +260,7 @@ type ApiYahooListSupportedMarketsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -290,7 +290,7 @@ func (r ApiYahooListSupportedMarketsRequest) Async(async bool) ApiYahooListSuppo
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiYahooListSupportedMarketsRequest) AsyncWait(asyncWait int32) ApiYahooListSupportedMarketsRequest {
+func (r ApiYahooListSupportedMarketsRequest) AsyncWait(asyncWait int64) ApiYahooListSupportedMarketsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -445,7 +445,7 @@ type ApiYahooNewsSearchRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -487,7 +487,7 @@ func (r ApiYahooNewsSearchRequest) Async(async bool) ApiYahooNewsSearchRequest {
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiYahooNewsSearchRequest) AsyncWait(asyncWait int32) ApiYahooNewsSearchRequest {
+func (r ApiYahooNewsSearchRequest) AsyncWait(asyncWait int64) ApiYahooNewsSearchRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -663,7 +663,7 @@ type ApiYahooSearchSuggestionsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -705,7 +705,7 @@ func (r ApiYahooSearchSuggestionsRequest) Async(async bool) ApiYahooSearchSugges
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiYahooSearchSuggestionsRequest) AsyncWait(asyncWait int32) ApiYahooSearchSuggestionsRequest {
+func (r ApiYahooSearchSuggestionsRequest) AsyncWait(asyncWait int64) ApiYahooSearchSuggestionsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -877,12 +877,12 @@ type ApiYahooVideoSearchRequest struct {
 	ApiService *YahooAPIService
 	query *string
 	market *string
-	count *int32
+	count *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -900,7 +900,7 @@ func (r ApiYahooVideoSearchRequest) Market(market string) ApiYahooVideoSearchReq
 }
 
 // Results to return
-func (r ApiYahooVideoSearchRequest) Count(count int32) ApiYahooVideoSearchRequest {
+func (r ApiYahooVideoSearchRequest) Count(count int64) ApiYahooVideoSearchRequest {
 	r.count = &count
 	return r
 }
@@ -930,7 +930,7 @@ func (r ApiYahooVideoSearchRequest) Async(async bool) ApiYahooVideoSearchRequest
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiYahooVideoSearchRequest) AsyncWait(asyncWait int32) ApiYahooVideoSearchRequest {
+func (r ApiYahooVideoSearchRequest) AsyncWait(asyncWait int64) ApiYahooVideoSearchRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1000,7 +1000,7 @@ func (a *YahooAPIService) YahooVideoSearchExecute(r ApiYahooVideoSearchRequest) 
 	if r.count != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "count", r.count, "form", "")
 	} else {
-		var defaultValue int32 = 30
+		var defaultValue int64 = 30
 		r.count = &defaultValue
 	}
 	if r.async != nil {
@@ -1108,13 +1108,13 @@ type ApiYahooWebSearchRequest struct {
 	ApiService *YahooAPIService
 	query *string
 	market *string
-	offset *int32
+	offset *int64
 	safeSearch *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1132,7 +1132,7 @@ func (r ApiYahooWebSearchRequest) Market(market string) ApiYahooWebSearchRequest
 }
 
 // Zero-based result offset for pagination
-func (r ApiYahooWebSearchRequest) Offset(offset int32) ApiYahooWebSearchRequest {
+func (r ApiYahooWebSearchRequest) Offset(offset int64) ApiYahooWebSearchRequest {
 	r.offset = &offset
 	return r
 }
@@ -1168,7 +1168,7 @@ func (r ApiYahooWebSearchRequest) Async(async bool) ApiYahooWebSearchRequest {
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiYahooWebSearchRequest) AsyncWait(asyncWait int32) ApiYahooWebSearchRequest {
+func (r ApiYahooWebSearchRequest) AsyncWait(asyncWait int64) ApiYahooWebSearchRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1238,7 +1238,7 @@ func (a *YahooAPIService) YahooWebSearchExecute(r ApiYahooWebSearchRequest) (int
 	if r.offset != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "offset", r.offset, "form", "")
 	} else {
-		var defaultValue int32 = 0
+		var defaultValue int64 = 0
 		r.offset = &defaultValue
 	}
 	if r.safeSearch != nil {

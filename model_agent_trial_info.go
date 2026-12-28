@@ -22,7 +22,7 @@ var _ MappedNullable = &AgentTrialInfo{}
 
 // AgentTrialInfo Present only for an unclaimed agent trial key (services/agent_trial.py).
 type AgentTrialInfo struct {
-	CreditsRemaining int32 `json:"credits_remaining"`
+	CreditsRemaining int64 `json:"credits_remaining"`
 	ExpiresAt NullableTime `json:"expires_at,omitempty"`
 	ClaimUrl string `json:"claim_url"`
 }
@@ -33,7 +33,7 @@ type _AgentTrialInfo AgentTrialInfo
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAgentTrialInfo(creditsRemaining int32, claimUrl string) *AgentTrialInfo {
+func NewAgentTrialInfo(creditsRemaining int64, claimUrl string) *AgentTrialInfo {
 	this := AgentTrialInfo{}
 	this.CreditsRemaining = creditsRemaining
 	this.ClaimUrl = claimUrl
@@ -49,9 +49,9 @@ func NewAgentTrialInfoWithDefaults() *AgentTrialInfo {
 }
 
 // GetCreditsRemaining returns the CreditsRemaining field value
-func (o *AgentTrialInfo) GetCreditsRemaining() int32 {
+func (o *AgentTrialInfo) GetCreditsRemaining() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -60,7 +60,7 @@ func (o *AgentTrialInfo) GetCreditsRemaining() int32 {
 
 // GetCreditsRemainingOk returns a tuple with the CreditsRemaining field value
 // and a boolean to check if the value has been set.
-func (o *AgentTrialInfo) GetCreditsRemainingOk() (*int32, bool) {
+func (o *AgentTrialInfo) GetCreditsRemainingOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -68,7 +68,7 @@ func (o *AgentTrialInfo) GetCreditsRemainingOk() (*int32, bool) {
 }
 
 // SetCreditsRemaining sets field value
-func (o *AgentTrialInfo) SetCreditsRemaining(v int32) {
+func (o *AgentTrialInfo) SetCreditsRemaining(v int64) {
 	o.CreditsRemaining = v
 }
 

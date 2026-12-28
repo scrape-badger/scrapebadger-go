@@ -12,6 +12,7 @@ package scrapebadger
 
 import (
 	"encoding/json"
+	"bytes"
 	"fmt"
 )
 
@@ -22,16 +23,20 @@ var _ MappedNullable = &ExtractRequest{}
 type ExtractRequest struct {
 	// The page to fetch.
 	Url string `json:"url"`
+	// CSS selector to wait for before capturing (browser render).
 	WaitFor NullableString `json:"wait_for,omitempty"`
+	// Proxy exit country (ISO code).
 	Country NullableString `json:"country,omitempty"`
 	// Proxy pool: simple, premium or ultra.
 	ProxyTier *string `json:"proxy_tier,omitempty"`
-	ExtractRules map[string]ExtractRequestExtractRulesValue `json:"extract_rules,omitempty"`
+	// Field -> CSS/XPath selector, e.g. {\"title\": \"h1\", \"links\": {\"selector\": \"a::attr(href)\", \"all\": true}}. A selector starting with \"/\" or \"(\" is XPath.
+	ExtractRules map[string]interface{} `json:"extract_rules,omitempty"`
+	// Field -> description for the AI, e.g. {\"price\": \"product price\"}.
 	AiExtractRules map[string]string `json:"ai_extract_rules,omitempty"`
+	// Freeform question about the page.
 	AiQuery NullableString `json:"ai_query,omitempty"`
 	// Render the page in a browser first.
 	RenderJs *bool `json:"render_js,omitempty"`
-	AdditionalProperties map[string]interface{}
 }
 
 type _ExtractRequest ExtractRequest
@@ -203,9 +208,9 @@ func (o *ExtractRequest) SetProxyTier(v string) {
 }
 
 // GetExtractRules returns the ExtractRules field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ExtractRequest) GetExtractRules() map[string]ExtractRequestExtractRulesValue {
+func (o *ExtractRequest) GetExtractRules() map[string]interface{} {
 	if o == nil {
-		var ret map[string]ExtractRequestExtractRulesValue
+		var ret map[string]interface{}
 		return ret
 	}
 	return o.ExtractRules
@@ -214,9 +219,9 @@ func (o *ExtractRequest) GetExtractRules() map[string]ExtractRequestExtractRules
 // GetExtractRulesOk returns a tuple with the ExtractRules field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ExtractRequest) GetExtractRulesOk() (map[string]ExtractRequestExtractRulesValue, bool) {
+func (o *ExtractRequest) GetExtractRulesOk() (map[string]interface{}, bool) {
 	if o == nil || IsNil(o.ExtractRules) {
-		return map[string]ExtractRequestExtractRulesValue{}, false
+		return map[string]interface{}{}, false
 	}
 	return o.ExtractRules, true
 }
@@ -230,8 +235,8 @@ func (o *ExtractRequest) HasExtractRules() bool {
 	return false
 }
 
-// SetExtractRules gets a reference to the given map[string]ExtractRequestExtractRulesValue and assigns it to the ExtractRules field.
-func (o *ExtractRequest) SetExtractRules(v map[string]ExtractRequestExtractRulesValue) {
+// SetExtractRules gets a reference to the given map[string]interface{} and assigns it to the ExtractRules field.
+func (o *ExtractRequest) SetExtractRules(v map[string]interface{}) {
 	o.ExtractRules = v
 }
 
@@ -247,11 +252,11 @@ func (o *ExtractRequest) GetAiExtractRules() map[string]string {
 // GetAiExtractRulesOk returns a tuple with the AiExtractRules field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ExtractRequest) GetAiExtractRulesOk() (map[string]string, bool) {
+func (o *ExtractRequest) GetAiExtractRulesOk() (*map[string]string, bool) {
 	if o == nil || IsNil(o.AiExtractRules) {
-		return map[string]string{}, false
+		return nil, false
 	}
-	return o.AiExtractRules, true
+	return &o.AiExtractRules, true
 }
 
 // HasAiExtractRules returns a boolean if a field has been set.
@@ -374,11 +379,6 @@ func (o ExtractRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.RenderJs) {
 		toSerialize["render_js"] = o.RenderJs
 	}
-
-	for key, value := range o.AdditionalProperties {
-		toSerialize[key] = value
-	}
-
 	return toSerialize, nil
 }
 
@@ -406,27 +406,15 @@ func (o *ExtractRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varExtractRequest := _ExtractRequest{}
 
-	err = json.Unmarshal(data, &varExtractRequest)
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varExtractRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ExtractRequest(varExtractRequest)
-
-	additionalProperties := make(map[string]interface{})
-
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
-		delete(additionalProperties, "url")
-		delete(additionalProperties, "wait_for")
-		delete(additionalProperties, "country")
-		delete(additionalProperties, "proxy_tier")
-		delete(additionalProperties, "extract_rules")
-		delete(additionalProperties, "ai_extract_rules")
-		delete(additionalProperties, "ai_query")
-		delete(additionalProperties, "render_js")
-		o.AdditionalProperties = additionalProperties
-	}
 
 	return err
 }

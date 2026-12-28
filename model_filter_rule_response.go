@@ -25,13 +25,13 @@ type FilterRuleResponse struct {
 	Id string `json:"id"`
 	Tag string `json:"tag"`
 	Query string `json:"query"`
-	IntervalSeconds float32 `json:"interval_seconds"`
-	MaxResultsPerPoll int32 `json:"max_results_per_poll"`
+	IntervalSeconds float64 `json:"interval_seconds"`
+	MaxResultsPerPoll int64 `json:"max_results_per_poll"`
 	Status string `json:"status"`
 	StatusReason NullableString `json:"status_reason"`
 	WebhookUrl NullableString `json:"webhook_url"`
 	WebhookSecretSet bool `json:"webhook_secret_set"`
-	TotalCreditsBurned float32 `json:"total_credits_burned"`
+	TotalCreditsBurned float64 `json:"total_credits_burned"`
 	CreatedAt time.Time `json:"created_at"`
 	UpdatedAt time.Time `json:"updated_at"`
 }
@@ -42,7 +42,7 @@ type _FilterRuleResponse FilterRuleResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewFilterRuleResponse(id string, tag string, query string, intervalSeconds float32, maxResultsPerPoll int32, status string, statusReason NullableString, webhookUrl NullableString, webhookSecretSet bool, totalCreditsBurned float32, createdAt time.Time, updatedAt time.Time) *FilterRuleResponse {
+func NewFilterRuleResponse(id string, tag string, query string, intervalSeconds float64, maxResultsPerPoll int64, status string, statusReason NullableString, webhookUrl NullableString, webhookSecretSet bool, totalCreditsBurned float64, createdAt time.Time, updatedAt time.Time) *FilterRuleResponse {
 	this := FilterRuleResponse{}
 	this.Id = id
 	this.Tag = tag
@@ -140,9 +140,9 @@ func (o *FilterRuleResponse) SetQuery(v string) {
 }
 
 // GetIntervalSeconds returns the IntervalSeconds field value
-func (o *FilterRuleResponse) GetIntervalSeconds() float32 {
+func (o *FilterRuleResponse) GetIntervalSeconds() float64 {
 	if o == nil {
-		var ret float32
+		var ret float64
 		return ret
 	}
 
@@ -151,7 +151,7 @@ func (o *FilterRuleResponse) GetIntervalSeconds() float32 {
 
 // GetIntervalSecondsOk returns a tuple with the IntervalSeconds field value
 // and a boolean to check if the value has been set.
-func (o *FilterRuleResponse) GetIntervalSecondsOk() (*float32, bool) {
+func (o *FilterRuleResponse) GetIntervalSecondsOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -159,14 +159,14 @@ func (o *FilterRuleResponse) GetIntervalSecondsOk() (*float32, bool) {
 }
 
 // SetIntervalSeconds sets field value
-func (o *FilterRuleResponse) SetIntervalSeconds(v float32) {
+func (o *FilterRuleResponse) SetIntervalSeconds(v float64) {
 	o.IntervalSeconds = v
 }
 
 // GetMaxResultsPerPoll returns the MaxResultsPerPoll field value
-func (o *FilterRuleResponse) GetMaxResultsPerPoll() int32 {
+func (o *FilterRuleResponse) GetMaxResultsPerPoll() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -175,7 +175,7 @@ func (o *FilterRuleResponse) GetMaxResultsPerPoll() int32 {
 
 // GetMaxResultsPerPollOk returns a tuple with the MaxResultsPerPoll field value
 // and a boolean to check if the value has been set.
-func (o *FilterRuleResponse) GetMaxResultsPerPollOk() (*int32, bool) {
+func (o *FilterRuleResponse) GetMaxResultsPerPollOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -183,7 +183,7 @@ func (o *FilterRuleResponse) GetMaxResultsPerPollOk() (*int32, bool) {
 }
 
 // SetMaxResultsPerPoll sets field value
-func (o *FilterRuleResponse) SetMaxResultsPerPoll(v int32) {
+func (o *FilterRuleResponse) SetMaxResultsPerPoll(v int64) {
 	o.MaxResultsPerPoll = v
 }
 
@@ -288,9 +288,9 @@ func (o *FilterRuleResponse) SetWebhookSecretSet(v bool) {
 }
 
 // GetTotalCreditsBurned returns the TotalCreditsBurned field value
-func (o *FilterRuleResponse) GetTotalCreditsBurned() float32 {
+func (o *FilterRuleResponse) GetTotalCreditsBurned() float64 {
 	if o == nil {
-		var ret float32
+		var ret float64
 		return ret
 	}
 
@@ -299,7 +299,7 @@ func (o *FilterRuleResponse) GetTotalCreditsBurned() float32 {
 
 // GetTotalCreditsBurnedOk returns a tuple with the TotalCreditsBurned field value
 // and a boolean to check if the value has been set.
-func (o *FilterRuleResponse) GetTotalCreditsBurnedOk() (*float32, bool) {
+func (o *FilterRuleResponse) GetTotalCreditsBurnedOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -307,7 +307,7 @@ func (o *FilterRuleResponse) GetTotalCreditsBurnedOk() (*float32, bool) {
 }
 
 // SetTotalCreditsBurned sets field value
-func (o *FilterRuleResponse) SetTotalCreditsBurned(v float32) {
+func (o *FilterRuleResponse) SetTotalCreditsBurned(v float64) {
 	o.TotalCreditsBurned = v
 }
 

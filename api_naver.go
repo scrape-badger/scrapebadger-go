@@ -27,12 +27,12 @@ type ApiNaverCafeSearchRequest struct {
 	ctx context.Context
 	ApiService *NaverAPIService
 	query *string
-	page *int32
+	page *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -44,7 +44,7 @@ func (r ApiNaverCafeSearchRequest) Query(query string) ApiNaverCafeSearchRequest
 }
 
 // Result page (30 per page)
-func (r ApiNaverCafeSearchRequest) Page(page int32) ApiNaverCafeSearchRequest {
+func (r ApiNaverCafeSearchRequest) Page(page int64) ApiNaverCafeSearchRequest {
 	r.page = &page
 	return r
 }
@@ -74,7 +74,7 @@ func (r ApiNaverCafeSearchRequest) Async(async bool) ApiNaverCafeSearchRequest {
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiNaverCafeSearchRequest) AsyncWait(asyncWait int32) ApiNaverCafeSearchRequest {
+func (r ApiNaverCafeSearchRequest) AsyncWait(asyncWait int64) ApiNaverCafeSearchRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -142,7 +142,7 @@ func (a *NaverAPIService) NaverCafeSearchExecute(r ApiNaverCafeSearchRequest) (i
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.async != nil {
@@ -249,12 +249,12 @@ type ApiNaverClipSearchRequest struct {
 	ctx context.Context
 	ApiService *NaverAPIService
 	query *string
-	page *int32
+	page *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -266,7 +266,7 @@ func (r ApiNaverClipSearchRequest) Query(query string) ApiNaverClipSearchRequest
 }
 
 // Result page (24 per page)
-func (r ApiNaverClipSearchRequest) Page(page int32) ApiNaverClipSearchRequest {
+func (r ApiNaverClipSearchRequest) Page(page int64) ApiNaverClipSearchRequest {
 	r.page = &page
 	return r
 }
@@ -296,7 +296,7 @@ func (r ApiNaverClipSearchRequest) Async(async bool) ApiNaverClipSearchRequest {
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiNaverClipSearchRequest) AsyncWait(asyncWait int32) ApiNaverClipSearchRequest {
+func (r ApiNaverClipSearchRequest) AsyncWait(asyncWait int64) ApiNaverClipSearchRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -363,7 +363,7 @@ func (a *NaverAPIService) NaverClipSearchExecute(r ApiNaverClipSearchRequest) (i
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.async != nil {
@@ -475,7 +475,7 @@ type ApiNaverGetGroupReviewSummaryRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -511,7 +511,7 @@ func (r ApiNaverGetGroupReviewSummaryRequest) Async(async bool) ApiNaverGetGroup
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiNaverGetGroupReviewSummaryRequest) AsyncWait(asyncWait int32) ApiNaverGetGroupReviewSummaryRequest {
+func (r ApiNaverGetGroupReviewSummaryRequest) AsyncWait(asyncWait int64) ApiNaverGetGroupReviewSummaryRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -683,7 +683,7 @@ type ApiNaverGetLiveBroadcastRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -713,7 +713,7 @@ func (r ApiNaverGetLiveBroadcastRequest) Async(async bool) ApiNaverGetLiveBroadc
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiNaverGetLiveBroadcastRequest) AsyncWait(asyncWait int32) ApiNaverGetLiveBroadcastRequest {
+func (r ApiNaverGetLiveBroadcastRequest) AsyncWait(asyncWait int64) ApiNaverGetLiveBroadcastRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -882,7 +882,7 @@ type ApiNaverGetLiveBroadcastCountsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -912,7 +912,7 @@ func (r ApiNaverGetLiveBroadcastCountsRequest) Async(async bool) ApiNaverGetLive
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiNaverGetLiveBroadcastCountsRequest) AsyncWait(asyncWait int32) ApiNaverGetLiveBroadcastCountsRequest {
+func (r ApiNaverGetLiveBroadcastCountsRequest) AsyncWait(asyncWait int64) ApiNaverGetLiveBroadcastCountsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1080,7 +1080,7 @@ type ApiNaverGetLiveChannelRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1110,7 +1110,7 @@ func (r ApiNaverGetLiveChannelRequest) Async(async bool) ApiNaverGetLiveChannelR
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiNaverGetLiveChannelRequest) AsyncWait(asyncWait int32) ApiNaverGetLiveChannelRequest {
+func (r ApiNaverGetLiveChannelRequest) AsyncWait(asyncWait int64) ApiNaverGetLiveChannelRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1278,7 +1278,7 @@ type ApiNaverGetLiveShortclipRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1308,7 +1308,7 @@ func (r ApiNaverGetLiveShortclipRequest) Async(async bool) ApiNaverGetLiveShortc
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiNaverGetLiveShortclipRequest) AsyncWait(asyncWait int32) ApiNaverGetLiveShortclipRequest {
+func (r ApiNaverGetLiveShortclipRequest) AsyncWait(asyncWait int64) ApiNaverGetLiveShortclipRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1478,7 +1478,7 @@ type ApiNaverGetPlacePhotosRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1520,7 +1520,7 @@ func (r ApiNaverGetPlacePhotosRequest) Async(async bool) ApiNaverGetPlacePhotosR
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiNaverGetPlacePhotosRequest) AsyncWait(asyncWait int32) ApiNaverGetPlacePhotosRequest {
+func (r ApiNaverGetPlacePhotosRequest) AsyncWait(asyncWait int64) ApiNaverGetPlacePhotosRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1705,7 +1705,7 @@ type ApiNaverGetProductDetailRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1777,7 +1777,7 @@ func (r ApiNaverGetProductDetailRequest) Async(async bool) ApiNaverGetProductDet
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiNaverGetProductDetailRequest) AsyncWait(asyncWait int32) ApiNaverGetProductDetailRequest {
+func (r ApiNaverGetProductDetailRequest) AsyncWait(asyncWait int64) ApiNaverGetProductDetailRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1976,7 +1976,7 @@ type ApiNaverGetProductGroupRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2006,7 +2006,7 @@ func (r ApiNaverGetProductGroupRequest) Async(async bool) ApiNaverGetProductGrou
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiNaverGetProductGroupRequest) AsyncWait(asyncWait int32) ApiNaverGetProductGroupRequest {
+func (r ApiNaverGetProductGroupRequest) AsyncWait(asyncWait int64) ApiNaverGetProductGroupRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2176,7 +2176,7 @@ type ApiNaverGetProductReviewSummaryRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2212,7 +2212,7 @@ func (r ApiNaverGetProductReviewSummaryRequest) Async(async bool) ApiNaverGetPro
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiNaverGetProductReviewSummaryRequest) AsyncWait(asyncWait int32) ApiNaverGetProductReviewSummaryRequest {
+func (r ApiNaverGetProductReviewSummaryRequest) AsyncWait(asyncWait int64) ApiNaverGetProductReviewSummaryRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2384,7 +2384,7 @@ type ApiNaverGetReviewDetailRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2414,7 +2414,7 @@ func (r ApiNaverGetReviewDetailRequest) Async(async bool) ApiNaverGetReviewDetai
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiNaverGetReviewDetailRequest) AsyncWait(asyncWait int32) ApiNaverGetReviewDetailRequest {
+func (r ApiNaverGetReviewDetailRequest) AsyncWait(asyncWait int64) ApiNaverGetReviewDetailRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2582,7 +2582,7 @@ type ApiNaverGetReviewPageDataRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2612,7 +2612,7 @@ func (r ApiNaverGetReviewPageDataRequest) Async(async bool) ApiNaverGetReviewPag
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiNaverGetReviewPageDataRequest) AsyncWait(asyncWait int32) ApiNaverGetReviewPageDataRequest {
+func (r ApiNaverGetReviewPageDataRequest) AsyncWait(asyncWait int64) ApiNaverGetReviewPageDataRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2782,7 +2782,7 @@ type ApiNaverGetReviewVideoKeyRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2824,7 +2824,7 @@ func (r ApiNaverGetReviewVideoKeyRequest) Async(async bool) ApiNaverGetReviewVid
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiNaverGetReviewVideoKeyRequest) AsyncWait(asyncWait int32) ApiNaverGetReviewVideoKeyRequest {
+func (r ApiNaverGetReviewVideoKeyRequest) AsyncWait(asyncWait int64) ApiNaverGetReviewVideoKeyRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2999,7 +2999,7 @@ type ApiNaverGetStoreBestsellersRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -3041,7 +3041,7 @@ func (r ApiNaverGetStoreBestsellersRequest) Async(async bool) ApiNaverGetStoreBe
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiNaverGetStoreBestsellersRequest) AsyncWait(asyncWait int32) ApiNaverGetStoreBestsellersRequest {
+func (r ApiNaverGetStoreBestsellersRequest) AsyncWait(asyncWait int64) ApiNaverGetStoreBestsellersRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -3222,7 +3222,7 @@ type ApiNaverGetStoreCategoriesRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -3258,7 +3258,7 @@ func (r ApiNaverGetStoreCategoriesRequest) Async(async bool) ApiNaverGetStoreCat
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiNaverGetStoreCategoriesRequest) AsyncWait(asyncWait int32) ApiNaverGetStoreCategoriesRequest {
+func (r ApiNaverGetStoreCategoriesRequest) AsyncWait(asyncWait int64) ApiNaverGetStoreCategoriesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -3430,15 +3430,15 @@ type ApiNaverGetStoreProductsRequest struct {
 	storeUrl string
 	host *string
 	categoryId *string
-	page *int32
-	size *int32
+	page *int64
+	size *int64
 	sort *string
 	channelUid *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -3456,13 +3456,13 @@ func (r ApiNaverGetStoreProductsRequest) CategoryId(categoryId string) ApiNaverG
 }
 
 // 1-based page
-func (r ApiNaverGetStoreProductsRequest) Page(page int32) ApiNaverGetStoreProductsRequest {
+func (r ApiNaverGetStoreProductsRequest) Page(page int64) ApiNaverGetStoreProductsRequest {
 	r.page = &page
 	return r
 }
 
 // Products per page
-func (r ApiNaverGetStoreProductsRequest) Size(size int32) ApiNaverGetStoreProductsRequest {
+func (r ApiNaverGetStoreProductsRequest) Size(size int64) ApiNaverGetStoreProductsRequest {
 	r.size = &size
 	return r
 }
@@ -3504,7 +3504,7 @@ func (r ApiNaverGetStoreProductsRequest) Async(async bool) ApiNaverGetStoreProdu
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiNaverGetStoreProductsRequest) AsyncWait(asyncWait int32) ApiNaverGetStoreProductsRequest {
+func (r ApiNaverGetStoreProductsRequest) AsyncWait(asyncWait int64) ApiNaverGetStoreProductsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -3580,13 +3580,13 @@ func (a *NaverAPIService) NaverGetStoreProductsExecute(r ApiNaverGetStoreProduct
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.size != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "size", r.size, "form", "")
 	} else {
-		var defaultValue int32 = 20
+		var defaultValue int64 = 20
 		r.size = &defaultValue
 	}
 	if r.sort != nil {
@@ -3704,7 +3704,7 @@ type ApiNaverGetStoreProfileRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -3740,7 +3740,7 @@ func (r ApiNaverGetStoreProfileRequest) Async(async bool) ApiNaverGetStoreProfil
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiNaverGetStoreProfileRequest) AsyncWait(asyncWait int32) ApiNaverGetStoreProfileRequest {
+func (r ApiNaverGetStoreProfileRequest) AsyncWait(asyncWait int64) ApiNaverGetStoreProfileRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -3911,12 +3911,12 @@ type ApiNaverImageSearchRequest struct {
 	ctx context.Context
 	ApiService *NaverAPIService
 	query *string
-	page *int32
+	page *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -3928,7 +3928,7 @@ func (r ApiNaverImageSearchRequest) Query(query string) ApiNaverImageSearchReque
 }
 
 // Result page (up to 100 per page)
-func (r ApiNaverImageSearchRequest) Page(page int32) ApiNaverImageSearchRequest {
+func (r ApiNaverImageSearchRequest) Page(page int64) ApiNaverImageSearchRequest {
 	r.page = &page
 	return r
 }
@@ -3958,7 +3958,7 @@ func (r ApiNaverImageSearchRequest) Async(async bool) ApiNaverImageSearchRequest
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiNaverImageSearchRequest) AsyncWait(asyncWait int32) ApiNaverImageSearchRequest {
+func (r ApiNaverImageSearchRequest) AsyncWait(asyncWait int64) ApiNaverImageSearchRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -4025,7 +4025,7 @@ func (a *NaverAPIService) NaverImageSearchExecute(r ApiNaverImageSearchRequest) 
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.async != nil {
@@ -4136,7 +4136,7 @@ type ApiNaverKnowledgeInSearchRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -4172,7 +4172,7 @@ func (r ApiNaverKnowledgeInSearchRequest) Async(async bool) ApiNaverKnowledgeInS
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiNaverKnowledgeInSearchRequest) AsyncWait(asyncWait int32) ApiNaverKnowledgeInSearchRequest {
+func (r ApiNaverKnowledgeInSearchRequest) AsyncWait(asyncWait int64) ApiNaverKnowledgeInSearchRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -4347,7 +4347,7 @@ type ApiNaverListLiveBroadcastProductCategoriesRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -4383,7 +4383,7 @@ func (r ApiNaverListLiveBroadcastProductCategoriesRequest) Async(async bool) Api
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiNaverListLiveBroadcastProductCategoriesRequest) AsyncWait(asyncWait int32) ApiNaverListLiveBroadcastProductCategoriesRequest {
+func (r ApiNaverListLiveBroadcastProductCategoriesRequest) AsyncWait(asyncWait int64) ApiNaverListLiveBroadcastProductCategoriesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -4550,25 +4550,25 @@ type ApiNaverListLiveBroadcastProductsRequest struct {
 	ctx context.Context
 	ApiService *NaverAPIService
 	broadcastId string
-	page *int32
-	size *int32
+	page *int64
+	size *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
 
 // 0-based page; omit for the first
-func (r ApiNaverListLiveBroadcastProductsRequest) Page(page int32) ApiNaverListLiveBroadcastProductsRequest {
+func (r ApiNaverListLiveBroadcastProductsRequest) Page(page int64) ApiNaverListLiveBroadcastProductsRequest {
 	r.page = &page
 	return r
 }
 
 // Products per page
-func (r ApiNaverListLiveBroadcastProductsRequest) Size(size int32) ApiNaverListLiveBroadcastProductsRequest {
+func (r ApiNaverListLiveBroadcastProductsRequest) Size(size int64) ApiNaverListLiveBroadcastProductsRequest {
 	r.size = &size
 	return r
 }
@@ -4598,7 +4598,7 @@ func (r ApiNaverListLiveBroadcastProductsRequest) Async(async bool) ApiNaverList
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiNaverListLiveBroadcastProductsRequest) AsyncWait(asyncWait int32) ApiNaverListLiveBroadcastProductsRequest {
+func (r ApiNaverListLiveBroadcastProductsRequest) AsyncWait(asyncWait int64) ApiNaverListLiveBroadcastProductsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -4772,7 +4772,7 @@ type ApiNaverListLiveChannelBroadcastsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -4802,7 +4802,7 @@ func (r ApiNaverListLiveChannelBroadcastsRequest) Async(async bool) ApiNaverList
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiNaverListLiveChannelBroadcastsRequest) AsyncWait(asyncWait int32) ApiNaverListLiveChannelBroadcastsRequest {
+func (r ApiNaverListLiveChannelBroadcastsRequest) AsyncWait(asyncWait int64) ApiNaverListLiveChannelBroadcastsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -4967,12 +4967,12 @@ type ApiNaverListLiveChannelProductsRequest struct {
 	ApiService *NaverAPIService
 	channelId string
 	next *string
-	size *int32
+	size *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -4984,7 +4984,7 @@ func (r ApiNaverListLiveChannelProductsRequest) Next(next string) ApiNaverListLi
 }
 
 // Products per page
-func (r ApiNaverListLiveChannelProductsRequest) Size(size int32) ApiNaverListLiveChannelProductsRequest {
+func (r ApiNaverListLiveChannelProductsRequest) Size(size int64) ApiNaverListLiveChannelProductsRequest {
 	r.size = &size
 	return r
 }
@@ -5014,7 +5014,7 @@ func (r ApiNaverListLiveChannelProductsRequest) Async(async bool) ApiNaverListLi
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiNaverListLiveChannelProductsRequest) AsyncWait(asyncWait int32) ApiNaverListLiveChannelProductsRequest {
+func (r ApiNaverListLiveChannelProductsRequest) AsyncWait(asyncWait int64) ApiNaverListLiveChannelProductsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -5186,12 +5186,12 @@ type ApiNaverListLiveChannelShortclipsRequest struct {
 	channelId string
 	sortType *string
 	next *string
-	size *int32
+	size *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -5209,7 +5209,7 @@ func (r ApiNaverListLiveChannelShortclipsRequest) Next(next string) ApiNaverList
 }
 
 // Clips per page
-func (r ApiNaverListLiveChannelShortclipsRequest) Size(size int32) ApiNaverListLiveChannelShortclipsRequest {
+func (r ApiNaverListLiveChannelShortclipsRequest) Size(size int64) ApiNaverListLiveChannelShortclipsRequest {
 	r.size = &size
 	return r
 }
@@ -5239,7 +5239,7 @@ func (r ApiNaverListLiveChannelShortclipsRequest) Async(async bool) ApiNaverList
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiNaverListLiveChannelShortclipsRequest) AsyncWait(asyncWait int32) ApiNaverListLiveChannelShortclipsRequest {
+func (r ApiNaverListLiveChannelShortclipsRequest) AsyncWait(asyncWait int64) ApiNaverListLiveChannelShortclipsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -5418,7 +5418,7 @@ type ApiNaverListLiveReplayProductsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -5460,7 +5460,7 @@ func (r ApiNaverListLiveReplayProductsRequest) Async(async bool) ApiNaverListLiv
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiNaverListLiveReplayProductsRequest) AsyncWait(asyncWait int32) ApiNaverListLiveReplayProductsRequest {
+func (r ApiNaverListLiveReplayProductsRequest) AsyncWait(asyncWait int64) ApiNaverListLiveReplayProductsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -5637,14 +5637,14 @@ type ApiNaverListLiveShortclipProductsRequest struct {
 	ApiService *NaverAPIService
 	shortclipId string
 	attachmentType *string
-	page *int32
-	size *int32
+	page *int64
+	size *int64
 	sort *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -5656,13 +5656,13 @@ func (r ApiNaverListLiveShortclipProductsRequest) AttachmentType(attachmentType 
 }
 
 // 0-based page
-func (r ApiNaverListLiveShortclipProductsRequest) Page(page int32) ApiNaverListLiveShortclipProductsRequest {
+func (r ApiNaverListLiveShortclipProductsRequest) Page(page int64) ApiNaverListLiveShortclipProductsRequest {
 	r.page = &page
 	return r
 }
 
 // Products per page
-func (r ApiNaverListLiveShortclipProductsRequest) Size(size int32) ApiNaverListLiveShortclipProductsRequest {
+func (r ApiNaverListLiveShortclipProductsRequest) Size(size int64) ApiNaverListLiveShortclipProductsRequest {
 	r.size = &size
 	return r
 }
@@ -5698,7 +5698,7 @@ func (r ApiNaverListLiveShortclipProductsRequest) Async(async bool) ApiNaverList
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiNaverListLiveShortclipProductsRequest) AsyncWait(asyncWait int32) ApiNaverListLiveShortclipProductsRequest {
+func (r ApiNaverListLiveShortclipProductsRequest) AsyncWait(asyncWait int64) ApiNaverListLiveShortclipProductsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -5878,12 +5878,12 @@ type ApiNaverListProductQARequest struct {
 	productNo *string
 	host *string
 	channelUid *string
-	page *int32
+	page *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -5913,7 +5913,7 @@ func (r ApiNaverListProductQARequest) ChannelUid(channelUid string) ApiNaverList
 }
 
 // 1-based page
-func (r ApiNaverListProductQARequest) Page(page int32) ApiNaverListProductQARequest {
+func (r ApiNaverListProductQARequest) Page(page int64) ApiNaverListProductQARequest {
 	r.page = &page
 	return r
 }
@@ -5943,7 +5943,7 @@ func (r ApiNaverListProductQARequest) Async(async bool) ApiNaverListProductQAReq
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiNaverListProductQARequest) AsyncWait(asyncWait int32) ApiNaverListProductQARequest {
+func (r ApiNaverListProductQARequest) AsyncWait(asyncWait int64) ApiNaverListProductQARequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -6023,7 +6023,7 @@ func (a *NaverAPIService) NaverListProductQAExecute(r ApiNaverListProductQAReque
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.async != nil {
@@ -6134,14 +6134,14 @@ type ApiNaverListProductReviewsRequest struct {
 	productNo *string
 	host *string
 	channelUid *string
-	checkoutMerchantNo *int32
-	page *int32
+	checkoutMerchantNo *int64
+	page *int64
 	sort *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -6171,13 +6171,13 @@ func (r ApiNaverListProductReviewsRequest) ChannelUid(channelUid string) ApiNave
 }
 
 // SmartStore only: the seller&#39;s merchant number, when known
-func (r ApiNaverListProductReviewsRequest) CheckoutMerchantNo(checkoutMerchantNo int32) ApiNaverListProductReviewsRequest {
+func (r ApiNaverListProductReviewsRequest) CheckoutMerchantNo(checkoutMerchantNo int64) ApiNaverListProductReviewsRequest {
 	r.checkoutMerchantNo = &checkoutMerchantNo
 	return r
 }
 
 // 1-based page (20 reviews per page)
-func (r ApiNaverListProductReviewsRequest) Page(page int32) ApiNaverListProductReviewsRequest {
+func (r ApiNaverListProductReviewsRequest) Page(page int64) ApiNaverListProductReviewsRequest {
 	r.page = &page
 	return r
 }
@@ -6213,7 +6213,7 @@ func (r ApiNaverListProductReviewsRequest) Async(async bool) ApiNaverListProduct
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiNaverListProductReviewsRequest) AsyncWait(asyncWait int32) ApiNaverListProductReviewsRequest {
+func (r ApiNaverListProductReviewsRequest) AsyncWait(asyncWait int64) ApiNaverListProductReviewsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -6297,7 +6297,7 @@ func (a *NaverAPIService) NaverListProductReviewsExecute(r ApiNaverListProductRe
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.sort != nil {
@@ -6410,12 +6410,12 @@ type ApiNaverNaverBlogSearchRequest struct {
 	ctx context.Context
 	ApiService *NaverAPIService
 	query *string
-	page *int32
+	page *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -6426,7 +6426,7 @@ func (r ApiNaverNaverBlogSearchRequest) Query(query string) ApiNaverNaverBlogSea
 	return r
 }
 
-func (r ApiNaverNaverBlogSearchRequest) Page(page int32) ApiNaverNaverBlogSearchRequest {
+func (r ApiNaverNaverBlogSearchRequest) Page(page int64) ApiNaverNaverBlogSearchRequest {
 	r.page = &page
 	return r
 }
@@ -6456,7 +6456,7 @@ func (r ApiNaverNaverBlogSearchRequest) Async(async bool) ApiNaverNaverBlogSearc
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiNaverNaverBlogSearchRequest) AsyncWait(asyncWait int32) ApiNaverNaverBlogSearchRequest {
+func (r ApiNaverNaverBlogSearchRequest) AsyncWait(asyncWait int64) ApiNaverNaverBlogSearchRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -6520,7 +6520,7 @@ func (a *NaverAPIService) NaverNaverBlogSearchExecute(r ApiNaverNaverBlogSearchR
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.async != nil {
@@ -6630,7 +6630,7 @@ type ApiNaverNaverDatalabShoppingKeywordInsightRequest struct {
 	startDate *string
 	endDate *string
 	timeUnit *string
-	count *int32
+	count *int64
 	age *string
 	gender *string
 	device *string
@@ -6638,7 +6638,7 @@ type ApiNaverNaverDatalabShoppingKeywordInsightRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -6668,7 +6668,7 @@ func (r ApiNaverNaverDatalabShoppingKeywordInsightRequest) TimeUnit(timeUnit str
 }
 
 // Keywords to return
-func (r ApiNaverNaverDatalabShoppingKeywordInsightRequest) Count(count int32) ApiNaverNaverDatalabShoppingKeywordInsightRequest {
+func (r ApiNaverNaverDatalabShoppingKeywordInsightRequest) Count(count int64) ApiNaverNaverDatalabShoppingKeywordInsightRequest {
 	r.count = &count
 	return r
 }
@@ -6716,7 +6716,7 @@ func (r ApiNaverNaverDatalabShoppingKeywordInsightRequest) Async(async bool) Api
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiNaverNaverDatalabShoppingKeywordInsightRequest) AsyncWait(asyncWait int32) ApiNaverNaverDatalabShoppingKeywordInsightRequest {
+func (r ApiNaverNaverDatalabShoppingKeywordInsightRequest) AsyncWait(asyncWait int64) ApiNaverNaverDatalabShoppingKeywordInsightRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -6794,7 +6794,7 @@ func (a *NaverAPIService) NaverNaverDatalabShoppingKeywordInsightExecute(r ApiNa
 	if r.count != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "count", r.count, "form", "")
 	} else {
-		var defaultValue int32 = 20
+		var defaultValue int64 = 20
 		r.count = &defaultValue
 	}
 	if r.age != nil {
@@ -6919,13 +6919,13 @@ type ApiNaverNaverNewsSearchRequest struct {
 	ctx context.Context
 	ApiService *NaverAPIService
 	query *string
-	page *int32
+	page *int64
 	sort *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -6936,7 +6936,7 @@ func (r ApiNaverNaverNewsSearchRequest) Query(query string) ApiNaverNaverNewsSea
 	return r
 }
 
-func (r ApiNaverNaverNewsSearchRequest) Page(page int32) ApiNaverNaverNewsSearchRequest {
+func (r ApiNaverNaverNewsSearchRequest) Page(page int64) ApiNaverNaverNewsSearchRequest {
 	r.page = &page
 	return r
 }
@@ -6972,7 +6972,7 @@ func (r ApiNaverNaverNewsSearchRequest) Async(async bool) ApiNaverNaverNewsSearc
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiNaverNaverNewsSearchRequest) AsyncWait(asyncWait int32) ApiNaverNaverNewsSearchRequest {
+func (r ApiNaverNaverNewsSearchRequest) AsyncWait(asyncWait int64) ApiNaverNaverNewsSearchRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -7036,7 +7036,7 @@ func (a *NaverAPIService) NaverNaverNewsSearchExecute(r ApiNaverNaverNewsSearchR
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.sort != nil {
@@ -7153,7 +7153,7 @@ type ApiNaverNaverPlaceDetailRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -7183,7 +7183,7 @@ func (r ApiNaverNaverPlaceDetailRequest) Async(async bool) ApiNaverNaverPlaceDet
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiNaverNaverPlaceDetailRequest) AsyncWait(asyncWait int32) ApiNaverNaverPlaceDetailRequest {
+func (r ApiNaverNaverPlaceDetailRequest) AsyncWait(asyncWait int64) ApiNaverNaverPlaceDetailRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -7348,15 +7348,15 @@ type ApiNaverNaverPlaceLocalSearchRequest struct {
 	ctx context.Context
 	ApiService *NaverAPIService
 	query *string
-	start *int32
-	display *int32
-	x *float32
-	y *float32
+	start *int64
+	display *int64
+	x *float64
+	y *float64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -7368,25 +7368,25 @@ func (r ApiNaverNaverPlaceLocalSearchRequest) Query(query string) ApiNaverNaverP
 }
 
 // 1-based position of the first place
-func (r ApiNaverNaverPlaceLocalSearchRequest) Start(start int32) ApiNaverNaverPlaceLocalSearchRequest {
+func (r ApiNaverNaverPlaceLocalSearchRequest) Start(start int64) ApiNaverNaverPlaceLocalSearchRequest {
 	r.start = &start
 	return r
 }
 
 // Places per page
-func (r ApiNaverNaverPlaceLocalSearchRequest) Display(display int32) ApiNaverNaverPlaceLocalSearchRequest {
+func (r ApiNaverNaverPlaceLocalSearchRequest) Display(display int64) ApiNaverNaverPlaceLocalSearchRequest {
 	r.display = &display
 	return r
 }
 
 // Longitude to rank and measure &#x60;distance&#x60; from (with &#x60;y&#x60;). Without it &#x60;distance&#x60; is null.
-func (r ApiNaverNaverPlaceLocalSearchRequest) X(x float32) ApiNaverNaverPlaceLocalSearchRequest {
+func (r ApiNaverNaverPlaceLocalSearchRequest) X(x float64) ApiNaverNaverPlaceLocalSearchRequest {
 	r.x = &x
 	return r
 }
 
 // Latitude to rank and measure from
-func (r ApiNaverNaverPlaceLocalSearchRequest) Y(y float32) ApiNaverNaverPlaceLocalSearchRequest {
+func (r ApiNaverNaverPlaceLocalSearchRequest) Y(y float64) ApiNaverNaverPlaceLocalSearchRequest {
 	r.y = &y
 	return r
 }
@@ -7416,7 +7416,7 @@ func (r ApiNaverNaverPlaceLocalSearchRequest) Async(async bool) ApiNaverNaverPla
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiNaverNaverPlaceLocalSearchRequest) AsyncWait(asyncWait int32) ApiNaverNaverPlaceLocalSearchRequest {
+func (r ApiNaverNaverPlaceLocalSearchRequest) AsyncWait(asyncWait int64) ApiNaverNaverPlaceLocalSearchRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -7482,13 +7482,13 @@ func (a *NaverAPIService) NaverNaverPlaceLocalSearchExecute(r ApiNaverNaverPlace
 	if r.start != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "start", r.start, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.start = &defaultValue
 	}
 	if r.display != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "display", r.display, "form", "")
 	} else {
-		var defaultValue int32 = 10
+		var defaultValue int64 = 10
 		r.display = &defaultValue
 	}
 	if r.x != nil {
@@ -7602,12 +7602,12 @@ type ApiNaverNaverPlaceVisitorReviewsRequest struct {
 	ApiService *NaverAPIService
 	placeId string
 	cursor *string
-	size *int32
+	size *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -7619,7 +7619,7 @@ func (r ApiNaverNaverPlaceVisitorReviewsRequest) Cursor(cursor string) ApiNaverN
 }
 
 // Reviews per page
-func (r ApiNaverNaverPlaceVisitorReviewsRequest) Size(size int32) ApiNaverNaverPlaceVisitorReviewsRequest {
+func (r ApiNaverNaverPlaceVisitorReviewsRequest) Size(size int64) ApiNaverNaverPlaceVisitorReviewsRequest {
 	r.size = &size
 	return r
 }
@@ -7649,7 +7649,7 @@ func (r ApiNaverNaverPlaceVisitorReviewsRequest) Async(async bool) ApiNaverNaver
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiNaverNaverPlaceVisitorReviewsRequest) AsyncWait(asyncWait int32) ApiNaverNaverPlaceVisitorReviewsRequest {
+func (r ApiNaverNaverPlaceVisitorReviewsRequest) AsyncWait(asyncWait int64) ApiNaverNaverPlaceVisitorReviewsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -7715,7 +7715,7 @@ func (a *NaverAPIService) NaverNaverPlaceVisitorReviewsExecute(r ApiNaverNaverPl
 	if r.size != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "size", r.size, "form", "")
 	} else {
-		var defaultValue int32 = 20
+		var defaultValue int64 = 20
 		r.size = &defaultValue
 	}
 	if r.async != nil {
@@ -8055,7 +8055,7 @@ type ApiNaverNaverShoppingBestsellerRankingsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -8109,7 +8109,7 @@ func (r ApiNaverNaverShoppingBestsellerRankingsRequest) Async(async bool) ApiNav
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiNaverNaverShoppingBestsellerRankingsRequest) AsyncWait(asyncWait int32) ApiNaverNaverShoppingBestsellerRankingsRequest {
+func (r ApiNaverNaverShoppingBestsellerRankingsRequest) AsyncWait(asyncWait int64) ApiNaverNaverShoppingBestsellerRankingsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -8297,7 +8297,7 @@ type ApiNaverNaverShoppingCategoryReferenceRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -8327,7 +8327,7 @@ func (r ApiNaverNaverShoppingCategoryReferenceRequest) Async(async bool) ApiNave
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiNaverNaverShoppingCategoryReferenceRequest) AsyncWait(asyncWait int32) ApiNaverNaverShoppingCategoryReferenceRequest {
+func (r ApiNaverNaverShoppingCategoryReferenceRequest) AsyncWait(asyncWait int64) ApiNaverNaverShoppingCategoryReferenceRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -8484,7 +8484,7 @@ type ApiNaverNaverShoppingTrendingKeywordRankingsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -8537,7 +8537,7 @@ func (r ApiNaverNaverShoppingTrendingKeywordRankingsRequest) Async(async bool) A
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiNaverNaverShoppingTrendingKeywordRankingsRequest) AsyncWait(asyncWait int32) ApiNaverNaverShoppingTrendingKeywordRankingsRequest {
+func (r ApiNaverNaverShoppingTrendingKeywordRankingsRequest) AsyncWait(asyncWait int64) ApiNaverNaverShoppingTrendingKeywordRankingsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -8721,13 +8721,13 @@ type ApiNaverNaverWebSearchRequest struct {
 	ctx context.Context
 	ApiService *NaverAPIService
 	query *string
-	page *int32
+	page *int64
 	view *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -8739,7 +8739,7 @@ func (r ApiNaverNaverWebSearchRequest) Query(query string) ApiNaverNaverWebSearc
 }
 
 // Result page
-func (r ApiNaverNaverWebSearchRequest) Page(page int32) ApiNaverNaverWebSearchRequest {
+func (r ApiNaverNaverWebSearchRequest) Page(page int64) ApiNaverNaverWebSearchRequest {
 	r.page = &page
 	return r
 }
@@ -8775,7 +8775,7 @@ func (r ApiNaverNaverWebSearchRequest) Async(async bool) ApiNaverNaverWebSearchR
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiNaverNaverWebSearchRequest) AsyncWait(asyncWait int32) ApiNaverNaverWebSearchRequest {
+func (r ApiNaverNaverWebSearchRequest) AsyncWait(asyncWait int64) ApiNaverNaverWebSearchRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -8844,7 +8844,7 @@ func (a *NaverAPIService) NaverNaverWebSearchExecute(r ApiNaverNaverWebSearchReq
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.view != nil {
@@ -8958,7 +8958,7 @@ type ApiNaverSearchSuggestionsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -8994,7 +8994,7 @@ func (r ApiNaverSearchSuggestionsRequest) Async(async bool) ApiNaverSearchSugges
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiNaverSearchSuggestionsRequest) AsyncWait(asyncWait int32) ApiNaverSearchSuggestionsRequest {
+func (r ApiNaverSearchSuggestionsRequest) AsyncWait(asyncWait int64) ApiNaverSearchSuggestionsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -9165,7 +9165,7 @@ type ApiNaverShoppingBrandCategoriesRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -9201,7 +9201,7 @@ func (r ApiNaverShoppingBrandCategoriesRequest) Async(async bool) ApiNaverShoppi
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiNaverShoppingBrandCategoriesRequest) AsyncWait(asyncWait int32) ApiNaverShoppingBrandCategoriesRequest {
+func (r ApiNaverShoppingBrandCategoriesRequest) AsyncWait(asyncWait int64) ApiNaverShoppingBrandCategoriesRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -9372,7 +9372,7 @@ type ApiNaverShoppingBrandRankingsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -9424,7 +9424,7 @@ func (r ApiNaverShoppingBrandRankingsRequest) Async(async bool) ApiNaverShopping
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiNaverShoppingBrandRankingsRequest) AsyncWait(asyncWait int32) ApiNaverShoppingBrandRankingsRequest {
+func (r ApiNaverShoppingBrandRankingsRequest) AsyncWait(asyncWait int64) ApiNaverShoppingBrandRankingsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -9611,12 +9611,12 @@ type ApiNaverShoppingCatalogSearchRequest struct {
 	ApiService *NaverAPIService
 	query *string
 	sort *string
-	page *int32
+	page *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -9634,7 +9634,7 @@ func (r ApiNaverShoppingCatalogSearchRequest) Sort(sort string) ApiNaverShopping
 }
 
 // 1-based page
-func (r ApiNaverShoppingCatalogSearchRequest) Page(page int32) ApiNaverShoppingCatalogSearchRequest {
+func (r ApiNaverShoppingCatalogSearchRequest) Page(page int64) ApiNaverShoppingCatalogSearchRequest {
 	r.page = &page
 	return r
 }
@@ -9664,7 +9664,7 @@ func (r ApiNaverShoppingCatalogSearchRequest) Async(async bool) ApiNaverShopping
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiNaverShoppingCatalogSearchRequest) AsyncWait(asyncWait int32) ApiNaverShoppingCatalogSearchRequest {
+func (r ApiNaverShoppingCatalogSearchRequest) AsyncWait(asyncWait int64) ApiNaverShoppingCatalogSearchRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -9744,7 +9744,7 @@ func (a *NaverAPIService) NaverShoppingCatalogSearchExecute(r ApiNaverShoppingCa
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.async != nil {
@@ -9855,7 +9855,7 @@ type ApiNaverShoppingCategoryTreeRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -9891,7 +9891,7 @@ func (r ApiNaverShoppingCategoryTreeRequest) Async(async bool) ApiNaverShoppingC
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiNaverShoppingCategoryTreeRequest) AsyncWait(asyncWait int32) ApiNaverShoppingCategoryTreeRequest {
+func (r ApiNaverShoppingCategoryTreeRequest) AsyncWait(asyncWait int64) ApiNaverShoppingCategoryTreeRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -10060,7 +10060,7 @@ type ApiNaverShoppingDealsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -10096,7 +10096,7 @@ func (r ApiNaverShoppingDealsRequest) Async(async bool) ApiNaverShoppingDealsReq
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiNaverShoppingDealsRequest) AsyncWait(asyncWait int32) ApiNaverShoppingDealsRequest {
+func (r ApiNaverShoppingDealsRequest) AsyncWait(asyncWait int64) ApiNaverShoppingDealsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -10268,7 +10268,7 @@ type ApiNaverShoppingFilteredSearchRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -10316,7 +10316,7 @@ func (r ApiNaverShoppingFilteredSearchRequest) Async(async bool) ApiNaverShoppin
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiNaverShoppingFilteredSearchRequest) AsyncWait(asyncWait int32) ApiNaverShoppingFilteredSearchRequest {
+func (r ApiNaverShoppingFilteredSearchRequest) AsyncWait(asyncWait int64) ApiNaverShoppingFilteredSearchRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -10494,7 +10494,7 @@ type ApiNaverShoppingItItemsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -10524,7 +10524,7 @@ func (r ApiNaverShoppingItItemsRequest) Async(async bool) ApiNaverShoppingItItem
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiNaverShoppingItItemsRequest) AsyncWait(asyncWait int32) ApiNaverShoppingItItemsRequest {
+func (r ApiNaverShoppingItItemsRequest) AsyncWait(asyncWait int64) ApiNaverShoppingItItemsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -10681,7 +10681,7 @@ type ApiNaverShoppingKeywordPeriodsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -10733,7 +10733,7 @@ func (r ApiNaverShoppingKeywordPeriodsRequest) Async(async bool) ApiNaverShoppin
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiNaverShoppingKeywordPeriodsRequest) AsyncWait(asyncWait int32) ApiNaverShoppingKeywordPeriodsRequest {
+func (r ApiNaverShoppingKeywordPeriodsRequest) AsyncWait(asyncWait int64) ApiNaverShoppingKeywordPeriodsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -10922,7 +10922,7 @@ type ApiNaverShoppingLiveKeywordRankingsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -10952,7 +10952,7 @@ func (r ApiNaverShoppingLiveKeywordRankingsRequest) Async(async bool) ApiNaverSh
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiNaverShoppingLiveKeywordRankingsRequest) AsyncWait(asyncWait int32) ApiNaverShoppingLiveKeywordRankingsRequest {
+func (r ApiNaverShoppingLiveKeywordRankingsRequest) AsyncWait(asyncWait int64) ApiNaverShoppingLiveKeywordRankingsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -11106,7 +11106,7 @@ type ApiNaverShoppingPriceCompareRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -11142,7 +11142,7 @@ func (r ApiNaverShoppingPriceCompareRequest) Async(async bool) ApiNaverShoppingP
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiNaverShoppingPriceCompareRequest) AsyncWait(asyncWait int32) ApiNaverShoppingPriceCompareRequest {
+func (r ApiNaverShoppingPriceCompareRequest) AsyncWait(asyncWait int64) ApiNaverShoppingPriceCompareRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -11319,7 +11319,7 @@ type ApiNaverShoppingProductSearchRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -11361,7 +11361,7 @@ func (r ApiNaverShoppingProductSearchRequest) Async(async bool) ApiNaverShopping
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiNaverShoppingProductSearchRequest) AsyncWait(asyncWait int32) ApiNaverShoppingProductSearchRequest {
+func (r ApiNaverShoppingProductSearchRequest) AsyncWait(asyncWait int64) ApiNaverShoppingProductSearchRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -11541,7 +11541,7 @@ type ApiNaverShoppingSearchFiltersRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -11577,7 +11577,7 @@ func (r ApiNaverShoppingSearchFiltersRequest) Async(async bool) ApiNaverShopping
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiNaverShoppingSearchFiltersRequest) AsyncWait(asyncWait int32) ApiNaverShoppingSearchFiltersRequest {
+func (r ApiNaverShoppingSearchFiltersRequest) AsyncWait(asyncWait int64) ApiNaverShoppingSearchFiltersRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -11750,7 +11750,7 @@ type ApiNaverShoppingVerticalRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -11780,7 +11780,7 @@ func (r ApiNaverShoppingVerticalRequest) Async(async bool) ApiNaverShoppingVerti
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiNaverShoppingVerticalRequest) AsyncWait(asyncWait int32) ApiNaverShoppingVerticalRequest {
+func (r ApiNaverShoppingVerticalRequest) AsyncWait(asyncWait int64) ApiNaverShoppingVerticalRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -11944,12 +11944,12 @@ type ApiNaverVideoSearchRequest struct {
 	ctx context.Context
 	ApiService *NaverAPIService
 	query *string
-	page *int32
+	page *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -11961,7 +11961,7 @@ func (r ApiNaverVideoSearchRequest) Query(query string) ApiNaverVideoSearchReque
 }
 
 // Result page (48 per page)
-func (r ApiNaverVideoSearchRequest) Page(page int32) ApiNaverVideoSearchRequest {
+func (r ApiNaverVideoSearchRequest) Page(page int64) ApiNaverVideoSearchRequest {
 	r.page = &page
 	return r
 }
@@ -11991,7 +11991,7 @@ func (r ApiNaverVideoSearchRequest) Async(async bool) ApiNaverVideoSearchRequest
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiNaverVideoSearchRequest) AsyncWait(asyncWait int32) ApiNaverVideoSearchRequest {
+func (r ApiNaverVideoSearchRequest) AsyncWait(asyncWait int64) ApiNaverVideoSearchRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -12059,7 +12059,7 @@ func (a *NaverAPIService) NaverVideoSearchExecute(r ApiNaverVideoSearchRequest) 
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.async != nil {
@@ -12166,12 +12166,12 @@ type ApiNaverWebVerticalSearchRequest struct {
 	ctx context.Context
 	ApiService *NaverAPIService
 	query *string
-	page *int32
+	page *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -12183,7 +12183,7 @@ func (r ApiNaverWebVerticalSearchRequest) Query(query string) ApiNaverWebVertica
 }
 
 // Result page (15 per page)
-func (r ApiNaverWebVerticalSearchRequest) Page(page int32) ApiNaverWebVerticalSearchRequest {
+func (r ApiNaverWebVerticalSearchRequest) Page(page int64) ApiNaverWebVerticalSearchRequest {
 	r.page = &page
 	return r
 }
@@ -12213,7 +12213,7 @@ func (r ApiNaverWebVerticalSearchRequest) Async(async bool) ApiNaverWebVerticalS
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiNaverWebVerticalSearchRequest) AsyncWait(asyncWait int32) ApiNaverWebVerticalSearchRequest {
+func (r ApiNaverWebVerticalSearchRequest) AsyncWait(asyncWait int64) ApiNaverWebVerticalSearchRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -12281,7 +12281,7 @@ func (a *NaverAPIService) NaverWebVerticalSearchExecute(r ApiNaverWebVerticalSea
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.async != nil {

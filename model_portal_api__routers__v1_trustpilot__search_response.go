@@ -22,9 +22,9 @@ var _ MappedNullable = &PortalApiRoutersV1TrustpilotSearchResponse{}
 type PortalApiRoutersV1TrustpilotSearchResponse struct {
 	Query string `json:"query"`
 	Country string `json:"country"`
-	Page int32 `json:"page"`
-	TotalPages int32 `json:"total_pages"`
-	TotalResults int32 `json:"total_results"`
+	Page int64 `json:"page"`
+	TotalPages int64 `json:"total_pages"`
+	TotalResults int64 `json:"total_results"`
 	HasMore bool `json:"has_more"`
 	Businesses []SearchBusiness `json:"businesses"`
 	AdditionalProperties map[string]interface{}
@@ -36,7 +36,7 @@ type _PortalApiRoutersV1TrustpilotSearchResponse PortalApiRoutersV1TrustpilotSea
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewPortalApiRoutersV1TrustpilotSearchResponse(query string, country string, page int32, totalPages int32, totalResults int32, hasMore bool, businesses []SearchBusiness) *PortalApiRoutersV1TrustpilotSearchResponse {
+func NewPortalApiRoutersV1TrustpilotSearchResponse(query string, country string, page int64, totalPages int64, totalResults int64, hasMore bool, businesses []SearchBusiness) *PortalApiRoutersV1TrustpilotSearchResponse {
 	this := PortalApiRoutersV1TrustpilotSearchResponse{}
 	this.Query = query
 	this.Country = country
@@ -105,9 +105,9 @@ func (o *PortalApiRoutersV1TrustpilotSearchResponse) SetCountry(v string) {
 }
 
 // GetPage returns the Page field value
-func (o *PortalApiRoutersV1TrustpilotSearchResponse) GetPage() int32 {
+func (o *PortalApiRoutersV1TrustpilotSearchResponse) GetPage() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -116,7 +116,7 @@ func (o *PortalApiRoutersV1TrustpilotSearchResponse) GetPage() int32 {
 
 // GetPageOk returns a tuple with the Page field value
 // and a boolean to check if the value has been set.
-func (o *PortalApiRoutersV1TrustpilotSearchResponse) GetPageOk() (*int32, bool) {
+func (o *PortalApiRoutersV1TrustpilotSearchResponse) GetPageOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -124,14 +124,14 @@ func (o *PortalApiRoutersV1TrustpilotSearchResponse) GetPageOk() (*int32, bool) 
 }
 
 // SetPage sets field value
-func (o *PortalApiRoutersV1TrustpilotSearchResponse) SetPage(v int32) {
+func (o *PortalApiRoutersV1TrustpilotSearchResponse) SetPage(v int64) {
 	o.Page = v
 }
 
 // GetTotalPages returns the TotalPages field value
-func (o *PortalApiRoutersV1TrustpilotSearchResponse) GetTotalPages() int32 {
+func (o *PortalApiRoutersV1TrustpilotSearchResponse) GetTotalPages() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -140,7 +140,7 @@ func (o *PortalApiRoutersV1TrustpilotSearchResponse) GetTotalPages() int32 {
 
 // GetTotalPagesOk returns a tuple with the TotalPages field value
 // and a boolean to check if the value has been set.
-func (o *PortalApiRoutersV1TrustpilotSearchResponse) GetTotalPagesOk() (*int32, bool) {
+func (o *PortalApiRoutersV1TrustpilotSearchResponse) GetTotalPagesOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -148,14 +148,14 @@ func (o *PortalApiRoutersV1TrustpilotSearchResponse) GetTotalPagesOk() (*int32, 
 }
 
 // SetTotalPages sets field value
-func (o *PortalApiRoutersV1TrustpilotSearchResponse) SetTotalPages(v int32) {
+func (o *PortalApiRoutersV1TrustpilotSearchResponse) SetTotalPages(v int64) {
 	o.TotalPages = v
 }
 
 // GetTotalResults returns the TotalResults field value
-func (o *PortalApiRoutersV1TrustpilotSearchResponse) GetTotalResults() int32 {
+func (o *PortalApiRoutersV1TrustpilotSearchResponse) GetTotalResults() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -164,7 +164,7 @@ func (o *PortalApiRoutersV1TrustpilotSearchResponse) GetTotalResults() int32 {
 
 // GetTotalResultsOk returns a tuple with the TotalResults field value
 // and a boolean to check if the value has been set.
-func (o *PortalApiRoutersV1TrustpilotSearchResponse) GetTotalResultsOk() (*int32, bool) {
+func (o *PortalApiRoutersV1TrustpilotSearchResponse) GetTotalResultsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -172,7 +172,7 @@ func (o *PortalApiRoutersV1TrustpilotSearchResponse) GetTotalResultsOk() (*int32
 }
 
 // SetTotalResults sets field value
-func (o *PortalApiRoutersV1TrustpilotSearchResponse) SetTotalResults(v int32) {
+func (o *PortalApiRoutersV1TrustpilotSearchResponse) SetTotalResults(v int64) {
 	o.TotalResults = v
 }
 

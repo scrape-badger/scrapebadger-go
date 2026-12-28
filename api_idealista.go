@@ -30,14 +30,14 @@ type ApiIdealistaAgencyByPhoneRequest struct {
 	market *string
 	operation *string
 	propertyType *string
-	page *int32
-	maxItems *int32
+	page *int64
+	maxItems *int64
 	includeListings *bool
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -60,12 +60,12 @@ func (r ApiIdealistaAgencyByPhoneRequest) PropertyType(propertyType string) ApiI
 	return r
 }
 
-func (r ApiIdealistaAgencyByPhoneRequest) Page(page int32) ApiIdealistaAgencyByPhoneRequest {
+func (r ApiIdealistaAgencyByPhoneRequest) Page(page int64) ApiIdealistaAgencyByPhoneRequest {
 	r.page = &page
 	return r
 }
 
-func (r ApiIdealistaAgencyByPhoneRequest) MaxItems(maxItems int32) ApiIdealistaAgencyByPhoneRequest {
+func (r ApiIdealistaAgencyByPhoneRequest) MaxItems(maxItems int64) ApiIdealistaAgencyByPhoneRequest {
 	r.maxItems = &maxItems
 	return r
 }
@@ -100,7 +100,7 @@ func (r ApiIdealistaAgencyByPhoneRequest) Async(async bool) ApiIdealistaAgencyBy
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiIdealistaAgencyByPhoneRequest) AsyncWait(asyncWait int32) ApiIdealistaAgencyByPhoneRequest {
+func (r ApiIdealistaAgencyByPhoneRequest) AsyncWait(asyncWait int64) ApiIdealistaAgencyByPhoneRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -175,13 +175,13 @@ func (a *IdealistaAPIService) IdealistaAgencyByPhoneExecute(r ApiIdealistaAgency
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.maxItems != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "max_items", r.maxItems, "form", "")
 	} else {
-		var defaultValue int32 = 30
+		var defaultValue int64 = 30
 		r.maxItems = &defaultValue
 	}
 	if r.includeListings != nil {
@@ -297,14 +297,14 @@ type ApiIdealistaAgencyProfileListingsRequest struct {
 	market *string
 	operation *string
 	propertyType *string
-	page *int32
-	maxItems *int32
+	page *int64
+	maxItems *int64
 	includeListings *bool
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -327,12 +327,12 @@ func (r ApiIdealistaAgencyProfileListingsRequest) PropertyType(propertyType stri
 	return r
 }
 
-func (r ApiIdealistaAgencyProfileListingsRequest) Page(page int32) ApiIdealistaAgencyProfileListingsRequest {
+func (r ApiIdealistaAgencyProfileListingsRequest) Page(page int64) ApiIdealistaAgencyProfileListingsRequest {
 	r.page = &page
 	return r
 }
 
-func (r ApiIdealistaAgencyProfileListingsRequest) MaxItems(maxItems int32) ApiIdealistaAgencyProfileListingsRequest {
+func (r ApiIdealistaAgencyProfileListingsRequest) MaxItems(maxItems int64) ApiIdealistaAgencyProfileListingsRequest {
 	r.maxItems = &maxItems
 	return r
 }
@@ -367,7 +367,7 @@ func (r ApiIdealistaAgencyProfileListingsRequest) Async(async bool) ApiIdealista
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiIdealistaAgencyProfileListingsRequest) AsyncWait(asyncWait int32) ApiIdealistaAgencyProfileListingsRequest {
+func (r ApiIdealistaAgencyProfileListingsRequest) AsyncWait(asyncWait int64) ApiIdealistaAgencyProfileListingsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -442,13 +442,13 @@ func (a *IdealistaAPIService) IdealistaAgencyProfileListingsExecute(r ApiIdealis
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.maxItems != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "max_items", r.maxItems, "form", "")
 	} else {
-		var defaultValue int32 = 30
+		var defaultValue int64 = 30
 		r.maxItems = &defaultValue
 	}
 	if r.includeListings != nil {
@@ -567,7 +567,7 @@ type ApiIdealistaGetListingEngagementStatsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -609,7 +609,7 @@ func (r ApiIdealistaGetListingEngagementStatsRequest) Async(async bool) ApiIdeal
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiIdealistaGetListingEngagementStatsRequest) AsyncWait(asyncWait int32) ApiIdealistaGetListingEngagementStatsRequest {
+func (r ApiIdealistaGetListingEngagementStatsRequest) AsyncWait(asyncWait int64) ApiIdealistaGetListingEngagementStatsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -794,7 +794,7 @@ type ApiIdealistaGetPropertyDetailRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -836,7 +836,7 @@ func (r ApiIdealistaGetPropertyDetailRequest) Async(async bool) ApiIdealistaGetP
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiIdealistaGetPropertyDetailRequest) AsyncWait(asyncWait int32) ApiIdealistaGetPropertyDetailRequest {
+func (r ApiIdealistaGetPropertyDetailRequest) AsyncWait(asyncWait int64) ApiIdealistaGetPropertyDetailRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1241,7 +1241,7 @@ type ApiIdealistaListMarketsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1271,7 +1271,7 @@ func (r ApiIdealistaListMarketsRequest) Async(async bool) ApiIdealistaListMarket
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiIdealistaListMarketsRequest) AsyncWait(asyncWait int32) ApiIdealistaListMarketsRequest {
+func (r ApiIdealistaListMarketsRequest) AsyncWait(asyncWait int64) ApiIdealistaListMarketsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1429,7 +1429,7 @@ type ApiIdealistaResolveLocationsRequest struct {
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1489,7 +1489,7 @@ func (r ApiIdealistaResolveLocationsRequest) Async(async bool) ApiIdealistaResol
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiIdealistaResolveLocationsRequest) AsyncWait(asyncWait int32) ApiIdealistaResolveLocationsRequest {
+func (r ApiIdealistaResolveLocationsRequest) AsyncWait(asyncWait int64) ApiIdealistaResolveLocationsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1678,19 +1678,19 @@ type ApiIdealistaSearchAllBeatsResultCapRequest struct {
 	operation *string
 	propertyType *string
 	market *string
-	maxResults *int32
-	minPrice *float32
-	maxPrice *float32
-	minSize *float32
-	maxSize *float32
-	minRooms *int32
-	maxRooms *int32
+	maxResults *int64
+	minPrice *float64
+	maxPrice *float64
+	minSize *float64
+	maxSize *float64
+	minRooms *int64
+	maxRooms *int64
 	locale *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -1719,37 +1719,37 @@ func (r ApiIdealistaSearchAllBeatsResultCapRequest) Market(market string) ApiIde
 	return r
 }
 
-func (r ApiIdealistaSearchAllBeatsResultCapRequest) MaxResults(maxResults int32) ApiIdealistaSearchAllBeatsResultCapRequest {
+func (r ApiIdealistaSearchAllBeatsResultCapRequest) MaxResults(maxResults int64) ApiIdealistaSearchAllBeatsResultCapRequest {
 	r.maxResults = &maxResults
 	return r
 }
 
-func (r ApiIdealistaSearchAllBeatsResultCapRequest) MinPrice(minPrice float32) ApiIdealistaSearchAllBeatsResultCapRequest {
+func (r ApiIdealistaSearchAllBeatsResultCapRequest) MinPrice(minPrice float64) ApiIdealistaSearchAllBeatsResultCapRequest {
 	r.minPrice = &minPrice
 	return r
 }
 
-func (r ApiIdealistaSearchAllBeatsResultCapRequest) MaxPrice(maxPrice float32) ApiIdealistaSearchAllBeatsResultCapRequest {
+func (r ApiIdealistaSearchAllBeatsResultCapRequest) MaxPrice(maxPrice float64) ApiIdealistaSearchAllBeatsResultCapRequest {
 	r.maxPrice = &maxPrice
 	return r
 }
 
-func (r ApiIdealistaSearchAllBeatsResultCapRequest) MinSize(minSize float32) ApiIdealistaSearchAllBeatsResultCapRequest {
+func (r ApiIdealistaSearchAllBeatsResultCapRequest) MinSize(minSize float64) ApiIdealistaSearchAllBeatsResultCapRequest {
 	r.minSize = &minSize
 	return r
 }
 
-func (r ApiIdealistaSearchAllBeatsResultCapRequest) MaxSize(maxSize float32) ApiIdealistaSearchAllBeatsResultCapRequest {
+func (r ApiIdealistaSearchAllBeatsResultCapRequest) MaxSize(maxSize float64) ApiIdealistaSearchAllBeatsResultCapRequest {
 	r.maxSize = &maxSize
 	return r
 }
 
-func (r ApiIdealistaSearchAllBeatsResultCapRequest) MinRooms(minRooms int32) ApiIdealistaSearchAllBeatsResultCapRequest {
+func (r ApiIdealistaSearchAllBeatsResultCapRequest) MinRooms(minRooms int64) ApiIdealistaSearchAllBeatsResultCapRequest {
 	r.minRooms = &minRooms
 	return r
 }
 
-func (r ApiIdealistaSearchAllBeatsResultCapRequest) MaxRooms(maxRooms int32) ApiIdealistaSearchAllBeatsResultCapRequest {
+func (r ApiIdealistaSearchAllBeatsResultCapRequest) MaxRooms(maxRooms int64) ApiIdealistaSearchAllBeatsResultCapRequest {
 	r.maxRooms = &maxRooms
 	return r
 }
@@ -1785,7 +1785,7 @@ func (r ApiIdealistaSearchAllBeatsResultCapRequest) Async(async bool) ApiIdealis
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiIdealistaSearchAllBeatsResultCapRequest) AsyncWait(asyncWait int32) ApiIdealistaSearchAllBeatsResultCapRequest {
+func (r ApiIdealistaSearchAllBeatsResultCapRequest) AsyncWait(asyncWait int64) ApiIdealistaSearchAllBeatsResultCapRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -1868,7 +1868,7 @@ func (a *IdealistaAPIService) IdealistaSearchAllBeatsResultCapExecute(r ApiIdeal
 	if r.maxResults != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "max_results", r.maxResults, "form", "")
 	} else {
-		var defaultValue int32 = 500
+		var defaultValue int64 = 500
 		r.maxResults = &defaultValue
 	}
 	if r.minPrice != nil {
@@ -1999,22 +1999,22 @@ type ApiIdealistaSearchListingsRequest struct {
 	operation *string
 	propertyType *string
 	market *string
-	page *int32
-	maxItems *int32
+	page *int64
+	maxItems *int64
 	sortBy *string
 	sortOrder *string
-	minPrice *float32
-	maxPrice *float32
-	minSize *float32
-	maxSize *float32
-	minRooms *int32
-	maxRooms *int32
+	minPrice *float64
+	maxPrice *float64
+	minSize *float64
+	maxSize *float64
+	minRooms *int64
+	maxRooms *int64
 	locale *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
 	async *bool
-	asyncWait *int32
+	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
 }
@@ -2043,12 +2043,12 @@ func (r ApiIdealistaSearchListingsRequest) Market(market string) ApiIdealistaSea
 	return r
 }
 
-func (r ApiIdealistaSearchListingsRequest) Page(page int32) ApiIdealistaSearchListingsRequest {
+func (r ApiIdealistaSearchListingsRequest) Page(page int64) ApiIdealistaSearchListingsRequest {
 	r.page = &page
 	return r
 }
 
-func (r ApiIdealistaSearchListingsRequest) MaxItems(maxItems int32) ApiIdealistaSearchListingsRequest {
+func (r ApiIdealistaSearchListingsRequest) MaxItems(maxItems int64) ApiIdealistaSearchListingsRequest {
 	r.maxItems = &maxItems
 	return r
 }
@@ -2065,32 +2065,32 @@ func (r ApiIdealistaSearchListingsRequest) SortOrder(sortOrder string) ApiIdeali
 	return r
 }
 
-func (r ApiIdealistaSearchListingsRequest) MinPrice(minPrice float32) ApiIdealistaSearchListingsRequest {
+func (r ApiIdealistaSearchListingsRequest) MinPrice(minPrice float64) ApiIdealistaSearchListingsRequest {
 	r.minPrice = &minPrice
 	return r
 }
 
-func (r ApiIdealistaSearchListingsRequest) MaxPrice(maxPrice float32) ApiIdealistaSearchListingsRequest {
+func (r ApiIdealistaSearchListingsRequest) MaxPrice(maxPrice float64) ApiIdealistaSearchListingsRequest {
 	r.maxPrice = &maxPrice
 	return r
 }
 
-func (r ApiIdealistaSearchListingsRequest) MinSize(minSize float32) ApiIdealistaSearchListingsRequest {
+func (r ApiIdealistaSearchListingsRequest) MinSize(minSize float64) ApiIdealistaSearchListingsRequest {
 	r.minSize = &minSize
 	return r
 }
 
-func (r ApiIdealistaSearchListingsRequest) MaxSize(maxSize float32) ApiIdealistaSearchListingsRequest {
+func (r ApiIdealistaSearchListingsRequest) MaxSize(maxSize float64) ApiIdealistaSearchListingsRequest {
 	r.maxSize = &maxSize
 	return r
 }
 
-func (r ApiIdealistaSearchListingsRequest) MinRooms(minRooms int32) ApiIdealistaSearchListingsRequest {
+func (r ApiIdealistaSearchListingsRequest) MinRooms(minRooms int64) ApiIdealistaSearchListingsRequest {
 	r.minRooms = &minRooms
 	return r
 }
 
-func (r ApiIdealistaSearchListingsRequest) MaxRooms(maxRooms int32) ApiIdealistaSearchListingsRequest {
+func (r ApiIdealistaSearchListingsRequest) MaxRooms(maxRooms int64) ApiIdealistaSearchListingsRequest {
 	r.maxRooms = &maxRooms
 	return r
 }
@@ -2126,7 +2126,7 @@ func (r ApiIdealistaSearchListingsRequest) Async(async bool) ApiIdealistaSearchL
 }
 
 // Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
-func (r ApiIdealistaSearchListingsRequest) AsyncWait(asyncWait int32) ApiIdealistaSearchListingsRequest {
+func (r ApiIdealistaSearchListingsRequest) AsyncWait(asyncWait int64) ApiIdealistaSearchListingsRequest {
 	r.asyncWait = &asyncWait
 	return r
 }
@@ -2208,13 +2208,13 @@ func (a *IdealistaAPIService) IdealistaSearchListingsExecute(r ApiIdealistaSearc
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		r.page = &defaultValue
 	}
 	if r.maxItems != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "max_items", r.maxItems, "form", "")
 	} else {
-		var defaultValue int32 = 30
+		var defaultValue int64 = 30
 		r.maxItems = &defaultValue
 	}
 	if r.sortBy != nil {

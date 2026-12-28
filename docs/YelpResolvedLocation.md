@@ -7,8 +7,8 @@ Name | Type | Description | Notes
 **City** | Pointer to **NullableString** |  | [optional] 
 **State** | Pointer to **NullableString** |  | [optional] 
 **Country** | Pointer to **NullableString** |  | [optional] 
-**Latitude** | Pointer to **NullableFloat32** |  | [optional] 
-**Longitude** | Pointer to **NullableFloat32** |  | [optional] 
+**Latitude** | Pointer to **NullableFloat64** | Search centre, not a business. | [optional] 
+**Longitude** | Pointer to **NullableFloat64** |  | [optional] 
 
 ## Methods
 
@@ -136,20 +136,20 @@ HasCountry returns a boolean if a field has been set.
 UnsetCountry ensures that no value is present for Country, not even an explicit nil
 ### GetLatitude
 
-`func (o *YelpResolvedLocation) GetLatitude() float32`
+`func (o *YelpResolvedLocation) GetLatitude() float64`
 
 GetLatitude returns the Latitude field if non-nil, zero value otherwise.
 
 ### GetLatitudeOk
 
-`func (o *YelpResolvedLocation) GetLatitudeOk() (*float32, bool)`
+`func (o *YelpResolvedLocation) GetLatitudeOk() (*float64, bool)`
 
 GetLatitudeOk returns a tuple with the Latitude field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLatitude
 
-`func (o *YelpResolvedLocation) SetLatitude(v float32)`
+`func (o *YelpResolvedLocation) SetLatitude(v float64)`
 
 SetLatitude sets Latitude field to given value.
 
@@ -171,20 +171,20 @@ HasLatitude returns a boolean if a field has been set.
 UnsetLatitude ensures that no value is present for Latitude, not even an explicit nil
 ### GetLongitude
 
-`func (o *YelpResolvedLocation) GetLongitude() float32`
+`func (o *YelpResolvedLocation) GetLongitude() float64`
 
 GetLongitude returns the Longitude field if non-nil, zero value otherwise.
 
 ### GetLongitudeOk
 
-`func (o *YelpResolvedLocation) GetLongitudeOk() (*float32, bool)`
+`func (o *YelpResolvedLocation) GetLongitudeOk() (*float64, bool)`
 
 GetLongitudeOk returns a tuple with the Longitude field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLongitude
 
-`func (o *YelpResolvedLocation) SetLongitude(v float32)`
+`func (o *YelpResolvedLocation) SetLongitude(v float64)`
 
 SetLongitude sets Longitude field to given value.
 
