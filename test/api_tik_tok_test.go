@@ -172,6 +172,20 @@ func Test_scrapebadger_TikTokAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test TikTokAPIService TiktokGetNewHashtagVideos", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var name string
+
+		resp, httpRes, err := apiClient.TikTokAPI.TiktokGetNewHashtagVideos(context.Background(), name).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test TikTokAPIService TiktokGetOembedMetadata", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -261,6 +275,18 @@ func Test_scrapebadger_TikTokAPIService(t *testing.T) {
 		var username string
 
 		resp, httpRes, err := apiClient.TikTokAPI.TiktokGetUserVideos(context.Background(), username).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test TikTokAPIService TiktokGetVideoByUrl", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.TikTokAPI.TiktokGetVideoByUrl(context.Background()).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

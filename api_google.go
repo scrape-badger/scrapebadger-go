@@ -7593,8 +7593,10 @@ Google hides a result's URL behind a redirect (`https://www.google.com/goto?url=
 and paces how fast a result page's links can be followed. `GET /v1/google/search`
 and `GET /v1/google/light/search` give every organic result whose `link` is still
 such a redirect a `link_token` and `retry_after_seconds` (0 means it can be resolved
-right away). A result whose `link` is already the real URL has no token. Send the
-results that have a `link_token` here, 1 to 25 per call.
+right away). Search gives the sources of an AI Overview (`ai_overview.references`) and
+of an opened People Also Ask question the same two fields. A result whose `link` is
+already the real URL has no token. Send the results that have a `link_token` here,
+1 to 25 per call.
 
 Each row comes back in the order sent, in one of three states:
 
