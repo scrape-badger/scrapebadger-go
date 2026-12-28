@@ -858,6 +858,7 @@ type ApiEbayGetItemDetailRequest struct {
 	ApiService *EBayAPIService
 	itemId string
 	domain *string
+	postalCode *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -869,6 +870,12 @@ type ApiEbayGetItemDetailRequest struct {
 
 func (r ApiEbayGetItemDetailRequest) Domain(domain string) ApiEbayGetItemDetailRequest {
 	r.domain = &domain
+	return r
+}
+
+// Buyer&#39;s postal code, in the marketplace&#39;s own country, that delivery is priced for
+func (r ApiEbayGetItemDetailRequest) PostalCode(postalCode string) ApiEbayGetItemDetailRequest {
+	r.postalCode = &postalCode
 	return r
 }
 
@@ -975,6 +982,9 @@ func (a *EBayAPIService) EbayGetItemDetailExecute(r ApiEbayGetItemDetailRequest)
 	} else {
 		var defaultValue string = "com"
 		r.domain = &defaultValue
+	}
+	if r.postalCode != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "postal_code", r.postalCode, "form", "")
 	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
