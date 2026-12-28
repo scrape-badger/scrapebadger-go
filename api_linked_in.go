@@ -1304,6 +1304,237 @@ func (a *LinkedInAPIService) LinkedinGetJobDetailExecute(r ApiLinkedinGetJobDeta
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ApiLinkedinGetPeopleWhoWorkAtACompanyRequest struct {
+	ctx context.Context
+	ApiService *LinkedInAPIService
+	universalName string
+	title *string
+	location *string
+	page *int64
+	prefer *string
+	xCallbackURL *string
+	idempotencyKey *string
+	async *bool
+	asyncWait *int64
+	callbackUrl *string
+	idempotencyKey2 *string
+}
+
+// Only people with this job title, e.g. &#39;Engineer&#39;
+func (r ApiLinkedinGetPeopleWhoWorkAtACompanyRequest) Title(title string) ApiLinkedinGetPeopleWhoWorkAtACompanyRequest {
+	r.title = &title
+	return r
+}
+
+// Only people in this place. Write it out in full, e.g. &#39;United Kingdom&#39;: LinkedIn takes its first suggestion for the text, so check &#x60;meta.matched_location&#x60;
+func (r ApiLinkedinGetPeopleWhoWorkAtACompanyRequest) Location(location string) ApiLinkedinGetPeopleWhoWorkAtACompanyRequest {
+	r.location = &location
+	return r
+}
+
+// Page number, 1-100. Go on while &#x60;meta.has_more&#x60; is true, also after a page with fewer than 10 people
+func (r ApiLinkedinGetPeopleWhoWorkAtACompanyRequest) Page(page int64) ApiLinkedinGetPeopleWhoWorkAtACompanyRequest {
+	r.page = &page
+	return r
+}
+
+// &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
+func (r ApiLinkedinGetPeopleWhoWorkAtACompanyRequest) Prefer(prefer string) ApiLinkedinGetPeopleWhoWorkAtACompanyRequest {
+	r.prefer = &prefer
+	return r
+}
+
+// An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
+func (r ApiLinkedinGetPeopleWhoWorkAtACompanyRequest) XCallbackURL(xCallbackURL string) ApiLinkedinGetPeopleWhoWorkAtACompanyRequest {
+	r.xCallbackURL = &xCallbackURL
+	return r
+}
+
+// 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
+func (r ApiLinkedinGetPeopleWhoWorkAtACompanyRequest) IdempotencyKey(idempotencyKey string) ApiLinkedinGetPeopleWhoWorkAtACompanyRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
+}
+
+// Query form of &#x60;Prefer: respond-async&#x60;: &#x60;true&#x60; or &#x60;1&#x60; (also &#x60;yes&#x60;, &#x60;on&#x60;; &#x60;false&#x60;, &#x60;0&#x60;, &#x60;no&#x60;, &#x60;off&#x60; leave the call synchronous). Waits 25 s unless &#x60;async_wait&#x60; is given. Not sent to the scraper.
+func (r ApiLinkedinGetPeopleWhoWorkAtACompanyRequest) Async(async bool) ApiLinkedinGetPeopleWhoWorkAtACompanyRequest {
+	r.async = &async
+	return r
+}
+
+// Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
+func (r ApiLinkedinGetPeopleWhoWorkAtACompanyRequest) AsyncWait(asyncWait int64) ApiLinkedinGetPeopleWhoWorkAtACompanyRequest {
+	r.asyncWait = &asyncWait
+	return r
+}
+
+// Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper.
+func (r ApiLinkedinGetPeopleWhoWorkAtACompanyRequest) CallbackUrl(callbackUrl string) ApiLinkedinGetPeopleWhoWorkAtACompanyRequest {
+	r.callbackUrl = &callbackUrl
+	return r
+}
+
+// Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper.
+func (r ApiLinkedinGetPeopleWhoWorkAtACompanyRequest) IdempotencyKey2(idempotencyKey2 string) ApiLinkedinGetPeopleWhoWorkAtACompanyRequest {
+	r.idempotencyKey2 = &idempotencyKey2
+	return r
+}
+
+func (r ApiLinkedinGetPeopleWhoWorkAtACompanyRequest) Execute() (interface{}, *http.Response, error) {
+	return r.ApiService.LinkedinGetPeopleWhoWorkAtACompanyExecute(r)
+}
+
+/*
+LinkedinGetPeopleWhoWorkAtACompany Get people who work at a company
+
+People who LinkedIn shows as working at a company, 10 per page, with name, headline, location, photo and profile link. Filter by job title and location. LinkedIn shows at most 1,000 people (100 pages) per search and does not keep a fixed order: someone can appear on two pages and others on none, so remove duplicates by `id`, and split a big company by title or location. The list is not complete.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param universalName
+ @return ApiLinkedinGetPeopleWhoWorkAtACompanyRequest
+*/
+func (a *LinkedInAPIService) LinkedinGetPeopleWhoWorkAtACompany(ctx context.Context, universalName string) ApiLinkedinGetPeopleWhoWorkAtACompanyRequest {
+	return ApiLinkedinGetPeopleWhoWorkAtACompanyRequest{
+		ApiService: a,
+		ctx: ctx,
+		universalName: universalName,
+	}
+}
+
+// Execute executes the request
+//  @return interface{}
+func (a *LinkedInAPIService) LinkedinGetPeopleWhoWorkAtACompanyExecute(r ApiLinkedinGetPeopleWhoWorkAtACompanyRequest) (interface{}, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  interface{}
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LinkedInAPIService.LinkedinGetPeopleWhoWorkAtACompany")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/linkedin/companies/{universal_name}/people"
+	localVarPath = strings.Replace(localVarPath, "{"+"universal_name"+"}", url.PathEscape(parameterValueToString(r.universalName, "universalName")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.title != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "title", r.title, "form", "")
+	}
+	if r.location != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "location", r.location, "form", "")
+	}
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int64 = 1
+		r.page = &defaultValue
+	}
+	if r.async != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
+	}
+	if r.asyncWait != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "async_wait", r.asyncWait, "form", "")
+	}
+	if r.callbackUrl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "callback_url", r.callbackUrl, "form", "")
+	}
+	if r.idempotencyKey2 != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "idempotency_key", r.idempotencyKey2, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.prefer != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Prefer", r.prefer, "simple", "")
+	}
+	if r.xCallbackURL != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-Callback-URL", r.xCallbackURL, "simple", "")
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["ApiKeyAuth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["X-API-Key"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 422 {
+			var v HTTPValidationError
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiLinkedinGetPublicProfileRequest struct {
 	ctx context.Context
 	ApiService *LinkedInAPIService

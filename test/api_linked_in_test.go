@@ -106,6 +106,20 @@ func Test_scrapebadger_LinkedInAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test LinkedInAPIService LinkedinGetPeopleWhoWorkAtACompany", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var universalName string
+
+		resp, httpRes, err := apiClient.LinkedInAPI.LinkedinGetPeopleWhoWorkAtACompany(context.Background(), universalName).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test LinkedInAPIService LinkedinGetPublicProfile", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
