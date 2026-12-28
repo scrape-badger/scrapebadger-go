@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -28,6 +27,7 @@ type AccountInfo struct {
 	ConcurrentRequests int64 `json:"concurrent_requests"`
 	Subscription NullableSubscriptionInfo `json:"subscription,omitempty"`
 	AgentTrial NullableAgentTrialInfo `json:"agent_trial,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _AccountInfo AccountInfo
@@ -279,6 +279,11 @@ func (o AccountInfo) ToMap() (map[string]interface{}, error) {
 	if o.AgentTrial.IsSet() {
 		toSerialize["agent_trial"] = o.AgentTrial.Get()
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -310,15 +315,26 @@ func (o *AccountInfo) UnmarshalJSON(data []byte) (err error) {
 
 	varAccountInfo := _AccountInfo{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAccountInfo)
+	err = json.Unmarshal(data, &varAccountInfo)
 
 	if err != nil {
 		return err
 	}
 
 	*o = AccountInfo(varAccountInfo)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "credits_balance")
+		delete(additionalProperties, "subscription_credits_balance")
+		delete(additionalProperties, "total_credits_balance")
+		delete(additionalProperties, "max_concurrency")
+		delete(additionalProperties, "concurrent_requests")
+		delete(additionalProperties, "subscription")
+		delete(additionalProperties, "agent_trial")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

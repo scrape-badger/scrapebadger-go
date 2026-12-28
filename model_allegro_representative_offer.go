@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -26,6 +25,7 @@ type AllegroRepresentativeOffer struct {
 	ViewType string `json:"view_type"`
 	OfferId string `json:"offer_id"`
 	Url string `json:"url"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _AllegroRepresentativeOffer AllegroRepresentativeOffer
@@ -187,6 +187,11 @@ func (o AllegroRepresentativeOffer) ToMap() (map[string]interface{}, error) {
 	toSerialize["view_type"] = o.ViewType
 	toSerialize["offer_id"] = o.OfferId
 	toSerialize["url"] = o.Url
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -218,15 +223,24 @@ func (o *AllegroRepresentativeOffer) UnmarshalJSON(data []byte) (err error) {
 
 	varAllegroRepresentativeOffer := _AllegroRepresentativeOffer{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAllegroRepresentativeOffer)
+	err = json.Unmarshal(data, &varAllegroRepresentativeOffer)
 
 	if err != nil {
 		return err
 	}
 
 	*o = AllegroRepresentativeOffer(varAllegroRepresentativeOffer)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "market")
+		delete(additionalProperties, "product_id")
+		delete(additionalProperties, "view_type")
+		delete(additionalProperties, "offer_id")
+		delete(additionalProperties, "url")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

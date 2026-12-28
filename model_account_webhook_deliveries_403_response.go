@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &AccountWebhookDeliveries403Response{}
 type AccountWebhookDeliveries403Response struct {
 	Error string `json:"error"`
 	Detail string `json:"detail"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _AccountWebhookDeliveries403Response AccountWebhookDeliveries403Response
@@ -106,6 +106,11 @@ func (o AccountWebhookDeliveries403Response) ToMap() (map[string]interface{}, er
 	toSerialize := map[string]interface{}{}
 	toSerialize["error"] = o.Error
 	toSerialize["detail"] = o.Detail
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *AccountWebhookDeliveries403Response) UnmarshalJSON(data []byte) (err er
 
 	varAccountWebhookDeliveries403Response := _AccountWebhookDeliveries403Response{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAccountWebhookDeliveries403Response)
+	err = json.Unmarshal(data, &varAccountWebhookDeliveries403Response)
 
 	if err != nil {
 		return err
 	}
 
 	*o = AccountWebhookDeliveries403Response(varAccountWebhookDeliveries403Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "error")
+		delete(additionalProperties, "detail")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

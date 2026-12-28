@@ -25,7 +25,10 @@ type StreamMonitorUpdate struct {
 	WebhookUrl NullableString `json:"webhook_url,omitempty"`
 	WebhookSecret NullableString `json:"webhook_secret,omitempty"`
 	FilterTypes []string `json:"filter_types,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _StreamMonitorUpdate StreamMonitorUpdate
 
 // NewStreamMonitorUpdate instantiates a new StreamMonitorUpdate object
 // This constructor will assign default values to properties that have it defined,
@@ -306,7 +309,38 @@ func (o StreamMonitorUpdate) ToMap() (map[string]interface{}, error) {
 	if o.FilterTypes != nil {
 		toSerialize["filter_types"] = o.FilterTypes
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *StreamMonitorUpdate) UnmarshalJSON(data []byte) (err error) {
+	varStreamMonitorUpdate := _StreamMonitorUpdate{}
+
+	err = json.Unmarshal(data, &varStreamMonitorUpdate)
+
+	if err != nil {
+		return err
+	}
+
+	*o = StreamMonitorUpdate(varStreamMonitorUpdate)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "usernames")
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "webhook_url")
+		delete(additionalProperties, "webhook_secret")
+		delete(additionalProperties, "filter_types")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableStreamMonitorUpdate struct {

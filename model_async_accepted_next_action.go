@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &AsyncAcceptedNextAction{}
 type AsyncAcceptedNextAction struct {
 	Method string `json:"method"`
 	Url string `json:"url"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _AsyncAcceptedNextAction AsyncAcceptedNextAction
@@ -106,6 +106,11 @@ func (o AsyncAcceptedNextAction) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["method"] = o.Method
 	toSerialize["url"] = o.Url
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *AsyncAcceptedNextAction) UnmarshalJSON(data []byte) (err error) {
 
 	varAsyncAcceptedNextAction := _AsyncAcceptedNextAction{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAsyncAcceptedNextAction)
+	err = json.Unmarshal(data, &varAsyncAcceptedNextAction)
 
 	if err != nil {
 		return err
 	}
 
 	*o = AsyncAcceptedNextAction(varAsyncAcceptedNextAction)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "method")
+		delete(additionalProperties, "url")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

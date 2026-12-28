@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -24,6 +23,7 @@ type AllegroFeatureMention struct {
 	Source string `json:"source"`
 	Start int64 `json:"start"`
 	End int64 `json:"end"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _AllegroFeatureMention AllegroFeatureMention
@@ -133,6 +133,11 @@ func (o AllegroFeatureMention) ToMap() (map[string]interface{}, error) {
 	toSerialize["source"] = o.Source
 	toSerialize["start"] = o.Start
 	toSerialize["end"] = o.End
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -162,15 +167,22 @@ func (o *AllegroFeatureMention) UnmarshalJSON(data []byte) (err error) {
 
 	varAllegroFeatureMention := _AllegroFeatureMention{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAllegroFeatureMention)
+	err = json.Unmarshal(data, &varAllegroFeatureMention)
 
 	if err != nil {
 		return err
 	}
 
 	*o = AllegroFeatureMention(varAllegroFeatureMention)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "source")
+		delete(additionalProperties, "start")
+		delete(additionalProperties, "end")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

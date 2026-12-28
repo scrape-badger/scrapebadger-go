@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &BraveLocalesResponse{}
 type BraveLocalesResponse struct {
 	Countries []BraveLocaleOption `json:"countries"`
 	UiLanguages []BraveLocaleOption `json:"ui_languages"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _BraveLocalesResponse BraveLocalesResponse
@@ -106,6 +106,11 @@ func (o BraveLocalesResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["countries"] = o.Countries
 	toSerialize["ui_languages"] = o.UiLanguages
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *BraveLocalesResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varBraveLocalesResponse := _BraveLocalesResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varBraveLocalesResponse)
+	err = json.Unmarshal(data, &varBraveLocalesResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = BraveLocalesResponse(varBraveLocalesResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "countries")
+		delete(additionalProperties, "ui_languages")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

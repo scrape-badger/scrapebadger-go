@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -39,6 +38,7 @@ type AllegroSellerSummary struct {
 	Excluded int64 `json:"excluded"`
 	CreatedAt NullableString `json:"created_at"`
 	CreatedUtc NullableFloat64 `json:"created_utc"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _AllegroSellerSummary AllegroSellerSummary
@@ -554,6 +554,11 @@ func (o AllegroSellerSummary) ToMap() (map[string]interface{}, error) {
 	toSerialize["excluded"] = o.Excluded
 	toSerialize["created_at"] = o.CreatedAt.Get()
 	toSerialize["created_utc"] = o.CreatedUtc.Get()
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -598,15 +603,37 @@ func (o *AllegroSellerSummary) UnmarshalJSON(data []byte) (err error) {
 
 	varAllegroSellerSummary := _AllegroSellerSummary{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAllegroSellerSummary)
+	err = json.Unmarshal(data, &varAllegroSellerSummary)
 
 	if err != nil {
 		return err
 	}
 
 	*o = AllegroSellerSummary(varAllegroSellerSummary)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "market")
+		delete(additionalProperties, "seller_id")
+		delete(additionalProperties, "login")
+		delete(additionalProperties, "company")
+		delete(additionalProperties, "super_seller")
+		delete(additionalProperties, "recommended")
+		delete(additionalProperties, "not_recommended")
+		delete(additionalProperties, "unique_recommended")
+		delete(additionalProperties, "unique_not_recommended")
+		delete(additionalProperties, "recommended_percent")
+		delete(additionalProperties, "received")
+		delete(additionalProperties, "removed")
+		delete(additionalProperties, "removed_by_admin")
+		delete(additionalProperties, "removed_by_buyer")
+		delete(additionalProperties, "removed_after_compensation")
+		delete(additionalProperties, "excluded")
+		delete(additionalProperties, "created_at")
+		delete(additionalProperties, "created_utc")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

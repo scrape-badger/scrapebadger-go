@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -26,6 +25,7 @@ type VintedPagination struct {
 	TotalEntries int64 `json:"total_entries"`
 	PerPage int64 `json:"per_page"`
 	Time NullableInt64 `json:"time,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _VintedPagination VintedPagination
@@ -206,6 +206,11 @@ func (o VintedPagination) ToMap() (map[string]interface{}, error) {
 	if o.Time.IsSet() {
 		toSerialize["time"] = o.Time.Get()
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -236,15 +241,24 @@ func (o *VintedPagination) UnmarshalJSON(data []byte) (err error) {
 
 	varVintedPagination := _VintedPagination{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varVintedPagination)
+	err = json.Unmarshal(data, &varVintedPagination)
 
 	if err != nil {
 		return err
 	}
 
 	*o = VintedPagination(varVintedPagination)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "current_page")
+		delete(additionalProperties, "total_pages")
+		delete(additionalProperties, "total_entries")
+		delete(additionalProperties, "per_page")
+		delete(additionalProperties, "time")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

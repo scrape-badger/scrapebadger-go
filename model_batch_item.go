@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -24,6 +23,7 @@ type BatchItem struct {
 	Method *string `json:"method,omitempty"`
 	Path string `json:"path"`
 	Query map[string]interface{} `json:"query,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _BatchItem BatchItem
@@ -156,6 +156,11 @@ func (o BatchItem) ToMap() (map[string]interface{}, error) {
 	if o.Query != nil {
 		toSerialize["query"] = o.Query
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -183,15 +188,22 @@ func (o *BatchItem) UnmarshalJSON(data []byte) (err error) {
 
 	varBatchItem := _BatchItem{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varBatchItem)
+	err = json.Unmarshal(data, &varBatchItem)
 
 	if err != nil {
 		return err
 	}
 
 	*o = BatchItem(varBatchItem)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "method")
+		delete(additionalProperties, "path")
+		delete(additionalProperties, "query")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

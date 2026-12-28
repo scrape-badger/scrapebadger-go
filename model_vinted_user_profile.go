@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -41,6 +40,7 @@ type VintedUserProfile struct {
 	LastLogedOnTs NullableString `json:"last_loged_on_ts,omitempty"`
 	ProfileUrl NullableString `json:"profile_url,omitempty"`
 	Locale NullableString `json:"locale,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _VintedUserProfile VintedUserProfile
@@ -862,6 +862,11 @@ func (o VintedUserProfile) ToMap() (map[string]interface{}, error) {
 	if o.Locale.IsSet() {
 		toSerialize["locale"] = o.Locale.Get()
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -890,15 +895,39 @@ func (o *VintedUserProfile) UnmarshalJSON(data []byte) (err error) {
 
 	varVintedUserProfile := _VintedUserProfile{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varVintedUserProfile)
+	err = json.Unmarshal(data, &varVintedUserProfile)
 
 	if err != nil {
 		return err
 	}
 
 	*o = VintedUserProfile(varVintedUserProfile)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "login")
+		delete(additionalProperties, "photo_url")
+		delete(additionalProperties, "business")
+		delete(additionalProperties, "country_code")
+		delete(additionalProperties, "city")
+		delete(additionalProperties, "feedback_count")
+		delete(additionalProperties, "feedback_reputation")
+		delete(additionalProperties, "positive_feedback_count")
+		delete(additionalProperties, "neutral_feedback_count")
+		delete(additionalProperties, "negative_feedback_count")
+		delete(additionalProperties, "item_count")
+		delete(additionalProperties, "total_items_count")
+		delete(additionalProperties, "followers_count")
+		delete(additionalProperties, "following_count")
+		delete(additionalProperties, "is_online")
+		delete(additionalProperties, "is_on_holiday")
+		delete(additionalProperties, "last_loged_on_ts")
+		delete(additionalProperties, "profile_url")
+		delete(additionalProperties, "locale")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

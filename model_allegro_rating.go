@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -40,6 +39,7 @@ type AllegroRating struct {
 	CreatedUtc float64 `json:"created_utc"`
 	UpdatedAt NullableString `json:"updated_at"`
 	UpdatedUtc NullableFloat64 `json:"updated_utc"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _AllegroRating AllegroRating
@@ -686,6 +686,11 @@ func (o AllegroRating) ToMap() (map[string]interface{}, error) {
 	toSerialize["created_utc"] = o.CreatedUtc
 	toSerialize["updated_at"] = o.UpdatedAt.Get()
 	toSerialize["updated_utc"] = o.UpdatedUtc.Get()
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -724,15 +729,38 @@ func (o *AllegroRating) UnmarshalJSON(data []byte) (err error) {
 
 	varAllegroRating := _AllegroRating{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAllegroRating)
+	err = json.Unmarshal(data, &varAllegroRating)
 
 	if err != nil {
 		return err
 	}
 
 	*o = AllegroRating(varAllegroRating)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "translated_comment")
+		delete(additionalProperties, "translation_language")
+		delete(additionalProperties, "seller_reply")
+		delete(additionalProperties, "edited_at")
+		delete(additionalProperties, "edited_utc")
+		delete(additionalProperties, "exclusion_code")
+		delete(additionalProperties, "exclusion_description")
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "recommended")
+		delete(additionalProperties, "comment")
+		delete(additionalProperties, "language")
+		delete(additionalProperties, "rated_again")
+		delete(additionalProperties, "excluded")
+		delete(additionalProperties, "reasons")
+		delete(additionalProperties, "offers")
+		delete(additionalProperties, "created_at")
+		delete(additionalProperties, "created_utc")
+		delete(additionalProperties, "updated_at")
+		delete(additionalProperties, "updated_utc")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

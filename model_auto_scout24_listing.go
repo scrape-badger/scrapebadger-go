@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -86,6 +85,7 @@ type AutoScout24Listing struct {
 	WltpValues []string `json:"wltp_values,omitempty"`
 	// Additional native vehicle attributes, including localized labels.
 	Vehicle map[string]interface{} `json:"vehicle,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _AutoScout24Listing AutoScout24Listing
@@ -2743,6 +2743,11 @@ func (o AutoScout24Listing) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Vehicle) {
 		toSerialize["vehicle"] = o.Vehicle
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -2773,15 +2778,82 @@ func (o *AutoScout24Listing) UnmarshalJSON(data []byte) (err error) {
 
 	varAutoScout24Listing := _AutoScout24Listing{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAutoScout24Listing)
+	err = json.Unmarshal(data, &varAutoScout24Listing)
 
 	if err != nil {
 		return err
 	}
 
 	*o = AutoScout24Listing(varAutoScout24Listing)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "cross_reference_id")
+		delete(additionalProperties, "position")
+		delete(additionalProperties, "title")
+		delete(additionalProperties, "url")
+		delete(additionalProperties, "images")
+		delete(additionalProperties, "online_purchase_images")
+		delete(additionalProperties, "price")
+		delete(additionalProperties, "currency")
+		delete(additionalProperties, "price_formatted")
+		delete(additionalProperties, "price_evaluation")
+		delete(additionalProperties, "price_evaluation_enabled")
+		delete(additionalProperties, "price_details")
+		delete(additionalProperties, "old_price_formatted")
+		delete(additionalProperties, "is_super_deal")
+		delete(additionalProperties, "is_conditional_price")
+		delete(additionalProperties, "vat_label_required")
+		delete(additionalProperties, "make")
+		delete(additionalProperties, "model")
+		delete(additionalProperties, "model_id")
+		delete(additionalProperties, "model_group")
+		delete(additionalProperties, "variant")
+		delete(additionalProperties, "motor_type")
+		delete(additionalProperties, "version")
+		delete(additionalProperties, "subtitle")
+		delete(additionalProperties, "article_type")
+		delete(additionalProperties, "offer_type")
+		delete(additionalProperties, "fuel")
+		delete(additionalProperties, "fuel_type")
+		delete(additionalProperties, "transmission")
+		delete(additionalProperties, "mileage_km")
+		delete(additionalProperties, "first_registration")
+		delete(additionalProperties, "registration_year")
+		delete(additionalProperties, "registration_month")
+		delete(additionalProperties, "power_kw")
+		delete(additionalProperties, "power_hp")
+		delete(additionalProperties, "displacement_cc")
+		delete(additionalProperties, "is_damaged")
+		delete(additionalProperties, "available_now")
+		delete(additionalProperties, "available_at")
+		delete(additionalProperties, "available_utc")
+		delete(additionalProperties, "availability_in_days")
+		delete(additionalProperties, "location")
+		delete(additionalProperties, "seller")
+		delete(additionalProperties, "rating")
+		delete(additionalProperties, "rating_count")
+		delete(additionalProperties, "ratings_enabled")
+		delete(additionalProperties, "leasing")
+		delete(additionalProperties, "seals")
+		delete(additionalProperties, "online_purchase")
+		delete(additionalProperties, "electric_vehicle_banner")
+		delete(additionalProperties, "is_deliverable")
+		delete(additionalProperties, "has_video")
+		delete(additionalProperties, "has_360_image")
+		delete(additionalProperties, "interest_level")
+		delete(additionalProperties, "is_trending")
+		delete(additionalProperties, "ad_tier")
+		delete(additionalProperties, "result_type")
+		delete(additionalProperties, "result_section")
+		delete(additionalProperties, "special_conditions")
+		delete(additionalProperties, "vehicle_details")
+		delete(additionalProperties, "wltp_values")
+		delete(additionalProperties, "vehicle")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

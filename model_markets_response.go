@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -22,6 +21,7 @@ var _ MappedNullable = &MarketsResponse{}
 // MarketsResponse Envelope returned by the market reference endpoint.
 type MarketsResponse struct {
 	Markets []map[string]interface{} `json:"markets"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _MarketsResponse MarketsResponse
@@ -79,6 +79,11 @@ func (o MarketsResponse) MarshalJSON() ([]byte, error) {
 func (o MarketsResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["markets"] = o.Markets
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -106,15 +111,20 @@ func (o *MarketsResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varMarketsResponse := _MarketsResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varMarketsResponse)
+	err = json.Unmarshal(data, &varMarketsResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = MarketsResponse(varMarketsResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "markets")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

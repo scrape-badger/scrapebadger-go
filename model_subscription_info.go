@@ -13,7 +13,6 @@ package scrapebadger
 import (
 	"encoding/json"
 	"time"
-	"bytes"
 	"fmt"
 )
 
@@ -34,6 +33,7 @@ type SubscriptionInfo struct {
 	PendingPlanCode NullableString `json:"pending_plan_code,omitempty"`
 	PendingPlanTitle NullableString `json:"pending_plan_title,omitempty"`
 	PendingChangeEffectiveAt NullableTime `json:"pending_change_effective_at,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _SubscriptionInfo SubscriptionInfo
@@ -517,6 +517,11 @@ func (o SubscriptionInfo) ToMap() (map[string]interface{}, error) {
 	if o.PendingChangeEffectiveAt.IsSet() {
 		toSerialize["pending_change_effective_at"] = o.PendingChangeEffectiveAt.Get()
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -547,15 +552,31 @@ func (o *SubscriptionInfo) UnmarshalJSON(data []byte) (err error) {
 
 	varSubscriptionInfo := _SubscriptionInfo{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varSubscriptionInfo)
+	err = json.Unmarshal(data, &varSubscriptionInfo)
 
 	if err != nil {
 		return err
 	}
 
 	*o = SubscriptionInfo(varSubscriptionInfo)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "plan_code")
+		delete(additionalProperties, "plan_title")
+		delete(additionalProperties, "billing_cadence")
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "current_period_start")
+		delete(additionalProperties, "current_period_end")
+		delete(additionalProperties, "cancel_at_period_end")
+		delete(additionalProperties, "cancel_effective_at")
+		delete(additionalProperties, "monthly_credits")
+		delete(additionalProperties, "pending_plan_code")
+		delete(additionalProperties, "pending_plan_title")
+		delete(additionalProperties, "pending_change_effective_at")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -31,6 +30,7 @@ type VintedSellerSummary struct {
 	Location NullableString `json:"location,omitempty"`
 	LastSeen NullableString `json:"last_seen,omitempty"`
 	Badges []string `json:"badges,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _VintedSellerSummary VintedSellerSummary
@@ -453,6 +453,11 @@ func (o VintedSellerSummary) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Badges) {
 		toSerialize["badges"] = o.Badges
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -480,15 +485,29 @@ func (o *VintedSellerSummary) UnmarshalJSON(data []byte) (err error) {
 
 	varVintedSellerSummary := _VintedSellerSummary{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varVintedSellerSummary)
+	err = json.Unmarshal(data, &varVintedSellerSummary)
 
 	if err != nil {
 		return err
 	}
 
 	*o = VintedSellerSummary(varVintedSellerSummary)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "login")
+		delete(additionalProperties, "photo_url")
+		delete(additionalProperties, "business")
+		delete(additionalProperties, "feedback_count")
+		delete(additionalProperties, "feedback_reputation")
+		delete(additionalProperties, "item_count")
+		delete(additionalProperties, "location")
+		delete(additionalProperties, "last_seen")
+		delete(additionalProperties, "badges")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

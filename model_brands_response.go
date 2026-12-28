@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &BrandsResponse{}
 type BrandsResponse struct {
 	Brands []VintedBrand `json:"brands"`
 	Pagination NullableVintedPagination `json:"pagination,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _BrandsResponse BrandsResponse
@@ -125,6 +125,11 @@ func (o BrandsResponse) ToMap() (map[string]interface{}, error) {
 	if o.Pagination.IsSet() {
 		toSerialize["pagination"] = o.Pagination.Get()
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -152,15 +157,21 @@ func (o *BrandsResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varBrandsResponse := _BrandsResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varBrandsResponse)
+	err = json.Unmarshal(data, &varBrandsResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = BrandsResponse(varBrandsResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "brands")
+		delete(additionalProperties, "pagination")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

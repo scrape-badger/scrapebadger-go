@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -24,6 +23,7 @@ type FilterRuleValidateResponse struct {
 	Valid bool `json:"valid"`
 	Query string `json:"query"`
 	Error NullableString `json:"error,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _FilterRuleValidateResponse FilterRuleValidateResponse
@@ -152,6 +152,11 @@ func (o FilterRuleValidateResponse) ToMap() (map[string]interface{}, error) {
 	if o.Error.IsSet() {
 		toSerialize["error"] = o.Error.Get()
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -180,15 +185,22 @@ func (o *FilterRuleValidateResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varFilterRuleValidateResponse := _FilterRuleValidateResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varFilterRuleValidateResponse)
+	err = json.Unmarshal(data, &varFilterRuleValidateResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = FilterRuleValidateResponse(varFilterRuleValidateResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "valid")
+		delete(additionalProperties, "query")
+		delete(additionalProperties, "error")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

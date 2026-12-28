@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -24,6 +23,7 @@ type AllegroCategoryNode struct {
 	Id string `json:"id"`
 	Name string `json:"name"`
 	Alias string `json:"alias"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _AllegroCategoryNode AllegroCategoryNode
@@ -133,6 +133,11 @@ func (o AllegroCategoryNode) ToMap() (map[string]interface{}, error) {
 	toSerialize["id"] = o.Id
 	toSerialize["name"] = o.Name
 	toSerialize["alias"] = o.Alias
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -162,15 +167,22 @@ func (o *AllegroCategoryNode) UnmarshalJSON(data []byte) (err error) {
 
 	varAllegroCategoryNode := _AllegroCategoryNode{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAllegroCategoryNode)
+	err = json.Unmarshal(data, &varAllegroCategoryNode)
 
 	if err != nil {
 		return err
 	}
 
 	*o = AllegroCategoryNode(varAllegroCategoryNode)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "alias")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &WebhookDeliveries{}
 type WebhookDeliveries struct {
 	Deliveries []WebhookDelivery `json:"deliveries"`
 	WindowHours int64 `json:"window_hours"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _WebhookDeliveries WebhookDeliveries
@@ -106,6 +106,11 @@ func (o WebhookDeliveries) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["deliveries"] = o.Deliveries
 	toSerialize["window_hours"] = o.WindowHours
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *WebhookDeliveries) UnmarshalJSON(data []byte) (err error) {
 
 	varWebhookDeliveries := _WebhookDeliveries{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varWebhookDeliveries)
+	err = json.Unmarshal(data, &varWebhookDeliveries)
 
 	if err != nil {
 		return err
 	}
 
 	*o = WebhookDeliveries(varWebhookDeliveries)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "deliveries")
+		delete(additionalProperties, "window_hours")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

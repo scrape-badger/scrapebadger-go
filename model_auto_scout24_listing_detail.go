@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -108,6 +107,7 @@ type AutoScout24ListingDetail struct {
 	IsListingBoost NullableBool `json:"is_listing_boost,omitempty"`
 	Statistics map[string]interface{} `json:"statistics,omitempty"`
 	InteractionStatistics map[string]interface{} `json:"interaction_statistics,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _AutoScout24ListingDetail AutoScout24ListingDetail
@@ -3588,6 +3588,11 @@ func (o AutoScout24ListingDetail) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.InteractionStatistics) {
 		toSerialize["interaction_statistics"] = o.InteractionStatistics
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -3617,15 +3622,102 @@ func (o *AutoScout24ListingDetail) UnmarshalJSON(data []byte) (err error) {
 
 	varAutoScout24ListingDetail := _AutoScout24ListingDetail{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAutoScout24ListingDetail)
+	err = json.Unmarshal(data, &varAutoScout24ListingDetail)
 
 	if err != nil {
 		return err
 	}
 
 	*o = AutoScout24ListingDetail(varAutoScout24ListingDetail)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "title")
+		delete(additionalProperties, "url")
+		delete(additionalProperties, "description")
+		delete(additionalProperties, "description_html")
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "currency")
+		delete(additionalProperties, "price")
+		delete(additionalProperties, "price_formatted")
+		delete(additionalProperties, "net_price")
+		delete(additionalProperties, "vat_rate")
+		delete(additionalProperties, "is_vat_deductible")
+		delete(additionalProperties, "is_negotiable")
+		delete(additionalProperties, "is_price_on_request")
+		delete(additionalProperties, "is_final_price")
+		delete(additionalProperties, "median_price")
+		delete(additionalProperties, "price_evaluation")
+		delete(additionalProperties, "price_details")
+		delete(additionalProperties, "prices")
+		delete(additionalProperties, "super_deal")
+		delete(additionalProperties, "make")
+		delete(additionalProperties, "model")
+		delete(additionalProperties, "variant")
+		delete(additionalProperties, "version")
+		delete(additionalProperties, "mileage_km")
+		delete(additionalProperties, "first_registration")
+		delete(additionalProperties, "registration_year")
+		delete(additionalProperties, "registration_month")
+		delete(additionalProperties, "power_kw")
+		delete(additionalProperties, "power_hp")
+		delete(additionalProperties, "displacement_cc")
+		delete(additionalProperties, "transmission")
+		delete(additionalProperties, "body_type")
+		delete(additionalProperties, "fuel")
+		delete(additionalProperties, "fuel_type")
+		delete(additionalProperties, "seats")
+		delete(additionalProperties, "doors")
+		delete(additionalProperties, "vehicle")
+		delete(additionalProperties, "equipment")
+		delete(additionalProperties, "images")
+		delete(additionalProperties, "header_image")
+		delete(additionalProperties, "image_alt_text")
+		delete(additionalProperties, "is_cover_image_placeholder")
+		delete(additionalProperties, "cover_image_attractiveness")
+		delete(additionalProperties, "youtube_link")
+		delete(additionalProperties, "twinner_url")
+		delete(additionalProperties, "has_360_view")
+		delete(additionalProperties, "three_sixty")
+		delete(additionalProperties, "vehicle_report")
+		delete(additionalProperties, "partner_integrations")
+		delete(additionalProperties, "seller")
+		delete(additionalProperties, "location")
+		delete(additionalProperties, "ratings")
+		delete(additionalProperties, "rating")
+		delete(additionalProperties, "rating_count")
+		delete(additionalProperties, "recommend_percentage")
+		delete(additionalProperties, "whatsapp_number")
+		delete(additionalProperties, "identifier")
+		delete(additionalProperties, "article_type")
+		delete(additionalProperties, "vehicle_type")
+		delete(additionalProperties, "is_new")
+		delete(additionalProperties, "is_deliverable")
+		delete(additionalProperties, "availability")
+		delete(additionalProperties, "available_at")
+		delete(additionalProperties, "available_utc")
+		delete(additionalProperties, "created_at")
+		delete(additionalProperties, "created_utc")
+		delete(additionalProperties, "leasing_details")
+		delete(additionalProperties, "warranty")
+		delete(additionalProperties, "has_warranty")
+		delete(additionalProperties, "financing_flags")
+		delete(additionalProperties, "financing_and_insurance")
+		delete(additionalProperties, "online_purchase")
+		delete(additionalProperties, "seals")
+		delete(additionalProperties, "special_conditions")
+		delete(additionalProperties, "search_result_type")
+		delete(additionalProperties, "ad_tier")
+		delete(additionalProperties, "applied_ad_tier")
+		delete(additionalProperties, "has_premium_listing_treatment")
+		delete(additionalProperties, "is_trending")
+		delete(additionalProperties, "is_listing_boost")
+		delete(additionalProperties, "statistics")
+		delete(additionalProperties, "interaction_statistics")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

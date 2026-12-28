@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -28,6 +27,7 @@ type AsyncAccepted struct {
 	Detail *string `json:"detail,omitempty"`
 	// Only on a poll of a call submitted with a callback: the delivery state so far (`status`, `attempts`, `last_error`).
 	Callback map[string]interface{} `json:"callback,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _AsyncAccepted AsyncAccepted
@@ -233,6 +233,11 @@ func (o AsyncAccepted) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Callback) {
 		toSerialize["callback"] = o.Callback
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -263,15 +268,25 @@ func (o *AsyncAccepted) UnmarshalJSON(data []byte) (err error) {
 
 	varAsyncAccepted := _AsyncAccepted{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAsyncAccepted)
+	err = json.Unmarshal(data, &varAsyncAccepted)
 
 	if err != nil {
 		return err
 	}
 
 	*o = AsyncAccepted(varAsyncAccepted)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "request_id")
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "retry_after_seconds")
+		delete(additionalProperties, "next_action")
+		delete(additionalProperties, "detail")
+		delete(additionalProperties, "callback")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

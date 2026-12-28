@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -25,6 +24,7 @@ type GoogleResolveResponse struct {
 	Results []GoogleResolveRow `json:"results"`
 	// The smallest `retry_after_seconds` among the rows that are not ready. Null when every row is resolved or failed.
 	RetryAfterSeconds NullableInt64 `json:"retry_after_seconds,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GoogleResolveResponse GoogleResolveResponse
@@ -127,6 +127,11 @@ func (o GoogleResolveResponse) ToMap() (map[string]interface{}, error) {
 	if o.RetryAfterSeconds.IsSet() {
 		toSerialize["retry_after_seconds"] = o.RetryAfterSeconds.Get()
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -154,15 +159,21 @@ func (o *GoogleResolveResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varGoogleResolveResponse := _GoogleResolveResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGoogleResolveResponse)
+	err = json.Unmarshal(data, &varGoogleResolveResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GoogleResolveResponse(varGoogleResolveResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "results")
+		delete(additionalProperties, "retry_after_seconds")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

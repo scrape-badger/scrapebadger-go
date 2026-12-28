@@ -263,6 +263,7 @@ func (a *GeminiAPIService) GeminiAskGeminiAQuestionExecute(r ApiGeminiAskGeminiA
 type ApiGeminiAskGeminiAQuestionPostRequest struct {
 	ctx context.Context
 	ApiService *GeminiAPIService
+	geminiAskRequest *GeminiAskRequest
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -270,6 +271,11 @@ type ApiGeminiAskGeminiAQuestionPostRequest struct {
 	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
+}
+
+func (r ApiGeminiAskGeminiAQuestionPostRequest) GeminiAskRequest(geminiAskRequest GeminiAskRequest) ApiGeminiAskGeminiAQuestionPostRequest {
+	r.geminiAskRequest = &geminiAskRequest
+	return r
 }
 
 // &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
@@ -353,6 +359,9 @@ func (a *GeminiAPIService) GeminiAskGeminiAQuestionPostExecute(r ApiGeminiAskGem
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.geminiAskRequest == nil {
+		return localVarReturnValue, nil, reportError("geminiAskRequest is required and must be specified")
+	}
 
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
@@ -367,7 +376,7 @@ func (a *GeminiAPIService) GeminiAskGeminiAQuestionPostExecute(r ApiGeminiAskGem
 		parameterAddToHeaderOrQuery(localVarQueryParams, "idempotency_key", r.idempotencyKey2, "form", "")
 	}
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -392,6 +401,8 @@ func (a *GeminiAPIService) GeminiAskGeminiAQuestionPostExecute(r ApiGeminiAskGem
 	if r.idempotencyKey != nil {
 		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
+	// body params
+	localVarPostBody = r.geminiAskRequest
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -941,6 +952,7 @@ func (a *GeminiAPIService) GeminiMeasureABrandSVisibilityInAGeminiAnswerExecute(
 type ApiGeminiMeasureABrandSVisibilityInAGeminiAnswerPostRequest struct {
 	ctx context.Context
 	ApiService *GeminiAPIService
+	geminiBrandVisibilityRequest *GeminiBrandVisibilityRequest
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -948,6 +960,11 @@ type ApiGeminiMeasureABrandSVisibilityInAGeminiAnswerPostRequest struct {
 	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
+}
+
+func (r ApiGeminiMeasureABrandSVisibilityInAGeminiAnswerPostRequest) GeminiBrandVisibilityRequest(geminiBrandVisibilityRequest GeminiBrandVisibilityRequest) ApiGeminiMeasureABrandSVisibilityInAGeminiAnswerPostRequest {
+	r.geminiBrandVisibilityRequest = &geminiBrandVisibilityRequest
+	return r
 }
 
 // &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
@@ -1031,6 +1048,9 @@ func (a *GeminiAPIService) GeminiMeasureABrandSVisibilityInAGeminiAnswerPostExec
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.geminiBrandVisibilityRequest == nil {
+		return localVarReturnValue, nil, reportError("geminiBrandVisibilityRequest is required and must be specified")
+	}
 
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
@@ -1045,7 +1065,7 @@ func (a *GeminiAPIService) GeminiMeasureABrandSVisibilityInAGeminiAnswerPostExec
 		parameterAddToHeaderOrQuery(localVarQueryParams, "idempotency_key", r.idempotencyKey2, "form", "")
 	}
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1070,6 +1090,8 @@ func (a *GeminiAPIService) GeminiMeasureABrandSVisibilityInAGeminiAnswerPostExec
 	if r.idempotencyKey != nil {
 		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
+	// body params
+	localVarPostBody = r.geminiBrandVisibilityRequest
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {

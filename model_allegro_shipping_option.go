@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -25,6 +24,7 @@ type AllegroShippingOption struct {
 	Country string `json:"country"`
 	Price string `json:"price"`
 	Currency string `json:"currency"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _AllegroShippingOption AllegroShippingOption
@@ -160,6 +160,11 @@ func (o AllegroShippingOption) ToMap() (map[string]interface{}, error) {
 	toSerialize["country"] = o.Country
 	toSerialize["price"] = o.Price
 	toSerialize["currency"] = o.Currency
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -190,15 +195,23 @@ func (o *AllegroShippingOption) UnmarshalJSON(data []byte) (err error) {
 
 	varAllegroShippingOption := _AllegroShippingOption{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAllegroShippingOption)
+	err = json.Unmarshal(data, &varAllegroShippingOption)
 
 	if err != nil {
 		return err
 	}
 
 	*o = AllegroShippingOption(varAllegroShippingOption)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "label")
+		delete(additionalProperties, "country")
+		delete(additionalProperties, "price")
+		delete(additionalProperties, "currency")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -28,6 +27,7 @@ type AllegroFeature struct {
 	Positive int64 `json:"positive"`
 	Negative int64 `json:"negative"`
 	Neutral int64 `json:"neutral"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _AllegroFeature AllegroFeature
@@ -241,6 +241,11 @@ func (o AllegroFeature) ToMap() (map[string]interface{}, error) {
 	toSerialize["positive"] = o.Positive
 	toSerialize["negative"] = o.Negative
 	toSerialize["neutral"] = o.Neutral
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -274,15 +279,26 @@ func (o *AllegroFeature) UnmarshalJSON(data []byte) (err error) {
 
 	varAllegroFeature := _AllegroFeature{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAllegroFeature)
+	err = json.Unmarshal(data, &varAllegroFeature)
 
 	if err != nil {
 		return err
 	}
 
 	*o = AllegroFeature(varAllegroFeature)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "label")
+		delete(additionalProperties, "sentiment")
+		delete(additionalProperties, "mentions")
+		delete(additionalProperties, "positive")
+		delete(additionalProperties, "negative")
+		delete(additionalProperties, "neutral")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

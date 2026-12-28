@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -45,6 +44,7 @@ type VintedItemSummary struct {
 	User NullableVintedUserSummary `json:"user,omitempty"`
 	Photo NullableVintedPhoto `json:"photo,omitempty"`
 	Photos []VintedPhoto `json:"photos,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _VintedItemSummary VintedItemSummary
@@ -956,6 +956,11 @@ func (o VintedItemSummary) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Photos) {
 		toSerialize["photos"] = o.Photos
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -986,15 +991,41 @@ func (o *VintedItemSummary) UnmarshalJSON(data []byte) (err error) {
 
 	varVintedItemSummary := _VintedItemSummary{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varVintedItemSummary)
+	err = json.Unmarshal(data, &varVintedItemSummary)
 
 	if err != nil {
 		return err
 	}
 
 	*o = VintedItemSummary(varVintedItemSummary)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "title")
+		delete(additionalProperties, "price")
+		delete(additionalProperties, "brand_title")
+		delete(additionalProperties, "display_title")
+		delete(additionalProperties, "display_subtitle")
+		delete(additionalProperties, "size_title")
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "url")
+		delete(additionalProperties, "path")
+		delete(additionalProperties, "is_visible")
+		delete(additionalProperties, "promoted")
+		delete(additionalProperties, "favourite_count")
+		delete(additionalProperties, "view_count")
+		delete(additionalProperties, "service_fee")
+		delete(additionalProperties, "total_item_price")
+		delete(additionalProperties, "content_source")
+		delete(additionalProperties, "seller_country_code")
+		delete(additionalProperties, "similarity_score")
+		delete(additionalProperties, "user")
+		delete(additionalProperties, "photo")
+		delete(additionalProperties, "photos")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

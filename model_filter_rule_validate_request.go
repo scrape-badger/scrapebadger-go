@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -22,6 +21,7 @@ var _ MappedNullable = &FilterRuleValidateRequest{}
 // FilterRuleValidateRequest Validate a Twitter search query.
 type FilterRuleValidateRequest struct {
 	Query string `json:"query"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _FilterRuleValidateRequest FilterRuleValidateRequest
@@ -79,6 +79,11 @@ func (o FilterRuleValidateRequest) MarshalJSON() ([]byte, error) {
 func (o FilterRuleValidateRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["query"] = o.Query
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -106,15 +111,20 @@ func (o *FilterRuleValidateRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varFilterRuleValidateRequest := _FilterRuleValidateRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varFilterRuleValidateRequest)
+	err = json.Unmarshal(data, &varFilterRuleValidateRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = FilterRuleValidateRequest(varFilterRuleValidateRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "query")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &GoogleResolveRequest{}
 type GoogleResolveRequest struct {
 	// The results to resolve, 1 to 25. Each needs a `link_token`. Any other field (`position`, `title`, your own id) is returned unchanged on its row, so the `organic_results` items of a search response can be sent as they are.
 	Results []GoogleResolveItem `json:"results"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GoogleResolveRequest GoogleResolveRequest
@@ -80,6 +80,11 @@ func (o GoogleResolveRequest) MarshalJSON() ([]byte, error) {
 func (o GoogleResolveRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["results"] = o.Results
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *GoogleResolveRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varGoogleResolveRequest := _GoogleResolveRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGoogleResolveRequest)
+	err = json.Unmarshal(data, &varGoogleResolveRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GoogleResolveRequest(varGoogleResolveRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "results")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

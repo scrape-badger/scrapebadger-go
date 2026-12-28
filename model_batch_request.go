@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -24,6 +23,7 @@ type BatchRequest struct {
 	Requests []BatchItem `json:"requests"`
 	// Webhook for every item.
 	CallbackUrl NullableString `json:"callback_url,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _BatchRequest BatchRequest
@@ -126,6 +126,11 @@ func (o BatchRequest) ToMap() (map[string]interface{}, error) {
 	if o.CallbackUrl.IsSet() {
 		toSerialize["callback_url"] = o.CallbackUrl.Get()
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -153,15 +158,21 @@ func (o *BatchRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varBatchRequest := _BatchRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varBatchRequest)
+	err = json.Unmarshal(data, &varBatchRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = BatchRequest(varBatchRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "requests")
+		delete(additionalProperties, "callback_url")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

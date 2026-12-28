@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -24,6 +23,7 @@ type UserItemsResponse struct {
 	Items []VintedItemSummary `json:"items"`
 	Pagination VintedPagination `json:"pagination"`
 	Market string `json:"market"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _UserItemsResponse UserItemsResponse
@@ -133,6 +133,11 @@ func (o UserItemsResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize["items"] = o.Items
 	toSerialize["pagination"] = o.Pagination
 	toSerialize["market"] = o.Market
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -162,15 +167,22 @@ func (o *UserItemsResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varUserItemsResponse := _UserItemsResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varUserItemsResponse)
+	err = json.Unmarshal(data, &varUserItemsResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = UserItemsResponse(varUserItemsResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "items")
+		delete(additionalProperties, "pagination")
+		delete(additionalProperties, "market")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

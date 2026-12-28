@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -41,6 +40,7 @@ type AllegroOpinion struct {
 	Seller string `json:"seller"`
 	Helpful int64 `json:"helpful"`
 	Unhelpful int64 `json:"unhelpful"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _AllegroOpinion AllegroOpinion
@@ -639,6 +639,11 @@ func (o AllegroOpinion) ToMap() (map[string]interface{}, error) {
 	toSerialize["seller"] = o.Seller
 	toSerialize["helpful"] = o.Helpful
 	toSerialize["unhelpful"] = o.Unhelpful
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -682,15 +687,39 @@ func (o *AllegroOpinion) UnmarshalJSON(data []byte) (err error) {
 
 	varAllegroOpinion := _AllegroOpinion{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAllegroOpinion)
+	err = json.Unmarshal(data, &varAllegroOpinion)
 
 	if err != nil {
 		return err
 	}
 
 	*o = AllegroOpinion(varAllegroOpinion)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "rating")
+		delete(additionalProperties, "body")
+		delete(additionalProperties, "published_at")
+		delete(additionalProperties, "published_utc")
+		delete(additionalProperties, "feature_mentions")
+		delete(additionalProperties, "helpful_percent")
+		delete(additionalProperties, "unhelpful_percent")
+		delete(additionalProperties, "flags")
+		delete(additionalProperties, "translated_body")
+		delete(additionalProperties, "translated_pros")
+		delete(additionalProperties, "translated_cons")
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "rating_percent")
+		delete(additionalProperties, "pros")
+		delete(additionalProperties, "cons")
+		delete(additionalProperties, "language")
+		delete(additionalProperties, "source")
+		delete(additionalProperties, "seller")
+		delete(additionalProperties, "helpful")
+		delete(additionalProperties, "unhelpful")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

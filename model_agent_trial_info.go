@@ -13,7 +13,6 @@ package scrapebadger
 import (
 	"encoding/json"
 	"time"
-	"bytes"
 	"fmt"
 )
 
@@ -25,6 +24,7 @@ type AgentTrialInfo struct {
 	CreditsRemaining int64 `json:"credits_remaining"`
 	ExpiresAt NullableTime `json:"expires_at,omitempty"`
 	ClaimUrl string `json:"claim_url"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _AgentTrialInfo AgentTrialInfo
@@ -153,6 +153,11 @@ func (o AgentTrialInfo) ToMap() (map[string]interface{}, error) {
 		toSerialize["expires_at"] = o.ExpiresAt.Get()
 	}
 	toSerialize["claim_url"] = o.ClaimUrl
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -181,15 +186,22 @@ func (o *AgentTrialInfo) UnmarshalJSON(data []byte) (err error) {
 
 	varAgentTrialInfo := _AgentTrialInfo{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAgentTrialInfo)
+	err = json.Unmarshal(data, &varAgentTrialInfo)
 
 	if err != nil {
 		return err
 	}
 
 	*o = AgentTrialInfo(varAgentTrialInfo)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "credits_remaining")
+		delete(additionalProperties, "expires_at")
+		delete(additionalProperties, "claim_url")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

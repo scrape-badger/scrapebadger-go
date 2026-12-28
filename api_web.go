@@ -26,6 +26,7 @@ type WebAPIService service
 type ApiWebDetectAntiBotAndCaptchaSystemsRequest struct {
 	ctx context.Context
 	ApiService *WebAPIService
+	webDetectRequest *WebDetectRequest
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -33,6 +34,11 @@ type ApiWebDetectAntiBotAndCaptchaSystemsRequest struct {
 	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
+}
+
+func (r ApiWebDetectAntiBotAndCaptchaSystemsRequest) WebDetectRequest(webDetectRequest WebDetectRequest) ApiWebDetectAntiBotAndCaptchaSystemsRequest {
+	r.webDetectRequest = &webDetectRequest
+	return r
 }
 
 // &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
@@ -120,6 +126,9 @@ func (a *WebAPIService) WebDetectAntiBotAndCaptchaSystemsExecute(r ApiWebDetectA
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.webDetectRequest == nil {
+		return localVarReturnValue, nil, reportError("webDetectRequest is required and must be specified")
+	}
 
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
@@ -134,7 +143,7 @@ func (a *WebAPIService) WebDetectAntiBotAndCaptchaSystemsExecute(r ApiWebDetectA
 		parameterAddToHeaderOrQuery(localVarQueryParams, "idempotency_key", r.idempotencyKey2, "form", "")
 	}
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -159,6 +168,8 @@ func (a *WebAPIService) WebDetectAntiBotAndCaptchaSystemsExecute(r ApiWebDetectA
 	if r.idempotencyKey != nil {
 		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
+	// body params
+	localVarPostBody = r.webDetectRequest
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -555,6 +566,7 @@ func (a *WebAPIService) WebPollAnAutoUnblockDiscoveryJobExecute(r ApiWebPollAnAu
 type ApiWebScrapeAUrlRequest struct {
 	ctx context.Context
 	ApiService *WebAPIService
+	webScrapeRequest *WebScrapeRequest
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -562,6 +574,11 @@ type ApiWebScrapeAUrlRequest struct {
 	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
+}
+
+func (r ApiWebScrapeAUrlRequest) WebScrapeRequest(webScrapeRequest WebScrapeRequest) ApiWebScrapeAUrlRequest {
+	r.webScrapeRequest = &webScrapeRequest
+	return r
 }
 
 // &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
@@ -664,6 +681,9 @@ func (a *WebAPIService) WebScrapeAUrlExecute(r ApiWebScrapeAUrlRequest) (interfa
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.webScrapeRequest == nil {
+		return localVarReturnValue, nil, reportError("webScrapeRequest is required and must be specified")
+	}
 
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
@@ -678,7 +698,7 @@ func (a *WebAPIService) WebScrapeAUrlExecute(r ApiWebScrapeAUrlRequest) (interfa
 		parameterAddToHeaderOrQuery(localVarQueryParams, "idempotency_key", r.idempotencyKey2, "form", "")
 	}
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -703,6 +723,8 @@ func (a *WebAPIService) WebScrapeAUrlExecute(r ApiWebScrapeAUrlRequest) (interfa
 	if r.idempotencyKey != nil {
 		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
+	// body params
+	localVarPostBody = r.webScrapeRequest
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {

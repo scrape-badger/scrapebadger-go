@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &VintedStatus{}
 type VintedStatus struct {
 	Id int64 `json:"id"`
 	Title string `json:"title"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _VintedStatus VintedStatus
@@ -106,6 +106,11 @@ func (o VintedStatus) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["id"] = o.Id
 	toSerialize["title"] = o.Title
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *VintedStatus) UnmarshalJSON(data []byte) (err error) {
 
 	varVintedStatus := _VintedStatus{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varVintedStatus)
+	err = json.Unmarshal(data, &varVintedStatus)
 
 	if err != nil {
 		return err
 	}
 
 	*o = VintedStatus(varVintedStatus)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "title")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

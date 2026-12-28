@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -26,6 +25,7 @@ type StreamMonitorCreate struct {
 	WebhookUrl NullableString `json:"webhook_url,omitempty"`
 	WebhookSecret NullableString `json:"webhook_secret,omitempty"`
 	FilterTypes []string `json:"filter_types,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _StreamMonitorCreate StreamMonitorCreate
@@ -235,6 +235,11 @@ func (o StreamMonitorCreate) ToMap() (map[string]interface{}, error) {
 	if o.FilterTypes != nil {
 		toSerialize["filter_types"] = o.FilterTypes
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -263,15 +268,24 @@ func (o *StreamMonitorCreate) UnmarshalJSON(data []byte) (err error) {
 
 	varStreamMonitorCreate := _StreamMonitorCreate{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varStreamMonitorCreate)
+	err = json.Unmarshal(data, &varStreamMonitorCreate)
 
 	if err != nil {
 		return err
 	}
 
 	*o = StreamMonitorCreate(varStreamMonitorCreate)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "usernames")
+		delete(additionalProperties, "webhook_url")
+		delete(additionalProperties, "webhook_secret")
+		delete(additionalProperties, "filter_types")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

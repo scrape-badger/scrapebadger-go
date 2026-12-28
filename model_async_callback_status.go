@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -35,6 +34,7 @@ type AsyncCallbackStatus struct {
 	DeliveredAt NullableInt64 `json:"delivered_at,omitempty"`
 	// Host of the callback URL only (never its path or query).
 	CallbackHost string `json:"callback_host"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _AsyncCallbackStatus AsyncCallbackStatus
@@ -350,6 +350,11 @@ func (o AsyncCallbackStatus) ToMap() (map[string]interface{}, error) {
 		toSerialize["delivered_at"] = o.DeliveredAt.Get()
 	}
 	toSerialize["callback_host"] = o.CallbackHost
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -380,15 +385,27 @@ func (o *AsyncCallbackStatus) UnmarshalJSON(data []byte) (err error) {
 
 	varAsyncCallbackStatus := _AsyncCallbackStatus{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAsyncCallbackStatus)
+	err = json.Unmarshal(data, &varAsyncCallbackStatus)
 
 	if err != nil {
 		return err
 	}
 
 	*o = AsyncCallbackStatus(varAsyncCallbackStatus)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "request_id")
+		delete(additionalProperties, "state")
+		delete(additionalProperties, "attempts")
+		delete(additionalProperties, "last_status")
+		delete(additionalProperties, "last_error")
+		delete(additionalProperties, "next_attempt_at")
+		delete(additionalProperties, "delivered_at")
+		delete(additionalProperties, "callback_host")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

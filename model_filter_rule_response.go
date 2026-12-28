@@ -13,7 +13,6 @@ package scrapebadger
 import (
 	"encoding/json"
 	"time"
-	"bytes"
 	"fmt"
 )
 
@@ -34,6 +33,7 @@ type FilterRuleResponse struct {
 	TotalCreditsBurned float64 `json:"total_credits_burned"`
 	CreatedAt time.Time `json:"created_at"`
 	UpdatedAt time.Time `json:"updated_at"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _FilterRuleResponse FilterRuleResponse
@@ -381,6 +381,11 @@ func (o FilterRuleResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize["total_credits_burned"] = o.TotalCreditsBurned
 	toSerialize["created_at"] = o.CreatedAt
 	toSerialize["updated_at"] = o.UpdatedAt
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -419,15 +424,31 @@ func (o *FilterRuleResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varFilterRuleResponse := _FilterRuleResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varFilterRuleResponse)
+	err = json.Unmarshal(data, &varFilterRuleResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = FilterRuleResponse(varFilterRuleResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "tag")
+		delete(additionalProperties, "query")
+		delete(additionalProperties, "interval_seconds")
+		delete(additionalProperties, "max_results_per_poll")
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "status_reason")
+		delete(additionalProperties, "webhook_url")
+		delete(additionalProperties, "webhook_secret_set")
+		delete(additionalProperties, "total_credits_burned")
+		delete(additionalProperties, "created_at")
+		delete(additionalProperties, "updated_at")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

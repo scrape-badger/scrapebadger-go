@@ -263,6 +263,7 @@ func (a *CopilotAPIService) CopilotAskCopilotAQuestionExecute(r ApiCopilotAskCop
 type ApiCopilotAskCopilotAQuestionPostRequest struct {
 	ctx context.Context
 	ApiService *CopilotAPIService
+	copilotAskRequest *CopilotAskRequest
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -270,6 +271,11 @@ type ApiCopilotAskCopilotAQuestionPostRequest struct {
 	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
+}
+
+func (r ApiCopilotAskCopilotAQuestionPostRequest) CopilotAskRequest(copilotAskRequest CopilotAskRequest) ApiCopilotAskCopilotAQuestionPostRequest {
+	r.copilotAskRequest = &copilotAskRequest
+	return r
 }
 
 // &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
@@ -353,6 +359,9 @@ func (a *CopilotAPIService) CopilotAskCopilotAQuestionPostExecute(r ApiCopilotAs
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.copilotAskRequest == nil {
+		return localVarReturnValue, nil, reportError("copilotAskRequest is required and must be specified")
+	}
 
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
@@ -367,7 +376,7 @@ func (a *CopilotAPIService) CopilotAskCopilotAQuestionPostExecute(r ApiCopilotAs
 		parameterAddToHeaderOrQuery(localVarQueryParams, "idempotency_key", r.idempotencyKey2, "form", "")
 	}
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -392,6 +401,8 @@ func (a *CopilotAPIService) CopilotAskCopilotAQuestionPostExecute(r ApiCopilotAs
 	if r.idempotencyKey != nil {
 		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
+	// body params
+	localVarPostBody = r.copilotAskRequest
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -1134,6 +1145,7 @@ func (a *CopilotAPIService) CopilotMeasureABrandSVisibilityInACopilotAnswerExecu
 type ApiCopilotMeasureABrandSVisibilityInACopilotAnswerPostRequest struct {
 	ctx context.Context
 	ApiService *CopilotAPIService
+	copilotBrandVisibilityRequest *CopilotBrandVisibilityRequest
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -1141,6 +1153,11 @@ type ApiCopilotMeasureABrandSVisibilityInACopilotAnswerPostRequest struct {
 	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
+}
+
+func (r ApiCopilotMeasureABrandSVisibilityInACopilotAnswerPostRequest) CopilotBrandVisibilityRequest(copilotBrandVisibilityRequest CopilotBrandVisibilityRequest) ApiCopilotMeasureABrandSVisibilityInACopilotAnswerPostRequest {
+	r.copilotBrandVisibilityRequest = &copilotBrandVisibilityRequest
+	return r
 }
 
 // &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
@@ -1224,6 +1241,9 @@ func (a *CopilotAPIService) CopilotMeasureABrandSVisibilityInACopilotAnswerPostE
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.copilotBrandVisibilityRequest == nil {
+		return localVarReturnValue, nil, reportError("copilotBrandVisibilityRequest is required and must be specified")
+	}
 
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
@@ -1238,7 +1258,7 @@ func (a *CopilotAPIService) CopilotMeasureABrandSVisibilityInACopilotAnswerPostE
 		parameterAddToHeaderOrQuery(localVarQueryParams, "idempotency_key", r.idempotencyKey2, "form", "")
 	}
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1263,6 +1283,8 @@ func (a *CopilotAPIService) CopilotMeasureABrandSVisibilityInACopilotAnswerPostE
 	if r.idempotencyKey != nil {
 		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
+	// body params
+	localVarPostBody = r.copilotBrandVisibilityRequest
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {

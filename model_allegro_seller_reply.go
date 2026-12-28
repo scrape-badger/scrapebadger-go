@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -27,6 +26,7 @@ type AllegroSellerReply struct {
 	TranslationLanguage string `json:"translation_language"`
 	CreatedAt NullableString `json:"created_at"`
 	CreatedUtc NullableFloat64 `json:"created_utc"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _AllegroSellerReply AllegroSellerReply
@@ -218,6 +218,11 @@ func (o AllegroSellerReply) ToMap() (map[string]interface{}, error) {
 	toSerialize["translation_language"] = o.TranslationLanguage
 	toSerialize["created_at"] = o.CreatedAt.Get()
 	toSerialize["created_utc"] = o.CreatedUtc.Get()
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -250,15 +255,25 @@ func (o *AllegroSellerReply) UnmarshalJSON(data []byte) (err error) {
 
 	varAllegroSellerReply := _AllegroSellerReply{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAllegroSellerReply)
+	err = json.Unmarshal(data, &varAllegroSellerReply)
 
 	if err != nil {
 		return err
 	}
 
 	*o = AllegroSellerReply(varAllegroSellerReply)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "text")
+		delete(additionalProperties, "language")
+		delete(additionalProperties, "translated_text")
+		delete(additionalProperties, "translation_language")
+		delete(additionalProperties, "created_at")
+		delete(additionalProperties, "created_utc")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

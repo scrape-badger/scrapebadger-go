@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &AllegroRatingBucket{}
 type AllegroRatingBucket struct {
 	Count int64 `json:"count"`
 	Percent int64 `json:"percent"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _AllegroRatingBucket AllegroRatingBucket
@@ -106,6 +106,11 @@ func (o AllegroRatingBucket) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["count"] = o.Count
 	toSerialize["percent"] = o.Percent
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *AllegroRatingBucket) UnmarshalJSON(data []byte) (err error) {
 
 	varAllegroRatingBucket := _AllegroRatingBucket{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAllegroRatingBucket)
+	err = json.Unmarshal(data, &varAllegroRatingBucket)
 
 	if err != nil {
 		return err
 	}
 
 	*o = AllegroRatingBucket(varAllegroRatingBucket)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "count")
+		delete(additionalProperties, "percent")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

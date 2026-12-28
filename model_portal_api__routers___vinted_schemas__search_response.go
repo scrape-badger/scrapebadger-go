@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -25,6 +24,7 @@ type PortalApiRoutersVintedSchemasSearchResponse struct {
 	Pagination VintedPagination `json:"pagination"`
 	Market string `json:"market"`
 	SellerCountry NullableString `json:"seller_country,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _PortalApiRoutersVintedSchemasSearchResponse PortalApiRoutersVintedSchemasSearchResponse
@@ -179,6 +179,11 @@ func (o PortalApiRoutersVintedSchemasSearchResponse) ToMap() (map[string]interfa
 	if o.SellerCountry.IsSet() {
 		toSerialize["seller_country"] = o.SellerCountry.Get()
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -208,15 +213,23 @@ func (o *PortalApiRoutersVintedSchemasSearchResponse) UnmarshalJSON(data []byte)
 
 	varPortalApiRoutersVintedSchemasSearchResponse := _PortalApiRoutersVintedSchemasSearchResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varPortalApiRoutersVintedSchemasSearchResponse)
+	err = json.Unmarshal(data, &varPortalApiRoutersVintedSchemasSearchResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = PortalApiRoutersVintedSchemasSearchResponse(varPortalApiRoutersVintedSchemasSearchResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "items")
+		delete(additionalProperties, "pagination")
+		delete(additionalProperties, "market")
+		delete(additionalProperties, "seller_country")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

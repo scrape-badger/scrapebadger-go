@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -25,6 +24,7 @@ type VintedUserSummary struct {
 	Login string `json:"login"`
 	PhotoUrl NullableString `json:"photo_url,omitempty"`
 	Business *bool `json:"business,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _VintedUserSummary VintedUserSummary
@@ -192,6 +192,11 @@ func (o VintedUserSummary) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Business) {
 		toSerialize["business"] = o.Business
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -220,15 +225,23 @@ func (o *VintedUserSummary) UnmarshalJSON(data []byte) (err error) {
 
 	varVintedUserSummary := _VintedUserSummary{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varVintedUserSummary)
+	err = json.Unmarshal(data, &varVintedUserSummary)
 
 	if err != nil {
 		return err
 	}
 
 	*o = VintedUserSummary(varVintedUserSummary)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "login")
+		delete(additionalProperties, "photo_url")
+		delete(additionalProperties, "business")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

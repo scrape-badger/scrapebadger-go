@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -28,6 +27,7 @@ type AllegroRatings struct {
 	NextPage NullableInt64 `json:"next_page"`
 	SellerId string `json:"seller_id"`
 	Ratings []AllegroRating `json:"ratings"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _AllegroRatings AllegroRatings
@@ -243,6 +243,11 @@ func (o AllegroRatings) ToMap() (map[string]interface{}, error) {
 	toSerialize["next_page"] = o.NextPage.Get()
 	toSerialize["seller_id"] = o.SellerId
 	toSerialize["ratings"] = o.Ratings
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -276,15 +281,26 @@ func (o *AllegroRatings) UnmarshalJSON(data []byte) (err error) {
 
 	varAllegroRatings := _AllegroRatings{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAllegroRatings)
+	err = json.Unmarshal(data, &varAllegroRatings)
 
 	if err != nil {
 		return err
 	}
 
 	*o = AllegroRatings(varAllegroRatings)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "market")
+		delete(additionalProperties, "total_results")
+		delete(additionalProperties, "total_pages")
+		delete(additionalProperties, "page")
+		delete(additionalProperties, "next_page")
+		delete(additionalProperties, "seller_id")
+		delete(additionalProperties, "ratings")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

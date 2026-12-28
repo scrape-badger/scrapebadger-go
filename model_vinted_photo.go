@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -28,6 +27,7 @@ type VintedPhoto struct {
 	Width NullableInt64 `json:"width,omitempty"`
 	Height NullableInt64 `json:"height,omitempty"`
 	FullSizeUrl NullableString `json:"full_size_url,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _VintedPhoto VintedPhoto
@@ -330,6 +330,11 @@ func (o VintedPhoto) ToMap() (map[string]interface{}, error) {
 	if o.FullSizeUrl.IsSet() {
 		toSerialize["full_size_url"] = o.FullSizeUrl.Get()
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -358,15 +363,26 @@ func (o *VintedPhoto) UnmarshalJSON(data []byte) (err error) {
 
 	varVintedPhoto := _VintedPhoto{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varVintedPhoto)
+	err = json.Unmarshal(data, &varVintedPhoto)
 
 	if err != nil {
 		return err
 	}
 
 	*o = VintedPhoto(varVintedPhoto)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "url")
+		delete(additionalProperties, "dominant_color")
+		delete(additionalProperties, "is_main")
+		delete(additionalProperties, "width")
+		delete(additionalProperties, "height")
+		delete(additionalProperties, "full_size_url")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

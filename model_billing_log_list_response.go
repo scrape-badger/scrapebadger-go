@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -25,6 +24,7 @@ type BillingLogListResponse struct {
 	Total int64 `json:"total"`
 	Page int64 `json:"page"`
 	PageSize int64 `json:"page_size"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _BillingLogListResponse BillingLogListResponse
@@ -160,6 +160,11 @@ func (o BillingLogListResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize["total"] = o.Total
 	toSerialize["page"] = o.Page
 	toSerialize["page_size"] = o.PageSize
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -190,15 +195,23 @@ func (o *BillingLogListResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varBillingLogListResponse := _BillingLogListResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varBillingLogListResponse)
+	err = json.Unmarshal(data, &varBillingLogListResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = BillingLogListResponse(varBillingLogListResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "logs")
+		delete(additionalProperties, "total")
+		delete(additionalProperties, "page")
+		delete(additionalProperties, "page_size")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

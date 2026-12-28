@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -27,6 +26,7 @@ type FeedbackRequest struct {
 	RequestId NullableString `json:"request_id,omitempty"`
 	Endpoint NullableString `json:"endpoint,omitempty"`
 	Contact NullableString `json:"contact,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _FeedbackRequest FeedbackRequest
@@ -290,6 +290,11 @@ func (o FeedbackRequest) ToMap() (map[string]interface{}, error) {
 	if o.Contact.IsSet() {
 		toSerialize["contact"] = o.Contact.Get()
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -318,15 +323,25 @@ func (o *FeedbackRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varFeedbackRequest := _FeedbackRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varFeedbackRequest)
+	err = json.Unmarshal(data, &varFeedbackRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = FeedbackRequest(varFeedbackRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "summary")
+		delete(additionalProperties, "details")
+		delete(additionalProperties, "request_id")
+		delete(additionalProperties, "endpoint")
+		delete(additionalProperties, "contact")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

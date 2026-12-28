@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -28,6 +27,7 @@ type VintedBrand struct {
 	FavouriteCount *int64 `json:"favourite_count,omitempty"`
 	IsLuxury *bool `json:"is_luxury,omitempty"`
 	Url NullableString `json:"url,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _VintedBrand VintedBrand
@@ -299,6 +299,11 @@ func (o VintedBrand) ToMap() (map[string]interface{}, error) {
 	if o.Url.IsSet() {
 		toSerialize["url"] = o.Url.Get()
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -328,15 +333,26 @@ func (o *VintedBrand) UnmarshalJSON(data []byte) (err error) {
 
 	varVintedBrand := _VintedBrand{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varVintedBrand)
+	err = json.Unmarshal(data, &varVintedBrand)
 
 	if err != nil {
 		return err
 	}
 
 	*o = VintedBrand(varVintedBrand)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "title")
+		delete(additionalProperties, "slug")
+		delete(additionalProperties, "item_count")
+		delete(additionalProperties, "favourite_count")
+		delete(additionalProperties, "is_luxury")
+		delete(additionalProperties, "url")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

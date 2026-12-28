@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -26,6 +25,7 @@ type YelpMarket struct {
 	Domain string `json:"domain"`
 	Language string `json:"language"`
 	Currency string `json:"currency"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _YelpMarket YelpMarket
@@ -187,6 +187,11 @@ func (o YelpMarket) ToMap() (map[string]interface{}, error) {
 	toSerialize["domain"] = o.Domain
 	toSerialize["language"] = o.Language
 	toSerialize["currency"] = o.Currency
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -218,15 +223,24 @@ func (o *YelpMarket) UnmarshalJSON(data []byte) (err error) {
 
 	varYelpMarket := _YelpMarket{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varYelpMarket)
+	err = json.Unmarshal(data, &varYelpMarket)
 
 	if err != nil {
 		return err
 	}
 
 	*o = YelpMarket(varYelpMarket)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "code")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "domain")
+		delete(additionalProperties, "language")
+		delete(additionalProperties, "currency")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

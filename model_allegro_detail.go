@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -101,6 +100,7 @@ type AllegroDetail struct {
 	ReturnDays NullableInt64 `json:"return_days"`
 	SellerRating string `json:"seller_rating"`
 	Reviews []AllegroReview `json:"reviews"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _AllegroDetail AllegroDetail
@@ -2819,6 +2819,11 @@ func (o AllegroDetail) ToMap() (map[string]interface{}, error) {
 	toSerialize["return_days"] = o.ReturnDays.Get()
 	toSerialize["seller_rating"] = o.SellerRating
 	toSerialize["reviews"] = o.Reviews
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -2888,15 +2893,99 @@ func (o *AllegroDetail) UnmarshalJSON(data []byte) (err error) {
 
 	varAllegroDetail := _AllegroDetail{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAllegroDetail)
+	err = json.Unmarshal(data, &varAllegroDetail)
 
 	if err != nil {
 		return err
 	}
 
 	*o = AllegroDetail(varAllegroDetail)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "offer_id")
+		delete(additionalProperties, "product_id")
+		delete(additionalProperties, "title")
+		delete(additionalProperties, "url")
+		delete(additionalProperties, "price")
+		delete(additionalProperties, "currency")
+		delete(additionalProperties, "seller")
+		delete(additionalProperties, "seller_id")
+		delete(additionalProperties, "super_seller")
+		delete(additionalProperties, "rating")
+		delete(additionalProperties, "rating_count")
+		delete(additionalProperties, "parameters")
+		delete(additionalProperties, "offer_status")
+		delete(additionalProperties, "original_title")
+		delete(additionalProperties, "buy_now")
+		delete(additionalProperties, "buyer_count")
+		delete(additionalProperties, "offer_count")
+		delete(additionalProperties, "product_offers_url")
+		delete(additionalProperties, "dispatch_country")
+		delete(additionalProperties, "dispatch_country_name")
+		delete(additionalProperties, "foreign_dispatch")
+		delete(additionalProperties, "handling_time_label")
+		delete(additionalProperties, "cheapest_delivery_price")
+		delete(additionalProperties, "price_with_delivery_label")
+		delete(additionalProperties, "warranty_period_label")
+		delete(additionalProperties, "warranty_type_label")
+		delete(additionalProperties, "implied_warranty_period_label")
+		delete(additionalProperties, "business_implied_warranty_period_label")
+		delete(additionalProperties, "withdrawal_period_label")
+		delete(additionalProperties, "return_cost_label")
+		delete(additionalProperties, "seller_company_verified")
+		delete(additionalProperties, "seller_positive_count_last_year")
+		delete(additionalProperties, "seller_negative_count_last_year")
+		delete(additionalProperties, "seller_positive_percent_last_year")
+		delete(additionalProperties, "seller_negative_percent_last_year")
+		delete(additionalProperties, "started_at")
+		delete(additionalProperties, "started_utc")
+		delete(additionalProperties, "ending_at")
+		delete(additionalProperties, "ending_utc")
+		delete(additionalProperties, "ended_at")
+		delete(additionalProperties, "ended_utc")
+		delete(additionalProperties, "product_name")
+		delete(additionalProperties, "seller_logo")
+		delete(additionalProperties, "pharmacy")
+		delete(additionalProperties, "auction")
+		delete(additionalProperties, "category_id")
+		delete(additionalProperties, "category_name")
+		delete(additionalProperties, "shipping_country")
+		delete(additionalProperties, "gallery")
+		delete(additionalProperties, "shipping_options")
+		delete(additionalProperties, "return_policy_url")
+		delete(additionalProperties, "return_policy_category")
+		delete(additionalProperties, "return_methods")
+		delete(additionalProperties, "popularity")
+		delete(additionalProperties, "popularity_tooltip")
+		delete(additionalProperties, "stock_label")
+		delete(additionalProperties, "stock_type")
+		delete(additionalProperties, "stock_hidden")
+		delete(additionalProperties, "purchase_limit")
+		delete(additionalProperties, "verified_international_seller")
+		delete(additionalProperties, "rating_label")
+		delete(additionalProperties, "review_count")
+		delete(additionalProperties, "deleted_rating_count")
+		delete(additionalProperties, "rating_distribution")
+		delete(additionalProperties, "features")
+		delete(additionalProperties, "breadcrumbs")
+		delete(additionalProperties, "delivery_cost_label")
+		delete(additionalProperties, "seller_url")
+		delete(additionalProperties, "private_seller")
+		delete(additionalProperties, "market")
+		delete(additionalProperties, "gtin")
+		delete(additionalProperties, "brand")
+		delete(additionalProperties, "description")
+		delete(additionalProperties, "images")
+		delete(additionalProperties, "condition")
+		delete(additionalProperties, "availability")
+		delete(additionalProperties, "stock")
+		delete(additionalProperties, "return_days")
+		delete(additionalProperties, "seller_rating")
+		delete(additionalProperties, "reviews")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

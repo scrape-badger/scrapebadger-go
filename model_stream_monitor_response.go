@@ -13,7 +13,6 @@ package scrapebadger
 import (
 	"encoding/json"
 	"time"
-	"bytes"
 	"fmt"
 )
 
@@ -35,6 +34,7 @@ type StreamMonitorResponse struct {
 	PricingTier string `json:"pricing_tier"`
 	CreatedAt time.Time `json:"created_at"`
 	UpdatedAt time.Time `json:"updated_at"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _StreamMonitorResponse StreamMonitorResponse
@@ -412,6 +412,11 @@ func (o StreamMonitorResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize["pricing_tier"] = o.PricingTier
 	toSerialize["created_at"] = o.CreatedAt
 	toSerialize["updated_at"] = o.UpdatedAt
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -451,15 +456,32 @@ func (o *StreamMonitorResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varStreamMonitorResponse := _StreamMonitorResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varStreamMonitorResponse)
+	err = json.Unmarshal(data, &varStreamMonitorResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = StreamMonitorResponse(varStreamMonitorResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "usernames")
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "status_reason")
+		delete(additionalProperties, "webhook_url")
+		delete(additionalProperties, "webhook_secret_set")
+		delete(additionalProperties, "filter_types")
+		delete(additionalProperties, "credits_per_account_per_day")
+		delete(additionalProperties, "estimated_credits_per_day")
+		delete(additionalProperties, "pricing_tier")
+		delete(additionalProperties, "created_at")
+		delete(additionalProperties, "updated_at")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

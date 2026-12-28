@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -24,6 +23,7 @@ type WebhookCreate struct {
 	MonitorId string `json:"monitor_id"`
 	Url string `json:"url"`
 	Secret NullableString `json:"secret,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _WebhookCreate WebhookCreate
@@ -152,6 +152,11 @@ func (o WebhookCreate) ToMap() (map[string]interface{}, error) {
 	if o.Secret.IsSet() {
 		toSerialize["secret"] = o.Secret.Get()
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -180,15 +185,22 @@ func (o *WebhookCreate) UnmarshalJSON(data []byte) (err error) {
 
 	varWebhookCreate := _WebhookCreate{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varWebhookCreate)
+	err = json.Unmarshal(data, &varWebhookCreate)
 
 	if err != nil {
 		return err
 	}
 
 	*o = WebhookCreate(varWebhookCreate)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "monitor_id")
+		delete(additionalProperties, "url")
+		delete(additionalProperties, "secret")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

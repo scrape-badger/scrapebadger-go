@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -40,6 +39,7 @@ type WebhookEvent struct {
 	Attempt int64 `json:"attempt"`
 	// Unix time of this attempt.
 	SentAt int64 `json:"sent_at"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _WebhookEvent WebhookEvent
@@ -398,6 +398,11 @@ func (o WebhookEvent) ToMap() (map[string]interface{}, error) {
 	}
 	toSerialize["attempt"] = o.Attempt
 	toSerialize["sent_at"] = o.SentAt
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -435,15 +440,31 @@ func (o *WebhookEvent) UnmarshalJSON(data []byte) (err error) {
 
 	varWebhookEvent := _WebhookEvent{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varWebhookEvent)
+	err = json.Unmarshal(data, &varWebhookEvent)
 
 	if err != nil {
 		return err
 	}
 
 	*o = WebhookEvent(varWebhookEvent)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "event")
+		delete(additionalProperties, "request_id")
+		delete(additionalProperties, "batch_id")
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "headers")
+		delete(additionalProperties, "result_url")
+		delete(additionalProperties, "result_expires_at")
+		delete(additionalProperties, "body_size")
+		delete(additionalProperties, "body")
+		delete(additionalProperties, "body_omitted")
+		delete(additionalProperties, "attempt")
+		delete(additionalProperties, "sent_at")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

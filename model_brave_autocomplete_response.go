@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -28,6 +27,7 @@ type BraveAutocompleteResponse struct {
 	SourceUrl string `json:"source_url"`
 	FetchedAt string `json:"fetched_at"`
 	FetchedUtc float64 `json:"fetched_utc"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _BraveAutocompleteResponse BraveAutocompleteResponse
@@ -241,6 +241,11 @@ func (o BraveAutocompleteResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize["source_url"] = o.SourceUrl
 	toSerialize["fetched_at"] = o.FetchedAt
 	toSerialize["fetched_utc"] = o.FetchedUtc
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -274,15 +279,26 @@ func (o *BraveAutocompleteResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varBraveAutocompleteResponse := _BraveAutocompleteResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varBraveAutocompleteResponse)
+	err = json.Unmarshal(data, &varBraveAutocompleteResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = BraveAutocompleteResponse(varBraveAutocompleteResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "query")
+		delete(additionalProperties, "country")
+		delete(additionalProperties, "suggestions")
+		delete(additionalProperties, "result_count")
+		delete(additionalProperties, "source_url")
+		delete(additionalProperties, "fetched_at")
+		delete(additionalProperties, "fetched_utc")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

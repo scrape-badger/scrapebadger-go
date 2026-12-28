@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -25,6 +24,7 @@ type VintedColor struct {
 	Title string `json:"title"`
 	Hex string `json:"hex"`
 	Code string `json:"code"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _VintedColor VintedColor
@@ -160,6 +160,11 @@ func (o VintedColor) ToMap() (map[string]interface{}, error) {
 	toSerialize["title"] = o.Title
 	toSerialize["hex"] = o.Hex
 	toSerialize["code"] = o.Code
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -190,15 +195,23 @@ func (o *VintedColor) UnmarshalJSON(data []byte) (err error) {
 
 	varVintedColor := _VintedColor{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varVintedColor)
+	err = json.Unmarshal(data, &varVintedColor)
 
 	if err != nil {
 		return err
 	}
 
 	*o = VintedColor(varVintedColor)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "title")
+		delete(additionalProperties, "hex")
+		delete(additionalProperties, "code")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

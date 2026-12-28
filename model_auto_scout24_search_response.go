@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -34,6 +33,7 @@ type AutoScout24SearchResponse struct {
 	Filters map[string]interface{} `json:"filters"`
 	AppliedFilters map[string]interface{} `json:"applied_filters"`
 	LatencyMs int64 `json:"latency_ms"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _AutoScout24SearchResponse AutoScout24SearchResponse
@@ -431,6 +431,11 @@ func (o AutoScout24SearchResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize["filters"] = o.Filters
 	toSerialize["applied_filters"] = o.AppliedFilters
 	toSerialize["latency_ms"] = o.LatencyMs
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -468,15 +473,32 @@ func (o *AutoScout24SearchResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varAutoScout24SearchResponse := _AutoScout24SearchResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAutoScout24SearchResponse)
+	err = json.Unmarshal(data, &varAutoScout24SearchResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = AutoScout24SearchResponse(varAutoScout24SearchResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "market")
+		delete(additionalProperties, "source_url")
+		delete(additionalProperties, "total_results")
+		delete(additionalProperties, "total_pages")
+		delete(additionalProperties, "page")
+		delete(additionalProperties, "page_size")
+		delete(additionalProperties, "has_next_page")
+		delete(additionalProperties, "next_page")
+		delete(additionalProperties, "pagination_cap")
+		delete(additionalProperties, "results")
+		delete(additionalProperties, "filters")
+		delete(additionalProperties, "applied_filters")
+		delete(additionalProperties, "latency_ms")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

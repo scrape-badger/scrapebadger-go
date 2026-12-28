@@ -140,10 +140,14 @@ docs/CategoryLevel.md
 docs/CategoryNode.md
 docs/CategoryResponse.md
 docs/ChatGPTAPI.md
+docs/ChatGPTAskRequest.md
+docs/ChatGPTBrandVisibilityRequest.md
 docs/ColorsResponse.md
 docs/Consumer.md
 docs/Contact.md
 docs/CopilotAPI.md
+docs/CopilotAskRequest.md
+docs/CopilotBrandVisibilityRequest.md
 docs/DepopAPI.md
 docs/DuckDuckGoAPI.md
 docs/EBayAPI.md
@@ -160,6 +164,8 @@ docs/FilterRuleUpdate.md
 docs/FilterRuleValidateRequest.md
 docs/FilterRuleValidateResponse.md
 docs/GeminiAPI.md
+docs/GeminiAskRequest.md
+docs/GeminiBrandVisibilityRequest.md
 docs/GitHubAPI.md
 docs/GitHubAccountPreview.md
 docs/GitHubAchievement.md
@@ -202,6 +208,8 @@ docs/GoogleResolveRequest.md
 docs/GoogleResolveResponse.md
 docs/GoogleResolveRow.md
 docs/GrokAPI.md
+docs/GrokAskRequest.md
+docs/GrokBrandVisibilityRequest.md
 docs/GumtreeAPI.md
 docs/HTTPValidationError.md
 docs/IdealistaAPI.md
@@ -214,6 +222,7 @@ docs/LinkedInAPI.md
 docs/Location.md
 docs/LoopNetAPI.md
 docs/MarketsResponse.md
+docs/MetaAIAskRequest.md
 docs/MetaAiAPI.md
 docs/NaverAPI.md
 docs/PortalApiRoutersV1AsosSearchResponse.md
@@ -276,6 +285,8 @@ docs/VintedUserSummary.md
 docs/WallapopAPI.md
 docs/WalmartAPI.md
 docs/WebAPI.md
+docs/WebDetectRequest.md
+docs/WebScrapeRequest.md
 docs/WebhookCreate.md
 docs/WebhookDeliveries.md
 docs/WebhookDelivery.md
@@ -367,9 +378,13 @@ model_category_info.go
 model_category_level.go
 model_category_node.go
 model_category_response.go
+model_chat_gpt_ask_request.go
+model_chat_gpt_brand_visibility_request.go
 model_colors_response.go
 model_consumer.go
 model_contact.go
+model_copilot_ask_request.go
+model_copilot_brand_visibility_request.go
 model_extract_request.go
 model_extract_rule.go
 model_feedback_request.go
@@ -379,6 +394,8 @@ model_filter_rule_response.go
 model_filter_rule_update.go
 model_filter_rule_validate_request.go
 model_filter_rule_validate_response.go
+model_gemini_ask_request.go
+model_gemini_brand_visibility_request.go
 model_git_hub_account_preview.go
 model_git_hub_achievement.go
 model_git_hub_activity_block.go
@@ -417,11 +434,14 @@ model_google_resolve_item.go
 model_google_resolve_request.go
 model_google_resolve_response.go
 model_google_resolve_row.go
+model_grok_ask_request.go
+model_grok_brand_visibility_request.go
 model_http_validation_error.go
 model_item_detail_response.go
 model_language.go
 model_location.go
 model_markets_response.go
+model_meta_ai_ask_request.go
 model_portal_api__routers___vinted_schemas__search_response.go
 model_portal_api__routers__v1_asos__search_response.go
 model_portal_api__routers__v1_trustpilot__search_response.go
@@ -468,6 +488,8 @@ model_vinted_seller_summary.go
 model_vinted_status.go
 model_vinted_user_profile.go
 model_vinted_user_summary.go
+model_web_detect_request.go
+model_web_scrape_request.go
 model_webhook_create.go
 model_webhook_deliveries.go
 model_webhook_delivery.go

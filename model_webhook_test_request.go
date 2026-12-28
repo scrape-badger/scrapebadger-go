@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &WebhookTestRequest{}
 type WebhookTestRequest struct {
 	// Monitor with webhook to test
 	MonitorId string `json:"monitor_id"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _WebhookTestRequest WebhookTestRequest
@@ -80,6 +80,11 @@ func (o WebhookTestRequest) MarshalJSON() ([]byte, error) {
 func (o WebhookTestRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["monitor_id"] = o.MonitorId
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *WebhookTestRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varWebhookTestRequest := _WebhookTestRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varWebhookTestRequest)
+	err = json.Unmarshal(data, &varWebhookTestRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = WebhookTestRequest(varWebhookTestRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "monitor_id")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

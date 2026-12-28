@@ -263,6 +263,7 @@ func (a *ChatGPTAPIService) ChatgptAskChatgptAQuestionExecute(r ApiChatgptAskCha
 type ApiChatgptAskChatgptAQuestionPostRequest struct {
 	ctx context.Context
 	ApiService *ChatGPTAPIService
+	chatGPTAskRequest *ChatGPTAskRequest
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -270,6 +271,11 @@ type ApiChatgptAskChatgptAQuestionPostRequest struct {
 	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
+}
+
+func (r ApiChatgptAskChatgptAQuestionPostRequest) ChatGPTAskRequest(chatGPTAskRequest ChatGPTAskRequest) ApiChatgptAskChatgptAQuestionPostRequest {
+	r.chatGPTAskRequest = &chatGPTAskRequest
+	return r
 }
 
 // &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
@@ -353,6 +359,9 @@ func (a *ChatGPTAPIService) ChatgptAskChatgptAQuestionPostExecute(r ApiChatgptAs
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.chatGPTAskRequest == nil {
+		return localVarReturnValue, nil, reportError("chatGPTAskRequest is required and must be specified")
+	}
 
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
@@ -367,7 +376,7 @@ func (a *ChatGPTAPIService) ChatgptAskChatgptAQuestionPostExecute(r ApiChatgptAs
 		parameterAddToHeaderOrQuery(localVarQueryParams, "idempotency_key", r.idempotencyKey2, "form", "")
 	}
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -392,6 +401,8 @@ func (a *ChatGPTAPIService) ChatgptAskChatgptAQuestionPostExecute(r ApiChatgptAs
 	if r.idempotencyKey != nil {
 		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
+	// body params
+	localVarPostBody = r.chatGPTAskRequest
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -1145,6 +1156,7 @@ func (a *ChatGPTAPIService) ChatgptMeasureABrandSVisibilityInAChatgptAnswerExecu
 type ApiChatgptMeasureABrandSVisibilityInAChatgptAnswerPostRequest struct {
 	ctx context.Context
 	ApiService *ChatGPTAPIService
+	chatGPTBrandVisibilityRequest *ChatGPTBrandVisibilityRequest
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -1152,6 +1164,11 @@ type ApiChatgptMeasureABrandSVisibilityInAChatgptAnswerPostRequest struct {
 	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
+}
+
+func (r ApiChatgptMeasureABrandSVisibilityInAChatgptAnswerPostRequest) ChatGPTBrandVisibilityRequest(chatGPTBrandVisibilityRequest ChatGPTBrandVisibilityRequest) ApiChatgptMeasureABrandSVisibilityInAChatgptAnswerPostRequest {
+	r.chatGPTBrandVisibilityRequest = &chatGPTBrandVisibilityRequest
+	return r
 }
 
 // &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
@@ -1235,6 +1252,9 @@ func (a *ChatGPTAPIService) ChatgptMeasureABrandSVisibilityInAChatgptAnswerPostE
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.chatGPTBrandVisibilityRequest == nil {
+		return localVarReturnValue, nil, reportError("chatGPTBrandVisibilityRequest is required and must be specified")
+	}
 
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
@@ -1249,7 +1269,7 @@ func (a *ChatGPTAPIService) ChatgptMeasureABrandSVisibilityInAChatgptAnswerPostE
 		parameterAddToHeaderOrQuery(localVarQueryParams, "idempotency_key", r.idempotencyKey2, "form", "")
 	}
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1274,6 +1294,8 @@ func (a *ChatGPTAPIService) ChatgptMeasureABrandSVisibilityInAChatgptAnswerPostE
 	if r.idempotencyKey != nil {
 		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
+	// body params
+	localVarPostBody = r.chatGPTBrandVisibilityRequest
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {

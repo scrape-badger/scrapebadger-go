@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -33,6 +32,7 @@ type WebhookDelivery struct {
 	CreatedAt int64 `json:"created_at"`
 	DeliveredAt NullableInt64 `json:"delivered_at,omitempty"`
 	CallbackHost string `json:"callback_host"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _WebhookDelivery WebhookDelivery
@@ -355,6 +355,11 @@ func (o WebhookDelivery) ToMap() (map[string]interface{}, error) {
 		toSerialize["delivered_at"] = o.DeliveredAt.Get()
 	}
 	toSerialize["callback_host"] = o.CallbackHost
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -387,15 +392,28 @@ func (o *WebhookDelivery) UnmarshalJSON(data []byte) (err error) {
 
 	varWebhookDelivery := _WebhookDelivery{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varWebhookDelivery)
+	err = json.Unmarshal(data, &varWebhookDelivery)
 
 	if err != nil {
 		return err
 	}
 
 	*o = WebhookDelivery(varWebhookDelivery)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "request_id")
+		delete(additionalProperties, "endpoint")
+		delete(additionalProperties, "state")
+		delete(additionalProperties, "attempts")
+		delete(additionalProperties, "last_status")
+		delete(additionalProperties, "last_error")
+		delete(additionalProperties, "created_at")
+		delete(additionalProperties, "delivered_at")
+		delete(additionalProperties, "callback_host")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

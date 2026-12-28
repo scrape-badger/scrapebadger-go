@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -27,6 +26,7 @@ type AutoScout24Market struct {
 	CountryCode string `json:"country_code"`
 	Language string `json:"language"`
 	Currency string `json:"currency"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _AutoScout24Market AutoScout24Market
@@ -214,6 +214,11 @@ func (o AutoScout24Market) ToMap() (map[string]interface{}, error) {
 	toSerialize["country_code"] = o.CountryCode
 	toSerialize["language"] = o.Language
 	toSerialize["currency"] = o.Currency
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -246,15 +251,25 @@ func (o *AutoScout24Market) UnmarshalJSON(data []byte) (err error) {
 
 	varAutoScout24Market := _AutoScout24Market{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAutoScout24Market)
+	err = json.Unmarshal(data, &varAutoScout24Market)
 
 	if err != nil {
 		return err
 	}
 
 	*o = AutoScout24Market(varAutoScout24Market)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "code")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "domain")
+		delete(additionalProperties, "country_code")
+		delete(additionalProperties, "language")
+		delete(additionalProperties, "currency")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

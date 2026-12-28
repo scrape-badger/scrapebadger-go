@@ -13,7 +13,6 @@ package scrapebadger
 import (
 	"encoding/json"
 	"time"
-	"bytes"
 	"fmt"
 )
 
@@ -30,6 +29,7 @@ type BillingLogResponse struct {
 	CreditsDeducted float64 `json:"credits_deducted"`
 	TierLabel string `json:"tier_label"`
 	RateApplied float64 `json:"rate_applied"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _BillingLogResponse BillingLogResponse
@@ -269,6 +269,11 @@ func (o BillingLogResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize["credits_deducted"] = o.CreditsDeducted
 	toSerialize["tier_label"] = o.TierLabel
 	toSerialize["rate_applied"] = o.RateApplied
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -303,15 +308,27 @@ func (o *BillingLogResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varBillingLogResponse := _BillingLogResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varBillingLogResponse)
+	err = json.Unmarshal(data, &varBillingLogResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = BillingLogResponse(varBillingLogResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "monitor_id")
+		delete(additionalProperties, "monitor_name")
+		delete(additionalProperties, "billed_at")
+		delete(additionalProperties, "num_accounts")
+		delete(additionalProperties, "credits_deducted")
+		delete(additionalProperties, "tier_label")
+		delete(additionalProperties, "rate_applied")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

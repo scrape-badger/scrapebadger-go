@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -25,6 +24,7 @@ type AllegroGalleryImage struct {
 	Thumbnail string `json:"thumbnail"`
 	Preview string `json:"preview"`
 	Alt string `json:"alt"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _AllegroGalleryImage AllegroGalleryImage
@@ -160,6 +160,11 @@ func (o AllegroGalleryImage) ToMap() (map[string]interface{}, error) {
 	toSerialize["thumbnail"] = o.Thumbnail
 	toSerialize["preview"] = o.Preview
 	toSerialize["alt"] = o.Alt
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -190,15 +195,23 @@ func (o *AllegroGalleryImage) UnmarshalJSON(data []byte) (err error) {
 
 	varAllegroGalleryImage := _AllegroGalleryImage{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAllegroGalleryImage)
+	err = json.Unmarshal(data, &varAllegroGalleryImage)
 
 	if err != nil {
 		return err
 	}
 
 	*o = AllegroGalleryImage(varAllegroGalleryImage)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "original")
+		delete(additionalProperties, "thumbnail")
+		delete(additionalProperties, "preview")
+		delete(additionalProperties, "alt")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

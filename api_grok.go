@@ -268,6 +268,7 @@ func (a *GrokAPIService) GrokAskGrokAQuestionExecute(r ApiGrokAskGrokAQuestionRe
 type ApiGrokAskGrokAQuestionPostRequest struct {
 	ctx context.Context
 	ApiService *GrokAPIService
+	grokAskRequest *GrokAskRequest
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -275,6 +276,11 @@ type ApiGrokAskGrokAQuestionPostRequest struct {
 	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
+}
+
+func (r ApiGrokAskGrokAQuestionPostRequest) GrokAskRequest(grokAskRequest GrokAskRequest) ApiGrokAskGrokAQuestionPostRequest {
+	r.grokAskRequest = &grokAskRequest
+	return r
 }
 
 // &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
@@ -356,6 +362,9 @@ func (a *GrokAPIService) GrokAskGrokAQuestionPostExecute(r ApiGrokAskGrokAQuesti
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.grokAskRequest == nil {
+		return localVarReturnValue, nil, reportError("grokAskRequest is required and must be specified")
+	}
 
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
@@ -370,7 +379,7 @@ func (a *GrokAPIService) GrokAskGrokAQuestionPostExecute(r ApiGrokAskGrokAQuesti
 		parameterAddToHeaderOrQuery(localVarQueryParams, "idempotency_key", r.idempotencyKey2, "form", "")
 	}
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -395,6 +404,8 @@ func (a *GrokAPIService) GrokAskGrokAQuestionPostExecute(r ApiGrokAskGrokAQuesti
 	if r.idempotencyKey != nil {
 		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
+	// body params
+	localVarPostBody = r.grokAskRequest
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -1316,6 +1327,7 @@ func (a *GrokAPIService) GrokMeasureBrandVisibilityInGrokExecute(r ApiGrokMeasur
 type ApiGrokMeasureBrandVisibilityInGrokPostRequest struct {
 	ctx context.Context
 	ApiService *GrokAPIService
+	grokBrandVisibilityRequest *GrokBrandVisibilityRequest
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -1323,6 +1335,11 @@ type ApiGrokMeasureBrandVisibilityInGrokPostRequest struct {
 	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
+}
+
+func (r ApiGrokMeasureBrandVisibilityInGrokPostRequest) GrokBrandVisibilityRequest(grokBrandVisibilityRequest GrokBrandVisibilityRequest) ApiGrokMeasureBrandVisibilityInGrokPostRequest {
+	r.grokBrandVisibilityRequest = &grokBrandVisibilityRequest
+	return r
 }
 
 // &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
@@ -1404,6 +1421,9 @@ func (a *GrokAPIService) GrokMeasureBrandVisibilityInGrokPostExecute(r ApiGrokMe
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.grokBrandVisibilityRequest == nil {
+		return localVarReturnValue, nil, reportError("grokBrandVisibilityRequest is required and must be specified")
+	}
 
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
@@ -1418,7 +1438,7 @@ func (a *GrokAPIService) GrokMeasureBrandVisibilityInGrokPostExecute(r ApiGrokMe
 		parameterAddToHeaderOrQuery(localVarQueryParams, "idempotency_key", r.idempotencyKey2, "form", "")
 	}
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1443,6 +1463,8 @@ func (a *GrokAPIService) GrokMeasureBrandVisibilityInGrokPostExecute(r ApiGrokMe
 	if r.idempotencyKey != nil {
 		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	}
+	// body params
+	localVarPostBody = r.grokBrandVisibilityRequest
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {

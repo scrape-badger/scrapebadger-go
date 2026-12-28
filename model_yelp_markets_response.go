@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -22,6 +21,7 @@ var _ MappedNullable = &YelpMarketsResponse{}
 // YelpMarketsResponse struct for YelpMarketsResponse
 type YelpMarketsResponse struct {
 	Markets []YelpMarket `json:"markets"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _YelpMarketsResponse YelpMarketsResponse
@@ -79,6 +79,11 @@ func (o YelpMarketsResponse) MarshalJSON() ([]byte, error) {
 func (o YelpMarketsResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["markets"] = o.Markets
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -106,15 +111,20 @@ func (o *YelpMarketsResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varYelpMarketsResponse := _YelpMarketsResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varYelpMarketsResponse)
+	err = json.Unmarshal(data, &varYelpMarketsResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = YelpMarketsResponse(varYelpMarketsResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "markets")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

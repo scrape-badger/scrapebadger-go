@@ -26,7 +26,10 @@ type FilterRuleUpdate struct {
 	Status NullableString `json:"status,omitempty" validate:"regexp=^(active|paused)$"`
 	WebhookUrl NullableString `json:"webhook_url,omitempty"`
 	WebhookSecret NullableString `json:"webhook_secret,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _FilterRuleUpdate FilterRuleUpdate
 
 // NewFilterRuleUpdate instantiates a new FilterRuleUpdate object
 // This constructor will assign default values to properties that have it defined,
@@ -370,7 +373,39 @@ func (o FilterRuleUpdate) ToMap() (map[string]interface{}, error) {
 	if o.WebhookSecret.IsSet() {
 		toSerialize["webhook_secret"] = o.WebhookSecret.Get()
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *FilterRuleUpdate) UnmarshalJSON(data []byte) (err error) {
+	varFilterRuleUpdate := _FilterRuleUpdate{}
+
+	err = json.Unmarshal(data, &varFilterRuleUpdate)
+
+	if err != nil {
+		return err
+	}
+
+	*o = FilterRuleUpdate(varFilterRuleUpdate)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "tag")
+		delete(additionalProperties, "query")
+		delete(additionalProperties, "interval_seconds")
+		delete(additionalProperties, "max_results_per_poll")
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "webhook_url")
+		delete(additionalProperties, "webhook_secret")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableFilterRuleUpdate struct {

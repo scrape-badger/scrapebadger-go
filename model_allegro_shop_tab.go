@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -24,6 +23,7 @@ type AllegroShopTab struct {
 	Id string `json:"id"`
 	Title string `json:"title"`
 	Type string `json:"type"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _AllegroShopTab AllegroShopTab
@@ -133,6 +133,11 @@ func (o AllegroShopTab) ToMap() (map[string]interface{}, error) {
 	toSerialize["id"] = o.Id
 	toSerialize["title"] = o.Title
 	toSerialize["type"] = o.Type
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -162,15 +167,22 @@ func (o *AllegroShopTab) UnmarshalJSON(data []byte) (err error) {
 
 	varAllegroShopTab := _AllegroShopTab{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAllegroShopTab)
+	err = json.Unmarshal(data, &varAllegroShopTab)
 
 	if err != nil {
 		return err
 	}
 
 	*o = AllegroShopTab(varAllegroShopTab)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "title")
+		delete(additionalProperties, "type")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

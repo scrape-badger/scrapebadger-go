@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &UserProfileResponse{}
 type UserProfileResponse struct {
 	User VintedUserProfile `json:"user"`
 	Market string `json:"market"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _UserProfileResponse UserProfileResponse
@@ -106,6 +106,11 @@ func (o UserProfileResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["user"] = o.User
 	toSerialize["market"] = o.Market
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *UserProfileResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varUserProfileResponse := _UserProfileResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varUserProfileResponse)
+	err = json.Unmarshal(data, &varUserProfileResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = UserProfileResponse(varUserProfileResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "user")
+		delete(additionalProperties, "market")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

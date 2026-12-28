@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -31,6 +30,7 @@ type AllegroSuggestion struct {
 	Image string `json:"image"`
 	Type string `json:"type"`
 	Url string `json:"url"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _AllegroSuggestion AllegroSuggestion
@@ -367,6 +367,11 @@ func (o AllegroSuggestion) ToMap() (map[string]interface{}, error) {
 	toSerialize["image"] = o.Image
 	toSerialize["type"] = o.Type
 	toSerialize["url"] = o.Url
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -400,15 +405,29 @@ func (o *AllegroSuggestion) UnmarshalJSON(data []byte) (err error) {
 
 	varAllegroSuggestion := _AllegroSuggestion{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAllegroSuggestion)
+	err = json.Unmarshal(data, &varAllegroSuggestion)
 
 	if err != nil {
 		return err
 	}
 
 	*o = AllegroSuggestion(varAllegroSuggestion)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "completion_text")
+		delete(additionalProperties, "image_size")
+		delete(additionalProperties, "image_aspect")
+		delete(additionalProperties, "group_type")
+		delete(additionalProperties, "display_type")
+		delete(additionalProperties, "query")
+		delete(additionalProperties, "label")
+		delete(additionalProperties, "image")
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "url")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

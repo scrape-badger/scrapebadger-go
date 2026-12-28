@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -22,6 +21,7 @@ var _ MappedNullable = &StatusesResponse{}
 // StatusesResponse Envelope returned by the condition reference endpoint.
 type StatusesResponse struct {
 	Statuses []VintedStatus `json:"statuses"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _StatusesResponse StatusesResponse
@@ -79,6 +79,11 @@ func (o StatusesResponse) MarshalJSON() ([]byte, error) {
 func (o StatusesResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["statuses"] = o.Statuses
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -106,15 +111,20 @@ func (o *StatusesResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varStatusesResponse := _StatusesResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varStatusesResponse)
+	err = json.Unmarshal(data, &varStatusesResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = StatusesResponse(varStatusesResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "statuses")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

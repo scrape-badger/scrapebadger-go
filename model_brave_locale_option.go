@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &BraveLocaleOption{}
 type BraveLocaleOption struct {
 	Code string `json:"code"`
 	Name string `json:"name"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _BraveLocaleOption BraveLocaleOption
@@ -106,6 +106,11 @@ func (o BraveLocaleOption) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["code"] = o.Code
 	toSerialize["name"] = o.Name
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *BraveLocaleOption) UnmarshalJSON(data []byte) (err error) {
 
 	varBraveLocaleOption := _BraveLocaleOption{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varBraveLocaleOption)
+	err = json.Unmarshal(data, &varBraveLocaleOption)
 
 	if err != nil {
 		return err
 	}
 
 	*o = BraveLocaleOption(varBraveLocaleOption)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "code")
+		delete(additionalProperties, "name")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

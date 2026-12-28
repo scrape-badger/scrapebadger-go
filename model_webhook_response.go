@@ -13,7 +13,6 @@ package scrapebadger
 import (
 	"encoding/json"
 	"time"
-	"bytes"
 	"fmt"
 )
 
@@ -27,6 +26,7 @@ type WebhookResponse struct {
 	Url string `json:"url"`
 	Secret string `json:"secret"`
 	CreatedAt time.Time `json:"created_at"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _WebhookResponse WebhookResponse
@@ -188,6 +188,11 @@ func (o WebhookResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize["url"] = o.Url
 	toSerialize["secret"] = o.Secret
 	toSerialize["created_at"] = o.CreatedAt
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -219,15 +224,24 @@ func (o *WebhookResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varWebhookResponse := _WebhookResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varWebhookResponse)
+	err = json.Unmarshal(data, &varWebhookResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = WebhookResponse(varWebhookResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "monitor_id")
+		delete(additionalProperties, "url")
+		delete(additionalProperties, "secret")
+		delete(additionalProperties, "created_at")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

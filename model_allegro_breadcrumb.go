@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -25,6 +24,7 @@ type AllegroBreadcrumb struct {
 	Name string `json:"name"`
 	Url string `json:"url"`
 	Type string `json:"type"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _AllegroBreadcrumb AllegroBreadcrumb
@@ -160,6 +160,11 @@ func (o AllegroBreadcrumb) ToMap() (map[string]interface{}, error) {
 	toSerialize["name"] = o.Name
 	toSerialize["url"] = o.Url
 	toSerialize["type"] = o.Type
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -190,15 +195,23 @@ func (o *AllegroBreadcrumb) UnmarshalJSON(data []byte) (err error) {
 
 	varAllegroBreadcrumb := _AllegroBreadcrumb{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAllegroBreadcrumb)
+	err = json.Unmarshal(data, &varAllegroBreadcrumb)
 
 	if err != nil {
 		return err
 	}
 
 	*o = AllegroBreadcrumb(varAllegroBreadcrumb)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "url")
+		delete(additionalProperties, "type")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -22,6 +21,7 @@ var _ MappedNullable = &AutoScout24MarketsResponse{}
 // AutoScout24MarketsResponse struct for AutoScout24MarketsResponse
 type AutoScout24MarketsResponse struct {
 	Markets []AutoScout24Market `json:"markets"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _AutoScout24MarketsResponse AutoScout24MarketsResponse
@@ -79,6 +79,11 @@ func (o AutoScout24MarketsResponse) MarshalJSON() ([]byte, error) {
 func (o AutoScout24MarketsResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["markets"] = o.Markets
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -106,15 +111,20 @@ func (o *AutoScout24MarketsResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varAutoScout24MarketsResponse := _AutoScout24MarketsResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAutoScout24MarketsResponse)
+	err = json.Unmarshal(data, &varAutoScout24MarketsResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = AutoScout24MarketsResponse(varAutoScout24MarketsResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "markets")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

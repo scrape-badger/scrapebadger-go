@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -28,6 +27,7 @@ type WebhookTestResponse struct {
 	ResponseTimeMs float64 `json:"response_time_ms"`
 	// Error message if delivery failed
 	Error NullableString `json:"error,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _WebhookTestResponse WebhookTestResponse
@@ -201,6 +201,11 @@ func (o WebhookTestResponse) ToMap() (map[string]interface{}, error) {
 	if o.Error.IsSet() {
 		toSerialize["error"] = o.Error.Get()
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -229,15 +234,23 @@ func (o *WebhookTestResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varWebhookTestResponse := _WebhookTestResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varWebhookTestResponse)
+	err = json.Unmarshal(data, &varWebhookTestResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = WebhookTestResponse(varWebhookTestResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "success")
+		delete(additionalProperties, "status_code")
+		delete(additionalProperties, "response_time_ms")
+		delete(additionalProperties, "error")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

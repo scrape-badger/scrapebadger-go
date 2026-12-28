@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -25,6 +24,7 @@ type QuoteRequest struct {
 	Path string `json:"path"`
 	Params map[string]interface{} `json:"params,omitempty"`
 	Body map[string]interface{} `json:"body,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _QuoteRequest QuoteRequest
@@ -193,6 +193,11 @@ func (o QuoteRequest) ToMap() (map[string]interface{}, error) {
 	if o.Body != nil {
 		toSerialize["body"] = o.Body
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -220,15 +225,23 @@ func (o *QuoteRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varQuoteRequest := _QuoteRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varQuoteRequest)
+	err = json.Unmarshal(data, &varQuoteRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = QuoteRequest(varQuoteRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "method")
+		delete(additionalProperties, "path")
+		delete(additionalProperties, "params")
+		delete(additionalProperties, "body")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

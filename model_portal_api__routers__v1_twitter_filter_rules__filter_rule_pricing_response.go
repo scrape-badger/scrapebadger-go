@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &PortalApiRoutersV1TwitterFilterRulesFilterRulePricingRes
 type PortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse struct {
 	CreditsPerEmptyCall float64 `json:"credits_per_empty_call"`
 	CreditsPerTweetReturned float64 `json:"credits_per_tweet_returned"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _PortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse PortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse
@@ -106,6 +106,11 @@ func (o PortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse) ToMap() (
 	toSerialize := map[string]interface{}{}
 	toSerialize["credits_per_empty_call"] = o.CreditsPerEmptyCall
 	toSerialize["credits_per_tweet_returned"] = o.CreditsPerTweetReturned
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *PortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse) Unmarsha
 
 	varPortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse := _PortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varPortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse)
+	err = json.Unmarshal(data, &varPortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = PortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse(varPortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "credits_per_empty_call")
+		delete(additionalProperties, "credits_per_tweet_returned")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -67,6 +66,7 @@ type VintedItemDetail struct {
 	UploadDate NullableString `json:"upload_date,omitempty"`
 	// Approximate absolute upload time, ISO 8601 UTC (e.g. '2026-09-23T11:28:44Z'), derived from the earliest photo Vinted timestamps, since the listing itself carries no creation time. It is approximate in both directions: replacing a photo after listing moves it later, and a photo uploaded before publishing can predate the listing by about 30 minutes. Null when Vinted stamps no photo. Item detail only -- search and image search responses carry no photo timestamps.
 	UploadedAt NullableString `json:"uploaded_at,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _VintedItemDetail VintedItemDetail
@@ -1820,6 +1820,11 @@ func (o VintedItemDetail) ToMap() (map[string]interface{}, error) {
 	if o.UploadedAt.IsSet() {
 		toSerialize["uploaded_at"] = o.UploadedAt.Get()
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -1850,15 +1855,61 @@ func (o *VintedItemDetail) UnmarshalJSON(data []byte) (err error) {
 
 	varVintedItemDetail := _VintedItemDetail{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varVintedItemDetail)
+	err = json.Unmarshal(data, &varVintedItemDetail)
 
 	if err != nil {
 		return err
 	}
 
 	*o = VintedItemDetail(varVintedItemDetail)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "title")
+		delete(additionalProperties, "price")
+		delete(additionalProperties, "brand_title")
+		delete(additionalProperties, "display_title")
+		delete(additionalProperties, "display_subtitle")
+		delete(additionalProperties, "size_title")
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "url")
+		delete(additionalProperties, "path")
+		delete(additionalProperties, "is_visible")
+		delete(additionalProperties, "promoted")
+		delete(additionalProperties, "favourite_count")
+		delete(additionalProperties, "view_count")
+		delete(additionalProperties, "service_fee")
+		delete(additionalProperties, "total_item_price")
+		delete(additionalProperties, "content_source")
+		delete(additionalProperties, "seller_country_code")
+		delete(additionalProperties, "similarity_score")
+		delete(additionalProperties, "user")
+		delete(additionalProperties, "photo")
+		delete(additionalProperties, "photos")
+		delete(additionalProperties, "description")
+		delete(additionalProperties, "catalog_id")
+		delete(additionalProperties, "color1")
+		delete(additionalProperties, "color2")
+		delete(additionalProperties, "package_size_id")
+		delete(additionalProperties, "is_favourite")
+		delete(additionalProperties, "can_buy")
+		delete(additionalProperties, "can_bundle")
+		delete(additionalProperties, "can_reserve")
+		delete(additionalProperties, "instant_buy")
+		delete(additionalProperties, "is_hidden")
+		delete(additionalProperties, "is_reserved")
+		delete(additionalProperties, "is_closed")
+		delete(additionalProperties, "seller")
+		delete(additionalProperties, "size_id")
+		delete(additionalProperties, "status_id")
+		delete(additionalProperties, "brand_id")
+		delete(additionalProperties, "category")
+		delete(additionalProperties, "upload_date")
+		delete(additionalProperties, "uploaded_at")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

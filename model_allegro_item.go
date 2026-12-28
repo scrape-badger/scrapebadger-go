@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -71,6 +70,7 @@ type AllegroItem struct {
 	OfferCount NullableInt64 `json:"offer_count"`
 	Sponsored bool `json:"sponsored"`
 	Promoted bool `json:"promoted"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _AllegroItem AllegroItem
@@ -1515,6 +1515,11 @@ func (o AllegroItem) ToMap() (map[string]interface{}, error) {
 	toSerialize["offer_count"] = o.OfferCount.Get()
 	toSerialize["sponsored"] = o.Sponsored
 	toSerialize["promoted"] = o.Promoted
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -1584,15 +1589,69 @@ func (o *AllegroItem) UnmarshalJSON(data []byte) (err error) {
 
 	varAllegroItem := _AllegroItem{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAllegroItem)
+	err = json.Unmarshal(data, &varAllegroItem)
 
 	if err != nil {
 		return err
 	}
 
 	*o = AllegroItem(varAllegroItem)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "offer_id")
+		delete(additionalProperties, "product_id")
+		delete(additionalProperties, "title")
+		delete(additionalProperties, "url")
+		delete(additionalProperties, "price")
+		delete(additionalProperties, "currency")
+		delete(additionalProperties, "seller")
+		delete(additionalProperties, "seller_id")
+		delete(additionalProperties, "super_seller")
+		delete(additionalProperties, "rating")
+		delete(additionalProperties, "rating_count")
+		delete(additionalProperties, "parameters")
+		delete(additionalProperties, "large_image")
+		delete(additionalProperties, "bundle_label")
+		delete(additionalProperties, "variants_label")
+		delete(additionalProperties, "dispatch_labels")
+		delete(additionalProperties, "smart_labels")
+		delete(additionalProperties, "energy_label_icon")
+		delete(additionalProperties, "promotion_emphasized")
+		delete(additionalProperties, "product_name")
+		delete(additionalProperties, "representative_offer_id")
+		delete(additionalProperties, "product_url")
+		delete(additionalProperties, "product_slug")
+		delete(additionalProperties, "seller_title")
+		delete(additionalProperties, "seller_brand")
+		delete(additionalProperties, "seller_logo")
+		delete(additionalProperties, "navigation_tree")
+		delete(additionalProperties, "unit_prices")
+		delete(additionalProperties, "badges")
+		delete(additionalProperties, "popularity_tooltip")
+		delete(additionalProperties, "position")
+		delete(additionalProperties, "images")
+		delete(additionalProperties, "company")
+		delete(additionalProperties, "seller_url")
+		delete(additionalProperties, "positive_feedback_percent")
+		delete(additionalProperties, "category_id")
+		delete(additionalProperties, "category_path")
+		delete(additionalProperties, "navigation_category_id")
+		delete(additionalProperties, "free_delivery")
+		delete(additionalProperties, "free_return")
+		delete(additionalProperties, "best_price_guarantee")
+		delete(additionalProperties, "featured")
+		delete(additionalProperties, "image")
+		delete(additionalProperties, "shipping")
+		delete(additionalProperties, "price_with_delivery")
+		delete(additionalProperties, "delivery")
+		delete(additionalProperties, "popularity")
+		delete(additionalProperties, "offer_count")
+		delete(additionalProperties, "sponsored")
+		delete(additionalProperties, "promoted")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

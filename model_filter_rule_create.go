@@ -12,7 +12,6 @@ package scrapebadger
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -27,6 +26,7 @@ type FilterRuleCreate struct {
 	MaxResultsPerPoll *int64 `json:"max_results_per_poll,omitempty"`
 	WebhookUrl NullableString `json:"webhook_url,omitempty"`
 	WebhookSecret NullableString `json:"webhook_secret,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _FilterRuleCreate FilterRuleCreate
@@ -265,6 +265,11 @@ func (o FilterRuleCreate) ToMap() (map[string]interface{}, error) {
 	if o.WebhookSecret.IsSet() {
 		toSerialize["webhook_secret"] = o.WebhookSecret.Get()
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -294,15 +299,25 @@ func (o *FilterRuleCreate) UnmarshalJSON(data []byte) (err error) {
 
 	varFilterRuleCreate := _FilterRuleCreate{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varFilterRuleCreate)
+	err = json.Unmarshal(data, &varFilterRuleCreate)
 
 	if err != nil {
 		return err
 	}
 
 	*o = FilterRuleCreate(varFilterRuleCreate)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "tag")
+		delete(additionalProperties, "query")
+		delete(additionalProperties, "interval_seconds")
+		delete(additionalProperties, "max_results_per_poll")
+		delete(additionalProperties, "webhook_url")
+		delete(additionalProperties, "webhook_secret")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }
