@@ -2776,6 +2776,7 @@ type ApiEbaySearchListingsRequest struct {
 	freeShipping *bool
 	location *string
 	language *string
+	postalCode *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -2856,6 +2857,12 @@ func (r ApiEbaySearchListingsRequest) Location(location string) ApiEbaySearchLis
 // english|japanese|chinese|korean
 func (r ApiEbaySearchListingsRequest) Language(language string) ApiEbaySearchListingsRequest {
 	r.language = &language
+	return r
+}
+
+// Buyer&#39;s postal code, in the marketplace&#39;s own country, that delivery is priced for
+func (r ApiEbaySearchListingsRequest) PostalCode(postalCode string) ApiEbaySearchListingsRequest {
+	r.postalCode = &postalCode
 	return r
 }
 
@@ -2992,6 +2999,9 @@ func (a *EBayAPIService) EbaySearchListingsExecute(r ApiEbaySearchListingsReques
 	}
 	if r.language != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "language", r.language, "form", "")
+	}
+	if r.postalCode != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "postal_code", r.postalCode, "form", "")
 	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
