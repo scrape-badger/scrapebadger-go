@@ -2109,7 +2109,7 @@ type ApiTwitterGetCommunityMembersRequest struct {
 	idempotencyKey2 *string
 }
 
-// Most results to return per page.
+// How many to ask for, 1-100. A page can hold more or fewer.
 func (r ApiTwitterGetCommunityMembersRequest) Count(count int64) ApiTwitterGetCommunityMembersRequest {
 	r.count = &count
 	return r
@@ -2330,7 +2330,7 @@ type ApiTwitterGetCommunityModeratorsRequest struct {
 	idempotencyKey2 *string
 }
 
-// Most results to return per page.
+// How many to ask for, 1-100. A page can hold more or fewer.
 func (r ApiTwitterGetCommunityModeratorsRequest) Count(count int64) ApiTwitterGetCommunityModeratorsRequest {
 	r.count = &count
 	return r
@@ -2760,7 +2760,7 @@ func (r ApiTwitterGetCommunityTweetsRequest) Cursor(cursor string) ApiTwitterGet
 	return r
 }
 
-// Most items to return, 1-100.
+// How many to ask for, 1-100. A page can hold more or fewer.
 func (r ApiTwitterGetCommunityTweetsRequest) Count(count int64) ApiTwitterGetCommunityTweetsRequest {
 	r.count = &count
 	return r
@@ -7638,7 +7638,7 @@ func (r ApiTwitterGetUserArticlesRequest) Cursor(cursor string) ApiTwitterGetUse
 	return r
 }
 
-// Most items to return, 1-100.
+// How many to ask for, 1-100. A page can hold more or fewer.
 func (r ApiTwitterGetUserArticlesRequest) Count(count int64) ApiTwitterGetUserArticlesRequest {
 	r.count = &count
 	return r
@@ -10899,7 +10899,7 @@ func (r ApiTwitterSearchListTweetsRequest) Cursor(cursor string) ApiTwitterSearc
 	return r
 }
 
-// Most items to return, 1-100.
+// How many to ask for, 1-100. A page can hold more or fewer.
 func (r ApiTwitterSearchListTweetsRequest) Count(count int64) ApiTwitterSearchListTweetsRequest {
 	r.count = &count
 	return r
@@ -11827,7 +11827,7 @@ func (r ApiTwitterSearchTweetsInACommunityRequest) Query(query string) ApiTwitte
 	return r
 }
 
-// Most results to return per page.
+// How many to ask for, 1-100. A page can hold more or fewer.
 func (r ApiTwitterSearchTweetsInACommunityRequest) Count(count int64) ApiTwitterSearchTweetsInACommunityRequest {
 	r.count = &count
 	return r
