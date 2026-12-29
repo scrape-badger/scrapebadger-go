@@ -514,6 +514,7 @@ type ApiTiktokGetCommentRepliesRequest struct {
 	region *string
 	count *int64
 	cursor *string
+	username *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -542,6 +543,12 @@ func (r ApiTiktokGetCommentRepliesRequest) Count(count int64) ApiTiktokGetCommen
 // Pagination cursor from a prior page&#39;s pagination.cursor
 func (r ApiTiktokGetCommentRepliesRequest) Cursor(cursor string) ApiTiktokGetCommentRepliesRequest {
 	r.cursor = &cursor
+	return r
+}
+
+// Username of the video&#39;s author; makes the lookup faster and more reliable.
+func (r ApiTiktokGetCommentRepliesRequest) Username(username string) ApiTiktokGetCommentRepliesRequest {
+	r.username = &username
 	return r
 }
 
@@ -648,6 +655,9 @@ func (a *TikTokAPIService) TiktokGetCommentRepliesExecute(r ApiTiktokGetCommentR
 	}
 	if r.cursor != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "cursor", r.cursor, "form", "")
+	}
+	if r.username != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "username", r.username, "form", "")
 	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
@@ -756,6 +766,7 @@ type ApiTiktokGetCommentsRequest struct {
 	region *string
 	count *int64
 	cursor *string
+	username *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -778,6 +789,12 @@ func (r ApiTiktokGetCommentsRequest) Count(count int64) ApiTiktokGetCommentsRequ
 // Pagination cursor from a prior page&#39;s pagination.cursor
 func (r ApiTiktokGetCommentsRequest) Cursor(cursor string) ApiTiktokGetCommentsRequest {
 	r.cursor = &cursor
+	return r
+}
+
+// Username of the video&#39;s author; makes the lookup faster and more reliable.
+func (r ApiTiktokGetCommentsRequest) Username(username string) ApiTiktokGetCommentsRequest {
+	r.username = &username
 	return r
 }
 
@@ -880,6 +897,9 @@ func (a *TikTokAPIService) TiktokGetCommentsExecute(r ApiTiktokGetCommentsReques
 	}
 	if r.cursor != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "cursor", r.cursor, "form", "")
+	}
+	if r.username != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "username", r.username, "form", "")
 	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
@@ -3044,6 +3064,7 @@ type ApiTiktokGetRelatedVideosRequest struct {
 	region *string
 	count *int64
 	cursor *string
+	username *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -3066,6 +3087,12 @@ func (r ApiTiktokGetRelatedVideosRequest) Count(count int64) ApiTiktokGetRelated
 // Continuation cursor from the previous page
 func (r ApiTiktokGetRelatedVideosRequest) Cursor(cursor string) ApiTiktokGetRelatedVideosRequest {
 	r.cursor = &cursor
+	return r
+}
+
+// Username of the video&#39;s author; makes the lookup faster and more reliable.
+func (r ApiTiktokGetRelatedVideosRequest) Username(username string) ApiTiktokGetRelatedVideosRequest {
+	r.username = &username
 	return r
 }
 
@@ -3168,6 +3195,9 @@ func (a *TikTokAPIService) TiktokGetRelatedVideosExecute(r ApiTiktokGetRelatedVi
 	}
 	if r.cursor != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "cursor", r.cursor, "form", "")
+	}
+	if r.username != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "username", r.username, "form", "")
 	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
@@ -3717,6 +3747,7 @@ type ApiTiktokGetTranscriptRequest struct {
 	ApiService *TikTokAPIService
 	videoId string
 	region *string
+	username *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -3728,6 +3759,12 @@ type ApiTiktokGetTranscriptRequest struct {
 
 func (r ApiTiktokGetTranscriptRequest) Region(region string) ApiTiktokGetTranscriptRequest {
 	r.region = &region
+	return r
+}
+
+// Username of the video&#39;s author; makes the lookup faster and more reliable.
+func (r ApiTiktokGetTranscriptRequest) Username(username string) ApiTiktokGetTranscriptRequest {
+	r.username = &username
 	return r
 }
 
@@ -3821,6 +3858,9 @@ func (a *TikTokAPIService) TiktokGetTranscriptExecute(r ApiTiktokGetTranscriptRe
 	} else {
 		var defaultValue string = "US"
 		r.region = &defaultValue
+	}
+	if r.username != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "username", r.username, "form", "")
 	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")

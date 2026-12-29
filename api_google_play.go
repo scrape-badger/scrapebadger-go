@@ -495,6 +495,7 @@ type ApiGooglePlayGetAppPermissionsRequest struct {
 	ApiService *GooglePlayAPIService
 	appId string
 	lang *string
+	country *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -507,6 +508,12 @@ type ApiGooglePlayGetAppPermissionsRequest struct {
 // Play content language (hl), e.g. &#39;en&#39; or &#39;pt-BR&#39;
 func (r ApiGooglePlayGetAppPermissionsRequest) Lang(lang string) ApiGooglePlayGetAppPermissionsRequest {
 	r.lang = &lang
+	return r
+}
+
+// Play storefront country, a two-letter code.
+func (r ApiGooglePlayGetAppPermissionsRequest) Country(country string) ApiGooglePlayGetAppPermissionsRequest {
+	r.country = &country
 	return r
 }
 
@@ -600,6 +607,12 @@ func (a *GooglePlayAPIService) GooglePlayGetAppPermissionsExecute(r ApiGooglePla
 	} else {
 		var defaultValue string = "en"
 		r.lang = &defaultValue
+	}
+	if r.country != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "country", r.country, "form", "")
+	} else {
+		var defaultValue string = "US"
+		r.country = &defaultValue
 	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")

@@ -1190,7 +1190,6 @@ type ApiAmazonGetProductReviewsRequest struct {
 	maxPages *int64
 	perStar *bool
 	limit *int64
-	wootOffer *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -1254,12 +1253,6 @@ func (r ApiAmazonGetProductReviewsRequest) PerStar(perStar bool) ApiAmazonGetPro
 // Ignored (belonged to mode&#x3D;full, no longer available)
 func (r ApiAmazonGetProductReviewsRequest) Limit(limit int64) ApiAmazonGetProductReviewsRequest {
 	r.limit = &limit
-	return r
-}
-
-// Ignored (belonged to mode&#x3D;full, no longer available)
-func (r ApiAmazonGetProductReviewsRequest) WootOffer(wootOffer string) ApiAmazonGetProductReviewsRequest {
-	r.wootOffer = &wootOffer
 	return r
 }
 
@@ -1419,9 +1412,6 @@ func (a *AmazonAPIService) AmazonGetProductReviewsExecute(r ApiAmazonGetProductR
 	}
 	if r.limit != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
-	}
-	if r.wootOffer != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "woot_offer", r.wootOffer, "form", "")
 	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")

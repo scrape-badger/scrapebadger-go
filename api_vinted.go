@@ -1672,6 +1672,7 @@ type ApiVintedSearchBrandsRequest struct {
 	ApiService *VintedAPIService
 	keyword *string
 	market *string
+	perPage *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -1689,6 +1690,12 @@ func (r ApiVintedSearchBrandsRequest) Keyword(keyword string) ApiVintedSearchBra
 
 func (r ApiVintedSearchBrandsRequest) Market(market string) ApiVintedSearchBrandsRequest {
 	r.market = &market
+	return r
+}
+
+// Most brands to return, 1-50.
+func (r ApiVintedSearchBrandsRequest) PerPage(perPage int64) ApiVintedSearchBrandsRequest {
+	r.perPage = &perPage
 	return r
 }
 
@@ -1783,6 +1790,12 @@ func (a *VintedAPIService) VintedSearchBrandsExecute(r ApiVintedSearchBrandsRequ
 	} else {
 		var defaultValue string = "fr"
 		r.market = &defaultValue
+	}
+	if r.perPage != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "per_page", r.perPage, "form", "")
+	} else {
+		var defaultValue int64 = 20
+		r.perPage = &defaultValue
 	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")

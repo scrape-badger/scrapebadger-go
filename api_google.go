@@ -22,6 +22,730 @@ import (
 // GoogleAPIService GoogleAPI service
 type GoogleAPIService service
 
+type ApiGoogleFlightBookingOptionsRequest struct {
+	ctx context.Context
+	ApiService *GoogleAPIService
+	selectionToken *string
+	currency *string
+	gl *string
+	hl *string
+	prefer *string
+	xCallbackURL *string
+	idempotencyKey *string
+	async *bool
+	asyncWait *int64
+	callbackUrl *string
+	idempotencyKey2 *string
+}
+
+// &#x60;selection_token&#x60; from a &#x60;/flights/search&#x60; offer (one-way or fully-selected itinerary).
+func (r ApiGoogleFlightBookingOptionsRequest) SelectionToken(selectionToken string) ApiGoogleFlightBookingOptionsRequest {
+	r.selectionToken = &selectionToken
+	return r
+}
+
+// ISO-4217 currency code.
+func (r ApiGoogleFlightBookingOptionsRequest) Currency(currency string) ApiGoogleFlightBookingOptionsRequest {
+	r.currency = &currency
+	return r
+}
+
+// Country code.
+func (r ApiGoogleFlightBookingOptionsRequest) Gl(gl string) ApiGoogleFlightBookingOptionsRequest {
+	r.gl = &gl
+	return r
+}
+
+// Language for the returned &#x60;booking_url&#x60;.
+func (r ApiGoogleFlightBookingOptionsRequest) Hl(hl string) ApiGoogleFlightBookingOptionsRequest {
+	r.hl = &hl
+	return r
+}
+
+// &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
+func (r ApiGoogleFlightBookingOptionsRequest) Prefer(prefer string) ApiGoogleFlightBookingOptionsRequest {
+	r.prefer = &prefer
+	return r
+}
+
+// An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
+func (r ApiGoogleFlightBookingOptionsRequest) XCallbackURL(xCallbackURL string) ApiGoogleFlightBookingOptionsRequest {
+	r.xCallbackURL = &xCallbackURL
+	return r
+}
+
+// 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
+func (r ApiGoogleFlightBookingOptionsRequest) IdempotencyKey(idempotencyKey string) ApiGoogleFlightBookingOptionsRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
+}
+
+// Query form of &#x60;Prefer: respond-async&#x60;: &#x60;true&#x60; or &#x60;1&#x60; (also &#x60;yes&#x60;, &#x60;on&#x60;; &#x60;false&#x60;, &#x60;0&#x60;, &#x60;no&#x60;, &#x60;off&#x60; leave the call synchronous). Waits 25 s unless &#x60;async_wait&#x60; is given. Not sent to the scraper.
+func (r ApiGoogleFlightBookingOptionsRequest) Async(async bool) ApiGoogleFlightBookingOptionsRequest {
+	r.async = &async
+	return r
+}
+
+// Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
+func (r ApiGoogleFlightBookingOptionsRequest) AsyncWait(asyncWait int64) ApiGoogleFlightBookingOptionsRequest {
+	r.asyncWait = &asyncWait
+	return r
+}
+
+// Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper.
+func (r ApiGoogleFlightBookingOptionsRequest) CallbackUrl(callbackUrl string) ApiGoogleFlightBookingOptionsRequest {
+	r.callbackUrl = &callbackUrl
+	return r
+}
+
+// Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper.
+func (r ApiGoogleFlightBookingOptionsRequest) IdempotencyKey2(idempotencyKey2 string) ApiGoogleFlightBookingOptionsRequest {
+	r.idempotencyKey2 = &idempotencyKey2
+	return r
+}
+
+func (r ApiGoogleFlightBookingOptionsRequest) Execute() (interface{}, *http.Response, error) {
+	return r.ApiService.GoogleFlightBookingOptionsExecute(r)
+}
+
+/*
+GoogleFlightBookingOptions Flight booking options
+
+Where a selected flight can be booked (the airline and travel agencies) and at what price. Slower than a flight search.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiGoogleFlightBookingOptionsRequest
+*/
+func (a *GoogleAPIService) GoogleFlightBookingOptions(ctx context.Context) ApiGoogleFlightBookingOptionsRequest {
+	return ApiGoogleFlightBookingOptionsRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return interface{}
+func (a *GoogleAPIService) GoogleFlightBookingOptionsExecute(r ApiGoogleFlightBookingOptionsRequest) (interface{}, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  interface{}
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GoogleAPIService.GoogleFlightBookingOptions")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/google/flights/booking_options"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.selectionToken == nil {
+		return localVarReturnValue, nil, reportError("selectionToken is required and must be specified")
+	}
+
+	parameterAddToHeaderOrQuery(localVarQueryParams, "selection_token", r.selectionToken, "form", "")
+	if r.currency != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "currency", r.currency, "form", "")
+	} else {
+		var defaultValue string = "USD"
+		r.currency = &defaultValue
+	}
+	if r.gl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "gl", r.gl, "form", "")
+	} else {
+		var defaultValue string = "us"
+		r.gl = &defaultValue
+	}
+	if r.hl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "hl", r.hl, "form", "")
+	} else {
+		var defaultValue string = "en"
+		r.hl = &defaultValue
+	}
+	if r.async != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
+	}
+	if r.asyncWait != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "async_wait", r.asyncWait, "form", "")
+	}
+	if r.callbackUrl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "callback_url", r.callbackUrl, "form", "")
+	}
+	if r.idempotencyKey2 != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "idempotency_key", r.idempotencyKey2, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.prefer != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Prefer", r.prefer, "simple", "")
+	}
+	if r.xCallbackURL != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-Callback-URL", r.xCallbackURL, "simple", "")
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["ApiKeyAuth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["X-API-Key"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 422 {
+			var v HTTPValidationError
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiGoogleGetAnAdRequest struct {
+	ctx context.Context
+	ApiService *GoogleAPIService
+	advertiserId *string
+	creativeId *string
+	region *string
+	political *bool
+	prefer *string
+	xCallbackURL *string
+	idempotencyKey *string
+	async *bool
+	asyncWait *int64
+	callbackUrl *string
+	idempotencyKey2 *string
+}
+
+// Advertiser id, e.g. &#x60;AR01614014350098432001&#x60;.
+func (r ApiGoogleGetAnAdRequest) AdvertiserId(advertiserId string) ApiGoogleGetAnAdRequest {
+	r.advertiserId = &advertiserId
+	return r
+}
+
+// Creative id, e.g. &#x60;CR01234567890123456789&#x60;.
+func (r ApiGoogleGetAnAdRequest) CreativeId(creativeId string) ApiGoogleGetAnAdRequest {
+	r.creativeId = &creativeId
+	return r
+}
+
+// Country the ads were shown in, e.g. &#x60;US&#x60;; &#x60;anywhere&#x60; for all.
+func (r ApiGoogleGetAnAdRequest) Region(region string) ApiGoogleGetAnAdRequest {
+	r.region = &region
+	return r
+}
+
+// Only political ads. Accepted but not applied yet.
+func (r ApiGoogleGetAnAdRequest) Political(political bool) ApiGoogleGetAnAdRequest {
+	r.political = &political
+	return r
+}
+
+// &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
+func (r ApiGoogleGetAnAdRequest) Prefer(prefer string) ApiGoogleGetAnAdRequest {
+	r.prefer = &prefer
+	return r
+}
+
+// An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
+func (r ApiGoogleGetAnAdRequest) XCallbackURL(xCallbackURL string) ApiGoogleGetAnAdRequest {
+	r.xCallbackURL = &xCallbackURL
+	return r
+}
+
+// 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
+func (r ApiGoogleGetAnAdRequest) IdempotencyKey(idempotencyKey string) ApiGoogleGetAnAdRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
+}
+
+// Query form of &#x60;Prefer: respond-async&#x60;: &#x60;true&#x60; or &#x60;1&#x60; (also &#x60;yes&#x60;, &#x60;on&#x60;; &#x60;false&#x60;, &#x60;0&#x60;, &#x60;no&#x60;, &#x60;off&#x60; leave the call synchronous). Waits 25 s unless &#x60;async_wait&#x60; is given. Not sent to the scraper.
+func (r ApiGoogleGetAnAdRequest) Async(async bool) ApiGoogleGetAnAdRequest {
+	r.async = &async
+	return r
+}
+
+// Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
+func (r ApiGoogleGetAnAdRequest) AsyncWait(asyncWait int64) ApiGoogleGetAnAdRequest {
+	r.asyncWait = &asyncWait
+	return r
+}
+
+// Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper.
+func (r ApiGoogleGetAnAdRequest) CallbackUrl(callbackUrl string) ApiGoogleGetAnAdRequest {
+	r.callbackUrl = &callbackUrl
+	return r
+}
+
+// Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper.
+func (r ApiGoogleGetAnAdRequest) IdempotencyKey2(idempotencyKey2 string) ApiGoogleGetAnAdRequest {
+	r.idempotencyKey2 = &idempotencyKey2
+	return r
+}
+
+func (r ApiGoogleGetAnAdRequest) Execute() (interface{}, *http.Response, error) {
+	return r.ApiService.GoogleGetAnAdExecute(r)
+}
+
+/*
+GoogleGetAnAd Get an ad
+
+One ad of the Google Ads Transparency Center with its variants, dates and regions.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiGoogleGetAnAdRequest
+*/
+func (a *GoogleAPIService) GoogleGetAnAd(ctx context.Context) ApiGoogleGetAnAdRequest {
+	return ApiGoogleGetAnAdRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return interface{}
+func (a *GoogleAPIService) GoogleGetAnAdExecute(r ApiGoogleGetAnAdRequest) (interface{}, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  interface{}
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GoogleAPIService.GoogleGetAnAd")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/google/ads/creative"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.advertiserId == nil {
+		return localVarReturnValue, nil, reportError("advertiserId is required and must be specified")
+	}
+	if r.creativeId == nil {
+		return localVarReturnValue, nil, reportError("creativeId is required and must be specified")
+	}
+
+	parameterAddToHeaderOrQuery(localVarQueryParams, "advertiser_id", r.advertiserId, "form", "")
+	parameterAddToHeaderOrQuery(localVarQueryParams, "creative_id", r.creativeId, "form", "")
+	if r.region != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "region", r.region, "form", "")
+	} else {
+		var defaultValue string = "US"
+		r.region = &defaultValue
+	}
+	if r.political != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "political", r.political, "form", "")
+	} else {
+		var defaultValue bool = false
+		r.political = &defaultValue
+	}
+	if r.async != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
+	}
+	if r.asyncWait != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "async_wait", r.asyncWait, "form", "")
+	}
+	if r.callbackUrl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "callback_url", r.callbackUrl, "form", "")
+	}
+	if r.idempotencyKey2 != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "idempotency_key", r.idempotencyKey2, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.prefer != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Prefer", r.prefer, "simple", "")
+	}
+	if r.xCallbackURL != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-Callback-URL", r.xCallbackURL, "simple", "")
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["ApiKeyAuth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["X-API-Key"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 422 {
+			var v HTTPValidationError
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiGoogleGetAnAdvertiserRequest struct {
+	ctx context.Context
+	ApiService *GoogleAPIService
+	advertiserId *string
+	region *string
+	startDate *string
+	endDate *string
+	prefer *string
+	xCallbackURL *string
+	idempotencyKey *string
+	async *bool
+	asyncWait *int64
+	callbackUrl *string
+	idempotencyKey2 *string
+}
+
+// Advertiser id, e.g. &#x60;AR01614014350098432001&#x60;.
+func (r ApiGoogleGetAnAdvertiserRequest) AdvertiserId(advertiserId string) ApiGoogleGetAnAdvertiserRequest {
+	r.advertiserId = &advertiserId
+	return r
+}
+
+// Country the ads were shown in, e.g. &#x60;US&#x60;; &#x60;anywhere&#x60; for all.
+func (r ApiGoogleGetAnAdvertiserRequest) Region(region string) ApiGoogleGetAnAdvertiserRequest {
+	r.region = &region
+	return r
+}
+
+// Only ads still running on or after this day (YYYY-MM-DD).
+func (r ApiGoogleGetAnAdvertiserRequest) StartDate(startDate string) ApiGoogleGetAnAdvertiserRequest {
+	r.startDate = &startDate
+	return r
+}
+
+// Only ads first shown on or before this day (YYYY-MM-DD).
+func (r ApiGoogleGetAnAdvertiserRequest) EndDate(endDate string) ApiGoogleGetAnAdvertiserRequest {
+	r.endDate = &endDate
+	return r
+}
+
+// &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
+func (r ApiGoogleGetAnAdvertiserRequest) Prefer(prefer string) ApiGoogleGetAnAdvertiserRequest {
+	r.prefer = &prefer
+	return r
+}
+
+// An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
+func (r ApiGoogleGetAnAdvertiserRequest) XCallbackURL(xCallbackURL string) ApiGoogleGetAnAdvertiserRequest {
+	r.xCallbackURL = &xCallbackURL
+	return r
+}
+
+// 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
+func (r ApiGoogleGetAnAdvertiserRequest) IdempotencyKey(idempotencyKey string) ApiGoogleGetAnAdvertiserRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
+}
+
+// Query form of &#x60;Prefer: respond-async&#x60;: &#x60;true&#x60; or &#x60;1&#x60; (also &#x60;yes&#x60;, &#x60;on&#x60;; &#x60;false&#x60;, &#x60;0&#x60;, &#x60;no&#x60;, &#x60;off&#x60; leave the call synchronous). Waits 25 s unless &#x60;async_wait&#x60; is given. Not sent to the scraper.
+func (r ApiGoogleGetAnAdvertiserRequest) Async(async bool) ApiGoogleGetAnAdvertiserRequest {
+	r.async = &async
+	return r
+}
+
+// Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
+func (r ApiGoogleGetAnAdvertiserRequest) AsyncWait(asyncWait int64) ApiGoogleGetAnAdvertiserRequest {
+	r.asyncWait = &asyncWait
+	return r
+}
+
+// Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper.
+func (r ApiGoogleGetAnAdvertiserRequest) CallbackUrl(callbackUrl string) ApiGoogleGetAnAdvertiserRequest {
+	r.callbackUrl = &callbackUrl
+	return r
+}
+
+// Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper.
+func (r ApiGoogleGetAnAdvertiserRequest) IdempotencyKey2(idempotencyKey2 string) ApiGoogleGetAnAdvertiserRequest {
+	r.idempotencyKey2 = &idempotencyKey2
+	return r
+}
+
+func (r ApiGoogleGetAnAdvertiserRequest) Execute() (interface{}, *http.Response, error) {
+	return r.ApiService.GoogleGetAnAdvertiserExecute(r)
+}
+
+/*
+GoogleGetAnAdvertiser Get an advertiser
+
+An advertiser of the Google Ads Transparency Center: name, country, verification and number of ads.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiGoogleGetAnAdvertiserRequest
+*/
+func (a *GoogleAPIService) GoogleGetAnAdvertiser(ctx context.Context) ApiGoogleGetAnAdvertiserRequest {
+	return ApiGoogleGetAnAdvertiserRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return interface{}
+func (a *GoogleAPIService) GoogleGetAnAdvertiserExecute(r ApiGoogleGetAnAdvertiserRequest) (interface{}, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  interface{}
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GoogleAPIService.GoogleGetAnAdvertiser")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/google/ads/advertiser"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.advertiserId == nil {
+		return localVarReturnValue, nil, reportError("advertiserId is required and must be specified")
+	}
+
+	parameterAddToHeaderOrQuery(localVarQueryParams, "advertiser_id", r.advertiserId, "form", "")
+	if r.region != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "region", r.region, "form", "")
+	} else {
+		var defaultValue string = "US"
+		r.region = &defaultValue
+	}
+	if r.startDate != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "start_date", r.startDate, "form", "")
+	}
+	if r.endDate != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "end_date", r.endDate, "form", "")
+	}
+	if r.async != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
+	}
+	if r.asyncWait != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "async_wait", r.asyncWait, "form", "")
+	}
+	if r.callbackUrl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "callback_url", r.callbackUrl, "form", "")
+	}
+	if r.idempotencyKey2 != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "idempotency_key", r.idempotencyKey2, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.prefer != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Prefer", r.prefer, "simple", "")
+	}
+	if r.xCallbackURL != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-Callback-URL", r.xCallbackURL, "simple", "")
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["ApiKeyAuth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["X-API-Key"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 422 {
+			var v HTTPValidationError
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiGoogleGetAuthorCitationsPerYearChartRequest struct {
 	ctx context.Context
 	ApiService *GoogleAPIService
@@ -245,6 +969,9 @@ type ApiGoogleGetBusinessPostsRequest struct {
 	ApiService *GoogleAPIService
 	dataId *string
 	nextPageToken *string
+	gl *string
+	hl *string
+	placeId *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -262,6 +989,24 @@ func (r ApiGoogleGetBusinessPostsRequest) DataId(dataId string) ApiGoogleGetBusi
 
 func (r ApiGoogleGetBusinessPostsRequest) NextPageToken(nextPageToken string) ApiGoogleGetBusinessPostsRequest {
 	r.nextPageToken = &nextPageToken
+	return r
+}
+
+// Country code
+func (r ApiGoogleGetBusinessPostsRequest) Gl(gl string) ApiGoogleGetBusinessPostsRequest {
+	r.gl = &gl
+	return r
+}
+
+// Language code
+func (r ApiGoogleGetBusinessPostsRequest) Hl(hl string) ApiGoogleGetBusinessPostsRequest {
+	r.hl = &hl
+	return r
+}
+
+// Google place ID (ChIJ...)
+func (r ApiGoogleGetBusinessPostsRequest) PlaceId(placeId string) ApiGoogleGetBusinessPostsRequest {
+	r.placeId = &placeId
 	return r
 }
 
@@ -351,6 +1096,21 @@ func (a *GoogleAPIService) GoogleGetBusinessPostsExecute(r ApiGoogleGetBusinessP
 	parameterAddToHeaderOrQuery(localVarQueryParams, "data_id", r.dataId, "form", "")
 	if r.nextPageToken != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "next_page_token", r.nextPageToken, "form", "")
+	}
+	if r.gl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "gl", r.gl, "form", "")
+	} else {
+		var defaultValue string = "us"
+		r.gl = &defaultValue
+	}
+	if r.hl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "hl", r.hl, "form", "")
+	} else {
+		var defaultValue string = "en"
+		r.hl = &defaultValue
+	}
+	if r.placeId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "place_id", r.placeId, "form", "")
 	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
@@ -910,6 +1670,7 @@ type ApiGoogleGetPlacePhotosRequest struct {
 	dataId *string
 	hl *string
 	nextPageToken *string
+	gl *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -932,6 +1693,12 @@ func (r ApiGoogleGetPlacePhotosRequest) Hl(hl string) ApiGoogleGetPlacePhotosReq
 
 func (r ApiGoogleGetPlacePhotosRequest) NextPageToken(nextPageToken string) ApiGoogleGetPlacePhotosRequest {
 	r.nextPageToken = &nextPageToken
+	return r
+}
+
+// Country code
+func (r ApiGoogleGetPlacePhotosRequest) Gl(gl string) ApiGoogleGetPlacePhotosRequest {
+	r.gl = &gl
 	return r
 }
 
@@ -1027,6 +1794,12 @@ func (a *GoogleAPIService) GoogleGetPlacePhotosExecute(r ApiGoogleGetPlacePhotos
 	}
 	if r.nextPageToken != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "next_page_token", r.nextPageToken, "form", "")
+	}
+	if r.gl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "gl", r.gl, "form", "")
+	} else {
+		var defaultValue string = "us"
+		r.gl = &defaultValue
 	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
@@ -1136,6 +1909,8 @@ type ApiGoogleGetPlaceReviewsRequest struct {
 	hl *string
 	nextPageToken *string
 	results *int64
+	gl *string
+	offset *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -1170,6 +1945,18 @@ func (r ApiGoogleGetPlaceReviewsRequest) NextPageToken(nextPageToken string) Api
 
 func (r ApiGoogleGetPlaceReviewsRequest) Results(results int64) ApiGoogleGetPlaceReviewsRequest {
 	r.results = &results
+	return r
+}
+
+// Country code
+func (r ApiGoogleGetPlaceReviewsRequest) Gl(gl string) ApiGoogleGetPlaceReviewsRequest {
+	r.gl = &gl
+	return r
+}
+
+// Review offset (0-based)
+func (r ApiGoogleGetPlaceReviewsRequest) Offset(offset int64) ApiGoogleGetPlaceReviewsRequest {
+	r.offset = &offset
 	return r
 }
 
@@ -1277,6 +2064,18 @@ func (a *GoogleAPIService) GoogleGetPlaceReviewsExecute(r ApiGoogleGetPlaceRevie
 	} else {
 		var defaultValue int64 = 10
 		r.results = &defaultValue
+	}
+	if r.gl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "gl", r.gl, "form", "")
+	} else {
+		var defaultValue string = "us"
+		r.gl = &defaultValue
+	}
+	if r.offset != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "offset", r.offset, "form", "")
+	} else {
+		var defaultValue int64 = 0
+		r.offset = &defaultValue
 	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
@@ -1627,6 +2426,7 @@ type ApiGoogleGetStockIndexQuoteRequest struct {
 	ApiService *GoogleAPIService
 	q *string
 	hl *string
+	gl *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -1645,6 +2445,12 @@ func (r ApiGoogleGetStockIndexQuoteRequest) Q(q string) ApiGoogleGetStockIndexQu
 // Language code
 func (r ApiGoogleGetStockIndexQuoteRequest) Hl(hl string) ApiGoogleGetStockIndexQuoteRequest {
 	r.hl = &hl
+	return r
+}
+
+// Country of the answer, a two-letter code.
+func (r ApiGoogleGetStockIndexQuoteRequest) Gl(gl string) ApiGoogleGetStockIndexQuoteRequest {
+	r.gl = &gl
 	return r
 }
 
@@ -1739,6 +2545,9 @@ func (a *GoogleAPIService) GoogleGetStockIndexQuoteExecute(r ApiGoogleGetStockIn
 	} else {
 		var defaultValue string = "en"
 		r.hl = &defaultValue
+	}
+	if r.gl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "gl", r.gl, "form", "")
 	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
@@ -2768,6 +3577,7 @@ type ApiGoogleGoogleFlightsSearchRequest struct {
 	maxPrice *int64
 	sortBy *string
 	departureToken *string
+	legs *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -2867,6 +3677,12 @@ func (r ApiGoogleGoogleFlightsSearchRequest) SortBy(sortBy string) ApiGoogleGoog
 // A round-trip offer&#39;s departure_token; returns the return-leg flights for that selected outbound (round-trip only).
 func (r ApiGoogleGoogleFlightsSearchRequest) DepartureToken(departureToken string) ApiGoogleGoogleFlightsSearchRequest {
 	r.departureToken = &departureToken
+	return r
+}
+
+// Multi-city trips only (&#x60;trip_type&#x3D;multi_city&#x60;): a JSON array of 2-5 flights, each &#x60;{\&quot;departure_id\&quot;,\&quot;arrival_id\&quot;,\&quot;date\&quot;}&#x60;. &#x60;departure_id&#x60;, &#x60;arrival_id&#x60; and &#x60;outbound_date&#x60; are then ignored.
+func (r ApiGoogleGoogleFlightsSearchRequest) Legs(legs string) ApiGoogleGoogleFlightsSearchRequest {
+	r.legs = &legs
 	return r
 }
 
@@ -3038,6 +3854,9 @@ func (a *GoogleAPIService) GoogleGoogleFlightsSearchExecute(r ApiGoogleGoogleFli
 	}
 	if r.departureToken != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "departure_token", r.departureToken, "form", "")
+	}
+	if r.legs != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "legs", r.legs, "form", "")
 	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
@@ -4649,6 +5468,9 @@ type ApiGoogleGoogleShortsSearchRequest struct {
 	domain *string
 	num *int64
 	start *int64
+	safe *string
+	nfpr *int64
+	tbs *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -4691,6 +5513,24 @@ func (r ApiGoogleGoogleShortsSearchRequest) Num(num int64) ApiGoogleGoogleShorts
 // Pagination offset
 func (r ApiGoogleGoogleShortsSearchRequest) Start(start int64) ApiGoogleGoogleShortsSearchRequest {
 	r.start = &start
+	return r
+}
+
+// SafeSearch: &#x60;active&#x60; or &#x60;off&#x60;.
+func (r ApiGoogleGoogleShortsSearchRequest) Safe(safe string) ApiGoogleGoogleShortsSearchRequest {
+	r.safe = &safe
+	return r
+}
+
+// &#x60;1&#x60; turns off results for a corrected spelling.
+func (r ApiGoogleGoogleShortsSearchRequest) Nfpr(nfpr int64) ApiGoogleGoogleShortsSearchRequest {
+	r.nfpr = &nfpr
+	return r
+}
+
+// Google&#39;s own advanced filter string.
+func (r ApiGoogleGoogleShortsSearchRequest) Tbs(tbs string) ApiGoogleGoogleShortsSearchRequest {
+	r.tbs = &tbs
 	return r
 }
 
@@ -4809,6 +5649,21 @@ func (a *GoogleAPIService) GoogleGoogleShortsSearchExecute(r ApiGoogleGoogleShor
 	} else {
 		var defaultValue int64 = 0
 		r.start = &defaultValue
+	}
+	if r.safe != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "safe", r.safe, "form", "")
+	} else {
+		var defaultValue string = "off"
+		r.safe = &defaultValue
+	}
+	if r.nfpr != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "nfpr", r.nfpr, "form", "")
+	} else {
+		var defaultValue int64 = 0
+		r.nfpr = &defaultValue
+	}
+	if r.tbs != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "tbs", r.tbs, "form", "")
 	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
@@ -4962,6 +5817,7 @@ type ApiGoogleGoogleWebSearchRequest struct {
 	asQdr *string
 	asRq *string
 	asSitesearch *string
+	pages *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -5262,6 +6118,12 @@ func (r ApiGoogleGoogleWebSearchRequest) AsSitesearch(asSitesearch string) ApiGo
 	return r
 }
 
+// Consecutive result pages to fetch together as one consistent set of pages, starting at start. Requires output&#x3D;html. With pages above 1 the response is JSON: pages[] with each page&#39;s html. Each page is billed as one Search request; a request that cannot deliver every page fails with 503 (X-Upstream-Status: 502) and is not billed.
+func (r ApiGoogleGoogleWebSearchRequest) Pages(pages int64) ApiGoogleGoogleWebSearchRequest {
+	r.pages = &pages
+	return r
+}
+
 // &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
 func (r ApiGoogleGoogleWebSearchRequest) Prefer(prefer string) ApiGoogleGoogleWebSearchRequest {
 	r.prefer = &prefer
@@ -5536,6 +6398,12 @@ func (a *GoogleAPIService) GoogleGoogleWebSearchExecute(r ApiGoogleGoogleWebSear
 	}
 	if r.asSitesearch != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "as_sitesearch", r.asSitesearch, "form", "")
+	}
+	if r.pages != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pages", r.pages, "form", "")
+	} else {
+		var defaultValue int64 = 1
+		r.pages = &defaultValue
 	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
@@ -5926,6 +6794,8 @@ type ApiGoogleImmersiveProductDetailRequest struct {
 	mid *string
 	includeOffers *bool
 	includeVariants *bool
+	domain *string
+	resolveDeepUrls *bool
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -5998,6 +6868,18 @@ func (r ApiGoogleImmersiveProductDetailRequest) IncludeOffers(includeOffers bool
 // When true, also return size/colour variants. Adds ~1 s.
 func (r ApiGoogleImmersiveProductDetailRequest) IncludeVariants(includeVariants bool) ApiGoogleImmersiveProductDetailRequest {
 	r.includeVariants = &includeVariants
+	return r
+}
+
+// Google domain (\&quot;google.com\&quot; / \&quot;google.co.uk\&quot; / …) to look the product up on.
+func (r ApiGoogleImmersiveProductDetailRequest) Domain(domain string) ApiGoogleImmersiveProductDetailRequest {
+	r.domain = &domain
+	return r
+}
+
+// When true (only meaningful with &#x60;include_offers&#x3D;true&#x60;), every offer whose &#x60;link&#x60; is still Google&#39;s redirect (&#x60;https://www.google.com/goto?url&#x3D;...&#x60;) gets the merchant&#39;s own product URL, read from the product&#39;s seller pages. Usually adds 10–30 s. An offer whose merchant is not on those pages keeps the redirect, which still opens the store in a browser.
+func (r ApiGoogleImmersiveProductDetailRequest) ResolveDeepUrls(resolveDeepUrls bool) ApiGoogleImmersiveProductDetailRequest {
+	r.resolveDeepUrls = &resolveDeepUrls
 	return r
 }
 
@@ -6128,6 +7010,18 @@ func (a *GoogleAPIService) GoogleImmersiveProductDetailExecute(r ApiGoogleImmers
 		var defaultValue bool = false
 		r.includeVariants = &defaultValue
 	}
+	if r.domain != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "domain", r.domain, "form", "")
+	} else {
+		var defaultValue string = "google.com"
+		r.domain = &defaultValue
+	}
+	if r.resolveDeepUrls != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "resolve_deep_urls", r.resolveDeepUrls, "form", "")
+	} else {
+		var defaultValue bool = false
+		r.resolveDeepUrls = &defaultValue
+	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
 	}
@@ -6233,6 +7127,8 @@ type ApiGoogleInterestByRegionRequest struct {
 	ApiService *GoogleAPIService
 	q *string
 	geo *string
+	date *string
+	resolution *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -6250,6 +7146,17 @@ func (r ApiGoogleInterestByRegionRequest) Q(q string) ApiGoogleInterestByRegionR
 
 func (r ApiGoogleInterestByRegionRequest) Geo(geo string) ApiGoogleInterestByRegionRequest {
 	r.geo = &geo
+	return r
+}
+
+func (r ApiGoogleInterestByRegionRequest) Date(date string) ApiGoogleInterestByRegionRequest {
+	r.date = &date
+	return r
+}
+
+// Region granularity. &#x60;auto&#x60; (default) uses Google&#39;s widget default, which is &#x60;COUNTRY&#x60; for worldwide queries and &#x60;REGION&#x60; (state/province) for single-country queries. Overriding to &#x60;COUNTRY&#x60; when &#x60;geo&#x60; is set returns HTTP 400 from Google — use &#x60;REGION&#x60;, &#x60;DMA&#x60;, or &#x60;CITY&#x60; in that case.
+func (r ApiGoogleInterestByRegionRequest) Resolution(resolution string) ApiGoogleInterestByRegionRequest {
+	r.resolution = &resolution
 	return r
 }
 
@@ -6342,6 +7249,18 @@ func (a *GoogleAPIService) GoogleInterestByRegionExecute(r ApiGoogleInterestByRe
 	} else {
 		var defaultValue string = ""
 		r.geo = &defaultValue
+	}
+	if r.date != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "date", r.date, "form", "")
+	} else {
+		var defaultValue string = "today 12-m"
+		r.date = &defaultValue
+	}
+	if r.resolution != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "resolution", r.resolution, "form", "")
+	} else {
+		var defaultValue string = "auto"
+		r.resolution = &defaultValue
 	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
@@ -6449,6 +7368,8 @@ type ApiGoogleInterestOverTimeRequest struct {
 	q *string
 	geo *string
 	date *string
+	category *int64
+	gprop *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -6471,6 +7392,18 @@ func (r ApiGoogleInterestOverTimeRequest) Geo(geo string) ApiGoogleInterestOverT
 
 func (r ApiGoogleInterestOverTimeRequest) Date(date string) ApiGoogleInterestOverTimeRequest {
 	r.date = &date
+	return r
+}
+
+// Category filter (0 &#x3D; all)
+func (r ApiGoogleInterestOverTimeRequest) Category(category int64) ApiGoogleInterestOverTimeRequest {
+	r.category = &category
+	return r
+}
+
+// Property: web, images, news, froogle, youtube
+func (r ApiGoogleInterestOverTimeRequest) Gprop(gprop string) ApiGoogleInterestOverTimeRequest {
+	r.gprop = &gprop
 	return r
 }
 
@@ -6569,6 +7502,18 @@ func (a *GoogleAPIService) GoogleInterestOverTimeExecute(r ApiGoogleInterestOver
 	} else {
 		var defaultValue string = "today 12-m"
 		r.date = &defaultValue
+	}
+	if r.category != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "category", r.category, "form", "")
+	} else {
+		var defaultValue int64 = 0
+		r.category = &defaultValue
+	}
+	if r.gprop != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "gprop", r.gprop, "form", "")
+	} else {
+		var defaultValue string = ""
+		r.gprop = &defaultValue
 	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
@@ -7369,6 +8314,7 @@ type ApiGoogleRelatedTopicsQueriesRequest struct {
 	ApiService *GoogleAPIService
 	q *string
 	geo *string
+	date *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -7386,6 +8332,11 @@ func (r ApiGoogleRelatedTopicsQueriesRequest) Q(q string) ApiGoogleRelatedTopics
 
 func (r ApiGoogleRelatedTopicsQueriesRequest) Geo(geo string) ApiGoogleRelatedTopicsQueriesRequest {
 	r.geo = &geo
+	return r
+}
+
+func (r ApiGoogleRelatedTopicsQueriesRequest) Date(date string) ApiGoogleRelatedTopicsQueriesRequest {
+	r.date = &date
 	return r
 }
 
@@ -7480,6 +8431,12 @@ func (a *GoogleAPIService) GoogleRelatedTopicsQueriesExecute(r ApiGoogleRelatedT
 	} else {
 		var defaultValue string = ""
 		r.geo = &defaultValue
+	}
+	if r.date != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "date", r.date, "form", "")
+	} else {
+		var defaultValue string = "today 12-m"
+		r.date = &defaultValue
 	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
@@ -7741,6 +8698,589 @@ func (a *GoogleAPIService) GoogleResolveExecute(r ApiGoogleResolveRequest) (*Goo
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ApiGoogleSearchAdsRequest struct {
+	ctx context.Context
+	ApiService *GoogleAPIService
+	advertiserId *string
+	query *string
+	region *string
+	platform *string
+	format *string
+	startDate *string
+	endDate *string
+	political *bool
+	num *int64
+	cursor *string
+	prefer *string
+	xCallbackURL *string
+	idempotencyKey *string
+	async *bool
+	asyncWait *int64
+	callbackUrl *string
+	idempotencyKey2 *string
+}
+
+// Advertiser id. Give this or &#x60;query&#x60;.
+func (r ApiGoogleSearchAdsRequest) AdvertiserId(advertiserId string) ApiGoogleSearchAdsRequest {
+	r.advertiserId = &advertiserId
+	return r
+}
+
+// Domain or advertiser name. Give this or &#x60;advertiser_id&#x60;.
+func (r ApiGoogleSearchAdsRequest) Query(query string) ApiGoogleSearchAdsRequest {
+	r.query = &query
+	return r
+}
+
+// Country the ads were shown in, e.g. &#x60;US&#x60;; &#x60;anywhere&#x60; for all.
+func (r ApiGoogleSearchAdsRequest) Region(region string) ApiGoogleSearchAdsRequest {
+	r.region = &region
+	return r
+}
+
+// Google product the ads ran on: &#x60;SEARCH&#x60;, &#x60;MAPS&#x60;, &#x60;PLAY&#x60;, &#x60;SHOPPING&#x60; or &#x60;YOUTUBE&#x60;. Checked but not applied yet: see &#x60;filters_applied&#x60;.
+func (r ApiGoogleSearchAdsRequest) Platform(platform string) ApiGoogleSearchAdsRequest {
+	r.platform = &platform
+	return r
+}
+
+// Ad format: &#x60;TEXT&#x60;, &#x60;IMAGE&#x60; or &#x60;VIDEO&#x60;. Applied to the returned page.
+func (r ApiGoogleSearchAdsRequest) Format(format string) ApiGoogleSearchAdsRequest {
+	r.format = &format
+	return r
+}
+
+// Only ads still running on or after this day (YYYY-MM-DD).
+func (r ApiGoogleSearchAdsRequest) StartDate(startDate string) ApiGoogleSearchAdsRequest {
+	r.startDate = &startDate
+	return r
+}
+
+// Only ads first shown on or before this day (YYYY-MM-DD).
+func (r ApiGoogleSearchAdsRequest) EndDate(endDate string) ApiGoogleSearchAdsRequest {
+	r.endDate = &endDate
+	return r
+}
+
+// Only political ads. Accepted but not applied yet.
+func (r ApiGoogleSearchAdsRequest) Political(political bool) ApiGoogleSearchAdsRequest {
+	r.political = &political
+	return r
+}
+
+// Most ads to return, 1-100.
+func (r ApiGoogleSearchAdsRequest) Num(num int64) ApiGoogleSearchAdsRequest {
+	r.num = &num
+	return r
+}
+
+// &#x60;next_page_token&#x60; of the previous page.
+func (r ApiGoogleSearchAdsRequest) Cursor(cursor string) ApiGoogleSearchAdsRequest {
+	r.cursor = &cursor
+	return r
+}
+
+// &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
+func (r ApiGoogleSearchAdsRequest) Prefer(prefer string) ApiGoogleSearchAdsRequest {
+	r.prefer = &prefer
+	return r
+}
+
+// An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
+func (r ApiGoogleSearchAdsRequest) XCallbackURL(xCallbackURL string) ApiGoogleSearchAdsRequest {
+	r.xCallbackURL = &xCallbackURL
+	return r
+}
+
+// 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
+func (r ApiGoogleSearchAdsRequest) IdempotencyKey(idempotencyKey string) ApiGoogleSearchAdsRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
+}
+
+// Query form of &#x60;Prefer: respond-async&#x60;: &#x60;true&#x60; or &#x60;1&#x60; (also &#x60;yes&#x60;, &#x60;on&#x60;; &#x60;false&#x60;, &#x60;0&#x60;, &#x60;no&#x60;, &#x60;off&#x60; leave the call synchronous). Waits 25 s unless &#x60;async_wait&#x60; is given. Not sent to the scraper.
+func (r ApiGoogleSearchAdsRequest) Async(async bool) ApiGoogleSearchAdsRequest {
+	r.async = &async
+	return r
+}
+
+// Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
+func (r ApiGoogleSearchAdsRequest) AsyncWait(asyncWait int64) ApiGoogleSearchAdsRequest {
+	r.asyncWait = &asyncWait
+	return r
+}
+
+// Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper.
+func (r ApiGoogleSearchAdsRequest) CallbackUrl(callbackUrl string) ApiGoogleSearchAdsRequest {
+	r.callbackUrl = &callbackUrl
+	return r
+}
+
+// Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper.
+func (r ApiGoogleSearchAdsRequest) IdempotencyKey2(idempotencyKey2 string) ApiGoogleSearchAdsRequest {
+	r.idempotencyKey2 = &idempotencyKey2
+	return r
+}
+
+func (r ApiGoogleSearchAdsRequest) Execute() (interface{}, *http.Response, error) {
+	return r.ApiService.GoogleSearchAdsExecute(r)
+}
+
+/*
+GoogleSearchAds Search ads
+
+Ads in the Google Ads Transparency Center, by advertiser id or by domain or name.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiGoogleSearchAdsRequest
+*/
+func (a *GoogleAPIService) GoogleSearchAds(ctx context.Context) ApiGoogleSearchAdsRequest {
+	return ApiGoogleSearchAdsRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return interface{}
+func (a *GoogleAPIService) GoogleSearchAdsExecute(r ApiGoogleSearchAdsRequest) (interface{}, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  interface{}
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GoogleAPIService.GoogleSearchAds")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/google/ads/search"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.advertiserId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "advertiser_id", r.advertiserId, "form", "")
+	}
+	if r.query != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "query", r.query, "form", "")
+	}
+	if r.region != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "region", r.region, "form", "")
+	} else {
+		var defaultValue string = "US"
+		r.region = &defaultValue
+	}
+	if r.platform != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "platform", r.platform, "form", "")
+	}
+	if r.format != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "format", r.format, "form", "")
+	}
+	if r.startDate != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "start_date", r.startDate, "form", "")
+	}
+	if r.endDate != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "end_date", r.endDate, "form", "")
+	}
+	if r.political != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "political", r.political, "form", "")
+	} else {
+		var defaultValue bool = false
+		r.political = &defaultValue
+	}
+	if r.num != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "num", r.num, "form", "")
+	} else {
+		var defaultValue int64 = 40
+		r.num = &defaultValue
+	}
+	if r.cursor != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "cursor", r.cursor, "form", "")
+	}
+	if r.async != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
+	}
+	if r.asyncWait != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "async_wait", r.asyncWait, "form", "")
+	}
+	if r.callbackUrl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "callback_url", r.callbackUrl, "form", "")
+	}
+	if r.idempotencyKey2 != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "idempotency_key", r.idempotencyKey2, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.prefer != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Prefer", r.prefer, "simple", "")
+	}
+	if r.xCallbackURL != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-Callback-URL", r.xCallbackURL, "simple", "")
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["ApiKeyAuth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["X-API-Key"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 422 {
+			var v HTTPValidationError
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiGoogleSearchAdvertisersRequest struct {
+	ctx context.Context
+	ApiService *GoogleAPIService
+	query *string
+	region *string
+	num *int64
+	numDomains *int64
+	country *string
+	cursor *string
+	fuzzy *bool
+	prefer *string
+	xCallbackURL *string
+	idempotencyKey *string
+	async *bool
+	asyncWait *int64
+	callbackUrl *string
+	idempotencyKey2 *string
+}
+
+// Advertiser name or domain, at least 2 characters.
+func (r ApiGoogleSearchAdvertisersRequest) Query(query string) ApiGoogleSearchAdvertisersRequest {
+	r.query = &query
+	return r
+}
+
+// Country the ads were shown in, e.g. &#x60;US&#x60;; &#x60;anywhere&#x60; for all.
+func (r ApiGoogleSearchAdvertisersRequest) Region(region string) ApiGoogleSearchAdvertisersRequest {
+	r.region = &region
+	return r
+}
+
+// Most advertisers to return.
+func (r ApiGoogleSearchAdvertisersRequest) Num(num int64) ApiGoogleSearchAdvertisersRequest {
+	r.num = &num
+	return r
+}
+
+// Most domains to return.
+func (r ApiGoogleSearchAdvertisersRequest) NumDomains(numDomains int64) ApiGoogleSearchAdvertisersRequest {
+	r.numDomains = &numDomains
+	return r
+}
+
+// Only advertisers based in this country (two-letter code).
+func (r ApiGoogleSearchAdvertisersRequest) Country(country string) ApiGoogleSearchAdvertisersRequest {
+	r.country = &country
+	return r
+}
+
+// &#x60;next_page_token&#x60; of the previous page.
+func (r ApiGoogleSearchAdvertisersRequest) Cursor(cursor string) ApiGoogleSearchAdvertisersRequest {
+	r.cursor = &cursor
+	return r
+}
+
+// Also return misspelled and look-alike names. Costs three lookups.
+func (r ApiGoogleSearchAdvertisersRequest) Fuzzy(fuzzy bool) ApiGoogleSearchAdvertisersRequest {
+	r.fuzzy = &fuzzy
+	return r
+}
+
+// &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
+func (r ApiGoogleSearchAdvertisersRequest) Prefer(prefer string) ApiGoogleSearchAdvertisersRequest {
+	r.prefer = &prefer
+	return r
+}
+
+// An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
+func (r ApiGoogleSearchAdvertisersRequest) XCallbackURL(xCallbackURL string) ApiGoogleSearchAdvertisersRequest {
+	r.xCallbackURL = &xCallbackURL
+	return r
+}
+
+// 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
+func (r ApiGoogleSearchAdvertisersRequest) IdempotencyKey(idempotencyKey string) ApiGoogleSearchAdvertisersRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
+}
+
+// Query form of &#x60;Prefer: respond-async&#x60;: &#x60;true&#x60; or &#x60;1&#x60; (also &#x60;yes&#x60;, &#x60;on&#x60;; &#x60;false&#x60;, &#x60;0&#x60;, &#x60;no&#x60;, &#x60;off&#x60; leave the call synchronous). Waits 25 s unless &#x60;async_wait&#x60; is given. Not sent to the scraper.
+func (r ApiGoogleSearchAdvertisersRequest) Async(async bool) ApiGoogleSearchAdvertisersRequest {
+	r.async = &async
+	return r
+}
+
+// Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
+func (r ApiGoogleSearchAdvertisersRequest) AsyncWait(asyncWait int64) ApiGoogleSearchAdvertisersRequest {
+	r.asyncWait = &asyncWait
+	return r
+}
+
+// Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper.
+func (r ApiGoogleSearchAdvertisersRequest) CallbackUrl(callbackUrl string) ApiGoogleSearchAdvertisersRequest {
+	r.callbackUrl = &callbackUrl
+	return r
+}
+
+// Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper.
+func (r ApiGoogleSearchAdvertisersRequest) IdempotencyKey2(idempotencyKey2 string) ApiGoogleSearchAdvertisersRequest {
+	r.idempotencyKey2 = &idempotencyKey2
+	return r
+}
+
+func (r ApiGoogleSearchAdvertisersRequest) Execute() (interface{}, *http.Response, error) {
+	return r.ApiService.GoogleSearchAdvertisersExecute(r)
+}
+
+/*
+GoogleSearchAdvertisers Search advertisers
+
+Find advertisers and domains in the Google Ads Transparency Center by name.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiGoogleSearchAdvertisersRequest
+*/
+func (a *GoogleAPIService) GoogleSearchAdvertisers(ctx context.Context) ApiGoogleSearchAdvertisersRequest {
+	return ApiGoogleSearchAdvertisersRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return interface{}
+func (a *GoogleAPIService) GoogleSearchAdvertisersExecute(r ApiGoogleSearchAdvertisersRequest) (interface{}, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  interface{}
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GoogleAPIService.GoogleSearchAdvertisers")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/google/ads/advertisers"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.query == nil {
+		return localVarReturnValue, nil, reportError("query is required and must be specified")
+	}
+	if strlen(*r.query) < 2 {
+		return localVarReturnValue, nil, reportError("query must have at least 2 elements")
+	}
+
+	parameterAddToHeaderOrQuery(localVarQueryParams, "query", r.query, "form", "")
+	if r.region != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "region", r.region, "form", "")
+	} else {
+		var defaultValue string = "US"
+		r.region = &defaultValue
+	}
+	if r.num != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "num", r.num, "form", "")
+	} else {
+		var defaultValue int64 = 10
+		r.num = &defaultValue
+	}
+	if r.numDomains != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "num_domains", r.numDomains, "form", "")
+	} else {
+		var defaultValue int64 = 10
+		r.numDomains = &defaultValue
+	}
+	if r.country != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "country", r.country, "form", "")
+	}
+	if r.cursor != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "cursor", r.cursor, "form", "")
+	}
+	if r.fuzzy != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "fuzzy", r.fuzzy, "form", "")
+	} else {
+		var defaultValue bool = false
+		r.fuzzy = &defaultValue
+	}
+	if r.async != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
+	}
+	if r.asyncWait != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "async_wait", r.asyncWait, "form", "")
+	}
+	if r.callbackUrl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "callback_url", r.callbackUrl, "form", "")
+	}
+	if r.idempotencyKey2 != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "idempotency_key", r.idempotencyKey2, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.prefer != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Prefer", r.prefer, "simple", "")
+	}
+	if r.xCallbackURL != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-Callback-URL", r.xCallbackURL, "simple", "")
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["ApiKeyAuth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["X-API-Key"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 422 {
+			var v HTTPValidationError
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiGoogleSearchGoogleImagesRequest struct {
 	ctx context.Context
 	ApiService *GoogleAPIService
@@ -7753,6 +9293,7 @@ type ApiGoogleSearchGoogleImagesRequest struct {
 	imgtype *string
 	safe *string
 	page *int64
+	results *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -7813,6 +9354,12 @@ func (r ApiGoogleSearchGoogleImagesRequest) Safe(safe string) ApiGoogleSearchGoo
 // Page number
 func (r ApiGoogleSearchGoogleImagesRequest) Page(page int64) ApiGoogleSearchGoogleImagesRequest {
 	r.page = &page
+	return r
+}
+
+// Most images to return, 1-500.
+func (r ApiGoogleSearchGoogleImagesRequest) Results(results int64) ApiGoogleSearchGoogleImagesRequest {
+	r.results = &results
 	return r
 }
 
@@ -7937,6 +9484,12 @@ func (a *GoogleAPIService) GoogleSearchGoogleImagesExecute(r ApiGoogleSearchGoog
 	} else {
 		var defaultValue int64 = 0
 		r.page = &defaultValue
+	}
+	if r.results != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "results", r.results, "form", "")
+	} else {
+		var defaultValue int64 = 100
+		r.results = &defaultValue
 	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
@@ -9185,6 +10738,309 @@ func (a *GoogleAPIService) GoogleSearchGoogleScholarExecute(r ApiGoogleSearchGoo
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ApiGoogleSearchGoogleTrendsRequest struct {
+	ctx context.Context
+	ApiService *GoogleAPIService
+	q *string
+	dataType *string
+	geo *string
+	date *string
+	cat *int64
+	gprop *string
+	region *string
+	language *string
+	tz *string
+	prefer *string
+	xCallbackURL *string
+	idempotencyKey *string
+	async *bool
+	asyncWait *int64
+	callbackUrl *string
+	idempotencyKey2 *string
+}
+
+// Search term(s). Up to 5 comma-separated terms for TIMESERIES / GEO_MAP; single term for GEO_MAP_0 / RELATED_TOPICS / RELATED_QUERIES. Also accepts a topic MID.
+func (r ApiGoogleSearchGoogleTrendsRequest) Q(q string) ApiGoogleSearchGoogleTrendsRequest {
+	r.q = &q
+	return r
+}
+
+// Dispatch on: TIMESERIES (interest over time), GEO_MAP (compared breakdown, multi-query), GEO_MAP_0 (interest by region, single query), RELATED_TOPICS (top + rising topics; currently not available), RELATED_QUERIES (top + rising queries).
+func (r ApiGoogleSearchGoogleTrendsRequest) DataType(dataType string) ApiGoogleSearchGoogleTrendsRequest {
+	r.dataType = &dataType
+	return r
+}
+
+// Country / region code (e.g. US, GB, US-CA).
+func (r ApiGoogleSearchGoogleTrendsRequest) Geo(geo string) ApiGoogleSearchGoogleTrendsRequest {
+	r.geo = &geo
+	return r
+}
+
+// Time range.
+func (r ApiGoogleSearchGoogleTrendsRequest) Date(date string) ApiGoogleSearchGoogleTrendsRequest {
+	r.date = &date
+	return r
+}
+
+// Category filter ID (0 &#x3D; all).
+func (r ApiGoogleSearchGoogleTrendsRequest) Cat(cat int64) ApiGoogleSearchGoogleTrendsRequest {
+	r.cat = &cat
+	return r
+}
+
+// Property filter: \&quot;\&quot; (web), \&quot;images\&quot;, \&quot;news\&quot;, \&quot;froogle\&quot;, \&quot;youtube\&quot;.
+func (r ApiGoogleSearchGoogleTrendsRequest) Gprop(gprop string) ApiGoogleSearchGoogleTrendsRequest {
+	r.gprop = &gprop
+	return r
+}
+
+// Geo resolution for GEO_MAP / GEO_MAP_0: COUNTRY / REGION / DMA / CITY. Omit to use the widget&#39;s own default.
+func (r ApiGoogleSearchGoogleTrendsRequest) Region(region string) ApiGoogleSearchGoogleTrendsRequest {
+	r.region = &region
+	return r
+}
+
+// Alias for &#x60;hl&#x60;. Defaults to en-US.
+func (r ApiGoogleSearchGoogleTrendsRequest) Language(language string) ApiGoogleSearchGoogleTrendsRequest {
+	r.language = &language
+	return r
+}
+
+// Timezone offset in minutes.
+func (r ApiGoogleSearchGoogleTrendsRequest) Tz(tz string) ApiGoogleSearchGoogleTrendsRequest {
+	r.tz = &tz
+	return r
+}
+
+// &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
+func (r ApiGoogleSearchGoogleTrendsRequest) Prefer(prefer string) ApiGoogleSearchGoogleTrendsRequest {
+	r.prefer = &prefer
+	return r
+}
+
+// An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
+func (r ApiGoogleSearchGoogleTrendsRequest) XCallbackURL(xCallbackURL string) ApiGoogleSearchGoogleTrendsRequest {
+	r.xCallbackURL = &xCallbackURL
+	return r
+}
+
+// 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
+func (r ApiGoogleSearchGoogleTrendsRequest) IdempotencyKey(idempotencyKey string) ApiGoogleSearchGoogleTrendsRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
+}
+
+// Query form of &#x60;Prefer: respond-async&#x60;: &#x60;true&#x60; or &#x60;1&#x60; (also &#x60;yes&#x60;, &#x60;on&#x60;; &#x60;false&#x60;, &#x60;0&#x60;, &#x60;no&#x60;, &#x60;off&#x60; leave the call synchronous). Waits 25 s unless &#x60;async_wait&#x60; is given. Not sent to the scraper.
+func (r ApiGoogleSearchGoogleTrendsRequest) Async(async bool) ApiGoogleSearchGoogleTrendsRequest {
+	r.async = &async
+	return r
+}
+
+// Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
+func (r ApiGoogleSearchGoogleTrendsRequest) AsyncWait(asyncWait int64) ApiGoogleSearchGoogleTrendsRequest {
+	r.asyncWait = &asyncWait
+	return r
+}
+
+// Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper.
+func (r ApiGoogleSearchGoogleTrendsRequest) CallbackUrl(callbackUrl string) ApiGoogleSearchGoogleTrendsRequest {
+	r.callbackUrl = &callbackUrl
+	return r
+}
+
+// Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper.
+func (r ApiGoogleSearchGoogleTrendsRequest) IdempotencyKey2(idempotencyKey2 string) ApiGoogleSearchGoogleTrendsRequest {
+	r.idempotencyKey2 = &idempotencyKey2
+	return r
+}
+
+func (r ApiGoogleSearchGoogleTrendsRequest) Execute() (interface{}, *http.Response, error) {
+	return r.ApiService.GoogleSearchGoogleTrendsExecute(r)
+}
+
+/*
+GoogleSearchGoogleTrends Search Google Trends
+
+One endpoint for every kind of Google Trends data: pick interest over time, interest by region or related queries with `data_type`.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiGoogleSearchGoogleTrendsRequest
+*/
+func (a *GoogleAPIService) GoogleSearchGoogleTrends(ctx context.Context) ApiGoogleSearchGoogleTrendsRequest {
+	return ApiGoogleSearchGoogleTrendsRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return interface{}
+func (a *GoogleAPIService) GoogleSearchGoogleTrendsExecute(r ApiGoogleSearchGoogleTrendsRequest) (interface{}, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  interface{}
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GoogleAPIService.GoogleSearchGoogleTrends")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/google/trends/search"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.q == nil {
+		return localVarReturnValue, nil, reportError("q is required and must be specified")
+	}
+
+	parameterAddToHeaderOrQuery(localVarQueryParams, "q", r.q, "form", "")
+	if r.dataType != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "data_type", r.dataType, "form", "")
+	} else {
+		var defaultValue string = "TIMESERIES"
+		r.dataType = &defaultValue
+	}
+	if r.geo != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "geo", r.geo, "form", "")
+	} else {
+		var defaultValue string = ""
+		r.geo = &defaultValue
+	}
+	if r.date != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "date", r.date, "form", "")
+	} else {
+		var defaultValue string = "today 12-m"
+		r.date = &defaultValue
+	}
+	if r.cat != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "cat", r.cat, "form", "")
+	} else {
+		var defaultValue int64 = 0
+		r.cat = &defaultValue
+	}
+	if r.gprop != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "gprop", r.gprop, "form", "")
+	} else {
+		var defaultValue string = ""
+		r.gprop = &defaultValue
+	}
+	if r.region != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "region", r.region, "form", "")
+	}
+	if r.language != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "language", r.language, "form", "")
+	}
+	if r.tz != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "tz", r.tz, "form", "")
+	} else {
+		var defaultValue string = "0"
+		r.tz = &defaultValue
+	}
+	if r.async != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
+	}
+	if r.asyncWait != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "async_wait", r.asyncWait, "form", "")
+	}
+	if r.callbackUrl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "callback_url", r.callbackUrl, "form", "")
+	}
+	if r.idempotencyKey2 != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "idempotency_key", r.idempotencyKey2, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.prefer != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Prefer", r.prefer, "simple", "")
+	}
+	if r.xCallbackURL != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-Callback-URL", r.xCallbackURL, "simple", "")
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["ApiKeyAuth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["X-API-Key"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 422 {
+			var v HTTPValidationError
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiGoogleSearchGoogleVideosRequest struct {
 	ctx context.Context
 	ApiService *GoogleAPIService
@@ -9194,6 +11050,11 @@ type ApiGoogleSearchGoogleVideosRequest struct {
 	tbs *string
 	safe *string
 	page *int64
+	domain *string
+	location *string
+	uule *string
+	lr *string
+	nfpr *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -9236,6 +11097,36 @@ func (r ApiGoogleSearchGoogleVideosRequest) Safe(safe string) ApiGoogleSearchGoo
 // Page number
 func (r ApiGoogleSearchGoogleVideosRequest) Page(page int64) ApiGoogleSearchGoogleVideosRequest {
 	r.page = &page
+	return r
+}
+
+// Google domain to search.
+func (r ApiGoogleSearchGoogleVideosRequest) Domain(domain string) ApiGoogleSearchGoogleVideosRequest {
+	r.domain = &domain
+	return r
+}
+
+// Place to search from.
+func (r ApiGoogleSearchGoogleVideosRequest) Location(location string) ApiGoogleSearchGoogleVideosRequest {
+	r.location = &location
+	return r
+}
+
+// Google&#39;s own encoded location.
+func (r ApiGoogleSearchGoogleVideosRequest) Uule(uule string) ApiGoogleSearchGoogleVideosRequest {
+	r.uule = &uule
+	return r
+}
+
+// Only results in these languages, e.g. &#x60;lang_en&#x60;.
+func (r ApiGoogleSearchGoogleVideosRequest) Lr(lr string) ApiGoogleSearchGoogleVideosRequest {
+	r.lr = &lr
+	return r
+}
+
+// &#x60;1&#x60; turns off results for a corrected spelling.
+func (r ApiGoogleSearchGoogleVideosRequest) Nfpr(nfpr int64) ApiGoogleSearchGoogleVideosRequest {
+	r.nfpr = &nfpr
 	return r
 }
 
@@ -9351,6 +11242,27 @@ func (a *GoogleAPIService) GoogleSearchGoogleVideosExecute(r ApiGoogleSearchGoog
 	} else {
 		var defaultValue int64 = 0
 		r.page = &defaultValue
+	}
+	if r.domain != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "domain", r.domain, "form", "")
+	} else {
+		var defaultValue string = "google.com"
+		r.domain = &defaultValue
+	}
+	if r.location != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "location", r.location, "form", "")
+	}
+	if r.uule != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "uule", r.uule, "form", "")
+	}
+	if r.lr != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "lr", r.lr, "form", "")
+	}
+	if r.nfpr != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "nfpr", r.nfpr, "form", "")
+	} else {
+		var defaultValue int64 = 0
+		r.nfpr = &defaultValue
 	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
@@ -10111,6 +12023,17 @@ type ApiGoogleSearchProductsRequest struct {
 	minPrice *int64
 	maxPrice *int64
 	sortBy *string
+	hl *string
+	domain *string
+	lr *string
+	page *int64
+	start *int64
+	freeShipping *bool
+	onSale *bool
+	safe *string
+	nfpr *int64
+	tbs *string
+	shoprs *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -10146,6 +12069,72 @@ func (r ApiGoogleSearchProductsRequest) MaxPrice(maxPrice int64) ApiGoogleSearch
 // price_low | price_high | rating
 func (r ApiGoogleSearchProductsRequest) SortBy(sortBy string) ApiGoogleSearchProductsRequest {
 	r.sortBy = &sortBy
+	return r
+}
+
+// Language of the results.
+func (r ApiGoogleSearchProductsRequest) Hl(hl string) ApiGoogleSearchProductsRequest {
+	r.hl = &hl
+	return r
+}
+
+// Google domain to search.
+func (r ApiGoogleSearchProductsRequest) Domain(domain string) ApiGoogleSearchProductsRequest {
+	r.domain = &domain
+	return r
+}
+
+// Only results in these languages, e.g. &#x60;lang_en&#x60;.
+func (r ApiGoogleSearchProductsRequest) Lr(lr string) ApiGoogleSearchProductsRequest {
+	r.lr = &lr
+	return r
+}
+
+// Page number, starting at 0.
+func (r ApiGoogleSearchProductsRequest) Page(page int64) ApiGoogleSearchProductsRequest {
+	r.page = &page
+	return r
+}
+
+// Number of results to skip.
+func (r ApiGoogleSearchProductsRequest) Start(start int64) ApiGoogleSearchProductsRequest {
+	r.start = &start
+	return r
+}
+
+// Only products with free shipping.
+func (r ApiGoogleSearchProductsRequest) FreeShipping(freeShipping bool) ApiGoogleSearchProductsRequest {
+	r.freeShipping = &freeShipping
+	return r
+}
+
+// Only products on sale.
+func (r ApiGoogleSearchProductsRequest) OnSale(onSale bool) ApiGoogleSearchProductsRequest {
+	r.onSale = &onSale
+	return r
+}
+
+// SafeSearch: &#x60;active&#x60; or &#x60;off&#x60;.
+func (r ApiGoogleSearchProductsRequest) Safe(safe string) ApiGoogleSearchProductsRequest {
+	r.safe = &safe
+	return r
+}
+
+// &#x60;1&#x60; turns off results for a corrected spelling.
+func (r ApiGoogleSearchProductsRequest) Nfpr(nfpr int64) ApiGoogleSearchProductsRequest {
+	r.nfpr = &nfpr
+	return r
+}
+
+// Google&#39;s own advanced filter string.
+func (r ApiGoogleSearchProductsRequest) Tbs(tbs string) ApiGoogleSearchProductsRequest {
+	r.tbs = &tbs
+	return r
+}
+
+// Google&#39;s own token for a set of filters, from a filter link.
+func (r ApiGoogleSearchProductsRequest) Shoprs(shoprs string) ApiGoogleSearchProductsRequest {
+	r.shoprs = &shoprs
 	return r
 }
 
@@ -10247,6 +12236,57 @@ func (a *GoogleAPIService) GoogleSearchProductsExecute(r ApiGoogleSearchProducts
 	}
 	if r.sortBy != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sort_by", r.sortBy, "form", "")
+	}
+	if r.hl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "hl", r.hl, "form", "")
+	} else {
+		var defaultValue string = "en"
+		r.hl = &defaultValue
+	}
+	if r.domain != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "domain", r.domain, "form", "")
+	} else {
+		var defaultValue string = "google.com"
+		r.domain = &defaultValue
+	}
+	if r.lr != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "lr", r.lr, "form", "")
+	}
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	}
+	if r.start != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "start", r.start, "form", "")
+	}
+	if r.freeShipping != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "free_shipping", r.freeShipping, "form", "")
+	} else {
+		var defaultValue bool = false
+		r.freeShipping = &defaultValue
+	}
+	if r.onSale != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "on_sale", r.onSale, "form", "")
+	} else {
+		var defaultValue bool = false
+		r.onSale = &defaultValue
+	}
+	if r.safe != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "safe", r.safe, "form", "")
+	} else {
+		var defaultValue string = "off"
+		r.safe = &defaultValue
+	}
+	if r.nfpr != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "nfpr", r.nfpr, "form", "")
+	} else {
+		var defaultValue int64 = 0
+		r.nfpr = &defaultValue
+	}
+	if r.tbs != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "tbs", r.tbs, "form", "")
+	}
+	if r.shoprs != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "shoprs", r.shoprs, "form", "")
 	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
@@ -10814,10 +12854,283 @@ func (a *GoogleAPIService) GoogleTrendingNewsExecute(r ApiGoogleTrendingNewsRequ
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ApiGoogleTrendingNowRequest struct {
+	ctx context.Context
+	ApiService *GoogleAPIService
+	geo *string
+	hours *int64
+	category *string
+	status *string
+	sort *string
+	hl *string
+	prefer *string
+	xCallbackURL *string
+	idempotencyKey *string
+	async *bool
+	asyncWait *int64
+	callbackUrl *string
+	idempotencyKey2 *string
+}
+
+// Country code (e.g. &#x60;US&#x60;, &#x60;LT&#x60;, &#x60;GB&#x60;).
+func (r ApiGoogleTrendingNowRequest) Geo(geo string) ApiGoogleTrendingNowRequest {
+	r.geo = &geo
+	return r
+}
+
+// Look-back window in hours. Google&#39;s UI supports 4, 24, 48, 168. Passed to Google, which currently ignores this filter.
+func (r ApiGoogleTrendingNowRequest) Hours(hours int64) ApiGoogleTrendingNowRequest {
+	r.hours = &hours
+	return r
+}
+
+// Category filter. Accepts Google&#39;s letter codes (&#x60;b&#x60; business, &#x60;e&#x60; entertainment, &#x60;m&#x60; health, &#x60;t&#x60; sci/tech, &#x60;s&#x60; sports, &#x60;h&#x60; top stories) or the friendly aliases (&#x60;business&#x60;, &#x60;entertainment&#x60;, &#x60;health&#x60;, &#x60;sci_tech&#x60;/&#x60;technology&#x60;, &#x60;sports&#x60;, &#x60;top_stories&#x60;). &#x60;all&#x60; (default) returns every category.
+func (r ApiGoogleTrendingNowRequest) Category(category string) ApiGoogleTrendingNowRequest {
+	r.category = &category
+	return r
+}
+
+// Trend state. &#x60;active&#x60; keeps only entries with a non-zero search volume (still surging); &#x60;all&#x60; (default) returns every entry including ended ones.
+func (r ApiGoogleTrendingNowRequest) Status(status string) ApiGoogleTrendingNowRequest {
+	r.status = &status
+	return r
+}
+
+// Sort order. &#x60;relevance&#x60; (default) keeps Google&#39;s ordering; &#x60;search_volume&#x60; orders by parsed traffic descending; &#x60;title&#x60; sorts alphabetically; &#x60;recency&#x60; falls back to relevance when the feed omits publication timestamps.
+func (r ApiGoogleTrendingNowRequest) Sort(sort string) ApiGoogleTrendingNowRequest {
+	r.sort = &sort
+	return r
+}
+
+// Language code.
+func (r ApiGoogleTrendingNowRequest) Hl(hl string) ApiGoogleTrendingNowRequest {
+	r.hl = &hl
+	return r
+}
+
+// &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
+func (r ApiGoogleTrendingNowRequest) Prefer(prefer string) ApiGoogleTrendingNowRequest {
+	r.prefer = &prefer
+	return r
+}
+
+// An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
+func (r ApiGoogleTrendingNowRequest) XCallbackURL(xCallbackURL string) ApiGoogleTrendingNowRequest {
+	r.xCallbackURL = &xCallbackURL
+	return r
+}
+
+// 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
+func (r ApiGoogleTrendingNowRequest) IdempotencyKey(idempotencyKey string) ApiGoogleTrendingNowRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
+}
+
+// Query form of &#x60;Prefer: respond-async&#x60;: &#x60;true&#x60; or &#x60;1&#x60; (also &#x60;yes&#x60;, &#x60;on&#x60;; &#x60;false&#x60;, &#x60;0&#x60;, &#x60;no&#x60;, &#x60;off&#x60; leave the call synchronous). Waits 25 s unless &#x60;async_wait&#x60; is given. Not sent to the scraper.
+func (r ApiGoogleTrendingNowRequest) Async(async bool) ApiGoogleTrendingNowRequest {
+	r.async = &async
+	return r
+}
+
+// Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper.
+func (r ApiGoogleTrendingNowRequest) AsyncWait(asyncWait int64) ApiGoogleTrendingNowRequest {
+	r.asyncWait = &asyncWait
+	return r
+}
+
+// Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper.
+func (r ApiGoogleTrendingNowRequest) CallbackUrl(callbackUrl string) ApiGoogleTrendingNowRequest {
+	r.callbackUrl = &callbackUrl
+	return r
+}
+
+// Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper.
+func (r ApiGoogleTrendingNowRequest) IdempotencyKey2(idempotencyKey2 string) ApiGoogleTrendingNowRequest {
+	r.idempotencyKey2 = &idempotencyKey2
+	return r
+}
+
+func (r ApiGoogleTrendingNowRequest) Execute() (interface{}, *http.Response, error) {
+	return r.ApiService.GoogleTrendingNowExecute(r)
+}
+
+/*
+GoogleTrendingNow Trending now
+
+Searches trending right now in a country, with the filters of Google Trends.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiGoogleTrendingNowRequest
+*/
+func (a *GoogleAPIService) GoogleTrendingNow(ctx context.Context) ApiGoogleTrendingNowRequest {
+	return ApiGoogleTrendingNowRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return interface{}
+func (a *GoogleAPIService) GoogleTrendingNowExecute(r ApiGoogleTrendingNowRequest) (interface{}, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  interface{}
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GoogleAPIService.GoogleTrendingNow")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/google/trends/trending-now"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.geo != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "geo", r.geo, "form", "")
+	} else {
+		var defaultValue string = "US"
+		r.geo = &defaultValue
+	}
+	if r.hours != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "hours", r.hours, "form", "")
+	} else {
+		var defaultValue int64 = 24
+		r.hours = &defaultValue
+	}
+	if r.category != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "category", r.category, "form", "")
+	} else {
+		var defaultValue string = "all"
+		r.category = &defaultValue
+	}
+	if r.status != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "status", r.status, "form", "")
+	} else {
+		var defaultValue string = "all"
+		r.status = &defaultValue
+	}
+	if r.sort != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "sort", r.sort, "form", "")
+	} else {
+		var defaultValue string = "relevance"
+		r.sort = &defaultValue
+	}
+	if r.hl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "hl", r.hl, "form", "")
+	} else {
+		var defaultValue string = "en-US"
+		r.hl = &defaultValue
+	}
+	if r.async != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
+	}
+	if r.asyncWait != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "async_wait", r.asyncWait, "form", "")
+	}
+	if r.callbackUrl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "callback_url", r.callbackUrl, "form", "")
+	}
+	if r.idempotencyKey2 != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "idempotency_key", r.idempotencyKey2, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.prefer != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Prefer", r.prefer, "simple", "")
+	}
+	if r.xCallbackURL != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-Callback-URL", r.xCallbackURL, "simple", "")
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["ApiKeyAuth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["X-API-Key"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 422 {
+			var v HTTPValidationError
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiGoogleTrendingSearchesRequest struct {
 	ctx context.Context
 	ApiService *GoogleAPIService
 	geo *string
+	hl *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -10829,6 +13142,11 @@ type ApiGoogleTrendingSearchesRequest struct {
 
 func (r ApiGoogleTrendingSearchesRequest) Geo(geo string) ApiGoogleTrendingSearchesRequest {
 	r.geo = &geo
+	return r
+}
+
+func (r ApiGoogleTrendingSearchesRequest) Hl(hl string) ApiGoogleTrendingSearchesRequest {
+	r.hl = &hl
 	return r
 }
 
@@ -10917,6 +13235,12 @@ func (a *GoogleAPIService) GoogleTrendingSearchesExecute(r ApiGoogleTrendingSear
 	} else {
 		var defaultValue string = "US"
 		r.geo = &defaultValue
+	}
+	if r.hl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "hl", r.hl, "form", "")
+	} else {
+		var defaultValue string = "en-US"
+		r.hl = &defaultValue
 	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")

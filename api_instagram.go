@@ -4179,6 +4179,7 @@ type ApiInstagramSearchUsersRequest struct {
 	ctx context.Context
 	ApiService *InstagramAPIService
 	query *string
+	amount *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -4190,6 +4191,12 @@ type ApiInstagramSearchUsersRequest struct {
 
 func (r ApiInstagramSearchUsersRequest) Query(query string) ApiInstagramSearchUsersRequest {
 	r.query = &query
+	return r
+}
+
+// Most users to return, 1-100.
+func (r ApiInstagramSearchUsersRequest) Amount(amount int64) ApiInstagramSearchUsersRequest {
+	r.amount = &amount
 	return r
 }
 
@@ -4280,6 +4287,12 @@ func (a *InstagramAPIService) InstagramSearchUsersExecute(r ApiInstagramSearchUs
 	}
 
 	parameterAddToHeaderOrQuery(localVarQueryParams, "query", r.query, "form", "")
+	if r.amount != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "amount", r.amount, "form", "")
+	} else {
+		var defaultValue int64 = 20
+		r.amount = &defaultValue
+	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
 	}

@@ -120,6 +120,20 @@ func Test_scrapebadger_TwitterAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test TwitterAPIService TwitterGetAboutThisAccount", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var username string
+
+		resp, httpRes, err := apiClient.TwitterAPI.TwitterGetAboutThisAccount(context.Background(), username).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test TwitterAPIService TwitterGetArticleById", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -155,6 +169,34 @@ func Test_scrapebadger_TwitterAPIService(t *testing.T) {
 		var communityId string
 
 		resp, httpRes, err := apiClient.TwitterAPI.TwitterGetCommunityDetails(context.Background(), communityId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test TwitterAPIService TwitterGetCommunityMembers", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var communityId string
+
+		resp, httpRes, err := apiClient.TwitterAPI.TwitterGetCommunityMembers(context.Background(), communityId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test TwitterAPIService TwitterGetCommunityModerators", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var communityId string
+
+		resp, httpRes, err := apiClient.TwitterAPI.TwitterGetCommunityModerators(context.Background(), communityId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -216,6 +258,62 @@ func Test_scrapebadger_TwitterAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test TwitterAPIService TwitterGetFollowerIds", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var username string
+
+		resp, httpRes, err := apiClient.TwitterAPI.TwitterGetFollowerIds(context.Background(), username).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test TwitterAPIService TwitterGetFollowingIds", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var username string
+
+		resp, httpRes, err := apiClient.TwitterAPI.TwitterGetFollowingIds(context.Background(), username).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test TwitterAPIService TwitterGetLatestFollowers", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var username string
+
+		resp, httpRes, err := apiClient.TwitterAPI.TwitterGetLatestFollowers(context.Background(), username).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test TwitterAPIService TwitterGetLatestFollowing", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var username string
+
+		resp, httpRes, err := apiClient.TwitterAPI.TwitterGetLatestFollowing(context.Background(), username).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test TwitterAPIService TwitterGetListDetails", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -223,6 +321,34 @@ func Test_scrapebadger_TwitterAPIService(t *testing.T) {
 		var listId string
 
 		resp, httpRes, err := apiClient.TwitterAPI.TwitterGetListDetails(context.Background(), listId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test TwitterAPIService TwitterGetListMembers", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var listId string
+
+		resp, httpRes, err := apiClient.TwitterAPI.TwitterGetListMembers(context.Background(), listId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test TwitterAPIService TwitterGetListSubscribers", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var listId string
+
+		resp, httpRes, err := apiClient.TwitterAPI.TwitterGetListSubscribers(context.Background(), listId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -293,6 +419,18 @@ func Test_scrapebadger_TwitterAPIService(t *testing.T) {
 		var monitorId string
 
 		resp, httpRes, err := apiClient.TwitterAPI.TwitterGetStreamMonitor(context.Background(), monitorId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test TwitterAPIService TwitterGetTrendLocations", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.TwitterAPI.TwitterGetTrendLocations(context.Background()).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -492,6 +630,20 @@ func Test_scrapebadger_TwitterAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test TwitterAPIService TwitterGetUserHighlights", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var userId string
+
+		resp, httpRes, err := apiClient.TwitterAPI.TwitterGetUserHighlights(context.Background(), userId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test TwitterAPIService TwitterGetUserMentions", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -527,6 +679,20 @@ func Test_scrapebadger_TwitterAPIService(t *testing.T) {
 		var username string
 
 		resp, httpRes, err := apiClient.TwitterAPI.TwitterGetUserTweets(context.Background(), username).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test TwitterAPIService TwitterGetVerifiedFollowers", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var userId string
+
+		resp, httpRes, err := apiClient.TwitterAPI.TwitterGetVerifiedFollowers(context.Background(), userId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -645,6 +811,18 @@ func Test_scrapebadger_TwitterAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test TwitterAPIService TwitterSearchLists", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.TwitterAPI.TwitterSearchLists(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test TwitterAPIService TwitterSearchPlaces", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -662,6 +840,20 @@ func Test_scrapebadger_TwitterAPIService(t *testing.T) {
 		t.Skip("skip test")  // remove to run test
 
 		resp, httpRes, err := apiClient.TwitterAPI.TwitterSearchTweetsAcrossCommunities(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test TwitterAPIService TwitterSearchTweetsInACommunity", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var communityId string
+
+		resp, httpRes, err := apiClient.TwitterAPI.TwitterSearchTweetsInACommunity(context.Background(), communityId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

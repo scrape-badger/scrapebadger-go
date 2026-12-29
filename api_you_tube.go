@@ -230,6 +230,8 @@ type ApiYoutubeChannelAboutRequest struct {
 	ctx context.Context
 	ApiService *YouTubeAPIService
 	channelId string
+	gl *string
+	hl *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -237,6 +239,18 @@ type ApiYoutubeChannelAboutRequest struct {
 	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
+}
+
+// Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+func (r ApiYoutubeChannelAboutRequest) Gl(gl string) ApiYoutubeChannelAboutRequest {
+	r.gl = &gl
+	return r
+}
+
+// Language of the answer, e.g. &#x60;en&#x60;.
+func (r ApiYoutubeChannelAboutRequest) Hl(hl string) ApiYoutubeChannelAboutRequest {
+	r.hl = &hl
+	return r
 }
 
 // &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
@@ -322,6 +336,12 @@ func (a *YouTubeAPIService) YoutubeChannelAboutExecute(r ApiYoutubeChannelAboutR
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.gl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "gl", r.gl, "form", "")
+	}
+	if r.hl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "hl", r.hl, "form", "")
+	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
 	}
@@ -426,6 +446,9 @@ type ApiYoutubeChannelPlaylistsRequest struct {
 	ctx context.Context
 	ApiService *YouTubeAPIService
 	channelId string
+	gl *string
+	hl *string
+	continuation *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -433,6 +456,24 @@ type ApiYoutubeChannelPlaylistsRequest struct {
 	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
+}
+
+// Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+func (r ApiYoutubeChannelPlaylistsRequest) Gl(gl string) ApiYoutubeChannelPlaylistsRequest {
+	r.gl = &gl
+	return r
+}
+
+// Language of the answer, e.g. &#x60;en&#x60;.
+func (r ApiYoutubeChannelPlaylistsRequest) Hl(hl string) ApiYoutubeChannelPlaylistsRequest {
+	r.hl = &hl
+	return r
+}
+
+// Token of the next page, from the previous answer.
+func (r ApiYoutubeChannelPlaylistsRequest) Continuation(continuation string) ApiYoutubeChannelPlaylistsRequest {
+	r.continuation = &continuation
+	return r
 }
 
 // &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
@@ -518,6 +559,15 @@ func (a *YouTubeAPIService) YoutubeChannelPlaylistsExecute(r ApiYoutubeChannelPl
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.gl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "gl", r.gl, "form", "")
+	}
+	if r.hl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "hl", r.hl, "form", "")
+	}
+	if r.continuation != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "continuation", r.continuation, "form", "")
+	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
 	}
@@ -622,6 +672,10 @@ type ApiYoutubeChannelShortsRequest struct {
 	ctx context.Context
 	ApiService *YouTubeAPIService
 	channelId string
+	includePublishedAt *bool
+	gl *string
+	hl *string
+	continuation *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -629,6 +683,30 @@ type ApiYoutubeChannelShortsRequest struct {
 	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
+}
+
+// Also look up when each Short was published. Slower.
+func (r ApiYoutubeChannelShortsRequest) IncludePublishedAt(includePublishedAt bool) ApiYoutubeChannelShortsRequest {
+	r.includePublishedAt = &includePublishedAt
+	return r
+}
+
+// Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+func (r ApiYoutubeChannelShortsRequest) Gl(gl string) ApiYoutubeChannelShortsRequest {
+	r.gl = &gl
+	return r
+}
+
+// Language of the answer, e.g. &#x60;en&#x60;.
+func (r ApiYoutubeChannelShortsRequest) Hl(hl string) ApiYoutubeChannelShortsRequest {
+	r.hl = &hl
+	return r
+}
+
+// Token of the next page, from the previous answer.
+func (r ApiYoutubeChannelShortsRequest) Continuation(continuation string) ApiYoutubeChannelShortsRequest {
+	r.continuation = &continuation
+	return r
 }
 
 // &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
@@ -714,6 +792,21 @@ func (a *YouTubeAPIService) YoutubeChannelShortsExecute(r ApiYoutubeChannelShort
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.includePublishedAt != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "include_published_at", r.includePublishedAt, "form", "")
+	} else {
+		var defaultValue bool = false
+		r.includePublishedAt = &defaultValue
+	}
+	if r.gl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "gl", r.gl, "form", "")
+	}
+	if r.hl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "hl", r.hl, "form", "")
+	}
+	if r.continuation != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "continuation", r.continuation, "form", "")
+	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
 	}
@@ -818,6 +911,9 @@ type ApiYoutubeChannelStreamsRequest struct {
 	ctx context.Context
 	ApiService *YouTubeAPIService
 	channelId string
+	gl *string
+	hl *string
+	continuation *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -825,6 +921,24 @@ type ApiYoutubeChannelStreamsRequest struct {
 	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
+}
+
+// Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+func (r ApiYoutubeChannelStreamsRequest) Gl(gl string) ApiYoutubeChannelStreamsRequest {
+	r.gl = &gl
+	return r
+}
+
+// Language of the answer, e.g. &#x60;en&#x60;.
+func (r ApiYoutubeChannelStreamsRequest) Hl(hl string) ApiYoutubeChannelStreamsRequest {
+	r.hl = &hl
+	return r
+}
+
+// Token of the next page, from the previous answer.
+func (r ApiYoutubeChannelStreamsRequest) Continuation(continuation string) ApiYoutubeChannelStreamsRequest {
+	r.continuation = &continuation
+	return r
 }
 
 // &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
@@ -910,6 +1024,15 @@ func (a *YouTubeAPIService) YoutubeChannelStreamsExecute(r ApiYoutubeChannelStre
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.gl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "gl", r.gl, "form", "")
+	}
+	if r.hl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "hl", r.hl, "form", "")
+	}
+	if r.continuation != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "continuation", r.continuation, "form", "")
+	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
 	}
@@ -1014,6 +1137,9 @@ type ApiYoutubeChannelVideosRequest struct {
 	ctx context.Context
 	ApiService *YouTubeAPIService
 	channelId string
+	gl *string
+	hl *string
+	continuation *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -1021,6 +1147,24 @@ type ApiYoutubeChannelVideosRequest struct {
 	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
+}
+
+// Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+func (r ApiYoutubeChannelVideosRequest) Gl(gl string) ApiYoutubeChannelVideosRequest {
+	r.gl = &gl
+	return r
+}
+
+// Language of the answer, e.g. &#x60;en&#x60;.
+func (r ApiYoutubeChannelVideosRequest) Hl(hl string) ApiYoutubeChannelVideosRequest {
+	r.hl = &hl
+	return r
+}
+
+// Token of the next page, from the previous answer.
+func (r ApiYoutubeChannelVideosRequest) Continuation(continuation string) ApiYoutubeChannelVideosRequest {
+	r.continuation = &continuation
+	return r
 }
 
 // &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
@@ -1106,6 +1250,15 @@ func (a *YouTubeAPIService) YoutubeChannelVideosExecute(r ApiYoutubeChannelVideo
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.gl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "gl", r.gl, "form", "")
+	}
+	if r.hl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "hl", r.hl, "form", "")
+	}
+	if r.continuation != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "continuation", r.continuation, "form", "")
+	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
 	}
@@ -1212,6 +1365,8 @@ type ApiYoutubeCommentRepliesRequest struct {
 	videoId string
 	commentId string
 	continuation *string
+	gl *string
+	hl *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -1224,6 +1379,18 @@ type ApiYoutubeCommentRepliesRequest struct {
 // Replies continuation token
 func (r ApiYoutubeCommentRepliesRequest) Continuation(continuation string) ApiYoutubeCommentRepliesRequest {
 	r.continuation = &continuation
+	return r
+}
+
+// Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+func (r ApiYoutubeCommentRepliesRequest) Gl(gl string) ApiYoutubeCommentRepliesRequest {
+	r.gl = &gl
+	return r
+}
+
+// Language of the answer, e.g. &#x60;en&#x60;.
+func (r ApiYoutubeCommentRepliesRequest) Hl(hl string) ApiYoutubeCommentRepliesRequest {
+	r.hl = &hl
 	return r
 }
 
@@ -1317,6 +1484,12 @@ func (a *YouTubeAPIService) YoutubeCommentRepliesExecute(r ApiYoutubeCommentRepl
 	}
 
 	parameterAddToHeaderOrQuery(localVarQueryParams, "continuation", r.continuation, "form", "")
+	if r.gl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "gl", r.gl, "form", "")
+	}
+	if r.hl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "hl", r.hl, "form", "")
+	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
 	}
@@ -1421,6 +1594,9 @@ type ApiYoutubeCommunityPostCommentsRequest struct {
 	ctx context.Context
 	ApiService *YouTubeAPIService
 	postId string
+	gl *string
+	hl *string
+	continuation *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -1428,6 +1604,24 @@ type ApiYoutubeCommunityPostCommentsRequest struct {
 	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
+}
+
+// Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+func (r ApiYoutubeCommunityPostCommentsRequest) Gl(gl string) ApiYoutubeCommunityPostCommentsRequest {
+	r.gl = &gl
+	return r
+}
+
+// Language of the answer, e.g. &#x60;en&#x60;.
+func (r ApiYoutubeCommunityPostCommentsRequest) Hl(hl string) ApiYoutubeCommunityPostCommentsRequest {
+	r.hl = &hl
+	return r
+}
+
+// Token of the next page, from the previous answer.
+func (r ApiYoutubeCommunityPostCommentsRequest) Continuation(continuation string) ApiYoutubeCommunityPostCommentsRequest {
+	r.continuation = &continuation
+	return r
 }
 
 // &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
@@ -1513,6 +1707,15 @@ func (a *YouTubeAPIService) YoutubeCommunityPostCommentsExecute(r ApiYoutubeComm
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.gl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "gl", r.gl, "form", "")
+	}
+	if r.hl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "hl", r.hl, "form", "")
+	}
+	if r.continuation != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "continuation", r.continuation, "form", "")
+	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
 	}
@@ -1617,6 +1820,9 @@ type ApiYoutubeCommunityPostsRequest struct {
 	ctx context.Context
 	ApiService *YouTubeAPIService
 	channelId string
+	gl *string
+	hl *string
+	continuation *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -1624,6 +1830,24 @@ type ApiYoutubeCommunityPostsRequest struct {
 	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
+}
+
+// Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+func (r ApiYoutubeCommunityPostsRequest) Gl(gl string) ApiYoutubeCommunityPostsRequest {
+	r.gl = &gl
+	return r
+}
+
+// Language of the answer, e.g. &#x60;en&#x60;.
+func (r ApiYoutubeCommunityPostsRequest) Hl(hl string) ApiYoutubeCommunityPostsRequest {
+	r.hl = &hl
+	return r
+}
+
+// Token of the next page, from the previous answer.
+func (r ApiYoutubeCommunityPostsRequest) Continuation(continuation string) ApiYoutubeCommunityPostsRequest {
+	r.continuation = &continuation
+	return r
 }
 
 // &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
@@ -1709,6 +1933,15 @@ func (a *YouTubeAPIService) YoutubeCommunityPostsExecute(r ApiYoutubeCommunityPo
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.gl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "gl", r.gl, "form", "")
+	}
+	if r.hl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "hl", r.hl, "form", "")
+	}
+	if r.continuation != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "continuation", r.continuation, "form", "")
+	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
 	}
@@ -1994,6 +2227,8 @@ type ApiYoutubeGetACommunityPostRequest struct {
 	ctx context.Context
 	ApiService *YouTubeAPIService
 	postId string
+	gl *string
+	hl *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -2001,6 +2236,18 @@ type ApiYoutubeGetACommunityPostRequest struct {
 	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
+}
+
+// Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+func (r ApiYoutubeGetACommunityPostRequest) Gl(gl string) ApiYoutubeGetACommunityPostRequest {
+	r.gl = &gl
+	return r
+}
+
+// Language of the answer, e.g. &#x60;en&#x60;.
+func (r ApiYoutubeGetACommunityPostRequest) Hl(hl string) ApiYoutubeGetACommunityPostRequest {
+	r.hl = &hl
+	return r
 }
 
 // &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
@@ -2086,6 +2333,12 @@ func (a *YouTubeAPIService) YoutubeGetACommunityPostExecute(r ApiYoutubeGetAComm
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.gl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "gl", r.gl, "form", "")
+	}
+	if r.hl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "hl", r.hl, "form", "")
+	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
 	}
@@ -2190,6 +2443,8 @@ type ApiYoutubeGetAMixRadioQueueRequest struct {
 	ctx context.Context
 	ApiService *YouTubeAPIService
 	playlistId string
+	gl *string
+	hl *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -2197,6 +2452,18 @@ type ApiYoutubeGetAMixRadioQueueRequest struct {
 	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
+}
+
+// Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+func (r ApiYoutubeGetAMixRadioQueueRequest) Gl(gl string) ApiYoutubeGetAMixRadioQueueRequest {
+	r.gl = &gl
+	return r
+}
+
+// Language of the answer, e.g. &#x60;en&#x60;.
+func (r ApiYoutubeGetAMixRadioQueueRequest) Hl(hl string) ApiYoutubeGetAMixRadioQueueRequest {
+	r.hl = &hl
+	return r
 }
 
 // &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
@@ -2282,6 +2549,12 @@ func (a *YouTubeAPIService) YoutubeGetAMixRadioQueueExecute(r ApiYoutubeGetAMixR
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.gl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "gl", r.gl, "form", "")
+	}
+	if r.hl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "hl", r.hl, "form", "")
+	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
 	}
@@ -2386,6 +2659,8 @@ type ApiYoutubeGetAShortRequest struct {
 	ctx context.Context
 	ApiService *YouTubeAPIService
 	videoId string
+	gl *string
+	hl *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -2393,6 +2668,18 @@ type ApiYoutubeGetAShortRequest struct {
 	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
+}
+
+// Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+func (r ApiYoutubeGetAShortRequest) Gl(gl string) ApiYoutubeGetAShortRequest {
+	r.gl = &gl
+	return r
+}
+
+// Language of the answer, e.g. &#x60;en&#x60;.
+func (r ApiYoutubeGetAShortRequest) Hl(hl string) ApiYoutubeGetAShortRequest {
+	r.hl = &hl
+	return r
 }
 
 // &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
@@ -2478,6 +2765,12 @@ func (a *YouTubeAPIService) YoutubeGetAShortExecute(r ApiYoutubeGetAShortRequest
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.gl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "gl", r.gl, "form", "")
+	}
+	if r.hl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "hl", r.hl, "form", "")
+	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
 	}
@@ -2798,6 +3091,8 @@ type ApiYoutubeGetPlaylistDetailRequest struct {
 	ctx context.Context
 	ApiService *YouTubeAPIService
 	playlistId string
+	gl *string
+	hl *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -2805,6 +3100,18 @@ type ApiYoutubeGetPlaylistDetailRequest struct {
 	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
+}
+
+// Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+func (r ApiYoutubeGetPlaylistDetailRequest) Gl(gl string) ApiYoutubeGetPlaylistDetailRequest {
+	r.gl = &gl
+	return r
+}
+
+// Language of the answer, e.g. &#x60;en&#x60;.
+func (r ApiYoutubeGetPlaylistDetailRequest) Hl(hl string) ApiYoutubeGetPlaylistDetailRequest {
+	r.hl = &hl
+	return r
 }
 
 // &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
@@ -2890,6 +3197,12 @@ func (a *YouTubeAPIService) YoutubeGetPlaylistDetailExecute(r ApiYoutubeGetPlayl
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.gl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "gl", r.gl, "form", "")
+	}
+	if r.hl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "hl", r.hl, "form", "")
+	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
 	}
@@ -3209,6 +3522,9 @@ func (a *YouTubeAPIService) YoutubeGetVideoDetailExecute(r ApiYoutubeGetVideoDet
 type ApiYoutubeGuestHomeFeedRequest struct {
 	ctx context.Context
 	ApiService *YouTubeAPIService
+	gl *string
+	hl *string
+	continuation *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -3216,6 +3532,24 @@ type ApiYoutubeGuestHomeFeedRequest struct {
 	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
+}
+
+// Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+func (r ApiYoutubeGuestHomeFeedRequest) Gl(gl string) ApiYoutubeGuestHomeFeedRequest {
+	r.gl = &gl
+	return r
+}
+
+// Language of the answer, e.g. &#x60;en&#x60;.
+func (r ApiYoutubeGuestHomeFeedRequest) Hl(hl string) ApiYoutubeGuestHomeFeedRequest {
+	r.hl = &hl
+	return r
+}
+
+// Token of the next page, from the previous answer.
+func (r ApiYoutubeGuestHomeFeedRequest) Continuation(continuation string) ApiYoutubeGuestHomeFeedRequest {
+	r.continuation = &continuation
+	return r
 }
 
 // &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
@@ -3298,6 +3632,15 @@ func (a *YouTubeAPIService) YoutubeGuestHomeFeedExecute(r ApiYoutubeGuestHomeFee
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.gl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "gl", r.gl, "form", "")
+	}
+	if r.hl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "hl", r.hl, "form", "")
+	}
+	if r.continuation != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "continuation", r.continuation, "form", "")
+	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
 	}
@@ -3614,6 +3957,8 @@ type ApiYoutubeListCaptionTracksRequest struct {
 	ctx context.Context
 	ApiService *YouTubeAPIService
 	videoId string
+	gl *string
+	hl *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -3621,6 +3966,18 @@ type ApiYoutubeListCaptionTracksRequest struct {
 	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
+}
+
+// Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+func (r ApiYoutubeListCaptionTracksRequest) Gl(gl string) ApiYoutubeListCaptionTracksRequest {
+	r.gl = &gl
+	return r
+}
+
+// Language of the answer, e.g. &#x60;en&#x60;.
+func (r ApiYoutubeListCaptionTracksRequest) Hl(hl string) ApiYoutubeListCaptionTracksRequest {
+	r.hl = &hl
+	return r
 }
 
 // &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
@@ -3706,6 +4063,12 @@ func (a *YouTubeAPIService) YoutubeListCaptionTracksExecute(r ApiYoutubeListCapt
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.gl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "gl", r.gl, "form", "")
+	}
+	if r.hl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "hl", r.hl, "form", "")
+	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
 	}
@@ -3812,6 +4175,8 @@ type ApiYoutubeLiveChatMessagesRequest struct {
 	videoId string
 	continuation *string
 	replay *bool
+	gl *string
+	hl *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -3828,6 +4193,18 @@ func (r ApiYoutubeLiveChatMessagesRequest) Continuation(continuation string) Api
 
 func (r ApiYoutubeLiveChatMessagesRequest) Replay(replay bool) ApiYoutubeLiveChatMessagesRequest {
 	r.replay = &replay
+	return r
+}
+
+// Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+func (r ApiYoutubeLiveChatMessagesRequest) Gl(gl string) ApiYoutubeLiveChatMessagesRequest {
+	r.gl = &gl
+	return r
+}
+
+// Language of the answer, e.g. &#x60;en&#x60;.
+func (r ApiYoutubeLiveChatMessagesRequest) Hl(hl string) ApiYoutubeLiveChatMessagesRequest {
+	r.hl = &hl
 	return r
 }
 
@@ -3922,6 +4299,12 @@ func (a *YouTubeAPIService) YoutubeLiveChatMessagesExecute(r ApiYoutubeLiveChatM
 	} else {
 		var defaultValue bool = false
 		r.replay = &defaultValue
+	}
+	if r.gl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "gl", r.gl, "form", "")
+	}
+	if r.hl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "hl", r.hl, "form", "")
 	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
@@ -4230,6 +4613,9 @@ type ApiYoutubePlaylistItemsPageRequest struct {
 	ctx context.Context
 	ApiService *YouTubeAPIService
 	playlistId string
+	gl *string
+	hl *string
+	continuation *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -4237,6 +4623,24 @@ type ApiYoutubePlaylistItemsPageRequest struct {
 	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
+}
+
+// Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+func (r ApiYoutubePlaylistItemsPageRequest) Gl(gl string) ApiYoutubePlaylistItemsPageRequest {
+	r.gl = &gl
+	return r
+}
+
+// Language of the answer, e.g. &#x60;en&#x60;.
+func (r ApiYoutubePlaylistItemsPageRequest) Hl(hl string) ApiYoutubePlaylistItemsPageRequest {
+	r.hl = &hl
+	return r
+}
+
+// Token of the next page, from the previous answer.
+func (r ApiYoutubePlaylistItemsPageRequest) Continuation(continuation string) ApiYoutubePlaylistItemsPageRequest {
+	r.continuation = &continuation
+	return r
 }
 
 // &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
@@ -4322,6 +4726,15 @@ func (a *YouTubeAPIService) YoutubePlaylistItemsPageExecute(r ApiYoutubePlaylist
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.gl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "gl", r.gl, "form", "")
+	}
+	if r.hl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "hl", r.hl, "form", "")
+	}
+	if r.continuation != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "continuation", r.continuation, "form", "")
+	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
 	}
@@ -4426,6 +4839,9 @@ type ApiYoutubeRelatedVideosRequest struct {
 	ctx context.Context
 	ApiService *YouTubeAPIService
 	videoId string
+	gl *string
+	hl *string
+	continuation *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -4433,6 +4849,24 @@ type ApiYoutubeRelatedVideosRequest struct {
 	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
+}
+
+// Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+func (r ApiYoutubeRelatedVideosRequest) Gl(gl string) ApiYoutubeRelatedVideosRequest {
+	r.gl = &gl
+	return r
+}
+
+// Language of the answer, e.g. &#x60;en&#x60;.
+func (r ApiYoutubeRelatedVideosRequest) Hl(hl string) ApiYoutubeRelatedVideosRequest {
+	r.hl = &hl
+	return r
+}
+
+// Token of the next page, from the previous answer.
+func (r ApiYoutubeRelatedVideosRequest) Continuation(continuation string) ApiYoutubeRelatedVideosRequest {
+	r.continuation = &continuation
+	return r
 }
 
 // &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
@@ -4518,6 +4952,15 @@ func (a *YouTubeAPIService) YoutubeRelatedVideosExecute(r ApiYoutubeRelatedVideo
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.gl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "gl", r.gl, "form", "")
+	}
+	if r.hl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "hl", r.hl, "form", "")
+	}
+	if r.continuation != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "continuation", r.continuation, "form", "")
+	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
 	}
@@ -4623,6 +5066,8 @@ type ApiYoutubeResolveHandleUrlToIdRequest struct {
 	ApiService *YouTubeAPIService
 	handle *string
 	url *string
+	gl *string
+	hl *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -4639,6 +5084,18 @@ func (r ApiYoutubeResolveHandleUrlToIdRequest) Handle(handle string) ApiYoutubeR
 
 func (r ApiYoutubeResolveHandleUrlToIdRequest) Url(url string) ApiYoutubeResolveHandleUrlToIdRequest {
 	r.url = &url
+	return r
+}
+
+// Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+func (r ApiYoutubeResolveHandleUrlToIdRequest) Gl(gl string) ApiYoutubeResolveHandleUrlToIdRequest {
+	r.gl = &gl
+	return r
+}
+
+// Language of the answer, e.g. &#x60;en&#x60;.
+func (r ApiYoutubeResolveHandleUrlToIdRequest) Hl(hl string) ApiYoutubeResolveHandleUrlToIdRequest {
+	r.hl = &hl
 	return r
 }
 
@@ -4727,6 +5184,12 @@ func (a *YouTubeAPIService) YoutubeResolveHandleUrlToIdExecute(r ApiYoutubeResol
 	}
 	if r.url != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "url", r.url, "form", "")
+	}
+	if r.gl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "gl", r.gl, "form", "")
+	}
+	if r.hl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "hl", r.hl, "form", "")
 	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
@@ -4833,6 +5296,9 @@ type ApiYoutubeSearchWithinAChannelRequest struct {
 	ApiService *YouTubeAPIService
 	channelId string
 	query *string
+	gl *string
+	hl *string
+	continuation *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -4845,6 +5311,24 @@ type ApiYoutubeSearchWithinAChannelRequest struct {
 // Search keywords
 func (r ApiYoutubeSearchWithinAChannelRequest) Query(query string) ApiYoutubeSearchWithinAChannelRequest {
 	r.query = &query
+	return r
+}
+
+// Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+func (r ApiYoutubeSearchWithinAChannelRequest) Gl(gl string) ApiYoutubeSearchWithinAChannelRequest {
+	r.gl = &gl
+	return r
+}
+
+// Language of the answer, e.g. &#x60;en&#x60;.
+func (r ApiYoutubeSearchWithinAChannelRequest) Hl(hl string) ApiYoutubeSearchWithinAChannelRequest {
+	r.hl = &hl
+	return r
+}
+
+// Token of the next page, from the previous answer.
+func (r ApiYoutubeSearchWithinAChannelRequest) Continuation(continuation string) ApiYoutubeSearchWithinAChannelRequest {
+	r.continuation = &continuation
 	return r
 }
 
@@ -4935,6 +5419,15 @@ func (a *YouTubeAPIService) YoutubeSearchWithinAChannelExecute(r ApiYoutubeSearc
 	}
 
 	parameterAddToHeaderOrQuery(localVarQueryParams, "query", r.query, "form", "")
+	if r.gl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "gl", r.gl, "form", "")
+	}
+	if r.hl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "hl", r.hl, "form", "")
+	}
+	if r.continuation != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "continuation", r.continuation, "form", "")
+	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
 	}
@@ -5323,6 +5816,9 @@ type ApiYoutubeSearchYoutubeMusicRequest struct {
 	ctx context.Context
 	ApiService *YouTubeAPIService
 	query *string
+	gl *string
+	hl *string
+	continuation *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -5335,6 +5831,24 @@ type ApiYoutubeSearchYoutubeMusicRequest struct {
 // Search keywords
 func (r ApiYoutubeSearchYoutubeMusicRequest) Query(query string) ApiYoutubeSearchYoutubeMusicRequest {
 	r.query = &query
+	return r
+}
+
+// Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+func (r ApiYoutubeSearchYoutubeMusicRequest) Gl(gl string) ApiYoutubeSearchYoutubeMusicRequest {
+	r.gl = &gl
+	return r
+}
+
+// Language of the answer, e.g. &#x60;en&#x60;.
+func (r ApiYoutubeSearchYoutubeMusicRequest) Hl(hl string) ApiYoutubeSearchYoutubeMusicRequest {
+	r.hl = &hl
+	return r
+}
+
+// Token of the next page, from the previous answer.
+func (r ApiYoutubeSearchYoutubeMusicRequest) Continuation(continuation string) ApiYoutubeSearchYoutubeMusicRequest {
+	r.continuation = &continuation
 	return r
 }
 
@@ -5422,6 +5936,15 @@ func (a *YouTubeAPIService) YoutubeSearchYoutubeMusicExecute(r ApiYoutubeSearchY
 	}
 
 	parameterAddToHeaderOrQuery(localVarQueryParams, "query", r.query, "form", "")
+	if r.gl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "gl", r.gl, "form", "")
+	}
+	if r.hl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "hl", r.hl, "form", "")
+	}
+	if r.continuation != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "continuation", r.continuation, "form", "")
+	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
 	}
@@ -5526,6 +6049,9 @@ type ApiYoutubeShortsBySoundRequest struct {
 	ctx context.Context
 	ApiService *YouTubeAPIService
 	soundId string
+	gl *string
+	hl *string
+	continuation *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -5533,6 +6059,24 @@ type ApiYoutubeShortsBySoundRequest struct {
 	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
+}
+
+// Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+func (r ApiYoutubeShortsBySoundRequest) Gl(gl string) ApiYoutubeShortsBySoundRequest {
+	r.gl = &gl
+	return r
+}
+
+// Language of the answer, e.g. &#x60;en&#x60;.
+func (r ApiYoutubeShortsBySoundRequest) Hl(hl string) ApiYoutubeShortsBySoundRequest {
+	r.hl = &hl
+	return r
+}
+
+// Token of the next page, from the previous answer.
+func (r ApiYoutubeShortsBySoundRequest) Continuation(continuation string) ApiYoutubeShortsBySoundRequest {
+	r.continuation = &continuation
+	return r
 }
 
 // &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
@@ -5618,6 +6162,15 @@ func (a *YouTubeAPIService) YoutubeShortsBySoundExecute(r ApiYoutubeShortsBySoun
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.gl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "gl", r.gl, "form", "")
+	}
+	if r.hl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "hl", r.hl, "form", "")
+	}
+	if r.continuation != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "continuation", r.continuation, "form", "")
+	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
 	}
@@ -5723,6 +6276,7 @@ type ApiYoutubeStreamFormatsRequest struct {
 	ApiService *YouTubeAPIService
 	videoId string
 	client *string
+	gl *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -5735,6 +6289,12 @@ type ApiYoutubeStreamFormatsRequest struct {
 // IOS|ANDROID|WEB
 func (r ApiYoutubeStreamFormatsRequest) Client(client string) ApiYoutubeStreamFormatsRequest {
 	r.client = &client
+	return r
+}
+
+// Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+func (r ApiYoutubeStreamFormatsRequest) Gl(gl string) ApiYoutubeStreamFormatsRequest {
+	r.gl = &gl
 	return r
 }
 
@@ -5829,6 +6389,9 @@ func (a *YouTubeAPIService) YoutubeStreamFormatsExecute(r ApiYoutubeStreamFormat
 	} else {
 		var defaultValue string = "IOS"
 		r.client = &defaultValue
+	}
+	if r.gl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "gl", r.gl, "form", "")
 	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
@@ -5934,6 +6497,8 @@ type ApiYoutubeSubscriberCountFastRequest struct {
 	ctx context.Context
 	ApiService *YouTubeAPIService
 	channelId string
+	gl *string
+	hl *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -5941,6 +6506,18 @@ type ApiYoutubeSubscriberCountFastRequest struct {
 	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
+}
+
+// Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+func (r ApiYoutubeSubscriberCountFastRequest) Gl(gl string) ApiYoutubeSubscriberCountFastRequest {
+	r.gl = &gl
+	return r
+}
+
+// Language of the answer, e.g. &#x60;en&#x60;.
+func (r ApiYoutubeSubscriberCountFastRequest) Hl(hl string) ApiYoutubeSubscriberCountFastRequest {
+	r.hl = &hl
+	return r
 }
 
 // &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
@@ -6026,6 +6603,12 @@ func (a *YouTubeAPIService) YoutubeSubscriberCountFastExecute(r ApiYoutubeSubscr
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.gl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "gl", r.gl, "form", "")
+	}
+	if r.hl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "hl", r.hl, "form", "")
+	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
 	}
@@ -6310,6 +6893,9 @@ func (a *YouTubeAPIService) YoutubeSupportedMarketsExecute(r ApiYoutubeSupported
 type ApiYoutubeTrendingShortsRequest struct {
 	ctx context.Context
 	ApiService *YouTubeAPIService
+	gl *string
+	hl *string
+	continuation *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -6317,6 +6903,24 @@ type ApiYoutubeTrendingShortsRequest struct {
 	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
+}
+
+// Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+func (r ApiYoutubeTrendingShortsRequest) Gl(gl string) ApiYoutubeTrendingShortsRequest {
+	r.gl = &gl
+	return r
+}
+
+// Language of the answer, e.g. &#x60;en&#x60;.
+func (r ApiYoutubeTrendingShortsRequest) Hl(hl string) ApiYoutubeTrendingShortsRequest {
+	r.hl = &hl
+	return r
+}
+
+// Token of the next page, from the previous answer.
+func (r ApiYoutubeTrendingShortsRequest) Continuation(continuation string) ApiYoutubeTrendingShortsRequest {
+	r.continuation = &continuation
+	return r
 }
 
 // &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
@@ -6399,6 +7003,15 @@ func (a *YouTubeAPIService) YoutubeTrendingShortsExecute(r ApiYoutubeTrendingSho
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.gl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "gl", r.gl, "form", "")
+	}
+	if r.hl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "hl", r.hl, "form", "")
+	}
+	if r.continuation != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "continuation", r.continuation, "form", "")
+	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
 	}
@@ -6493,6 +7106,7 @@ type ApiYoutubeTrendingVideosRequest struct {
 	ApiService *YouTubeAPIService
 	gl *string
 	type_ *string
+	hl *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -6510,6 +7124,12 @@ func (r ApiYoutubeTrendingVideosRequest) Gl(gl string) ApiYoutubeTrendingVideosR
 // now|music|gaming|movies
 func (r ApiYoutubeTrendingVideosRequest) Type_(type_ string) ApiYoutubeTrendingVideosRequest {
 	r.type_ = &type_
+	return r
+}
+
+// Language of the answer, e.g. &#x60;en&#x60;.
+func (r ApiYoutubeTrendingVideosRequest) Hl(hl string) ApiYoutubeTrendingVideosRequest {
+	r.hl = &hl
 	return r
 }
 
@@ -6601,6 +7221,9 @@ func (a *YouTubeAPIService) YoutubeTrendingVideosExecute(r ApiYoutubeTrendingVid
 	} else {
 		var defaultValue string = "now"
 		r.type_ = &defaultValue
+	}
+	if r.hl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "hl", r.hl, "form", "")
 	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
@@ -7093,6 +7716,8 @@ type ApiYoutubeVideoCommentsRequest struct {
 	videoId string
 	sortBy *string
 	continuation *string
+	gl *string
+	hl *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -7110,6 +7735,18 @@ func (r ApiYoutubeVideoCommentsRequest) SortBy(sortBy string) ApiYoutubeVideoCom
 
 func (r ApiYoutubeVideoCommentsRequest) Continuation(continuation string) ApiYoutubeVideoCommentsRequest {
 	r.continuation = &continuation
+	return r
+}
+
+// Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+func (r ApiYoutubeVideoCommentsRequest) Gl(gl string) ApiYoutubeVideoCommentsRequest {
+	r.gl = &gl
+	return r
+}
+
+// Language of the answer, e.g. &#x60;en&#x60;.
+func (r ApiYoutubeVideoCommentsRequest) Hl(hl string) ApiYoutubeVideoCommentsRequest {
+	r.hl = &hl
 	return r
 }
 
@@ -7204,6 +7841,12 @@ func (a *YouTubeAPIService) YoutubeVideoCommentsExecute(r ApiYoutubeVideoComment
 	}
 	if r.continuation != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "continuation", r.continuation, "form", "")
+	}
+	if r.gl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "gl", r.gl, "form", "")
+	}
+	if r.hl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "hl", r.hl, "form", "")
 	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
@@ -7310,6 +7953,8 @@ type ApiYoutubeVideoTranscriptRequest struct {
 	ApiService *YouTubeAPIService
 	videoId string
 	language *string
+	gl *string
+	hl *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -7322,6 +7967,18 @@ type ApiYoutubeVideoTranscriptRequest struct {
 // BCP-47 language code
 func (r ApiYoutubeVideoTranscriptRequest) Language(language string) ApiYoutubeVideoTranscriptRequest {
 	r.language = &language
+	return r
+}
+
+// Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+func (r ApiYoutubeVideoTranscriptRequest) Gl(gl string) ApiYoutubeVideoTranscriptRequest {
+	r.gl = &gl
+	return r
+}
+
+// Language of the answer, e.g. &#x60;en&#x60;.
+func (r ApiYoutubeVideoTranscriptRequest) Hl(hl string) ApiYoutubeVideoTranscriptRequest {
+	r.hl = &hl
 	return r
 }
 
@@ -7410,6 +8067,12 @@ func (a *YouTubeAPIService) YoutubeVideoTranscriptExecute(r ApiYoutubeVideoTrans
 
 	if r.language != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "language", r.language, "form", "")
+	}
+	if r.gl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "gl", r.gl, "form", "")
+	}
+	if r.hl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "hl", r.hl, "form", "")
 	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
@@ -7515,6 +8178,9 @@ type ApiYoutubeVideosUnderAHashtagRequest struct {
 	ctx context.Context
 	ApiService *YouTubeAPIService
 	tag string
+	gl *string
+	hl *string
+	continuation *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -7522,6 +8188,24 @@ type ApiYoutubeVideosUnderAHashtagRequest struct {
 	asyncWait *int64
 	callbackUrl *string
 	idempotencyKey2 *string
+}
+
+// Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+func (r ApiYoutubeVideosUnderAHashtagRequest) Gl(gl string) ApiYoutubeVideosUnderAHashtagRequest {
+	r.gl = &gl
+	return r
+}
+
+// Language of the answer, e.g. &#x60;en&#x60;.
+func (r ApiYoutubeVideosUnderAHashtagRequest) Hl(hl string) ApiYoutubeVideosUnderAHashtagRequest {
+	r.hl = &hl
+	return r
+}
+
+// Token of the next page, from the previous answer.
+func (r ApiYoutubeVideosUnderAHashtagRequest) Continuation(continuation string) ApiYoutubeVideosUnderAHashtagRequest {
+	r.continuation = &continuation
+	return r
 }
 
 // &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
@@ -7607,6 +8291,15 @@ func (a *YouTubeAPIService) YoutubeVideosUnderAHashtagExecute(r ApiYoutubeVideos
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.gl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "gl", r.gl, "form", "")
+	}
+	if r.hl != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "hl", r.hl, "form", "")
+	}
+	if r.continuation != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "continuation", r.continuation, "form", "")
+	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
 	}

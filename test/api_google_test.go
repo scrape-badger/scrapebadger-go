@@ -22,6 +22,42 @@ func Test_scrapebadger_GoogleAPIService(t *testing.T) {
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
+	t.Run("Test GoogleAPIService GoogleFlightBookingOptions", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.GoogleAPI.GoogleFlightBookingOptions(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test GoogleAPIService GoogleGetAnAd", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.GoogleAPI.GoogleGetAnAd(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test GoogleAPIService GoogleGetAnAdvertiser", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.GoogleAPI.GoogleGetAnAdvertiser(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test GoogleAPIService GoogleGetAuthorCitationsPerYearChart", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -358,6 +394,30 @@ func Test_scrapebadger_GoogleAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test GoogleAPIService GoogleSearchAds", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.GoogleAPI.GoogleSearchAds(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test GoogleAPIService GoogleSearchAdvertisers", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.GoogleAPI.GoogleSearchAdvertisers(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test GoogleAPIService GoogleSearchGoogleImages", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -411,6 +471,18 @@ func Test_scrapebadger_GoogleAPIService(t *testing.T) {
 		t.Skip("skip test")  // remove to run test
 
 		resp, httpRes, err := apiClient.GoogleAPI.GoogleSearchGoogleScholar(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test GoogleAPIService GoogleSearchGoogleTrends", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.GoogleAPI.GoogleSearchGoogleTrends(context.Background()).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -483,6 +555,18 @@ func Test_scrapebadger_GoogleAPIService(t *testing.T) {
 		t.Skip("skip test")  // remove to run test
 
 		resp, httpRes, err := apiClient.GoogleAPI.GoogleTrendingNews(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test GoogleAPIService GoogleTrendingNow", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.GoogleAPI.GoogleTrendingNow(context.Background()).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

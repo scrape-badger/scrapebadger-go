@@ -2499,6 +2499,7 @@ type ApiLinkedinSuggestLocationGeoIdsRequest struct {
 	ApiService *LinkedInAPIService
 	query *string
 	type_ *string
+	country *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -2517,6 +2518,12 @@ func (r ApiLinkedinSuggestLocationGeoIdsRequest) Query(query string) ApiLinkedin
 // geo | company
 func (r ApiLinkedinSuggestLocationGeoIdsRequest) Type_(type_ string) ApiLinkedinSuggestLocationGeoIdsRequest {
 	r.type_ = &type_
+	return r
+}
+
+// Country of the request, a two-letter code.
+func (r ApiLinkedinSuggestLocationGeoIdsRequest) Country(country string) ApiLinkedinSuggestLocationGeoIdsRequest {
+	r.country = &country
 	return r
 }
 
@@ -2611,6 +2618,12 @@ func (a *LinkedInAPIService) LinkedinSuggestLocationGeoIdsExecute(r ApiLinkedinS
 	} else {
 		var defaultValue string = "geo"
 		r.type_ = &defaultValue
+	}
+	if r.country != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "country", r.country, "form", "")
+	} else {
+		var defaultValue string = "us"
+		r.country = &defaultValue
 	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")

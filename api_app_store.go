@@ -498,6 +498,7 @@ type ApiAppStoreGetDeveloperAppsRequest struct {
 	ApiService *AppStoreAPIService
 	artistId string
 	country *string
+	limit *int64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -509,6 +510,12 @@ type ApiAppStoreGetDeveloperAppsRequest struct {
 
 func (r ApiAppStoreGetDeveloperAppsRequest) Country(country string) ApiAppStoreGetDeveloperAppsRequest {
 	r.country = &country
+	return r
+}
+
+// Most apps to return, 1-200.
+func (r ApiAppStoreGetDeveloperAppsRequest) Limit(limit int64) ApiAppStoreGetDeveloperAppsRequest {
+	r.limit = &limit
 	return r
 }
 
@@ -602,6 +609,12 @@ func (a *AppStoreAPIService) AppStoreGetDeveloperAppsExecute(r ApiAppStoreGetDev
 	} else {
 		var defaultValue string = "us"
 		r.country = &defaultValue
+	}
+	if r.limit != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
+	} else {
+		var defaultValue int64 = 50
+		r.limit = &defaultValue
 	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
@@ -1222,7 +1235,7 @@ func (a *AppStoreAPIService) AppStoreSearchAppsExecute(r ApiAppStoreSearchAppsRe
 	if r.limit != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
 	} else {
-		var defaultValue int64 = 25
+		var defaultValue int64 = 50
 		r.limit = &defaultValue
 	}
 	if r.offset != nil {
