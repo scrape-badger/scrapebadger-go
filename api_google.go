@@ -12043,6 +12043,7 @@ type ApiGoogleSearchProductsRequest struct {
 	start *int64
 	freeShipping *bool
 	onSale *bool
+	includeAds *bool
 	safe *string
 	nfpr *int64
 	tbs *string
@@ -12124,6 +12125,12 @@ func (r ApiGoogleSearchProductsRequest) FreeShipping(freeShipping bool) ApiGoogl
 // Only products on sale.
 func (r ApiGoogleSearchProductsRequest) OnSale(onSale bool) ApiGoogleSearchProductsRequest {
 	r.onSale = &onSale
+	return r
+}
+
+// When the results page has no sponsored products, read them from Google&#39;s ad preview for the same search and country. ads_status then says present, absent (Google sent the preview and it had none) or unavailable (a retry may return them). Adds a few seconds when the preview is needed. First page only.
+func (r ApiGoogleSearchProductsRequest) IncludeAds(includeAds bool) ApiGoogleSearchProductsRequest {
+	r.includeAds = &includeAds
 	return r
 }
 
@@ -12282,6 +12289,12 @@ func (a *GoogleAPIService) GoogleSearchProductsExecute(r ApiGoogleSearchProducts
 	} else {
 		var defaultValue bool = false
 		r.onSale = &defaultValue
+	}
+	if r.includeAds != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "include_ads", r.includeAds, "form", "")
+	} else {
+		var defaultValue bool = false
+		r.includeAds = &defaultValue
 	}
 	if r.safe != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "safe", r.safe, "form", "")

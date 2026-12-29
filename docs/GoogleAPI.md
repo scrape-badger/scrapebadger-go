@@ -3969,7 +3969,7 @@ Name | Type | Description  | Notes
 
 ## GoogleSearchProducts
 
-> interface{} GoogleSearchProducts(ctx).Q(q).Gl(gl).MinPrice(minPrice).MaxPrice(maxPrice).SortBy(sortBy).Hl(hl).Domain(domain).Lr(lr).Page(page).Start(start).FreeShipping(freeShipping).OnSale(onSale).Safe(safe).Nfpr(nfpr).Tbs(tbs).Shoprs(shoprs).Prefer(prefer).XCallbackURL(xCallbackURL).IdempotencyKey(idempotencyKey).Async(async).AsyncWait(asyncWait).CallbackUrl(callbackUrl).IdempotencyKey2(idempotencyKey2).Execute()
+> interface{} GoogleSearchProducts(ctx).Q(q).Gl(gl).MinPrice(minPrice).MaxPrice(maxPrice).SortBy(sortBy).Hl(hl).Domain(domain).Lr(lr).Page(page).Start(start).FreeShipping(freeShipping).OnSale(onSale).IncludeAds(includeAds).Safe(safe).Nfpr(nfpr).Tbs(tbs).Shoprs(shoprs).Prefer(prefer).XCallbackURL(xCallbackURL).IdempotencyKey(idempotencyKey).Async(async).AsyncWait(asyncWait).CallbackUrl(callbackUrl).IdempotencyKey2(idempotencyKey2).Execute()
 
 Search products
 
@@ -3998,6 +3998,7 @@ func main() {
 	start := int64(789) // int64 | Number of results to skip. (optional)
 	freeShipping := true // bool | Only products with free shipping. (optional) (default to false)
 	onSale := true // bool | Only products on sale. (optional) (default to false)
+	includeAds := true // bool | When the results page has no sponsored products, read them from Google's ad preview for the same search and country. ads_status then says present, absent (Google sent the preview and it had none) or unavailable (a retry may return them). Adds a few seconds when the preview is needed. First page only. (optional) (default to false)
 	safe := "safe_example" // string | SafeSearch: `active` or `off`. (optional) (default to "off")
 	nfpr := int64(789) // int64 | `1` turns off results for a corrected spelling. (optional) (default to 0)
 	tbs := "tbs_example" // string | Google's own advanced filter string. (optional)
@@ -4012,7 +4013,7 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.GoogleAPI.GoogleSearchProducts(context.Background()).Q(q).Gl(gl).MinPrice(minPrice).MaxPrice(maxPrice).SortBy(sortBy).Hl(hl).Domain(domain).Lr(lr).Page(page).Start(start).FreeShipping(freeShipping).OnSale(onSale).Safe(safe).Nfpr(nfpr).Tbs(tbs).Shoprs(shoprs).Prefer(prefer).XCallbackURL(xCallbackURL).IdempotencyKey(idempotencyKey).Async(async).AsyncWait(asyncWait).CallbackUrl(callbackUrl).IdempotencyKey2(idempotencyKey2).Execute()
+	resp, r, err := apiClient.GoogleAPI.GoogleSearchProducts(context.Background()).Q(q).Gl(gl).MinPrice(minPrice).MaxPrice(maxPrice).SortBy(sortBy).Hl(hl).Domain(domain).Lr(lr).Page(page).Start(start).FreeShipping(freeShipping).OnSale(onSale).IncludeAds(includeAds).Safe(safe).Nfpr(nfpr).Tbs(tbs).Shoprs(shoprs).Prefer(prefer).XCallbackURL(xCallbackURL).IdempotencyKey(idempotencyKey).Async(async).AsyncWait(asyncWait).CallbackUrl(callbackUrl).IdempotencyKey2(idempotencyKey2).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `GoogleAPI.GoogleSearchProducts``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -4045,6 +4046,7 @@ Name | Type | Description  | Notes
  **start** | **int64** | Number of results to skip. | 
  **freeShipping** | **bool** | Only products with free shipping. | [default to false]
  **onSale** | **bool** | Only products on sale. | [default to false]
+ **includeAds** | **bool** | When the results page has no sponsored products, read them from Google&#39;s ad preview for the same search and country. ads_status then says present, absent (Google sent the preview and it had none) or unavailable (a retry may return them). Adds a few seconds when the preview is needed. First page only. | [default to false]
  **safe** | **string** | SafeSearch: &#x60;active&#x60; or &#x60;off&#x60;. | [default to &quot;off&quot;]
  **nfpr** | **int64** | &#x60;1&#x60; turns off results for a corrected spelling. | [default to 0]
  **tbs** | **string** | Google&#39;s own advanced filter string. | 
