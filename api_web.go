@@ -431,6 +431,136 @@ func (a *WebAPIService) WebExtractStructuredDataExecute(r ApiWebExtractStructure
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ApiWebGetAHostSPresetRequest struct {
+	ctx context.Context
+	ApiService *WebAPIService
+	host string
+}
+
+func (r ApiWebGetAHostSPresetRequest) Execute() (*WebPreset, *http.Response, error) {
+	return r.ApiService.WebGetAHostSPresetExecute(r)
+}
+
+/*
+WebGetAHostSPreset Get a host's preset
+
+The engine, proxy tier and country we recommend for a host, what a request with
+them costs, and which settings are enforced there. Free: it fetches nothing.
+
+A host without a preset answers 200 with ``mode: none``.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param host Hostname, e.g. www.example.com.
+ @return ApiWebGetAHostSPresetRequest
+*/
+func (a *WebAPIService) WebGetAHostSPreset(ctx context.Context, host string) ApiWebGetAHostSPresetRequest {
+	return ApiWebGetAHostSPresetRequest{
+		ApiService: a,
+		ctx: ctx,
+		host: host,
+	}
+}
+
+// Execute executes the request
+//  @return WebPreset
+func (a *WebAPIService) WebGetAHostSPresetExecute(r ApiWebGetAHostSPresetRequest) (*WebPreset, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *WebPreset
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WebAPIService.WebGetAHostSPreset")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/web/presets/{host}"
+	localVarPath = strings.Replace(localVarPath, "{"+"host"+"}", url.PathEscape(parameterValueToString(r.host, "host")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["ApiKeyAuth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["X-API-Key"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 422 {
+			var v HTTPValidationError
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiWebPollAnAutoUnblockDiscoveryJobRequest struct {
 	ctx context.Context
 	ApiService *WebAPIService
@@ -632,15 +762,20 @@ WebScrapeAUrl Scrape a URL
 
 Scrape a URL and return its content.
 
-Callers pick their own request parameters (engine, proxy tier, country, JS
-rendering, …). When a host has a per-origin override, its access settings
-(engine chain, proxy tier/type/country, warm-up, injected headers) are used
-instead of the caller's, and the response's ``X-Proxy-Tier-Effective`` header
-names the tier billed; output settings (``render_js``, ``wait_for``,
-``js_scenario``, ``format``, …) stay the caller's. A blocked target returns
+Some hosts have a preset: the engine, proxy tier and country that work best
+there. A parameter you set yourself wins over a recommended preset; an
+enforced preset always applies. ``preset`` in the request changes this
+(``auto`` | ``prefer`` | ``off``), and ``preset`` in the response says what
+was used, which of your parameters were ignored, and what we recommend. With
+``raw_content`` the same is in the ``X-Preset-*`` headers.
+
+The URL is fetched as you send it. ``requested_url``, ``initial_status_code``
+and ``redirects`` report the redirects that were followed.
+
+A blocked target returns
 422 ``blocking_page_detected`` at once, with ``block_kind``, ``vendor`` and,
 for a CAPTCHA wall, the gating ``captcha``. Repeated blocks on a host with
-no override start a background search for a working configuration, reported
+no preset start a background search for a working configuration, reported
 as ``unblock`` / ``X-Unblock`` (``discovering`` | ``cooldown`` | ``none``);
 once found it applies to later requests automatically.
 

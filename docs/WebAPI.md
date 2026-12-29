@@ -6,6 +6,7 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**WebDetectAntiBotAndCaptchaSystems**](WebAPI.md#WebDetectAntiBotAndCaptchaSystems) | **Post** /v1/web/detect | Detect anti-bot and CAPTCHA systems
 [**WebExtractStructuredData**](WebAPI.md#WebExtractStructuredData) | **Post** /v1/web/extract | Extract structured data
+[**WebGetAHostSPreset**](WebAPI.md#WebGetAHostSPreset) | **Get** /v1/web/presets/{host} | Get a host&#39;s preset
 [**WebPollAnAutoUnblockDiscoveryJob**](WebAPI.md#WebPollAnAutoUnblockDiscoveryJob) | **Get** /v1/web/unblock/{job_id} | Poll an auto-unblock discovery job
 [**WebScrapeAUrl**](WebAPI.md#WebScrapeAUrl) | **Post** /v1/web/scrape | Scrape a URL
 [**WebTakeAScreenshot**](WebAPI.md#WebTakeAScreenshot) | **Post** /v1/web/screenshot | Take a screenshot
@@ -167,6 +168,76 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## WebGetAHostSPreset
+
+> WebPreset WebGetAHostSPreset(ctx, host).Execute()
+
+Get a host's preset
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/scrape-badger/scrapebadger-go"
+)
+
+func main() {
+	host := "host_example" // string | Hostname, e.g. www.example.com.
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.WebAPI.WebGetAHostSPreset(context.Background(), host).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `WebAPI.WebGetAHostSPreset``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `WebGetAHostSPreset`: WebPreset
+	fmt.Fprintf(os.Stdout, "Response from `WebAPI.WebGetAHostSPreset`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**host** | **string** | Hostname, e.g. www.example.com. | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiWebGetAHostSPresetRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+[**WebPreset**](WebPreset.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

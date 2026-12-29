@@ -36,7 +36,7 @@ type WebScrapeRequest struct {
 	Engine *string `json:"engine,omitempty"`
 	// Output format for the scraped content. Default: html.
 	Format *string `json:"format,omitempty"`
-	// Force JavaScript rendering. Default: false.
+	// Render the page in a browser. Default: false.
 	RenderJs *bool `json:"render_js,omitempty"`
 	// CSS selector or XPath to wait for before extracting.
 	WaitFor *string `json:"wait_for,omitempty"`
@@ -52,7 +52,7 @@ type WebScrapeRequest struct {
 	RetryCount *int64 `json:"retry_count,omitempty"`
 	// Auto-retry on blocking page detection. Default: true.
 	RetryOnBlock *bool `json:"retry_on_block,omitempty"`
-	// ISO 3166-1 alpha-2 country code for the proxy exit; the request goes out from an IP in that country (default US). Any alpha-2 code is accepted, with no allow-list. Targeting is country-level, not city-level. If no exit is available in that country the scrape fails (HTTP 200, success=false, error=fetch_failed) and is not billed; it never falls back to another country. A per-host override that pins a country takes precedence. Measured coverage per proxy tier: https://docs.scrapebadger.com/web-scraping/proxy-countries
+	// ISO 3166-1 alpha-2 country code for the proxy exit; the request goes out from an IP in that country (default US). Any alpha-2 code is accepted, with no allow-list. Targeting is country-level, not city-level. If no exit is available in that country the scrape fails (HTTP 200, success=false, error=fetch_failed) and is not billed; it never falls back to another country. A host whose preset enforces a country keeps it; the response's preset.used.country is the country used. Measured coverage per proxy tier: https://docs.scrapebadger.com/web-scraping/proxy-countries
 	Country *string `json:"country,omitempty"`
 	// Additional HTTP headers for the target request.
 	CustomHeaders *map[string]string `json:"custom_headers,omitempty"`
@@ -70,6 +70,14 @@ type WebScrapeRequest struct {
 	AiExtract *bool `json:"ai_extract,omitempty"`
 	// Natural language instruction for AI extraction.
 	AiPrompt *string `json:"ai_prompt,omitempty"`
+	// Browser rendering only (set render_js: true): the page event to wait for before reading the page. networkidle waits until the page has made no network request for 500 ms, for pages that load their content late; it is the slowest. Default: domcontentloaded.
+	WaitUntil *string `json:"wait_until,omitempty"`
+	// false returns the target's first answer (a 301 or 302 with its Location header) instead of following it. It is always an HTTP fetch, so it cannot be combined with render_js or other browser options. Default: true.
+	FollowRedirects *bool `json:"follow_redirects,omitempty"`
+	// false returns whatever the target answered, including a page that looks blocked or empty, as a normal billed result. Use it for a site whose real pages are mistaken for a block. Default: true.
+	BlockDetection *bool `json:"block_detection,omitempty"`
+	// How to use the host's preset, the settings we found to work best there (GET /v1/web/presets/{host} shows them). auto: parameters you set to something other than their default win, the preset fills in the rest. prefer: the preset wins over your engine, render_js, proxy_tier, country and headers. off: only your own parameters. On a host whose preset is enforced the enforced settings always apply; the response's preset.ignored lists the parameters that were not used. Default: auto.
+	Preset *string `json:"preset,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -96,6 +104,12 @@ func NewWebScrapeRequest(url string) *WebScrapeRequest {
 	this.Escalate = &escalate
 	var aiExtract bool = false
 	this.AiExtract = &aiExtract
+	var followRedirects bool = true
+	this.FollowRedirects = &followRedirects
+	var blockDetection bool = true
+	this.BlockDetection = &blockDetection
+	var preset string = "auto"
+	this.Preset = &preset
 	return &this
 }
 
@@ -118,6 +132,12 @@ func NewWebScrapeRequestWithDefaults() *WebScrapeRequest {
 	this.Escalate = &escalate
 	var aiExtract bool = false
 	this.AiExtract = &aiExtract
+	var followRedirects bool = true
+	this.FollowRedirects = &followRedirects
+	var blockDetection bool = true
+	this.BlockDetection = &blockDetection
+	var preset string = "auto"
+	this.Preset = &preset
 	return &this
 }
 
@@ -913,6 +933,134 @@ func (o *WebScrapeRequest) SetAiPrompt(v string) {
 	o.AiPrompt = &v
 }
 
+// GetWaitUntil returns the WaitUntil field value if set, zero value otherwise.
+func (o *WebScrapeRequest) GetWaitUntil() string {
+	if o == nil || IsNil(o.WaitUntil) {
+		var ret string
+		return ret
+	}
+	return *o.WaitUntil
+}
+
+// GetWaitUntilOk returns a tuple with the WaitUntil field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WebScrapeRequest) GetWaitUntilOk() (*string, bool) {
+	if o == nil || IsNil(o.WaitUntil) {
+		return nil, false
+	}
+	return o.WaitUntil, true
+}
+
+// HasWaitUntil returns a boolean if a field has been set.
+func (o *WebScrapeRequest) HasWaitUntil() bool {
+	if o != nil && !IsNil(o.WaitUntil) {
+		return true
+	}
+
+	return false
+}
+
+// SetWaitUntil gets a reference to the given string and assigns it to the WaitUntil field.
+func (o *WebScrapeRequest) SetWaitUntil(v string) {
+	o.WaitUntil = &v
+}
+
+// GetFollowRedirects returns the FollowRedirects field value if set, zero value otherwise.
+func (o *WebScrapeRequest) GetFollowRedirects() bool {
+	if o == nil || IsNil(o.FollowRedirects) {
+		var ret bool
+		return ret
+	}
+	return *o.FollowRedirects
+}
+
+// GetFollowRedirectsOk returns a tuple with the FollowRedirects field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WebScrapeRequest) GetFollowRedirectsOk() (*bool, bool) {
+	if o == nil || IsNil(o.FollowRedirects) {
+		return nil, false
+	}
+	return o.FollowRedirects, true
+}
+
+// HasFollowRedirects returns a boolean if a field has been set.
+func (o *WebScrapeRequest) HasFollowRedirects() bool {
+	if o != nil && !IsNil(o.FollowRedirects) {
+		return true
+	}
+
+	return false
+}
+
+// SetFollowRedirects gets a reference to the given bool and assigns it to the FollowRedirects field.
+func (o *WebScrapeRequest) SetFollowRedirects(v bool) {
+	o.FollowRedirects = &v
+}
+
+// GetBlockDetection returns the BlockDetection field value if set, zero value otherwise.
+func (o *WebScrapeRequest) GetBlockDetection() bool {
+	if o == nil || IsNil(o.BlockDetection) {
+		var ret bool
+		return ret
+	}
+	return *o.BlockDetection
+}
+
+// GetBlockDetectionOk returns a tuple with the BlockDetection field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WebScrapeRequest) GetBlockDetectionOk() (*bool, bool) {
+	if o == nil || IsNil(o.BlockDetection) {
+		return nil, false
+	}
+	return o.BlockDetection, true
+}
+
+// HasBlockDetection returns a boolean if a field has been set.
+func (o *WebScrapeRequest) HasBlockDetection() bool {
+	if o != nil && !IsNil(o.BlockDetection) {
+		return true
+	}
+
+	return false
+}
+
+// SetBlockDetection gets a reference to the given bool and assigns it to the BlockDetection field.
+func (o *WebScrapeRequest) SetBlockDetection(v bool) {
+	o.BlockDetection = &v
+}
+
+// GetPreset returns the Preset field value if set, zero value otherwise.
+func (o *WebScrapeRequest) GetPreset() string {
+	if o == nil || IsNil(o.Preset) {
+		var ret string
+		return ret
+	}
+	return *o.Preset
+}
+
+// GetPresetOk returns a tuple with the Preset field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WebScrapeRequest) GetPresetOk() (*string, bool) {
+	if o == nil || IsNil(o.Preset) {
+		return nil, false
+	}
+	return o.Preset, true
+}
+
+// HasPreset returns a boolean if a field has been set.
+func (o *WebScrapeRequest) HasPreset() bool {
+	if o != nil && !IsNil(o.Preset) {
+		return true
+	}
+
+	return false
+}
+
+// SetPreset gets a reference to the given string and assigns it to the Preset field.
+func (o *WebScrapeRequest) SetPreset(v string) {
+	o.Preset = &v
+}
+
 func (o WebScrapeRequest) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -996,6 +1144,18 @@ func (o WebScrapeRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.AiPrompt) {
 		toSerialize["ai_prompt"] = o.AiPrompt
 	}
+	if !IsNil(o.WaitUntil) {
+		toSerialize["wait_until"] = o.WaitUntil
+	}
+	if !IsNil(o.FollowRedirects) {
+		toSerialize["follow_redirects"] = o.FollowRedirects
+	}
+	if !IsNil(o.BlockDetection) {
+		toSerialize["block_detection"] = o.BlockDetection
+	}
+	if !IsNil(o.Preset) {
+		toSerialize["preset"] = o.Preset
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -1064,6 +1224,10 @@ func (o *WebScrapeRequest) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "max_cost")
 		delete(additionalProperties, "ai_extract")
 		delete(additionalProperties, "ai_prompt")
+		delete(additionalProperties, "wait_until")
+		delete(additionalProperties, "follow_redirects")
+		delete(additionalProperties, "block_detection")
+		delete(additionalProperties, "preset")
 		o.AdditionalProperties = additionalProperties
 	}
 
