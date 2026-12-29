@@ -5793,6 +5793,7 @@ type ApiGoogleGoogleWebSearchRequest struct {
 	ibp *string
 	uds *string
 	aiOverview *bool
+	includeAds *bool
 	mode *string
 	expandRelatedQuestions *string
 	oq *string
@@ -5972,6 +5973,12 @@ func (r ApiGoogleGoogleWebSearchRequest) Uds(uds string) ApiGoogleGoogleWebSearc
 // Chase deferred AI Overview page_token with a follow-up fetch and merge the result. Adds ~1s when the SERP defers the overview; the request price is unchanged.
 func (r ApiGoogleGoogleWebSearchRequest) AiOverview(aiOverview bool) ApiGoogleGoogleWebSearchRequest {
 	r.aiOverview = &aiOverview
+	return r
+}
+
+// When the results page has no text ads, read them from Google&#39;s ad preview for the same search, country and location. search_metadata.ads_status says present, absent (Google sent the preview and it had no ads) or unavailable (a retry may return them). Adds a few seconds when the preview is needed. First page of JSON results only.
+func (r ApiGoogleGoogleWebSearchRequest) IncludeAds(includeAds bool) ApiGoogleGoogleWebSearchRequest {
+	r.includeAds = &includeAds
 	return r
 }
 
@@ -6314,6 +6321,12 @@ func (a *GoogleAPIService) GoogleGoogleWebSearchExecute(r ApiGoogleGoogleWebSear
 	} else {
 		var defaultValue bool = false
 		r.aiOverview = &defaultValue
+	}
+	if r.includeAds != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "include_ads", r.includeAds, "form", "")
+	} else {
+		var defaultValue bool = false
+		r.includeAds = &defaultValue
 	}
 	if r.mode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "mode", r.mode, "form", "")
