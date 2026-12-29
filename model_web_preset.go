@@ -28,6 +28,8 @@ type WebPreset struct {
 	Locked []string `json:"locked"`
 	// The recommended settings, or null when there is no preset.
 	Preset NullableWebPresetSettings `json:"preset"`
+	// What a request that renders runs on instead, on a host whose preset is a plain request; null when nothing special is known.
+	Rendering NullableWebPresetSettings `json:"rendering,omitempty"`
 	// Share of recent requests with this preset that returned the page (0 to 1), or null when there were too few.
 	SuccessRate NullableFloat64 `json:"success_rate"`
 	// How many recent requests success_rate is over; 0 when it is null.
@@ -158,6 +160,48 @@ func (o *WebPreset) SetPreset(v WebPresetSettings) {
 	o.Preset.Set(&v)
 }
 
+// GetRendering returns the Rendering field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WebPreset) GetRendering() WebPresetSettings {
+	if o == nil || IsNil(o.Rendering.Get()) {
+		var ret WebPresetSettings
+		return ret
+	}
+	return *o.Rendering.Get()
+}
+
+// GetRenderingOk returns a tuple with the Rendering field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WebPreset) GetRenderingOk() (*WebPresetSettings, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Rendering.Get(), o.Rendering.IsSet()
+}
+
+// HasRendering returns a boolean if a field has been set.
+func (o *WebPreset) HasRendering() bool {
+	if o != nil && o.Rendering.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRendering gets a reference to the given NullableWebPresetSettings and assigns it to the Rendering field.
+func (o *WebPreset) SetRendering(v WebPresetSettings) {
+	o.Rendering.Set(&v)
+}
+// SetRenderingNil sets the value for Rendering to be an explicit nil
+func (o *WebPreset) SetRenderingNil() {
+	o.Rendering.Set(nil)
+}
+
+// UnsetRendering ensures that no value is present for Rendering, not even an explicit nil
+func (o *WebPreset) UnsetRendering() {
+	o.Rendering.Unset()
+}
+
 // GetSuccessRate returns the SuccessRate field value
 // If the value is explicit nil, the zero value for float64 will be returned
 func (o *WebPreset) GetSuccessRate() float64 {
@@ -222,6 +266,9 @@ func (o WebPreset) ToMap() (map[string]interface{}, error) {
 	toSerialize["mode"] = o.Mode
 	toSerialize["locked"] = o.Locked
 	toSerialize["preset"] = o.Preset.Get()
+	if o.Rendering.IsSet() {
+		toSerialize["rendering"] = o.Rendering.Get()
+	}
 	toSerialize["success_rate"] = o.SuccessRate.Get()
 	toSerialize["requests"] = o.Requests
 
@@ -276,6 +323,7 @@ func (o *WebPreset) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "mode")
 		delete(additionalProperties, "locked")
 		delete(additionalProperties, "preset")
+		delete(additionalProperties, "rendering")
 		delete(additionalProperties, "success_rate")
 		delete(additionalProperties, "requests")
 		o.AdditionalProperties = additionalProperties

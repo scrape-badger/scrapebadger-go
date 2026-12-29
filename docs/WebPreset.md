@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **Mode** | **string** | none: no preset. recommended: your own parameters win over it. enforced: the settings in locked always apply. | 
 **Locked** | **[]string** | The groups of settings a request cannot change on this host. | 
 **Preset** | [**NullableWebPresetSettings**](WebPresetSettings.md) | The recommended settings, or null when there is no preset. | 
+**Rendering** | Pointer to [**NullableWebPresetSettings**](WebPresetSettings.md) | What a request that renders runs on instead, on a host whose preset is a plain request; null when nothing special is known. | [optional] 
 **SuccessRate** | **NullableFloat64** | Share of recent requests with this preset that returned the page (0 to 1), or null when there were too few. | 
 **Requests** | **int64** | How many recent requests success_rate is over; 0 when it is null. | 
 
@@ -120,6 +121,41 @@ SetPreset sets Preset field to given value.
 `func (o *WebPreset) UnsetPreset()`
 
 UnsetPreset ensures that no value is present for Preset, not even an explicit nil
+### GetRendering
+
+`func (o *WebPreset) GetRendering() WebPresetSettings`
+
+GetRendering returns the Rendering field if non-nil, zero value otherwise.
+
+### GetRenderingOk
+
+`func (o *WebPreset) GetRenderingOk() (*WebPresetSettings, bool)`
+
+GetRenderingOk returns a tuple with the Rendering field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRendering
+
+`func (o *WebPreset) SetRendering(v WebPresetSettings)`
+
+SetRendering sets Rendering field to given value.
+
+### HasRendering
+
+`func (o *WebPreset) HasRendering() bool`
+
+HasRendering returns a boolean if a field has been set.
+
+### SetRenderingNil
+
+`func (o *WebPreset) SetRenderingNil(b bool)`
+
+ SetRenderingNil sets the value for Rendering to be an explicit nil
+
+### UnsetRendering
+`func (o *WebPreset) UnsetRendering()`
+
+UnsetRendering ensures that no value is present for Rendering, not even an explicit nil
 ### GetSuccessRate
 
 `func (o *WebPreset) GetSuccessRate() float64`
