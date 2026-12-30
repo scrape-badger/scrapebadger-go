@@ -3970,6 +3970,7 @@ type ApiGoogleGoogleLensVisualSearchRequest struct {
 	product *bool
 	visualMatches *bool
 	exactMatches *bool
+	imageOnlyFallback *bool
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -4030,6 +4031,12 @@ func (r ApiGoogleGoogleLensVisualSearchRequest) VisualMatches(visualMatches bool
 // Return only the pages hosting this image, flagged exact_match. Available for most images (8/10 in sampling); falls back to the full grid otherwise, saying so in warnings
 func (r ApiGoogleGoogleLensVisualSearchRequest) ExactMatches(exactMatches bool) ApiGoogleGoogleLensVisualSearchRequest {
 	r.exactMatches = &exactMatches
+	return r
+}
+
+// When Google does not answer the image together with &#x60;query&#x60;, return the matches for the image alone instead of an error, after about 15 seconds. &#x60;query_applied&#x60; in the response says whether the text was used, and &#x60;warnings&#x60; says when it was not. No effect without &#x60;query&#x60;.
+func (r ApiGoogleGoogleLensVisualSearchRequest) ImageOnlyFallback(imageOnlyFallback bool) ApiGoogleGoogleLensVisualSearchRequest {
+	r.imageOnlyFallback = &imageOnlyFallback
 	return r
 }
 
@@ -4099,6 +4106,10 @@ the tiles Google marked buyable. ``visual_matches=false`` cannot be
 honoured: visual matches are the only grid served. Anything that could not
 be applied — including an exact-match lookup that came back empty — is
 named in the ``warnings`` array rather than silently dropped.
+
+``image_only_fallback=true`` is for texts Google does not answer, whatever
+the image: the matches for the image alone come back instead of an error,
+with ``query_applied: false`` and a warning.
 
 When Google has no matches for an image — it filters explicit images and
 matches removed under DMCA — the response is ``404`` with
@@ -4178,6 +4189,12 @@ func (a *GoogleAPIService) GoogleGoogleLensVisualSearchExecute(r ApiGoogleGoogle
 	} else {
 		var defaultValue bool = false
 		r.exactMatches = &defaultValue
+	}
+	if r.imageOnlyFallback != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "image_only_fallback", r.imageOnlyFallback, "form", "")
+	} else {
+		var defaultValue bool = false
+		r.imageOnlyFallback = &defaultValue
 	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")

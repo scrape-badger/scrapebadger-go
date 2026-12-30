@@ -1395,7 +1395,7 @@ Name | Type | Description  | Notes
 
 ## GoogleGoogleLensVisualSearch
 
-> interface{} GoogleGoogleLensVisualSearch(ctx).Url(url).Query(query).Country(country).Language(language).Gl(gl).Hl(hl).Product(product).VisualMatches(visualMatches).ExactMatches(exactMatches).Prefer(prefer).XCallbackURL(xCallbackURL).IdempotencyKey(idempotencyKey).Async(async).AsyncWait(asyncWait).CallbackUrl(callbackUrl).IdempotencyKey2(idempotencyKey2).Execute()
+> interface{} GoogleGoogleLensVisualSearch(ctx).Url(url).Query(query).Country(country).Language(language).Gl(gl).Hl(hl).Product(product).VisualMatches(visualMatches).ExactMatches(exactMatches).ImageOnlyFallback(imageOnlyFallback).Prefer(prefer).XCallbackURL(xCallbackURL).IdempotencyKey(idempotencyKey).Async(async).AsyncWait(asyncWait).CallbackUrl(callbackUrl).IdempotencyKey2(idempotencyKey2).Execute()
 
 Google Lens visual search
 
@@ -1423,6 +1423,7 @@ func main() {
 	product := true // bool | Only the tiles Google marked buyable (price + stock), drawn from the same grid (optional) (default to false)
 	visualMatches := true // bool | Always true in practice — `false` is reported back in `warnings` (optional) (default to true)
 	exactMatches := true // bool | Return only the pages hosting this image, flagged exact_match. Available for most images (8/10 in sampling); falls back to the full grid otherwise, saying so in warnings (optional) (default to false)
+	imageOnlyFallback := true // bool | When Google does not answer the image together with `query`, return the matches for the image alone instead of an error, after about 15 seconds. `query_applied` in the response says whether the text was used, and `warnings` says when it was not. No effect without `query`. (optional) (default to false)
 	prefer := "respond-async, wait=25" // string | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. (optional)
 	xCallbackURL := "xCallbackURL_example" // string | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. (optional)
 	idempotencyKey := "idempotencyKey_example" // string | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. (optional)
@@ -1433,7 +1434,7 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.GoogleAPI.GoogleGoogleLensVisualSearch(context.Background()).Url(url).Query(query).Country(country).Language(language).Gl(gl).Hl(hl).Product(product).VisualMatches(visualMatches).ExactMatches(exactMatches).Prefer(prefer).XCallbackURL(xCallbackURL).IdempotencyKey(idempotencyKey).Async(async).AsyncWait(asyncWait).CallbackUrl(callbackUrl).IdempotencyKey2(idempotencyKey2).Execute()
+	resp, r, err := apiClient.GoogleAPI.GoogleGoogleLensVisualSearch(context.Background()).Url(url).Query(query).Country(country).Language(language).Gl(gl).Hl(hl).Product(product).VisualMatches(visualMatches).ExactMatches(exactMatches).ImageOnlyFallback(imageOnlyFallback).Prefer(prefer).XCallbackURL(xCallbackURL).IdempotencyKey(idempotencyKey).Async(async).AsyncWait(asyncWait).CallbackUrl(callbackUrl).IdempotencyKey2(idempotencyKey2).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `GoogleAPI.GoogleGoogleLensVisualSearch``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1463,6 +1464,7 @@ Name | Type | Description  | Notes
  **product** | **bool** | Only the tiles Google marked buyable (price + stock), drawn from the same grid | [default to false]
  **visualMatches** | **bool** | Always true in practice — &#x60;false&#x60; is reported back in &#x60;warnings&#x60; | [default to true]
  **exactMatches** | **bool** | Return only the pages hosting this image, flagged exact_match. Available for most images (8/10 in sampling); falls back to the full grid otherwise, saying so in warnings | [default to false]
+ **imageOnlyFallback** | **bool** | When Google does not answer the image together with &#x60;query&#x60;, return the matches for the image alone instead of an error, after about 15 seconds. &#x60;query_applied&#x60; in the response says whether the text was used, and &#x60;warnings&#x60; says when it was not. No effect without &#x60;query&#x60;. | [default to false]
  **prefer** | **string** | &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. | 
  **xCallbackURL** | **string** | An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. | 
  **idempotencyKey** | **string** | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. | 
