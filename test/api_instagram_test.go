@@ -76,6 +76,21 @@ func Test_scrapebadger_InstagramAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test InstagramAPIService InstagramGetCommentReplies", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var code string
+		var commentId string
+
+		resp, httpRes, err := apiClient.InstagramAPI.InstagramGetCommentReplies(context.Background(), code, commentId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test InstagramAPIService InstagramGetComments", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -132,6 +147,20 @@ func Test_scrapebadger_InstagramAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test InstagramAPIService InstagramGetHighlight", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var highlightPk string
+
+		resp, httpRes, err := apiClient.InstagramAPI.InstagramGetHighlight(context.Background(), highlightPk).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test InstagramAPIService InstagramGetHighlights", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -174,6 +203,34 @@ func Test_scrapebadger_InstagramAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test InstagramAPIService InstagramGetOembed", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var code string
+
+		resp, httpRes, err := apiClient.InstagramAPI.InstagramGetOembed(context.Background(), code).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test InstagramAPIService InstagramGetPinnedPosts", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var username string
+
+		resp, httpRes, err := apiClient.InstagramAPI.InstagramGetPinnedPosts(context.Background(), username).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test InstagramAPIService InstagramGetPostReelDetail", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -195,6 +252,20 @@ func Test_scrapebadger_InstagramAPIService(t *testing.T) {
 		var username string
 
 		resp, httpRes, err := apiClient.InstagramAPI.InstagramGetProfile(context.Background(), username).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test InstagramAPIService InstagramGetStory", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var storyPk string
+
+		resp, httpRes, err := apiClient.InstagramAPI.InstagramGetStory(context.Background(), storyPk).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -244,6 +315,34 @@ func Test_scrapebadger_InstagramAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test InstagramAPIService InstagramGetUserVideos", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var username string
+
+		resp, httpRes, err := apiClient.InstagramAPI.InstagramGetUserVideos(context.Background(), username).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test InstagramAPIService InstagramHashtagReels", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var tag string
+
+		resp, httpRes, err := apiClient.InstagramAPI.InstagramHashtagReels(context.Background(), tag).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test InstagramAPIService InstagramHealth", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -268,6 +367,20 @@ func Test_scrapebadger_InstagramAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test InstagramAPIService InstagramMediaUsingAnAudioTrack", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var audioId string
+
+		resp, httpRes, err := apiClient.InstagramAPI.InstagramMediaUsingAnAudioTrack(context.Background(), audioId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test InstagramAPIService InstagramRecentHashtagPosts", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -275,6 +388,20 @@ func Test_scrapebadger_InstagramAPIService(t *testing.T) {
 		var tag string
 
 		resp, httpRes, err := apiClient.InstagramAPI.InstagramRecentHashtagPosts(context.Background(), tag).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test InstagramAPIService InstagramRecentLocationPosts", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var locationPk int64
+
+		resp, httpRes, err := apiClient.InstagramAPI.InstagramRecentLocationPosts(context.Background(), locationPk).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -296,11 +423,73 @@ func Test_scrapebadger_InstagramAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test InstagramAPIService InstagramSearchFollowers", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var username string
+
+		resp, httpRes, err := apiClient.InstagramAPI.InstagramSearchFollowers(context.Background(), username).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test InstagramAPIService InstagramSearchHashtags", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		resp, httpRes, err := apiClient.InstagramAPI.InstagramSearchHashtags(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test InstagramAPIService InstagramSearchLocations", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.InstagramAPI.InstagramSearchLocations(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test InstagramAPIService InstagramSearchMusic", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.InstagramAPI.InstagramSearchMusic(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test InstagramAPIService InstagramSearchReels", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.InstagramAPI.InstagramSearchReels(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test InstagramAPIService InstagramSearchSuggestions", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.InstagramAPI.InstagramSearchSuggestions(context.Background()).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -327,6 +516,32 @@ func Test_scrapebadger_InstagramAPIService(t *testing.T) {
 		var tag string
 
 		resp, httpRes, err := apiClient.InstagramAPI.InstagramTopHashtagPosts(context.Background(), tag).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test InstagramAPIService InstagramTopLocationPosts", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var locationPk int64
+
+		resp, httpRes, err := apiClient.InstagramAPI.InstagramTopLocationPosts(context.Background(), locationPk).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test InstagramAPIService InstagramTrendingAudio", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.InstagramAPI.InstagramTrendingAudio(context.Background()).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

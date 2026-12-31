@@ -441,25 +441,41 @@ Class | Method | HTTP request | Description
 *InstagramAPI* | [**InstagramBlendedTopSearch**](docs/InstagramAPI.md#instagramblendedtopsearch) | **Get** /v1/instagram/search/top | Blended top search
 *InstagramAPI* | [**InstagramGetActiveStories**](docs/InstagramAPI.md#instagramgetactivestories) | **Get** /v1/instagram/users/{username}/stories | Get active stories
 *InstagramAPI* | [**InstagramGetAudioTrack**](docs/InstagramAPI.md#instagramgetaudiotrack) | **Get** /v1/instagram/audio/{audio_id} | Get audio track
+*InstagramAPI* | [**InstagramGetCommentReplies**](docs/InstagramAPI.md#instagramgetcommentreplies) | **Get** /v1/instagram/media/{code}/comments/{comment_id}/replies | Get comment replies
 *InstagramAPI* | [**InstagramGetComments**](docs/InstagramAPI.md#instagramgetcomments) | **Get** /v1/instagram/media/{code}/comments | Get comments
 *InstagramAPI* | [**InstagramGetFollowers**](docs/InstagramAPI.md#instagramgetfollowers) | **Get** /v1/instagram/users/{username}/followers | Get followers
 *InstagramAPI* | [**InstagramGetFollowing**](docs/InstagramAPI.md#instagramgetfollowing) | **Get** /v1/instagram/users/{username}/following | Get following
 *InstagramAPI* | [**InstagramGetHashtagInfo**](docs/InstagramAPI.md#instagramgethashtaginfo) | **Get** /v1/instagram/hashtags/{tag} | Get hashtag info
+*InstagramAPI* | [**InstagramGetHighlight**](docs/InstagramAPI.md#instagramgethighlight) | **Get** /v1/instagram/highlights/{highlight_pk} | Get highlight
 *InstagramAPI* | [**InstagramGetHighlights**](docs/InstagramAPI.md#instagramgethighlights) | **Get** /v1/instagram/users/{username}/highlights | Get highlights
 *InstagramAPI* | [**InstagramGetLikers**](docs/InstagramAPI.md#instagramgetlikers) | **Get** /v1/instagram/media/{code}/likers | Get likers
 *InstagramAPI* | [**InstagramGetLocation**](docs/InstagramAPI.md#instagramgetlocation) | **Get** /v1/instagram/locations/{location_pk} | Get location
+*InstagramAPI* | [**InstagramGetOembed**](docs/InstagramAPI.md#instagramgetoembed) | **Get** /v1/instagram/media/{code}/oembed | Get oEmbed
+*InstagramAPI* | [**InstagramGetPinnedPosts**](docs/InstagramAPI.md#instagramgetpinnedposts) | **Get** /v1/instagram/users/{username}/pinned | Get pinned posts
 *InstagramAPI* | [**InstagramGetPostReelDetail**](docs/InstagramAPI.md#instagramgetpostreeldetail) | **Get** /v1/instagram/media/{code} | Get post/reel detail
 *InstagramAPI* | [**InstagramGetProfile**](docs/InstagramAPI.md#instagramgetprofile) | **Get** /v1/instagram/users/{username} | Get profile
+*InstagramAPI* | [**InstagramGetStory**](docs/InstagramAPI.md#instagramgetstory) | **Get** /v1/instagram/stories/{story_pk} | Get story
 *InstagramAPI* | [**InstagramGetTaggedPosts**](docs/InstagramAPI.md#instagramgettaggedposts) | **Get** /v1/instagram/users/{username}/tagged | Get tagged posts
 *InstagramAPI* | [**InstagramGetUserPosts**](docs/InstagramAPI.md#instagramgetuserposts) | **Get** /v1/instagram/users/{username}/posts | Get user posts
 *InstagramAPI* | [**InstagramGetUserReels**](docs/InstagramAPI.md#instagramgetuserreels) | **Get** /v1/instagram/users/{username}/reels | Get user reels
+*InstagramAPI* | [**InstagramGetUserVideos**](docs/InstagramAPI.md#instagramgetuservideos) | **Get** /v1/instagram/users/{username}/videos | Get user videos
+*InstagramAPI* | [**InstagramHashtagReels**](docs/InstagramAPI.md#instagramhashtagreels) | **Get** /v1/instagram/hashtags/{tag}/reels | Hashtag reels
 *InstagramAPI* | [**InstagramHealth**](docs/InstagramAPI.md#instagramhealth) | **Get** /v1/instagram/health | Health
 *InstagramAPI* | [**InstagramHealthHead**](docs/InstagramAPI.md#instagramhealthhead) | **Head** /v1/instagram/health | Health
+*InstagramAPI* | [**InstagramMediaUsingAnAudioTrack**](docs/InstagramAPI.md#instagrammediausinganaudiotrack) | **Get** /v1/instagram/audio/{audio_id}/media | Media using an audio track
 *InstagramAPI* | [**InstagramRecentHashtagPosts**](docs/InstagramAPI.md#instagramrecenthashtagposts) | **Get** /v1/instagram/hashtags/{tag}/recent | Recent hashtag posts
+*InstagramAPI* | [**InstagramRecentLocationPosts**](docs/InstagramAPI.md#instagramrecentlocationposts) | **Get** /v1/instagram/locations/{location_pk}/recent | Recent location posts
 *InstagramAPI* | [**InstagramRelatedProfiles**](docs/InstagramAPI.md#instagramrelatedprofiles) | **Get** /v1/instagram/users/{username}/related | Related profiles
+*InstagramAPI* | [**InstagramSearchFollowers**](docs/InstagramAPI.md#instagramsearchfollowers) | **Get** /v1/instagram/users/{username}/followers/search | Search followers
 *InstagramAPI* | [**InstagramSearchHashtags**](docs/InstagramAPI.md#instagramsearchhashtags) | **Get** /v1/instagram/search/hashtags | Search hashtags
+*InstagramAPI* | [**InstagramSearchLocations**](docs/InstagramAPI.md#instagramsearchlocations) | **Get** /v1/instagram/locations/search | Search locations
+*InstagramAPI* | [**InstagramSearchMusic**](docs/InstagramAPI.md#instagramsearchmusic) | **Get** /v1/instagram/search/music | Search music
+*InstagramAPI* | [**InstagramSearchReels**](docs/InstagramAPI.md#instagramsearchreels) | **Get** /v1/instagram/search/reels | Search reels
+*InstagramAPI* | [**InstagramSearchSuggestions**](docs/InstagramAPI.md#instagramsearchsuggestions) | **Get** /v1/instagram/search/autocomplete | Search suggestions
 *InstagramAPI* | [**InstagramSearchUsers**](docs/InstagramAPI.md#instagramsearchusers) | **Get** /v1/instagram/search/users | Search users
 *InstagramAPI* | [**InstagramTopHashtagPosts**](docs/InstagramAPI.md#instagramtophashtagposts) | **Get** /v1/instagram/hashtags/{tag}/top | Top hashtag posts
+*InstagramAPI* | [**InstagramTopLocationPosts**](docs/InstagramAPI.md#instagramtoplocationposts) | **Get** /v1/instagram/locations/{location_pk}/top | Top location posts
+*InstagramAPI* | [**InstagramTrendingAudio**](docs/InstagramAPI.md#instagramtrendingaudio) | **Get** /v1/instagram/audio/trending | Trending audio
 *LeboncoinAPI* | [**LeboncoinGetASellerSAds**](docs/LeboncoinAPI.md#leboncoingetasellersads) | **Get** /v1/leboncoin/sellers/{user_id}/listings | Get a seller&#39;s ads
 *LeboncoinAPI* | [**LeboncoinGetAdDetail**](docs/LeboncoinAPI.md#leboncoingetaddetail) | **Get** /v1/leboncoin/ads/{list_id} | Get ad detail
 *LeboncoinAPI* | [**LeboncoinGetSellerProfile**](docs/LeboncoinAPI.md#leboncoingetsellerprofile) | **Get** /v1/leboncoin/sellers/{user_id} | Get seller profile
