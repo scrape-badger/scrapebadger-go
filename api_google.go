@@ -3680,7 +3680,7 @@ func (r ApiGoogleGoogleFlightsSearchRequest) DepartureToken(departureToken strin
 	return r
 }
 
-// Multi-city trips only (&#x60;trip_type&#x3D;multi_city&#x60;): a JSON array of 2-5 flights, each &#x60;{\&quot;departure_id\&quot;,\&quot;arrival_id\&quot;,\&quot;date\&quot;}&#x60;. &#x60;departure_id&#x60;, &#x60;arrival_id&#x60; and &#x60;outbound_date&#x60; are then ignored.
+// Multi-city trips only (&#x60;trip_type&#x3D;multi_city&#x60;): a JSON array of 2-5 flights, each &#x60;{\&quot;departure_id\&quot;,\&quot;arrival_id\&quot;,\&quot;date\&quot;}&#x60;. &#x60;departure_id&#x60;, &#x60;arrival_id&#x60; and &#x60;outbound_date&#x60; are then ignored. Each offer is one of the last flight&#39;s options, together with the first option (the cheapest with &#x60;sort_by&#x3D;price&#x60;) for every flight before it, and &#x60;price&#x60; is for the whole trip.
 func (r ApiGoogleGoogleFlightsSearchRequest) Legs(legs string) ApiGoogleGoogleFlightsSearchRequest {
 	r.legs = &legs
 	return r
