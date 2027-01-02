@@ -113,6 +113,8 @@ type APIClient struct {
 
 	InstagramAPI *InstagramAPIService
 
+	KayakAPI *KayakAPIService
+
 	LeboncoinAPI *LeboncoinAPIService
 
 	LinkedInAPI *LinkedInAPIService
@@ -210,6 +212,7 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.IdealistaAPI = (*IdealistaAPIService)(&c.common)
 	c.ImmobiliareAPI = (*ImmobiliareAPIService)(&c.common)
 	c.InstagramAPI = (*InstagramAPIService)(&c.common)
+	c.KayakAPI = (*KayakAPIService)(&c.common)
 	c.LeboncoinAPI = (*LeboncoinAPIService)(&c.common)
 	c.LinkedInAPI = (*LinkedInAPIService)(&c.common)
 	c.LoopNetAPI = (*LoopNetAPIService)(&c.common)
