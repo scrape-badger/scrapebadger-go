@@ -300,6 +300,7 @@ type ApiEbayCompletedSoldListingsRequest struct {
 	maxPrice *float64
 	location *string
 	language *string
+	sellerType *string
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -375,6 +376,12 @@ func (r ApiEbayCompletedSoldListingsRequest) Location(location string) ApiEbayCo
 // english|japanese|chinese|korean
 func (r ApiEbayCompletedSoldListingsRequest) Language(language string) ApiEbayCompletedSoldListingsRequest {
 	r.language = &language
+	return r
+}
+
+// private|business: only sellers of that kind, as registered with eBay (UK and EU sellers)
+func (r ApiEbayCompletedSoldListingsRequest) SellerType(sellerType string) ApiEbayCompletedSoldListingsRequest {
+	r.sellerType = &sellerType
 	return r
 }
 
@@ -526,6 +533,9 @@ func (a *EBayAPIService) EbayCompletedSoldListingsExecute(r ApiEbayCompletedSold
 	}
 	if r.language != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "language", r.language, "form", "")
+	}
+	if r.sellerType != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "seller_type", r.sellerType, "form", "")
 	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
@@ -2787,6 +2797,8 @@ type ApiEbaySearchListingsRequest struct {
 	location *string
 	language *string
 	postalCode *string
+	sellerType *string
+	includeSellerType *bool
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -2873,6 +2885,18 @@ func (r ApiEbaySearchListingsRequest) Language(language string) ApiEbaySearchLis
 // Buyer&#39;s postal code, in the marketplace&#39;s own country, that delivery is priced for
 func (r ApiEbaySearchListingsRequest) PostalCode(postalCode string) ApiEbaySearchListingsRequest {
 	r.postalCode = &postalCode
+	return r
+}
+
+// private|business: only sellers of that kind, as registered with eBay (UK and EU sellers)
+func (r ApiEbaySearchListingsRequest) SellerType(sellerType string) ApiEbaySearchListingsRequest {
+	r.sellerType = &sellerType
+	return r
+}
+
+// Fill each result&#39;s seller_type, which eBay does not print on every marketplace. Takes a few seconds longer
+func (r ApiEbaySearchListingsRequest) IncludeSellerType(includeSellerType bool) ApiEbaySearchListingsRequest {
+	r.includeSellerType = &includeSellerType
 	return r
 }
 
@@ -3012,6 +3036,15 @@ func (a *EBayAPIService) EbaySearchListingsExecute(r ApiEbaySearchListingsReques
 	}
 	if r.postalCode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "postal_code", r.postalCode, "form", "")
+	}
+	if r.sellerType != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "seller_type", r.sellerType, "form", "")
+	}
+	if r.includeSellerType != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "include_seller_type", r.includeSellerType, "form", "")
+	} else {
+		var defaultValue bool = false
+		r.includeSellerType = &defaultValue
 	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
