@@ -1951,6 +1951,8 @@ type ApiAmazonGetSellerStorefrontProductsRequest struct {
 	sellerId string
 	domain *string
 	page *int64
+	minPrice *float64
+	maxPrice *float64
 	prefer *string
 	xCallbackURL *string
 	idempotencyKey *string
@@ -1965,8 +1967,21 @@ func (r ApiAmazonGetSellerStorefrontProductsRequest) Domain(domain string) ApiAm
 	return r
 }
 
+// Page number, up to 170: Amazon repeats the last page after that. A page past the end of a shorter storefront has no products and is not billed.
 func (r ApiAmazonGetSellerStorefrontProductsRequest) Page(page int64) ApiAmazonGetSellerStorefrontProductsRequest {
 	r.page = &page
+	return r
+}
+
+// Lowest price, to the cent, in the marketplace&#39;s currency. Read a storefront of more than 170 pages in price ranges.
+func (r ApiAmazonGetSellerStorefrontProductsRequest) MinPrice(minPrice float64) ApiAmazonGetSellerStorefrontProductsRequest {
+	r.minPrice = &minPrice
+	return r
+}
+
+// Highest price, to the cent, in the marketplace&#39;s currency.
+func (r ApiAmazonGetSellerStorefrontProductsRequest) MaxPrice(maxPrice float64) ApiAmazonGetSellerStorefrontProductsRequest {
+	r.maxPrice = &maxPrice
 	return r
 }
 
@@ -2066,6 +2081,12 @@ func (a *AmazonAPIService) AmazonGetSellerStorefrontProductsExecute(r ApiAmazonG
 	} else {
 		var defaultValue int64 = 1
 		r.page = &defaultValue
+	}
+	if r.minPrice != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "min_price", r.minPrice, "form", "")
+	}
+	if r.maxPrice != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "max_price", r.maxPrice, "form", "")
 	}
 	if r.async != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "async", r.async, "form", "")
